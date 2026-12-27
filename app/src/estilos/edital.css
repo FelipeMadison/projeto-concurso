@@ -2,6 +2,7 @@
 .edital { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; overflow-wrap: anywhere; }
 .edital h3 { font-size: 1rem; font-weight: 650; margin: 0; }
 .edital fieldset { border: 1px solid var(--fina); border-radius: 12px; padding: 16px; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; background: var(--papel); }
+.edital fieldset.ed-todo { border: 0; border-radius: 0; padding: 0; gap: 16px; background: none; }
 .edital legend { font-weight: 650; padding: 0 4px; }
 .ed-campo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; max-width: 560px; }
 .ed-campo input, .ed-campo select, .ed-campo textarea { width: 100%; min-width: 0; }

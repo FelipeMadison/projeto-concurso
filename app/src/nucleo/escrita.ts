@@ -19,6 +19,8 @@ export function problemaRedacao(r: Redacao): string {
   if (n(r.guia) > 60) return "O guia da prova não é válido. Escolha outro em “Guia da prova”.";
   if (r.notas.length > 20) return "A avaliação aceita até 20 quesitos.";
   if (r.notas.some(([c, v, m]) => n(c) > 300 || [v, m].some((x) => x !== null && !(x >= 0 && x <= 1000)))) return "A avaliação tem um quesito com nota fora de 0 a 1000 ou nome longo demais.";
+  // o mesmo teto do banco, em bytes do registro: letra acentuada vale 2, alguns sinais valem 3
+  if (new TextEncoder().encode(JSON.stringify(r)).length > 80_000) return "O texto e o tema juntos passam do tamanho que pode ser guardado. Encurte um deles.";
   return "";
 }
 
@@ -89,9 +91,10 @@ export function acharArtigos(artigos: [string, string][], busca: string): number
   const w = b.split(/[^a-z0-9]+/).filter(Boolean); return artigos.flatMap(([t, x], i) => { const y = chata(`${t} ${x}`); return w.every((k) => y.includes(k)) ? [i] : []; });
 }
 
-/** Grava um de cada vez, na ordem pedida. So conta como salvo o que a gravacao confirmou. */
-export function salvador<T extends { texto: string; sim: boolean }>(inicial: T, gravar: (x: T) => Promise<void>) {
-  let salvo = inicial, falhou = false, fila: Promise<unknown> = Promise.resolve();
+/** Grava um de cada vez, na ordem pedida. So conta como salvo o que a gravacao confirmou.
+ *  `pendente`: o inicial e um rascunho que o banco ainda nao tem. */
+export function salvador<T extends { texto: string; sim: boolean }>(inicial: T, gravar: (x: T) => Promise<void>, pendente = false) {
+  let salvo = inicial, falhou = pendente, nunca = pendente, fila: Promise<unknown> = Promise.resolve();
   return {
     salvo: () => salvo,
     /** se o salvamento automatico ainda tem o que fazer */
@@ -99,11 +102,11 @@ export function salvador<T extends { texto: string; sim: boolean }>(inicial: T, 
     /** falso quando nao havia o que gravar; rejeita quando a gravacao falha */
     guardar(x: T): Promise<boolean> {
       const p = fila.then(async () => {
-        if (JSON.stringify(x) === JSON.stringify(salvo)) { falhou = false; return false; }
+        if (!nunca && JSON.stringify(x) === JSON.stringify(salvo)) { falhou = false; return false; }
         if (x.sim && !x.texto.trim()) return false;
         // retirada que falhou nao se repete sozinha: a pessoa e avisada e decide
         try { await gravar(x); } catch (f) { if (x.sim) falhou = true; throw f; }
-        salvo = x; falhou = false; return true;
+        salvo = x; falhou = false; nunca = false; return true;
       });
       fila = p.catch(() => {}); return p;
     },

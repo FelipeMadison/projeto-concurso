@@ -126,6 +126,9 @@ function Cadastro({ inicial, recuperado, materias, erroIndice, salvar, cancelar 
     if (usadas.has(normal(n))) return setDito(`${n} já está na lista. Edite os tópicos dela abaixo.`);
     setLista((l) => [...l, { chave: novoId(), nome: n, peso: "", antigos: [], lista: null, texto: itens.join("\n") }]); setColaNome(""); setCola(""); setDito(`${n}: ${itens.length} tópicos separados. Confira antes de salvar.`);
   };
+  // desabilitado, o botao perde o foco; depois de uma falha ele volta
+  const botao = useRef<HTMLButtonElement>(null), falhou = useRef(false);
+  useEffect(() => { if (!ocupado && falhou.current) { falhou.current = false; botao.current?.focus(); } }, [ocupado]);
   const enviar = async () => {
     const e = limparEdital({ id, nome, banca, prova: prova || null, arquivado: inicial?.arquivado ?? false, materias: lista.map((m) => ({
       nome: m.nome, peso: lerPeso(m.peso),
@@ -135,11 +138,13 @@ function Cadastro({ inicial, recuperado, materias, erroIndice, salvar, cancelar 
     if (cola.trim()) problemas.push("Há conteúdo colado que ainda não foi separado em tópicos. Separe ou apague.");
     setErros(problemas); if (problemas.length) return;
     setOcupado(true);
-    try { await salvar(e); } catch (x) { setErros([`Não foi possível gravar: ${x instanceof Error ? x.message : String(x)}. Nada do que você escreveu foi perdido; tente de novo.`]); setOcupado(false); }
+    try { await salvar(e); } catch (x) { setErros([`Não foi possível gravar: ${x instanceof Error ? x.message : String(x)}. Nada do que você escreveu foi perdido; tente de novo.`]); falhou.current = true; setOcupado(false); }
   };
 
   return (
-    <form className="edital" aria-labelledby="edital-titulo" noValidate onSubmit={(ev) => { ev.preventDefault(); void enviar(); }}>
+    <form className="edital" aria-labelledby="edital-titulo" noValidate onSubmit={(ev) => { ev.preventDefault(); void enviar(); }} aria-busy={ocupado}>
+    {/* durante o envio nada muda: o que se digitasse agora sumiria quando o formulario fecha */}
+    <fieldset className="ed-todo" disabled={ocupado}>
       <h2 id="edital-titulo">{inicial ? "Editar edital" : "Cadastrar edital"}</h2>
       {veio && <p role="status" className="suave menor">Rascunho recuperado.</p>}
       <label className="ed-campo">Nome do concurso<input type="text" autoFocus required maxLength={LIMITES.nome} value={nome} onChange={(e) => setNome(e.target.value)} /></label>
@@ -179,7 +184,8 @@ function Cadastro({ inicial, recuperado, materias, erroIndice, salvar, cancelar 
       ))}
 
       {erros.length > 0 && <div role="alert" className="erro">{erros.map((x) => <p key={x}>{x}</p>)}</div>}
-      <div className="ed-acoes"><button type="submit" className="principal" disabled={ocupado}>{ocupado ? "Salvando…" : "Salvar edital"}</button><button type="button" disabled={ocupado} onClick={cancelar}>Cancelar</button></div>
+      <div className="ed-acoes"><button ref={botao} type="submit" className="principal">{ocupado ? "Salvando…" : "Salvar edital"}</button><button type="button" onClick={cancelar}>Cancelar</button></div>
+    </fieldset>
     </form>
   );
 }

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { getVersion } from "@tauri-apps/api/app";
 import { listen } from "@tauri-apps/api/event";
-import { api, tudoGravado, type AcervoEstado, type Andamento, type Comparacao, type VersaoNova } from "../apoio/api.ts";
+import { abrirGravacoes, api, fecharGravacoes, type AcervoEstado, type Andamento, type Comparacao, type VersaoNova } from "../apoio/api.ts";
 import type { Geral } from "../nucleo/tipos.ts";
 
 const ler = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -40,7 +40,7 @@ export function Atualizar(_: { gerais: Geral[]; gravar: (tipo: "colecoes", corpo
   const acompanhar = async () => { setOcupado("baixar"); setErro(""); try { setNova(await baixar()); } catch (e) { setErro(String(e)); } setOcupado(""); };
   useEffect(() => { void getVersion().then(setAtual, () => {}); void ver(); if (baixando) void acompanhar(); }, []);
   const procurar = async () => { setOcupado("procurar"); setErro(""); setNova(undefined); try { const v = await api.procurarVersao(); guardar(v); setNova(v); } catch (e) { setErro(String(e)); } setOcupado(""); };
-  const instalar = async () => { setOcupado("instalar"); setErro(""); try { if (!(await tudoGravado())) throw "Algo ainda não foi gravado. Espere um instante e tente de novo."; await api.instalarVersao(); } catch (e) { setErro(String(e)); setOcupado(""); } };
+  const instalar = async () => { setOcupado("instalar"); setErro(""); try { if (!(await fecharGravacoes())) throw "Algo ainda não foi gravado. Grave de novo o que falhou ou espere um instante; se continuar, feche e abra o aplicativo antes de atualizar."; await api.instalarVersao(); } catch (e) { abrirGravacoes(); setErro(String(e)); setOcupado(""); } };
   const questoes = (e: AcervoEstado) => `${e.questoes.toLocaleString("pt-BR")} questões${e.versao ? `, versão ${e.versao}` : ""}`;
   const mexer = async (f: () => Promise<void>) => { setOcupado("acervo"); setErroAcervo(""); setRecado(""); setCopia(null); try { await f(); } catch (e) { setErroAcervo(String(e)); } setOcupado(""); await ver(); };
   const usar = async (aceitar: boolean) => { setMenor(null); const n = await api.usarAcervo(aceitar); setRecado(`Arquivo conferido (${questoes(n)}). Feche e abra o aplicativo para usar.`); };
@@ -63,7 +63,7 @@ export function Atualizar(_: { gerais: Geral[]; gravar: (tipo: "colecoes", corpo
     <p>{!acervo ? "…" : acervo.tem ? `${questoes(acervo)} (${n(Math.round(acervo.bytes / 1048576))} MB).` : "Nenhum arquivo de questões neste computador. Os materiais continuam disponíveis."}</p>
     {acervo?.aviso && <p role="alert" className="erro">{acervo.aviso}</p>}
     {ocupado === "acervo" && copia && <Barra a={copia} nome="Copiando e conferindo o arquivo" />}
-    {menor && <><p role="alert">O arquivo escolhido tem {n(menor.arquivo.questoes)} questões; o de agora tem {n(menor.agora)}. O de agora fica guardado e você pode voltar a ele.</p>
+    {menor && <><p role="alert">O arquivo escolhido tem {n(menor.arquivo.questoes)} questões; o de agora tem {n(menor.agora)}. O de agora fica guardado e você pode voltar a ele até a próxima troca.</p>
       <div className="acoes"><button disabled={!!ocupado} onClick={() => void mexer(() => usar(true))}>Usar o arquivo menor</button><button className="principal" disabled={!!ocupado} onClick={() => setMenor(null)}>Manter o de agora</button></div></>}
     <div className="acoes"><button disabled={!!ocupado} onClick={() => void escolher()}>{ocupado === "acervo" ? "Aguarde…" : "Escolher arquivo de questões"}</button>
       {acervo?.anterior != null && <button disabled={!!ocupado} onClick={() => void voltar()}>Voltar ao arquivo anterior ({n(acervo.anterior)} questões)</button>}</div>

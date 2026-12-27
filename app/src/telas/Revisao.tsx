@@ -22,7 +22,7 @@ function Inseguros({ gerais, gravarGeral }: Opcao) {
   return (
     <>
       <label className="ed-marca suave"><input type="checkbox" checked={insegurosDe(gerais)} aria-busy={ocupado} onChange={(e) => void mudar(e.target.checked)} /> Incluir acertos por chute ou dúvida</label>
-      {erro && <p role="alert" className="erro">Não foi gravado: {erro}</p>}
+      {erro && <p role="alert" className="erro">Não foi possível confirmar a gravação: {erro}</p>}
     </>);
 }
 /** Avisos que o plano do dia nao mostra: a proxima data e as provas sem PDF. */
@@ -97,7 +97,7 @@ function Questao({ t, item, pagina, gravando, ultima, feita, seguir }: { t: Text
       <div role="status">{fim && <div className={`retorno ${fim.acertou ? "bom" : "ruim"}`}><strong>{fim.acertou ? "Você acertou" : escolha === null ? "Ainda não" : "Você errou"}</strong>
         <p>Resposta certa: {nome(gabarito)}. {marcada ? `Na primeira vez, você marcou ${nome(marcada)}.` : "Na primeira vez, você deixou em branco."}</p>
         {fim.volta !== "" && <p>{fim.volta ? `Ela volta em ${porExtenso(fim.volta)}.` : "Três acertos seguidos: ela saiu da revisão."}</p>}</div>}</div>
-      {erro && <p role="alert" className="erro">Não foi gravado: {erro}</p>}
+      {erro && <p role="alert" className="erro">Não foi possível confirmar a gravação: {erro}</p>}
       <div className="acoes">{fim ? <button ref={proxima} type="button" className="principal" onClick={seguir}>{ultima ? "Terminar" : "Próxima questão"}</button>
         : <><button type="button" disabled={ocupado} onClick={() => void pular()}>Deixar para depois</button><button className="principal" disabled={escolha === undefined || ocupado}>{erro ? "Tentar de novo" : "Conferir"}</button></>}</div>
     </form>

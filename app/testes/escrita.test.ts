@@ -84,3 +84,16 @@ test("cada redacao tem o seu rascunho e a chave antiga continua sendo lida", () 
   guardarRascunho(g, red("velha", { texto: "nova" })); assert.equal(rascunhos(g).find((r) => r.redacao === "velha")!.texto, "nova");
   largarRascunho(g, red("velha")); assert.ok(!g.m.has("redacao-aberta")); assert.deepEqual(rascunhos(g).map((r) => r.redacao), ["b"]);
 });
+
+test("redação que passa do tamanho em bytes que o banco aceita é avisada antes", () => {
+  const r = { redacao: "r", proposta: null, guia: "enem", tema: "", texto: "€".repeat(30_000), linhas: 30, segundos: 0, notas: [], pronta: false, sim: true };
+  assert.match(problemaRedacao(r), /tamanho/);
+  assert.equal(problemaRedacao({ ...r, texto: "ã".repeat(30_000) }), "", "o que o banco aceita continua aceito");
+});
+
+test("rascunho recusado aberto na tela continua por gravar", async () => {
+  let n = 0; const a = salvador({ texto: "t", sim: true }, async () => { n++; }, true);
+  assert.equal(a.devendo(a.salvo()), true);
+  assert.equal(await a.guardar(a.salvo()), true); assert.equal(n, 1);
+  assert.equal(await a.guardar(a.salvo()), false);
+});

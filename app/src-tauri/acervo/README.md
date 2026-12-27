@@ -52,5 +52,5 @@ O identificador e a numeração de uma prova já publicada são fixos. As respos
 - `material.db` vai dentro do instalador comum: `python ferramentas/pacotes.py material src-tauri/acervo/acervo.db src-tauri/acervo/material.db`. Não vai para o git, e sem ele o projeto nem compila.
 - O arquivo de questões (acervo completo, com as propostas das bancas) sai de `python ferramentas/pacotes.py questoes src-tauri/acervo/acervo.db instalador/acervo-questoes.db --ordem N`. A pessoa o escolhe em Ajustes.
 - O instalador completo embute `src-tauri/acervo/acervo-completo.db`, gerado pelo mesmo comando. `N` cresce a cada acervo publicado: só uma ordem maior substitui o que a pessoa já tem.
-- Um arquivo com menos questões só entra com confirmação, e o maior fica guardado até a pessoa voltar a ele.
+- Um arquivo com menos questões só entra com confirmação. O que estava em uso, sendo maior, fica guardado e pode voltar até a próxima troca. Outros arquivos da pasta não são apagados nem oferecidos.
 - No computador da pessoa ele fica em `%LOCALAPPDATA%\br.projetoconcurso.app\acervo\`, apontado por `atual.json`.

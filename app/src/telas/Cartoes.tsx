@@ -46,11 +46,14 @@ export function SessaoCartoes({ materia, topico, gerais, gravarGeral, voltar, pa
     const corpo: RespostaCartao = { id: atual.id, materia: atual.materia, lembrou };
     try { await gravarGeral("cartao", corpo); setLembrados((n) => n + Number(lembrou)); setVirado(false); setI((x) => x + 1); } catch (e) { setFalha(String(e)); } finally { gravando.current = false; }
   };
+  /** Um cartao que o banco recusa nao segura os outros: segue sem gravar nada. */
+  const pular = () => { setFalha(""); setVirado(false); setI((x) => x + 1); };
   useEffect(() => {
     const f = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement; if (!atual || e.ctrlKey || e.altKey || e.metaKey || e.repeat || e.defaultPrevented || document.querySelector("dialog[open]") || t.closest("input, textarea, select, [contenteditable]")) return;
+      // 1 e 2 gravam: so valem com o foco no cartao
       if (!virado && (e.key === " " || e.key === "Enter") && !t.closest("button, summary, a")) { e.preventDefault(); setVirado(true); }
-      else if (virado && (e.key === "1" || e.key === "2")) { e.preventDefault(); void responder(e.key === "2"); }
+      else if (virado && (e.key === "1" || e.key === "2") && foco.current?.contains(t)) { e.preventDefault(); void responder(e.key === "2"); }
     };
     addEventListener("keydown", f); return () => removeEventListener("keydown", f);
   });
@@ -64,7 +67,7 @@ export function SessaoCartoes({ materia, topico, gerais, gravarGeral, voltar, pa
         <p className="frente">{atual.frente}</p>
         {virado ? <><p className="verso">{atual.verso}</p><div className="acoes esquerda"><button onClick={() => void responder(false)}>Não lembrei <kbd>1</kbd></button><button onClick={() => void responder(true)}>Lembrei <kbd>2</kbd></button></div></>
           : <><p className="suave">Responda de memória antes de ver.</p><button className="principal" onClick={() => setVirado(true)}>Mostrar resposta</button></>}
-        {falha && <p role="alert" className="erro">{falha}</p>}
+        {falha && <><p role="alert" className="erro">{falha}</p><div className="acoes esquerda"><button onClick={pular}>Pular este cartão</button></div></>}
       </section>
       : <section className="cartao memoria" ref={foco} tabIndex={-1}>
         {fila.length ? <p>Você viu {nc(fila.length)} e lembrou de {lembrados}.</p> : <p>{todos?.length ? "Nada para rever agora. Os cartões voltam no dia marcado." : materia ? "Este assunto ainda não tem cartões." : "Nada para rever agora."}</p>}

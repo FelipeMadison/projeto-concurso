@@ -129,10 +129,14 @@ fn maior(arq: PathBuf, extra: usize, ordem: i64) -> PathBuf {
     assert!(trocar(&b, &pequeno).unwrap_err().contains("menos questões")); assert_eq!(na_pasta(&p, ".db"), 1);
     b.trocar_acervo(&pequeno, true, |_, _| {}).unwrap(); assert_eq!(b.acervo_estado().unwrap().anterior, None, "a troca ainda não valeu"); drop(b);
     for _ in 0..2 { let b = abrir(&p, &r); let e = b.acervo_estado().unwrap(); assert_eq!((e.versao.as_deref(), e.anterior, na_pasta(&p, ".db")), (Some("pequeno"), Some(7), 2)); }
-    // outra troca pequena por cima: o completo continua guardado
+    // outra troca pequena por cima: o anterior passa a ser o pequeno (que sai); o completo fica na pasta, sem virar "anterior"
     let b = abrir(&p, &r); trocar(&b, &acervo(&p.join("outro.db"), "outro", "C", false)).unwrap(); drop(b);
-    let b = abrir(&p, &r); assert_eq!((versao(&b), b.acervo_estado().unwrap().anterior, na_pasta(&p, ".db")), ("outro".into(), Some(7), 2));
-    b.voltar_acervo().unwrap(); assert_eq!(versao(&b), "outro"); drop(b);
+    let b = abrir(&p, &r); assert_eq!((versao(&b), b.acervo_estado().unwrap().anterior, na_pasta(&p, ".db")), ("outro".into(), None, 2));
+    assert!(b.voltar_acervo().is_err()); drop(b);
+    // voltar do pequeno ao completo
+    let p = pasta(); let r = maior(acervo(&p.join("acervo.db"), "cheio", "C", false), 5, 0); let b = abrir(&p, &r);
+    b.trocar_acervo(&acervo(&p.join("pequeno.db"), "pequeno", "C", false), true, |_, _| {}).unwrap(); drop(b);
+    let b = abrir(&p, &r); b.voltar_acervo().unwrap(); assert_eq!(versao(&b), "pequeno"); drop(b);
     let b = abrir(&p, &r); assert_eq!((versao(&b), b.acervo_estado().unwrap().anterior, na_pasta(&p, ".db")), ("cheio".into(), None, 1));
     assert!(b.voltar_acervo().is_err());
 }
@@ -158,6 +162,68 @@ fn maior(arq: PathBuf, extra: usize, ordem: i64) -> PathBuf {
 }
 /// So a leitura do arquivo do projeto: `cargo test --test pacote -- --ignored`.
 #[test] #[ignore] fn acervo_real_passa_na_validacao() {
-    let a = Acervo::abrir(Path::new("acervo/acervo.db")).unwrap(); a.inteiro().unwrap(); let (v, n) = a.resumo().unwrap(); println!("versão {v:?}, {n} questões");
+    let a = Acervo::abrir(Path::new("acervo/acervo.db")).unwrap(); a.inteiro().unwrap(); a.utilizavel().unwrap(); let (v, n) = a.resumo().unwrap(); println!("versão {v:?}, {n} questões");
     let m = Material::abrir(Path::new("acervo/material.db")).unwrap(); assert!(m.material("indice").unwrap().is_some()); assert!(m.material("propostas").unwrap().is_none()); assert!(!m.procurar_lei("administração pública").unwrap().is_empty()); assert_eq!(m.procurar_lei("princípios fundamentais").unwrap(), a.procurar_lei("princípios fundamentais").unwrap());
+}
+fn sql(arq: PathBuf, s: &str) -> PathBuf { Connection::open(&arq).unwrap().execute_batch(s).unwrap(); arq }
+/// As duas questoes com o mesmo gabarito; `troca` inverte qual e a 1 e qual e a 2 na prova.
+fn gemeas(arq: PathBuf, troca: bool) -> PathBuf { let a = acervo(&arq, "v", "E", false); if troca { sql(a, "UPDATE item SET questao=3-questao") } else { a } }
+const CORTADO: &str = r#"UPDATE meta SET valor='{"provas":[' WHERE nome='indice'"#;
+
+#[test] fn questao_trocada_de_lugar_com_o_mesmo_gabarito_e_recusada() {
+    let p = pasta(); let r = gemeas(p.join("acervo.db"), false); let b = abrir(&p, &r); b.adotar(P1).unwrap();
+    assert!(trocar(&b, &gemeas(p.join("t.db"), true)).unwrap_err().contains("Prova Um"));
+    assert!(trocar(&b, &gemeas(p.join("i.db"), false)).is_ok());
+    let p = pasta(); let r = gemeas(p.join("acervo.db"), false); let b = abrir(&p, &r);
+    b.montar(&uid(), "Meu simulado", &[(P1.into(), 1)], &json!({ "modo": "simulado", "minutos": null, "vista": false })).unwrap();
+    assert!(trocar(&b, &gemeas(p.join("t.db"), true)).unwrap_err().contains("Meu simulado"));
+}
+#[test] fn indice_estragado_nao_entra_por_nenhum_caminho() {
+    let p = pasta(); let r = acervo(&p.join("acervo.db"), "1", "C", false); drop(abrir(&p, &r));
+    // escolhido
+    for ruim in [CORTADO, r#"UPDATE meta SET valor='{"provas":[[]],"p":[0,0,0],"n":[1,2,3],"m":[-1,-1,-1]}' WHERE nome='indice'"#, r#"UPDATE meta SET valor='{"provas":[[]],"p":[0],"n":[],"m":[-1]}' WHERE nome='indice'"#] {
+        let b = abrir(&p, &r); assert!(trocar(&b, &sql(maior(acervo(&p.join(format!("{}.db", uid())), "2", "C", false), 0, 0), ruim)).is_err(), "{ruim}"); assert_eq!(na_pasta(&p, ".db"), 1);
+    }
+    // solto na pasta, mais novo que o de sempre, sem atual.json
+    let nome = atual(&p)["arquivo"].as_str().unwrap().to_string(); std::thread::sleep(std::time::Duration::from_millis(20));
+    sql(acervo(&p.join("app/acervo/solto.db"), "2", "C", false), CORTADO); fs::remove_file(p.join("app/acervo/atual.json")).unwrap();
+    let b = abrir(&p, &r); assert_eq!((versao(&b), atual(&p)["arquivo"].clone(), na_pasta(&p, ".db")), ("1".into(), json!(nome), 2)); drop(b);
+    // vindo do instalador, com ordem maior
+    sql(maior(acervo(&r, "3", "C", false), 3, 2), CORTADO);
+    let b = abrir(&p, &r); assert_eq!(versao(&b), "1"); assert!(b.acervo_estado().unwrap().aviso.is_some() && r.exists()); drop(b);
+    // e na primeira instalacao
+    let p = pasta(); let r = sql(acervo(&p.join("acervo.db"), "1", "C", false), CORTADO);
+    let b = abrir(&p, &r); assert!(!b.acervo_estado().unwrap().tem && r.exists() && na_pasta(&p, ".db") == 0);
+}
+#[test] fn com_o_indice_do_aberto_estragado_nada_e_apagado() {
+    let p = pasta(); let r = acervo(&p.join("acervo.db"), "1", "C", false); let b = abrir(&p, &r);
+    trocar(&b, &acervo(&p.join("novo.db"), "2", "C", false)).unwrap(); drop(b);
+    sql(p.join("app/acervo").join(atual(&p)["arquivo"].as_str().unwrap()), CORTADO);
+    let b = abrir(&p, &r); drop(b); assert_eq!(na_pasta(&p, ".db") + na_pasta(&p, ".recusado"), 2);
+}
+#[test] fn anterior_e_o_que_estava_em_uso_e_nunca_um_terceiro() {
+    let p = pasta(); let r = maior(acervo(&p.join("acervo.db"), "medio", "C", false), 3, 0); let b = abrir(&p, &r);
+    maior(acervo(&p.join("app/acervo/terceiro.db"), "grande", "C", false), 8, 0);
+    b.trocar_acervo(&acervo(&p.join("p.db"), "pequeno", "C", false), true, |_, _| {}).unwrap(); drop(b);
+    let b = abrir(&p, &r); assert_eq!((b.acervo_estado().unwrap().anterior, na_pasta(&p, ".db")), (Some(5), 3));
+    b.voltar_acervo().unwrap(); drop(b);
+    let b = abrir(&p, &r); assert_eq!((versao(&b), b.acervo_estado().unwrap().anterior, na_pasta(&p, ".db")), ("medio".into(), None, 2));
+}
+#[test] fn o_instalador_nao_desfaz_a_escolha_da_pessoa() {
+    let p = pasta(); let r = maior(acervo(&p.join("acervo.db"), "1", "C", false), 0, 1); let b = abrir(&p, &r);
+    trocar(&b, &maior(acervo(&p.join("m.db"), "minha", "C", false), 1, 1)).unwrap(); drop(b);
+    maior(acervo(&r, "2", "C", false), 0, 2);
+    let b = abrir(&p, &r); assert_eq!((versao(&b), r.exists()), ("minha".into(), true), "a escolha pendente vale"); drop(b);
+    // voltou do que o instalador trouxe: o mesmo nao volta sozinho; um mais novo entra
+    let p = pasta(); let r = maior(acervo(&p.join("acervo.db"), "1", "C", false), 3, 1); drop(abrir(&p, &r));
+    maior(acervo(&r, "2", "C", false), 0, 2); let b = abrir(&p, &r); assert_eq!(versao(&b), "2"); b.voltar_acervo().unwrap(); drop(b);
+    drop(abrir(&p, &r));
+    for _ in 0..2 { maior(acervo(&r, "2", "C", false), 0, 2); let b = abrir(&p, &r); assert_eq!(versao(&b), "1"); drop(b); fs::remove_file(&r).unwrap(); }
+    maior(acervo(&r, "3", "C", false), 3, 3); assert_eq!(versao(&abrir(&p, &r)), "3");
+}
+#[test] fn sem_copia_de_seguranca_a_atualizacao_nao_instala() {
+    let p = pasta(); let r = acervo(&p.join("acervo.db"), "1", "C", false); let b = abrir(&p, &r); b.adotar(P1).unwrap();
+    fs::write(p.join("app/seguranca"), b"um arquivo onde a pasta deveria estar").unwrap();
+    let mut instalou = false; let e = b.antes_de_sair(|| instalou = true); assert!(e.is_err() && !instalou);
+    fs::remove_file(p.join("app/seguranca")).unwrap(); b.antes_de_sair(|| instalou = true).unwrap(); assert!(instalou);
 }

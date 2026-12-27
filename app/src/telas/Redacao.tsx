@@ -18,23 +18,25 @@ const relogio = (s: number) => `${Math.floor(s / 3600) ? `${Math.floor(s / 3600)
 const num = (n: number) => n.toLocaleString("pt-BR");
 
 export function Redacao({ gerais, gravarGeral }: { gerais: Geral[]; gravarGeral: Grava }) {
-  const { dado: e, erro } = useMaterial<Escrita>("redacao"), [onde, setOnde] = useState<Lugar[]>([{ t: "inicio" }]), [vista, setVista] = useState<Vista>("guias"), minhas = useMemo(() => redacoes(gerais), [gerais]), [falha, setFalha] = useState(""), [de, setDe] = useState("");
+  const { dado: e, erro, tentar } = useMaterial<Escrita>("redacao"), [onde, setOnde] = useState<Lugar[]>([{ t: "inicio" }]), [vista, setVista] = useState<Vista>("guias"), minhas = useMemo(() => redacoes(gerais), [gerais]), [de, setDe] = useState("");
+  // o que o banco recusou continua no rascunho local: da para abrir e corrigir, ou copiar
+  const [recusados, setRecusados] = useState<{ redacao: string; motivo: string }[]>([]), [copiado, setCopiado] = useState("");
   // o aplicativo fechou com um texto aberto: guarda agora o que ficou
   const recuperou = useRef(false); useEffect(() => { if (recuperou.current) return; recuperou.current = true; void (async () => {
-    for (const p of rascunhos(localStorage)) try { await enviar(gravarGeral, p); largar(p); } catch (x) { setFalha(`Um rascunho não foi guardado (${p.tema.slice(0, 80) || "sem tema"}). ${x}`); }
+    for (const p of rascunhos(localStorage)) try { await enviar(gravarGeral, p); largar(p); } catch (x) { setRecusados((l) => [...l.filter((y) => y.redacao !== p.redacao), { redacao: p.redacao, motivo: String(x) }]); }
   })(); }, []);
-  if (erro) return <p role="alert" className="erro">{erro}</p>; if (e === undefined) return <p>Abrindo…</p>; if (!e) return <><h1>Redação</h1><p className="nada">O material de redação vem com as questões do aplicativo, e elas não abriram.</p></>;
-  const aqui = onde.at(-1)!, ir = (l: Lugar) => setOnde([...onde, l]), voltar = () => setOnde(onde.slice(0, -1)), antes = onde.at(-2), para = antes?.t === "guia" ? e.guias.find((g) => g.id === antes.id)!.nome : antes?.t === "eixo" ? "Repertório" : antes?.t === "analise" ? "Redação analisada" : antes?.t === "coringa" ? "Estrutura coringa" : "Redação", escrever = (r: Texto) => ir({ t: "escrever", r });
+  if (erro || e === undefined) return <Espera erro={erro} dado={e} tentar={tentar} />; if (!e) return <><h1>Redação</h1><p className="nada">O material de redação vem com as questões do aplicativo, e elas não abriram.</p></>;
+  const aqui = onde.at(-1)!, ir = (l: Lugar) => setOnde([...onde, l]), voltar = () => setOnde(onde.slice(0, -1)), antes = onde.at(-2), para = antes?.t === "guia" ? e.guias.find((g) => g.id === antes.id)!.nome : antes?.t === "eixo" ? "Repertório" : antes?.t === "analise" ? "Redação analisada" : antes?.t === "coringa" ? "Estrutura coringa" : "Redação", escrever = (r: Texto) => ir({ t: "escrever", r: rascunhos(localStorage).find((x) => x.redacao === r.redacao) ?? r });
   if (aqui.t === "guia") return <VerGuia key={aqui.id} id={aqui.id} voltar={voltar} para={para} exemplo={(id) => ir({ t: "exemplo", id })} analise={(id) => ir({ t: "analise", id })} coringa={(id) => ir({ t: "coringa", id })} temas={() => { setDe(aqui.id); setOnde([{ t: "inicio" }]); setVista("temas"); }} escrever={(g) => escrever(nova(g.id, "", g.linhas))} />;
   if (aqui.t === "exemplo") return <VerExemplo key={aqui.id} id={aqui.id} voltar={voltar} para={para} />;
   if (aqui.t === "analise") return <VerAnalise key={aqui.id} id={aqui.id} voltar={voltar} para={para} escrever={(a) => escrever(nova(a.guia, a.tema, e.guias.find((g) => g.id === a.guia)?.linhas ?? 30))} />;
   if (aqui.t === "coringa") return <VerCoringa key={aqui.id} id={aqui.id} e={e} voltar={voltar} para={para} escrever={(g, tema) => escrever(nova(g, tema, e.guias.find((x) => x.id === g)?.linhas ?? 30))} />;
   if (aqui.t === "eixo") return <VerEixo key={aqui.i} i={aqui.i} voltar={voltar} para={para} escrever={(tema) => escrever(nova("enem", tema, 30))} />;
-  if (aqui.t === "escrever") return <Escrever key={aqui.r.redacao} inicial={aqui.r} historico={versoes(gerais, aqui.r.redacao)} e={e} gravar={(r) => enviar(gravarGeral, r)} voltar={voltar} para={para} />;
+  if (aqui.t === "escrever") return <Escrever key={aqui.r.redacao} inicial={aqui.r} pendente={rascunhos(localStorage).some((x) => x.redacao === aqui.r.redacao)} historico={versoes(gerais, aqui.r.redacao)} e={e} gravar={(r) => enviar(gravarGeral, r)} voltar={voltar} para={para} />;
   return (
     <>
       <div className="titulo"><div><h1>Redação</h1><p>Como cada prova cobra, um caminho para montar o texto e propostas reais para treinar.</p></div></div>
-      {falha && <p role="alert" className="erro">{falha}</p>}
+      {rascunhos(localStorage).flatMap((x) => { const f = recusados.find((y) => y.redacao === x.redacao); return f ? [<section className="cartao" key={x.redacao}><p role="alert" className="erro">Um rascunho não foi guardado ({x.tema.slice(0, 80) || "sem tema"}). {f.motivo}</p><div className="acoes esquerda"><button onClick={() => escrever(x)}>Abrir o rascunho</button><button onClick={() => void navigator.clipboard.writeText(`${x.tema}\n\n${x.texto}`).then(() => setCopiado("Rascunho copiado."), () => setCopiado("Não foi possível copiar. Abra o rascunho e copie o texto."))}>Copiar o texto</button></div></section>] : []; })}{copiado && <p role="status">{copiado}</p>}
       <Vistas nome="Partes da redação" itens={[["guias", "Guia por prova"], ["melhores", "Redações analisadas"], ["coringas", "Coringas"], ["editais", "Editais"], ["temas", "Temas e provas"], ["repertorio", "Repertório"], ["minhas", minhas.length ? `Meus textos (${minhas.length})` : "Meus textos"], ["conta", "Calculadora"]]} valor={vista} mudar={(v) => { setDe(""); setVista(v); }} />
       {vista === "guias" && <>{[...new Set(e.guias.map((g) => g.grupo))].map((gr) => <section className="secao" key={gr}><h2>{gr}</h2><ul className="cadernos catalogo">{e.guias.filter((g) => g.grupo === gr).map((g) => <li key={g.id}><button onClick={() => ir({ t: "guia", id: g.id })}><strong>{g.nome}<small>{g.genero}</small></strong></button></li>)}</ul></section>)}
         <p className="suave menor">Cada guia traz uma estrutura para adaptar ao tema. Não há texto pronto para copiar: várias bancas anulam ou descontam modelo decorado.</p></>}
@@ -48,10 +50,17 @@ export function Redacao({ gerais, gravarGeral }: { gerais: Geral[]; gravarGeral:
     </>);
 }
 
+/** Abrindo, falhou ou nao existe: nos dois ultimos ha como tentar de novo, e sempre como voltar. */
+function Espera({ dado, erro, tentar, voltar }: { dado: unknown; erro: string; tentar: () => void; voltar?: () => void }) {
+  return <>{voltar && <button className="discreto volta" onClick={voltar}>‹ Voltar</button>}
+    {erro ? <p role="alert" className="erro">{erro}</p> : dado === undefined ? <p role="status">Abrindo…</p> : <p role="status" className="nada">Este material não está no aplicativo.</p>}
+    {(erro || dado === null) && <div className="acoes esquerda"><button onClick={tentar}>Tentar de novo</button></div>}</>;
+}
+
 function Pontos({ l }: { l: string[] }) { return <ul className="pontos">{l.map((x) => <li key={x}>{x}</li>)}</ul>; }
 
 function VerGuia({ id, voltar, para, exemplo, analise, coringa, temas, escrever }: { id: string; voltar: () => void; para: string; exemplo: (id: string) => void; analise: (id: string) => void; coringa: (id: string) => void; temas: () => void; escrever: (g: Guia) => void }) {
-  const { dado: g } = useMaterial<Guia>(`guia:${id}`), { dado: an } = useMaterial<ResumoAnalise[]>("analises"), { dado: co } = useMaterial<Coringa[]>("coringas"), daqui = (an ?? []).filter((a) => a.guia === id), servem = (co ?? []).filter((c) => c.guias.includes(id)), [todas, setTodas] = useState(false); if (!g) return <p>Abrindo…</p>;
+  const mg = useMaterial<Guia>(`guia:${id}`), g = mg.dado, { dado: an } = useMaterial<ResumoAnalise[]>("analises"), { dado: co } = useMaterial<Coringa[]>("coringas"), daqui = (an ?? []).filter((a) => a.guia === id), servem = (co ?? []).filter((c) => c.guias.includes(id)), [todas, setTodas] = useState(false); if (!g) return <Espera {...mg} voltar={voltar} />;
   return (
     <>
       <Volta titulo={g.nome} voltar={voltar} para={para}><div className="acoes"><button onClick={temas}>Escolher um tema</button><button className="principal" onClick={() => escrever(g)}>Escrever</button></div></Volta>
@@ -93,8 +102,8 @@ function Comum({ guia, abrir }: { guia: string; abrir: (id: string) => void }) {
 }
 
 function Melhores({ e, abrir }: { e: Escrita; abrir: (id: string) => void }) {
-  const { dado: l } = useMaterial<ResumoAnalise[]>("analises"), [busca, setBusca] = useState(""), [guia, setGuia] = useState(""), [ano, setAno] = useState(""), [ate, setAte] = useState(VEZ), w = igual(busca).split(" ").filter(Boolean);
-  if (l === undefined) return <p>Abrindo…</p>; if (!l?.length) return <p className="nada">As análises vêm com as questões do aplicativo, e elas não abriram.</p>;
+  const m = useMaterial<ResumoAnalise[]>("analises"), l = m.dado, [busca, setBusca] = useState(""), [guia, setGuia] = useState(""), [ano, setAno] = useState(""), [ate, setAte] = useState(VEZ), w = igual(busca).split(" ").filter(Boolean);
+  if (l === undefined || m.erro) return <Espera {...m} />; if (!l?.length) return <p className="nada">As análises vêm com as questões do aplicativo, e elas não abriram.</p>;
   const achou = l.filter((a) => { const x = igual(`${a.exame} ${a.ano} ${a.tema} ${a.genero} ${a.classe}`); return (!guia || a.guia === guia) && (!ano || String(a.ano) === ano) && w.every((y) => x.includes(y)); }), anos = [...new Set(l.filter((a) => !guia || a.guia === guia).map((a) => a.ano))].sort((a, b) => b - a);
   return (
     <>
@@ -107,7 +116,7 @@ function Melhores({ e, abrir }: { e: Escrita; abrir: (id: string) => void }) {
 }
 
 function VerAnalise({ id, voltar, para, escrever }: { id: string; voltar: () => void; para: string; escrever: (a: Analise) => void }) {
-  const { dado: a } = useMaterial<Analise>(`analise:${id}`); if (!a) return <p>Abrindo…</p>;
+  const m = useMaterial<Analise>(`analise:${id}`), a = m.dado; if (!a) return <Espera {...m} voltar={voltar} />;
   return (
     <>
       <Volta titulo={`${a.exame} ${a.ano}`} voltar={voltar} para={para}><button className="principal" onClick={() => escrever(a)}>Treinar este tema</button></Volta>
@@ -126,8 +135,8 @@ function VerAnalise({ id, voltar, para, escrever }: { id: string; voltar: () => 
 }
 
 function Editais({ e }: { e: Escrita }) {
-  const { dado: l } = useMaterial<(Regra & { guia: string })[]>("editais"), [busca, setBusca] = useState(""), [grupo, setGrupo] = useState(""), w = igual(busca).split(" ").filter(Boolean), doGuia = useMemo(() => new Map(e.guias.map((g) => [g.id, g.grupo])), [e]);
-  if (l === undefined) return <p>Abrindo…</p>; if (!l?.length) return <p className="nada">Os editais vêm com as questões do aplicativo, e elas não abriram.</p>;
+  const m = useMaterial<(Regra & { guia: string })[]>("editais"), l = m.dado, [busca, setBusca] = useState(""), [grupo, setGrupo] = useState(""), w = igual(busca).split(" ").filter(Boolean), doGuia = useMemo(() => new Map(e.guias.map((g) => [g.id, g.grupo])), [e]);
+  if (l === undefined || m.erro) return <Espera {...m} />; if (!l?.length) return <p className="nada">Os editais vêm com as questões do aplicativo, e elas não abriram.</p>;
   const achou = l.filter((r) => { const x = igual(`${r.nome} ${r.tipo}`); return (!grupo || doGuia.get(r.guia) === grupo) && w.every((y) => x.includes(y)); });
   return (
     <>
@@ -139,13 +148,13 @@ function Editais({ e }: { e: Escrita }) {
 }
 
 function Coringas({ abrir }: { abrir: (id: string) => void }) {
-  const { dado: l } = useMaterial<Coringa[]>("coringas"); if (l === undefined) return <p>Abrindo…</p>; if (!l?.length) return <p className="nada">As estruturas vêm com as questões do aplicativo, e elas não abriram.</p>;
+  const m = useMaterial<Coringa[]>("coringas"), l = m.dado; if (l === undefined || m.erro) return <Espera {...m} />; if (!l?.length) return <p className="nada">As estruturas vêm com as questões do aplicativo, e elas não abriram.</p>;
   return <><p className="atencao">Coringa aqui é o caminho do raciocínio, não um texto decorado. FCC, Vunesp e Unesp zeram ou anulam modelo pronto, e o Enem desconta repertório que serviria para qualquer tema.</p>
     <ul className="cadernos catalogo">{l.map((c) => <li key={c.id}><button onClick={() => abrir(c.id)}><strong>{c.nome}<small>{c.quando}</small></strong></button></li>)}</ul></>;
 }
 
 function VerCoringa({ id, e, voltar, para, escrever }: { id: string; e: Escrita; voltar: () => void; para: string; escrever: (guia: string, tema: string) => void }) {
-  const { dado: l } = useMaterial<Coringa[]>("coringas"), [qual, setQual] = useState(0), c = l?.find((x) => x.id === id); if (!c) return <p>Abrindo…</p>; const x = c.exemplos[qual];
+  const m = useMaterial<Coringa[]>("coringas"), [qual, setQual] = useState(0), c = m.dado?.find((x) => x.id === id); if (!c) return <Espera {...m} dado={m.dado === undefined ? undefined : null} voltar={voltar} />; const x = c.exemplos[qual];
   return (
     <>
       <Volta titulo={c.nome} voltar={voltar} para={para}><button className="principal" onClick={() => escrever(c.guias[0], "")}>Escrever com ela</button></Volta>
@@ -157,7 +166,7 @@ function VerCoringa({ id, e, voltar, para, escrever }: { id: string; e: Escrita;
 }
 
 function VerExemplo({ id, voltar, para }: { id: string; voltar: () => void; para: string }) {
-  const { dado: x } = useMaterial<Exemplo>(`exemplo:${id}`); if (!x) return <p>Abrindo…</p>;
+  const m = useMaterial<Exemplo>(`exemplo:${id}`), x = m.dado; if (!x) return <Espera {...m} voltar={voltar} />;
   const partes = marcar(x.texto, x.anotacoes), ordem = partes.flatMap((p) => (p.n === null ? [] : [p.n]));
   return (
     <>
@@ -172,7 +181,7 @@ function VerExemplo({ id, voltar, para }: { id: string; voltar: () => void; para
 }
 
 function VerEixo({ i, voltar, para, escrever }: { i: number; voltar: () => void; para: string; escrever: (tema: string) => void }) {
-  const { dado: x } = useMaterial<Eixo>(`eixo:${i}`); if (!x) return <p>Abrindo…</p>;
+  const m = useMaterial<Eixo>(`eixo:${i}`), x = m.dado; if (!x) return <Espera {...m} voltar={voltar} />;
   return (
     <>
       <Volta titulo={x.eixo[0].toUpperCase() + x.eixo.slice(1)} voltar={voltar} para={para} />
@@ -186,7 +195,7 @@ function VerEixo({ i, voltar, para, escrever }: { i: number; voltar: () => void;
 
 const PROPOSTAS = 30;
 function Temas({ e, de, abrir }: { e: Escrita; de: string; abrir: (r: Texto) => void }) {
-  const grupo = e.guias.find((g) => g.id === de)?.grupo, { dado: an } = useMaterial<ResumoAnalise[]>("analises"), [fonte, setFonte] = useState<"concursos" | "enem" | "vestibulares">(grupo === "Enem e Encceja" ? "enem" : grupo === "Vestibulares" || de === "ita" || de === "militares" ? "vestibulares" : "concursos"), { dado: l } = useMaterial<LinhaProposta[]>(fonte === "concursos" ? "propostas" : null), [busca, setBusca] = useState(""), [tipo, setTipo] = useState(""), [so, setSo] = useState(true), [ate, setAte] = useState(PROPOSTAS), [prova, setProva] = useState(fonte === "enem" ? "" : de);
+  const grupo = e.guias.find((g) => g.id === de)?.grupo, { dado: an } = useMaterial<ResumoAnalise[]>("analises"), [fonte, setFonte] = useState<"concursos" | "enem" | "vestibulares">(grupo === "Enem e Encceja" ? "enem" : grupo === "Vestibulares" || de === "ita" || de === "militares" ? "vestibulares" : "concursos"), lp = useMaterial<LinhaProposta[]>(fonte === "concursos" ? "propostas" : null), l = lp.dado, [busca, setBusca] = useState(""), [tipo, setTipo] = useState(""), [so, setSo] = useState(true), [ate, setAte] = useState(PROPOSTAS), [prova, setProva] = useState(fonte === "enem" ? "" : de);
   const vest = useMemo(() => { const v = new Set<string>(); return (an ?? []).filter((a) => { const k = `${a.exame} ${a.ano} ${igual(a.tema)}`; return !["enem", "encceja"].includes(a.guia) && !v.has(k) && v.add(k); }); }, [an]), doGuia = prova && (fonte === "concursos" ? (l: LinhaProposta) => l[9] === prova : null);
   const textos = useMemo(() => (l ?? []).map((p) => igual(`${p[1]} ${p[2] ?? ""} ${p[3] ?? ""} ${p[4]} ${p[8]}`)), [l]), w = igual(busca).split(" ").filter(Boolean), tipos = useMemo(() => [...new Set((l ?? []).map((p) => p[5]))].sort(), [l]);
   const achou = (l ?? []).filter((p, i) => (!so || p[7]) && (!doGuia || doGuia(p)) && (!tipo || p[5] === tipo) && w.every((y) => textos[i].includes(y))), enem = e.enem.temas.filter((t) => { const x = igual(t.join(" ")); return w.every((y) => x.includes(y)); });
@@ -194,7 +203,7 @@ function Temas({ e, de, abrir }: { e: Escrita; de: string; abrir: (r: Texto) => 
     <>
       <div className="busca varios"><input type="search" value={busca} aria-label="Procurar tema" placeholder={fonte === "concursos" ? "Procurar por assunto, concurso, cargo ou ano" : "Procurar por assunto ou ano"} onChange={(x) => { setBusca(x.target.value); setAte(PROPOSTAS); }} /><select aria-label="De onde vem o tema" value={fonte} onChange={(x) => { setFonte(x.target.value as typeof fonte); setAte(PROPOSTAS); }}><option value="concursos">Concursos, OAB e CPNU</option><option value="vestibulares">Vestibulares</option><option value="enem">Enem</option></select>{prova && fonte !== "enem" && <button className="discreto" onClick={() => setProva("")}>Tirar filtro: {e.guias.find((g) => g.id === prova)?.nome}</button>}</div>
       {fonte === "concursos" ? <>
-        <div className="contagem"><p role="status">{l ? `${num(achou.length)} ${achou.length === 1 ? "proposta" : "propostas"}.` : "Abrindo…"}</p><label className="linha"><input type="checkbox" checked={so} onChange={(x) => { setSo(x.target.checked); setAte(PROPOSTAS); }} /> Só com padrão de resposta</label><select aria-label="Tipo de texto" value={tipo} onChange={(x) => { setTipo(x.target.value); setAte(PROPOSTAS); }}><option value="">Todos os tipos</option>{tipos.map((t) => <option key={t}>{t}</option>)}</select></div>
+        <div className="contagem"><p role="status">{l ? `${num(achou.length)} ${achou.length === 1 ? "proposta" : "propostas"}.` : lp.erro || l === null ? "As propostas não abriram." : "Abrindo…"}</p>{(lp.erro || l === null) && <button onClick={lp.tentar}>Tentar de novo</button>}<label className="linha"><input type="checkbox" checked={so} onChange={(x) => { setSo(x.target.checked); setAte(PROPOSTAS); }} /> Só com padrão de resposta</label><select aria-label="Tipo de texto" value={tipo} onChange={(x) => { setTipo(x.target.value); setAte(PROPOSTAS); }}><option value="">Todos os tipos</option>{tipos.map((t) => <option key={t}>{t}</option>)}</select></div>
         <ul className="cadernos catalogo">{achou.slice(0, ate).map((p) => <li key={p[0]}><button onClick={() => abrir(nova(p[9] ?? GUIA_DE[p[5]] ?? "medio", "", p[6], p[0]))}><strong className="trecho">{[p[1], p[3]].filter(Boolean).join(" · ")}<small>{p[8].slice(0, 200)}{p[8].length > 200 && "…"}</small></strong><span>{p[5]}</span></button></li>)}</ul>
         {achou.length > ate && <button className="mais" onClick={() => setAte(ate + PROPOSTAS)}>Mostrar mais</button>}{l && !achou.length && <p className="nada">Nenhuma proposta com esses filtros.</p>}
       </> : fonte === "vestibulares" ? (() => { const v = vest.filter((a) => (!prova || a.guia === prova) && w.every((y) => igual(`${a.exame} ${a.ano} ${a.tema} ${a.genero}`).includes(y))); return <>
@@ -210,10 +219,10 @@ function Minhas({ l, abrir, temas }: { l: Guardada[]; abrir: (r: Texto) => void;
 }
 
 const C_ENEM = ["Escrita formal da língua", "Compreensão do tema e repertório", "Organização dos argumentos", "Coesão entre as partes", "Proposta de intervenção"];
-function Escrever({ inicial, historico, e, gravar, voltar, para }: { inicial: Texto; historico: Guardada[]; e: Escrita; gravar: (r: Texto) => Promise<void>; voltar: () => void; para: string }) {
-  const [r, setR] = useState(inicial), [anda, setAnda] = useState(false), [erro, setErro] = useState(""), [aviso, setAviso] = useState(""), [estudar, setEstudar] = useState(false), [apagar, setApagar] = useState(false), { dado: p } = useMaterial<Proposta>(r.proposta ? `proposta:${r.proposta}` : null), { dado: g } = useMaterial<Guia>(`guia:${r.guia}`);
+function Escrever({ inicial, pendente, historico, e, gravar, voltar, para }: { inicial: Texto; pendente: boolean; historico: Guardada[]; e: Escrita; gravar: (r: Texto) => Promise<void>; voltar: () => void; para: string }) {
+  const [r, setR] = useState(inicial), [anda, setAnda] = useState(false), [erro, setErro] = useState(""), [aviso, setAviso] = useState(""), [estudar, setEstudar] = useState(false), [apagar, setApagar] = useState(false), mp = useMaterial<Proposta>(r.proposta ? `proposta:${r.proposta}` : null), p = mp.dado, { dado: g } = useMaterial<Guia>(`guia:${r.guia}`);
   const atual = useRef(r), grava = useRef(gravar), caixa = useRef<HTMLTextAreaElement>(null); atual.current = r; grava.current = gravar;
-  const [arquivo] = useState(() => salvador(inicial, (x) => grava.current(x))), [situacao, setSituacao] = useState(""), [versus, setVersus] = useState(false);
+  const [arquivo] = useState(() => salvador(inicial, (x) => grava.current(x), pendente)), [situacao, setSituacao] = useState(""), [versus, setVersus] = useState(false);
   const mudar = (x: Partial<Texto>) => { const n = { ...atual.current, ...x }; atual.current = n; setR(n); if (n.texto.trim()) try { guardarRascunho(localStorage, n); } catch { /* sem espaco: continua valendo o Salvar */ } };
   const guardar = async () => {
     const x = atual.current; let gravou: boolean;
@@ -226,7 +235,7 @@ function Escrever({ inicial, historico, e, gravar, voltar, para }: { inicial: Te
   useEffect(() => () => { void guardar().catch(() => {}); }, []);
   // a cada 20 segundos o texto novo tambem vai para o arquivo de dados: o rascunho local pode se perder numa queda
   useEffect(() => { const t = setInterval(() => { if (arquivo.devendo(atual.current)) void guardar().catch(() => {}); }, 20_000); return () => clearInterval(t); }, []);
-  useEffect(() => { if (!anda) return; const t = setInterval(() => mudar({ segundos: atual.current.segundos + 1 }), 1000); return () => clearInterval(t); }, [anda]);
+  useEffect(() => { if (!anda) return; const t = setInterval(() => mudar({ segundos: Math.min(360_000, atual.current.segundos + 1) }), 1000); return () => clearInterval(t); }, [anda]);
   useEffect(() => { if (p && !r.tema) mudar({ tema: [p.evento, p.ano, p.rotulo].filter(Boolean).join(" · ") }); }, [p]);
   const salvar = async (x: Partial<Texto> = {}, diz = "Guardado.") => { mudar(x); setErro(""); try { const gravou = await guardar(); setAviso(gravou && diz === "Guardado." ? "" : diz); } catch (f) { setAviso(""); setErro(`O texto não foi guardado. ${f}`); } };
   // so sai da tela depois de a retirada ser gravada
@@ -236,11 +245,13 @@ function Escrever({ inicial, historico, e, gravar, voltar, para }: { inicial: Te
   const terminar = () => { setAnda(false); const u = historico.at(-1), x = atual.current; void salvar({ pronta: true, ...(u && u.texto === x.texto && u.guia === x.guia && !x.notas.length ? { notas: u.notas } : {}) }); };
   const n = linhasDe(r.texto), enunciado = p?.enunciado ?? r.tema, max = r.linhas, titulo = p ? [p.evento, p.rotulo].filter(Boolean).join(" · ") : r.tema || "Escrever";
   const quesitos: [string, [number, string][]][] = p?.quesitos.length ? p.quesitos : r.guia === "enem" ? C_ENEM.map((c) => [c, [0, 40, 80, 120, 160, 200].map((v) => [v, `${v} pontos`] as [number, string])]) : (g?.confere ?? []).map((c) => [c, [[0, "Ainda não"], [1, "Sim"]]]);
-  const nota = (c: string) => r.notas.find((x) => x[0] === chaveQuesito(c))?.[1] ?? null, dar = (c: string, v: number, m: number) => mudar({ notas: [...r.notas.filter((x) => x[0] !== chaveQuesito(c)), [chaveQuesito(c), v, m]] }), soma = estimativa(C_ENEM, r.notas);
-  if (r.proposta && p === undefined) return <p>Abrindo…</p>;
+  const nota = (c: string) => r.notas.find((x) => x[0] === chaveQuesito(c))?.[1] ?? null, dar = (c: string, v: number, m: number) => { const notas: Texto["notas"] = [...r.notas.filter((x) => x[0] !== chaveQuesito(c)), [chaveQuesito(c), v, m]]; if (notas.length > 20 || !(v >= 0 && v <= 1000 && m >= 0 && m <= 1000)) setErro("Esta nota não pode ser guardada: o limite é de 20 quesitos, com valores de 0 a 1000."); else mudar({ notas }); }, soma = estimativa(C_ENEM, r.notas);
+  const naoCabe = quesitos.length > 20 ? "Esta prova tem mais de 20 quesitos: o aplicativo guarda a nota de até 20." : quesitos.some(([, op]) => op.some(([v]) => !(v >= 0 && v <= 1000))) ? "Esta prova tem notas fora de 0 a 1000, que o aplicativo não guarda." : "";
+  if (r.proposta && p === undefined && !mp.erro) return <Espera {...mp} voltar={voltar} />;
   return (
     <>
       <Volta titulo={titulo} voltar={voltar} para={para} />
+      {r.proposta && !p && <section className="cartao"><p role="alert" className="erro">O enunciado desta proposta não abriu. {mp.erro} Seu texto continua aqui.</p><div className="acoes esquerda"><button onClick={mp.tentar}>Tentar de novo</button></div></section>}
       {p && <section className="cartao"><p className="suave">{[p.orgao, p.ano, p.prova, p.tipo].filter(Boolean).join(" · ")}</p><div className="enunciado">{p.enunciado.split("\n").filter((x) => x.trim()).map((x, i) => <p key={i}>{x}</p>)}</div></section>}
       {!r.proposta && !inicial.tema && <label className="campo">Tema<input value={r.tema} maxLength={600} placeholder="Escreva ou cole o tema" onChange={(x) => mudar({ tema: limparLinha(x.target.value) })} /></label>}
       {g && <details className="topico"><summary><span>Roteiro para montar o texto</span><small>{g.nome}</small></summary><div className="miolo">{g.cuidado && <p className="atencao"><strong>Cuidado:</strong> {g.cuidado}</p>}<ol className="roteiro">{g.passos.map((x) => <li key={x.nome}><h3>{x.nome} <small>{x.linhas}</small></h3><p>{x.faz}</p><p className="modelo">{x.apoio}</p></li>)}</ol></div></details>}
@@ -255,7 +266,7 @@ function Escrever({ inicial, historico, e, gravar, voltar, para }: { inicial: Te
       {r.pronta && versus && historico.length > 1 && <Versoes l={historico} quesitos={quesitos} enem={p ? null : C_ENEM} />}
       {r.pronta && <Avisos l={conferir(r.texto, enunciado, max)} />}
       {(r.pronta || estudar) && p?.padrao && <section className="cartao"><h2>{p.definitivo ? "Padrão de resposta definitivo da banca" : "Padrão de resposta preliminar da banca"}</h2><div className="enunciado">{p.padrao.split("\n").filter((x) => x.trim()).map((x, i) => <p key={i}>{x}</p>)}</div></section>}
-      {r.pronta && quesitos.length > 0 && <section className="cartao"><h2>Avalie o seu texto</h2><p className="suave">{p?.quesitos.length ? "São os quesitos da própria banca. Compare com o padrão e escolha o que descreve melhor a sua resposta." : "Releia com calma e responda com sinceridade. É a sua avaliação, não uma nota oficial."}</p>
+      {r.pronta && quesitos.length > 0 && <section className="cartao"><h2>Avalie o seu texto</h2>{naoCabe && <p role="alert" className="atencao">{naoCabe}</p>}<p className="suave">{p?.quesitos.length ? "São os quesitos da própria banca. Compare com o padrão e escolha o que descreve melhor a sua resposta." : "Releia com calma e responda com sinceridade. É a sua avaliação, não uma nota oficial."}</p>
         {quesitos.map(([c, op]) => { const m = Math.max(...op.map((x) => x[0])); return <fieldset className="modos" key={c}><legend>{c}</legend>{r.guia === "enem" && !p ? <select aria-label={c} value={nota(c) ?? ""} onChange={(x) => dar(c, Number(x.target.value), m)}><option value="" disabled>Escolher</option>{op.map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select> : op.map(([v, t]) => <label className="escolha" key={v}><input type="radio" name={c} checked={nota(c) === v} onChange={() => dar(c, v, m)} /><span>{t}</span></label>)}</fieldset>; })}
         {r.guia === "enem" && !p && soma.feitas > 0 && <p role="status">{soma.total === null ? <><strong>Parcial: {soma.feitas} de {C_ENEM.length} competências.</strong> O total aparece quando as {C_ENEM.length} tiverem nota.</> : <><strong>Sua estimativa: {soma.total} de 1000.</strong> Quem corrige de verdade pode ver diferente.</>}</p>}
         <button className="principal" onClick={() => void salvar({}, "Avaliação guardada.")}>Guardar avaliação</button></section>}

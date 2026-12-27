@@ -132,7 +132,7 @@ async fn baixar_versao(app: AppHandle, a: State<'_, Achada>, b: State<'_, Baixad
 fn instalar_versao(b: State<Biblioteca>, x: State<Baixada>) -> Res<()> {
     let g = x.0.lock().unwrap_or_else(|x| x.into_inner());
     let (u, dados) = g.as_ref().ok_or("Baixe a versão nova antes de instalar.")?;
-    b.antes_de_sair(|| u.install(dados)).map_err(|e| format!("Não foi possível instalar: {e}"))
+    b.antes_de_sair(|| u.install(dados))?.map_err(|e| format!("Não foi possível instalar: {e}"))
 }
 
 fn main() {

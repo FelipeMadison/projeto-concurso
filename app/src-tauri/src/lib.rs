@@ -606,7 +606,8 @@ impl Biblioteca {
             // a ordem e preservada, mas os numeros mudam: a conclusao aponta para o novo numero da ultima resposta
             let mut novo: HashMap<i64, i64> = ja.iter().zip(&de_la).map(|(a, b)| (b.0, a.0)).collect(); novo.insert(0, 0);
             for (k, (seq, eid, tipo, _, em)) in de_la.iter().enumerate().skip(ja.len()) {
-                let mut v = corpos[k].clone(); if tipo == "conclusao" { v["limiteSeq"] = json!(v["limiteSeq"].as_i64().and_then(|x| novo.get(&x)).ok_or_else(ruim)?); }
+                let mut v = corpos[k].clone(); // se o registro apontado foi descartado acima, vale o ultimo preservado antes dele, ou 0
+                if tipo == "conclusao" { let x = v["limiteSeq"].as_i64().ok_or_else(ruim)?; v["limiteSeq"] = json!(novo.get(&x).or_else(|| de_la.iter().rev().find(|e| e.0 < x).and_then(|e| novo.get(&e.0))).copied().unwrap_or(0)); }
                 let n: i64 = tx.query_row("INSERT INTO evento(id,caderno,tipo,corpo,criado_em) VALUES(?,?,?,?,?) RETURNING seq", params![eid, id, tipo, v.to_string(), em], |r| r.get(0)).map_err(|_| ruim())?;
                 novo.insert(*seq, n);
             }
