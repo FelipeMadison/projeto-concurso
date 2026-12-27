@@ -1,0 +1,79 @@
+# DESIGN.md: Projeto Concurso
+
+**Estado** · visual da 0.5.0 rejeitado; lista de questões em uso desde a 0.6.0. A base vem da 0.5.0, a partir do pedido do usuário em 25/12/2026. Ainda sem aprovação dele depois de ver as telas.
+**Pedido** · "quero algo mais simples, claro, minimalista e facil de usar, assim como os websites e sistemas já existentes para estudo de concurso."
+
+## Referências
+| Fonte (25/12/2026) | O que foi visto | O que foi aplicado |
+|---|---|---|
+| Gran Questões, página pública | menu simples no alto, fundo branco, azul só na ação principal | mesma estrutura, sem banner, foto ou promoção |
+| Tec Concursos, página pública | menu no alto, azul e um botão destacado | uma ação principal por tela |
+
+As áreas internas desses sites, que pedem login, não foram vistas. O Qconcursos bloqueou o acesso automático. Uma questão por vez com o mapa de todas é convenção comum desse tipo de sistema, não cópia de uma tela vista.
+
+## Decisões
+- Só tema claro. Fundo `#f5f7fa`, cartões brancos, texto `#1a2330`, uma cor de ação `#1558d6`. Verde e vermelho só para certo e errado, sempre com texto ou letra junto.
+- Quatro áreas: Hoje, Provas, Desempenho, Ajustes.
+- Hoje destaca a próxima tarefa com um botão. O restante fica em "Ajustar".
+- Prova: PDF à esquerda; à direita, uma questão por vez, letras grandes, mapa de todas e "Finalizar prova". As letras do teclado também marcam.
+- Nova prova pede nome, quantidade, tipo de resposta e modalidade. As regras da nota aparecem em uma frase e mudam em um grupo recolhido.
+- Fonte do Windows (Segoe UI), sem download. Transições curtas, desligadas com movimento reduzido.
+
+## Mudança na 0.6.0, 25/12/2026
+O usuário rejeitou o visual da 0.5.0 (PDF à esquerda, uma questão por vez) e mandou uma tela do Qconcursos: "eu quero algo que USE TODAS AS QUESTÕES e seja mais parecido com isto". Onde esta seção diverge das decisões acima, vale esta. Ainda sem aprovação dele depois de ver as telas novas.
+
+- A tela inicial é a lista de questões: página branca, coluna única, questões completas separadas por linha cinza fina.
+- Cada questão: número em caixa cinza, código, matéria > assunto; linha pequena com Ano, Banca, Órgão e Prova; enunciado; alternativas empilhadas com a letra em círculo fino.
+- Filtros no alto: matéria, assunto, banca e situação. Ano e órgão ficam em "Mais filtros".
+- Áreas: Questões, Provas, Plano de hoje, Desempenho, Ajustes.
+- O PDF ao lado só aparece quando as questões não puderam ser lidas.
+- Da referência foi usada a organização da questão. Marca, textos e questões do site não foram copiados.
+
+## Mudança na 0.8.0, 25/12/2026
+Mesma linguagem da 0.6.0, ajustada para 194.583 questões. O usuário disse sobre a versão anterior que "está ficando bom, mas há muitos pontos para melhorarmos". As telas novas ainda não foram aprovadas por ele.
+
+- Filtros viram botões que abrem uma caixa com busca, várias escolhas e quantidade em cada opção. Tipo de prova entra no alto; órgão e prova ficam em "Mais filtros".
+- Situação em botões: todas, não resolvidas, que errei, errei na primeira vez, que acertei, favoritas.
+- Listas salvas, favoritas, página pelo número e simulado criado a partir dos filtros.
+- Provas: "Suas provas" no alto e, abaixo, a procura nas provas completas do aplicativo.
+- Ajustes: esconder tipos de prova, tamanho da letra, cores claro, sépia e escuro, e "De onde vêm as questões".
+
+## Mudança na 0.9.0, 25/12/2026
+O usuário pediu "algo mais completo, robusto e mais refinado esteticamente". Mesma linguagem, com acabamento novo. Ainda não foi aprovada por ele.
+
+- Uma só largura (960 px) em todas as abas e cabeçalho fixo.
+- Busca maior, com lupa. Situações sem borda; só a escolhida ganha fundo e contorno.
+- Contagem com primeira vez, repetidas e hoje em etiquetas separadas. "Criar simulado" com fundo claro, menos forte que "Responder".
+- Alternativa escolhida, certa e errada pintam a linha inteira, sempre com texto junto da cor.
+- Provas completas em linhas num bloco só. Resultado e desempenho com números em caixas iguais.
+- Gráfico de 12 semanas com novas e repetidas separadas, e a mesma informação em tabela.
+- Figuras com fundo claro próprio no tema escuro.
+
+## Mudança na 0.10.0, 26/12/2026
+Duas abas novas, "Materiais" e "Redação", na mesma linguagem. Ainda não foram aprovadas pelo usuário.
+
+- Listas em bloco único, uma linha por matéria, guia ou proposta. Abas internas em pílulas.
+- Texto de estudo com até 70 letras por linha. Teste rápido com a resposta escondida.
+- Na redação, o padrão da banca fica fechado até terminar ou pedir.
+- Em janela estreita, a navegação rola na horizontal.
+
+## Mudança na 0.12.0, 26/12/2026
+Mesma linguagem. Ainda não foi aprovada pelo usuário.
+
+- Regras de edital em linhas "nome e valor", nunca em colunas estreitas. Na janela estreita, o nome fica acima do valor.
+- Redação ganhou as vistas "Redações analisadas", "Coringas" e "Editais". Materiais ganhou "Livros e cursos".
+- Em janela estreita, o rótulo à direita desce para baixo do título, para o texto não ficar espremido.
+- Endereço de fora aparece como texto, com "Copiar endereço". O aplicativo não abre a internet.
+
+## Mudança na 0.13.0, 27/12/2026
+Mesma linguagem. Ainda não foi aprovada pelo usuário.
+
+- Ficha do assunto: quadro comparativo na largura toda; exemplo resolvido, erros comuns e teste rápido na largura de leitura. Passos e erros ficam fechados até a pessoa pedir.
+- Cartão de memória: frente sozinha, depois o verso abaixo de uma linha fina, com "Não lembrei" e "Lembrei" lado a lado, sem cor de certo ou errado.
+- Edital verticalizado dentro de "Plano de hoje": três barras (teoria, questões e revisão), três próximos tópicos e uma linha por tópico. Sem aviso de atraso.
+- Comparação de redações: o que saiu fica riscado e o que entrou fica sublinhado. A cor só reforça.
+- Opção de ligar e desligar é caixa simples. O fundo azul fica só para escolha entre alternativas.
+- "Ainda não há versão publicada" é aviso neutro, não erro.
+
+## Preservar
+Foco visível, uso só com teclado, contraste AA, nenhuma pista do gabarito antes da hora e nenhum aviso de dívida ou culpa.
