@@ -1,0 +1,1330 @@
+[
+ {
+  "id": "enem",
+  "nome": "Enem",
+  "grupo": "Enem e Encceja",
+  "genero": "Dissertativo-argumentativo com proposta de intervenção",
+  "linhas": 30,
+  "tempo": 90,
+  "exemplos": [
+   "enem",
+   "enem2"
+  ],
+  "regras": [
+   "enem"
+  ],
+  "resumo": "Você defende um ponto de vista sobre um problema social e fecha com uma proposta que respeite os direitos humanos.",
+  "passos": [
+   {
+    "nome": "Introdução",
+    "linhas": "5 a 6",
+    "faz": "Apresente o assunto com um repertório que tenha ligação com o tema, diga qual é o problema e anuncie as duas causas ou consequências que vai discutir.",
+    "apoio": "[Repertório ligado ao tema]. No Brasil, porém, [problema do tema], o que se explica por [causa 1] e por [causa 2]."
+   },
+   {
+    "nome": "Desenvolvimento 1",
+    "linhas": "7 a 8",
+    "faz": "Trate só da causa 1: afirme, explique como ela gera o problema, prove com um fato, lei ou autor e mostre o efeito.",
+    "apoio": "Em primeiro lugar, [causa 1] mantém [problema] porque [explicação]. [Fato ou autor] mostra que [ligação]. Com isso, [efeito sobre as pessoas]."
+   },
+   {
+    "nome": "Desenvolvimento 2",
+    "linhas": "7 a 8",
+    "faz": "Faça o mesmo com a causa 2. Use outro tipo de prova para não repetir o parágrafo anterior.",
+    "apoio": "Além disso, [causa 2] agrava [problema], pois [explicação]. [Prova diferente] confirma que [ligação]. Assim, [efeito]."
+   },
+   {
+    "nome": "Conclusão com intervenção",
+    "linhas": "6 a 7",
+    "faz": "Proponha uma ação que ataque as causas que você discutiu. Ela precisa ter agente, ação, meio, finalidade e um detalhe de um desses itens.",
+    "apoio": "Portanto, cabe a [agente] [ação], por meio de [meio], a fim de [finalidade]. Essa medida deve [detalhe]. Assim, [retomada da introdução]."
+   }
+  ],
+  "confere": [
+   "Usei todas as palavras importantes do tema já na introdução?",
+   "Cada parágrafo do meio trata de uma causa só?",
+   "O repertório está explicado e ligado ao argumento?",
+   "A proposta tem agente, ação, meio, finalidade e detalhe?",
+   "Passei de 7 linhas e não copiei os textos de apoio?"
+  ],
+  "dicas": [
+   "Leia os textos de apoio para entender o recorte do tema. Linhas copiadas deles não contam.",
+   "Escolha o repertório depois de escolher o argumento. Um autor que caberia em qualquer tema vale pouco.",
+   "Escreva a proposta de intervenção primeiro no rascunho: ela mostra se as causas estão claras.",
+   "Varie os conectivos dentro do parágrafo também, não só no começo."
+  ],
+  "cuidado": "A cartilha de 2026 avisa que repertório decorado, que serve para qualquer tema, perde pontos na Competência 2. Use a estrutura, não frases prontas."
+ },
+ {
+  "id": "encceja",
+  "nome": "Encceja",
+  "grupo": "Enem e Encceja",
+  "genero": "Dissertativo-argumentativo",
+  "linhas": 30,
+  "tempo": 60,
+  "exemplos": [
+   "enem"
+  ],
+  "regras": [
+   "v14"
+  ],
+  "resumo": "O formato lembra o do Enem, com temas próximos do dia a dia. No Ensino Médio também se pede proposta de intervenção.",
+  "passos": [
+   {
+    "nome": "Introdução",
+    "linhas": "4 a 5",
+    "faz": "Diga qual é o assunto e qual é a sua opinião.",
+    "apoio": "[Assunto] faz parte da vida de [quem]. Acredito, por isso, que [opinião], pois [motivo 1] e [motivo 2]."
+   },
+   {
+    "nome": "Motivos",
+    "linhas": "10 a 14",
+    "faz": "Escreva um parágrafo para cada motivo, com um exemplo real.",
+    "apoio": "O primeiro motivo é [motivo 1]. Isso acontece quando [exemplo]. Como resultado, [efeito]."
+   },
+   {
+    "nome": "Conclusão",
+    "linhas": "4 a 6",
+    "faz": "Diga quem pode agir, o que deve fazer e para quê.",
+    "apoio": "Para mudar isso, [quem] pode [ação], por meio de [como], para que [resultado]."
+   }
+  ],
+  "confere": [
+   "Dei a minha opinião?",
+   "Expliquei cada motivo com um exemplo?",
+   "Disse quem deve agir e como?",
+   "Reli para corrigir acentos e pontuação?"
+  ],
+  "dicas": [
+   "Frases curtas e claras funcionam melhor do que palavras difíceis.",
+   "Faça rascunho e deixe tempo para passar a limpo."
+  ],
+  "cuidado": "As competências vieram da cartilha do Encceja. Confira no edital do ano."
+ },
+ {
+  "id": "fuvest",
+  "nome": "Fuvest",
+  "grupo": "Vestibulares",
+  "genero": "Dissertação ou outro gênero pedido na proposta",
+  "linhas": 30,
+  "tempo": 90,
+  "exemplos": [
+   "fuvest"
+  ],
+  "regras": [
+   "v0"
+  ],
+  "resumo": "A prova pode oferecer propostas de gêneros diferentes para você escolher. Os temas costumam ser abertos e pedem reflexão, não solução.",
+  "passos": [
+   {
+    "nome": "Escolha a proposta",
+    "linhas": "antes de escrever",
+    "faz": "Veja qual proposta você entende melhor e marque a escolha na folha. Anote o gênero, quem fala e para quem.",
+    "apoio": "Gênero: [ ]. Quem escreve: [ ]. Para quem: [ ]. Pergunta central: [ ]."
+   },
+   {
+    "nome": "Posição",
+    "linhas": "5 a 7",
+    "faz": "Transforme o tema em uma pergunta e responda com uma ideia que precise ser defendida.",
+    "apoio": "Costuma-se pensar que [ideia comum]. Olhando de perto, [sua ideia], porque [razão]."
+   },
+   {
+    "nome": "Argumento",
+    "linhas": "7 a 9",
+    "faz": "Aprofunde a razão principal. Dialogue com um texto da coletânea sem copiar.",
+    "apoio": "Isso fica visível em [exemplo da coletânea ou de fora], em que [análise]."
+   },
+   {
+    "nome": "Contraponto",
+    "linhas": "6 a 8",
+    "faz": "Traga a melhor objeção e mostre até onde ela vale.",
+    "apoio": "É verdade que [objeção]. Ela, porém, não explica [limite], já que [razão]."
+   },
+   {
+    "nome": "Síntese",
+    "linhas": "4 a 6",
+    "faz": "Feche com a ideia já mais precisa do que no começo. Não precisa propor solução.",
+    "apoio": "Assim, [ideia central refinada pelo contraponto]."
+   }
+  ],
+  "confere": [
+   "Segui o gênero da proposta que escolhi?",
+   "Minha ideia vai além do que a coletânea já diz?",
+   "Considerei uma objeção de verdade?",
+   "O fim acrescenta algo ao começo?"
+  ],
+  "dicas": [
+   "Não use a proposta de intervenção do Enem em uma dissertação da Fuvest.",
+   "A coletânea serve para pensar. Escolha dois textos e coloque um em conversa com o outro."
+  ],
+  "cuidado": "O número de linhas não aparece em número no material oficial que lemos. O valor do editor é só para treino."
+ },
+ {
+  "id": "unicamp",
+  "nome": "Unicamp",
+  "grupo": "Vestibulares",
+  "genero": "Gênero definido na proposta",
+  "linhas": 30,
+  "tempo": 90,
+  "exemplos": [
+   "unicamp"
+  ],
+  "regras": [
+   "v1"
+  ],
+  "resumo": "São duas propostas e você faz uma. Cada uma define uma situação: quem você é, para quem escreve, em que gênero e com que tarefas.",
+  "passos": [
+   {
+    "nome": "Ficha da situação",
+    "linhas": "antes de escrever",
+    "faz": "Responda no rascunho, com as palavras da proposta.",
+    "apoio": "Quem escreve: [ ]. Para quem: [ ]. Para quê: [ ]. Onde circula: [ ]. Gênero: [ ]. Tarefas a), b), c): [ ]."
+   },
+   {
+    "nome": "Abertura do gênero",
+    "linhas": "3 a 6",
+    "faz": "Comece como o gênero começa: a carta tem destinatário, o discurso cumprimenta o público, o post apresenta o assunto.",
+    "apoio": "[Marca do gênero]. Escrevo como [papel] porque [motivo ligado à situação]."
+   },
+   {
+    "nome": "Tarefas, uma a uma",
+    "linhas": "14 a 20",
+    "faz": "Cumpra todas as tarefas pedidas, na ordem que ficar mais natural, usando dados dos textos com as suas palavras.",
+    "apoio": "[Tarefa a] — [informação do texto + sua leitura]. [Tarefa b] — [ ]. [Tarefa c] — [ ]."
+   },
+   {
+    "nome": "Fecho do gênero",
+    "linhas": "3 a 5",
+    "faz": "Termine como o gênero termina: pedido, convite, assinatura ou conclusão.",
+    "apoio": "[Pedido ou convite ao leitor], [assinatura do papel, sem o seu nome]."
+   }
+  ],
+  "confere": [
+   "Cumpri todas as tarefas da proposta?",
+   "Dá para saber quem fala e para quem?",
+   "O gênero aparece no texto todo, não só no começo?",
+   "Usei os textos sem copiar?"
+  ],
+  "dicas": [
+   "Trate os itens a, b e c como uma lista de conferência.",
+   "Mantenha o mesmo tom do começo ao fim: quem fala com amigos não muda para linguagem de ofício no meio."
+  ],
+  "cuidado": "Não cumprir a proposta e o gênero, ao mesmo tempo, zera a redação."
+ },
+ {
+  "id": "unesp",
+  "nome": "Unesp",
+  "grupo": "Vestibulares",
+  "genero": "Dissertação argumentativa",
+  "linhas": 30,
+  "tempo": 75,
+  "exemplos": [
+   "unesp"
+  ],
+  "regras": [
+   "v2"
+  ],
+  "resumo": "O tema costuma vir como pergunta, com textos que discordam entre si. Responda à pergunta e defenda a resposta.",
+  "passos": [
+   {
+    "nome": "Resposta à pergunta",
+    "linhas": "5 a 6",
+    "faz": "Situe a discussão e responda à pergunta do tema de forma clara.",
+    "apoio": "[Situação que gerou a discussão]. Diante disso, [resposta à pergunta], uma vez que [razão 1] e [razão 2]."
+   },
+   {
+    "nome": "Razão 1",
+    "linhas": "7 a 8",
+    "faz": "Explique a razão mais forte e prove com um exemplo concreto.",
+    "apoio": "[Razão 1] porque [explicação]. É o caso de [exemplo], em que [ligação]."
+   },
+   {
+    "nome": "Razão 2 com objeção",
+    "linhas": "7 a 8",
+    "faz": "Traga o lado contrário que aparece na coletânea e responda a ele.",
+    "apoio": "Há quem defenda [objeção]. Esse argumento perde força quando [resposta], o que reforça [razão 2]."
+   },
+   {
+    "nome": "Conclusão",
+    "linhas": "4 a 5",
+    "faz": "Volte à pergunta e mostre o que a discussão esclareceu.",
+    "apoio": "Por isso, a questão não é [falso dilema], e sim [conclusão]."
+   }
+  ],
+  "confere": [
+   "Respondi à pergunta do tema?",
+   "Argumentei em vez de só explicar o assunto?",
+   "Escrevi pelo menos 8 linhas próprias?",
+   "Não usei parágrafo pronto?"
+  ],
+  "dicas": [
+   "Grife a pergunta do tema e releia antes de cada parágrafo.",
+   "Se os textos discordam, mostre que você percebeu a diferença."
+  ],
+  "cuidado": "O manual de 2026 anula a redação em que predomina a cópia de modelos prontos."
+ },
+ {
+  "id": "uerj",
+  "nome": "Uerj",
+  "grupo": "Vestibulares",
+  "genero": "Dissertação argumentativa a partir de um livro",
+  "linhas": 30,
+  "tempo": 90,
+  "exemplos": [
+   "uerj"
+  ],
+  "regras": [
+   "v3"
+  ],
+  "resumo": "O tema nasce do livro indicado no edital, mas a discussão vai além dele. A redação responde a uma questão-tema.",
+  "passos": [
+   {
+    "nome": "Introdução",
+    "linhas": "5 a 6",
+    "faz": "Parta do livro, chegue à questão-tema e diga a sua posição.",
+    "apoio": "Em [livro], [situação da obra] levanta a questão: [questão-tema]. [Sua posição], pois [razões]."
+   },
+   {
+    "nome": "Argumento 1",
+    "linhas": "7 a 8",
+    "faz": "Ligue a obra a uma situação real.",
+    "apoio": "Assim como [elemento da obra], [situação real] mostra que [análise]."
+   },
+   {
+    "nome": "Argumento 2",
+    "linhas": "7 a 8",
+    "faz": "Amplie com outra razão, sem recontar a história.",
+    "apoio": "Além disso, [razão 2], já que [explicação e prova]."
+   },
+   {
+    "nome": "Conclusão",
+    "linhas": "4 a 6",
+    "faz": "Tire a consequência do que você defendeu.",
+    "apoio": "Portanto, [resposta à questão-tema], o que implica [consequência]."
+   }
+  ],
+  "confere": [
+   "Respondi à questão-tema?",
+   "Usei o livro como argumento e não como resumo?",
+   "A conclusão nasce do que escrevi?"
+  ],
+  "dicas": [
+   "Ao ler o livro, anote cinco cenas e que discussão cada uma permite.",
+   "Escolha uma cena só e analise bem."
+  ],
+  "cuidado": "O livro muda a cada vestibular. Confira no edital."
+ },
+ {
+  "id": "unb",
+  "nome": "UnB e PAS",
+  "grupo": "Vestibulares",
+  "genero": "Gênero pedido no comando",
+  "linhas": 30,
+  "tempo": 75,
+  "exemplos": [
+   "unb"
+  ],
+  "regras": [
+   "v5",
+   "v4"
+  ],
+  "resumo": "O comando define o gênero e pode mudar de um ano para o outro. A nota de conteúdo sofre desconto pelos erros de língua, na proporção das linhas escritas.",
+  "passos": [
+   {
+    "nome": "Leitura do comando",
+    "linhas": "antes de escrever",
+    "faz": "Separe o gênero, o tema e o que é obrigatório.",
+    "apoio": "Gênero: [ ]. Tema: [ ]. Obrigatório: [ ]. Proibido: [ ]."
+   },
+   {
+    "nome": "Abertura",
+    "linhas": "4 a 6",
+    "faz": "Entre no gênero e no tema logo no primeiro parágrafo.",
+    "apoio": "[Situação, cena ou ideia inicial própria do gênero], que leva a [tema]."
+   },
+   {
+    "nome": "Desenvolvimento",
+    "linhas": "14 a 18",
+    "faz": "Desenvolva duas ideias com exemplos, no tom do gênero.",
+    "apoio": "[Ideia 1 + exemplo]. [Ideia 2 + exemplo]."
+   },
+   {
+    "nome": "Fecho",
+    "linhas": "4 a 5",
+    "faz": "Termine com uma ideia que retome o começo.",
+    "apoio": "[Retomada do começo com um sentido novo]."
+   }
+  ],
+  "confere": [
+   "O texto é do gênero pedido?",
+   "Cumpri tudo o que o comando exige?",
+   "Reli procurando erros de língua?"
+  ],
+  "dicas": [
+   "Como o desconto divide os erros pelas linhas, um texto muito curto perde mais por erro.",
+   "Treine artigo, crônica, carta e dissertação."
+  ],
+  "cuidado": "O fator de desconto está no edital. Use a calculadora para ver o efeito."
+ },
+ {
+  "id": "vestibulares",
+  "nome": "Outros vestibulares e concursos de redação",
+  "grupo": "Vestibulares",
+  "genero": "Dissertativo-argumentativo na maioria; UFPR, UEL e UEM pedem também outros gêneros",
+  "linhas": 30,
+  "tempo": 90,
+  "exemplos": [
+   "fuvest",
+   "uerj"
+  ],
+  "regras": [
+   "n35",
+   "n36",
+   "n37",
+   "n38",
+   "n45",
+   "n46",
+   "n47",
+   "n48",
+   "n86",
+   "n87",
+   "n88",
+   "n89",
+   "n90",
+   "n91",
+   "n92",
+   "n93",
+   "n94"
+  ],
+  "resumo": "Universidades estaduais, federais e PUCs com prova própria. Cada uma define gênero, linhas e critérios: comece pelo edital e só depois escolha a estrutura.",
+  "passos": [
+   {
+    "nome": "Leia o comando",
+    "linhas": "antes de escrever",
+    "faz": "Marque o gênero pedido, o número de linhas e o verbo do comando (defender, resumir, comparar, explicar). Em prova com vários gêneros, anote também quem fala e para quem.",
+    "apoio": "Vou escrever [gênero] para [leitor], com até [linhas], e preciso [verbo do comando] [assunto]."
+   },
+   {
+    "nome": "Abertura",
+    "linhas": "4 a 6",
+    "faz": "Apresente a questão com uma situação concreta e diga a sua resposta. Em resumo, abra com a ideia central do texto lido, sem opinião sua.",
+    "apoio": "[Situação concreta] mostra que [questão]. Por isso, [sua resposta à pergunta do tema]."
+   },
+   {
+    "nome": "Desenvolvimento",
+    "linhas": "12 a 18",
+    "faz": "Dê um parágrafo para cada razão. Explique o motivo, traga um exemplo que o leitor consiga imaginar e diga o que ele prova.",
+    "apoio": "[Razão] pesa porque [explicação]. É o que ocorre quando [exemplo], situação em que [o que isso prova]."
+   },
+   {
+    "nome": "Fecho",
+    "linhas": "4 a 6",
+    "faz": "Responda de novo à pergunta do tema, agora com o que os parágrafos mostraram. Proposta de intervenção só quando o comando pedir.",
+    "apoio": "Se [o que foi mostrado], então [resposta final], ainda que [limite ou ressalva]."
+   }
+  ],
+  "confere": [
+   "O gênero é exatamente o que o comando pediu?",
+   "Fiquei dentro do mínimo e do máximo de linhas do edital?",
+   "Cada parágrafo tem uma razão e um exemplo?",
+   "Usei os textos de apoio sem copiar?",
+   "Dei título só se a prova pede ou permite?"
+  ],
+  "dicas": [
+   "Abra as regras oficiais abaixo antes de treinar: o mínimo de linhas muda de uma universidade para outra.",
+   "Treine resumo. Ele aparece em provas do Paraná e exige separar a ideia do autor da sua opinião.",
+   "Baixe a prova do ano anterior e escreva no tempo real, dividindo com as outras discursivas.",
+   "O hábito de fechar com proposta de intervenção vem do Enem. Aqui ele só ajuda quando o comando pede."
+  ],
+  "cuidado": "As universidades têm regras próprias sobre cópia, gênero trocado e número de linhas. Um texto de modelo Enem pode fugir do gênero pedido."
+ },
+ {
+  "id": "ita",
+  "nome": "ITA e IME",
+  "grupo": "Militares",
+  "genero": "Dissertação argumentativa",
+  "linhas": 35,
+  "tempo": 75,
+  "exemplos": [
+   "ita"
+  ],
+  "regras": [
+   "v6",
+   "v7"
+  ],
+  "resumo": "Os temas são conceituais. Vale o raciocínio encadeado, com definição clara e consequência.",
+  "passos": [
+   {
+    "nome": "Definição e tese",
+    "linhas": "6 a 8",
+    "faz": "Diga o que você entende pelo conceito do tema e que ideia vai defender.",
+    "apoio": "Por [conceito], entende-se [definição]. Nesse sentido, [tese], porque [razão]."
+   },
+   {
+    "nome": "Demonstração",
+    "linhas": "8 a 10",
+    "faz": "Prove com um caso da ciência, da história ou da vida pública.",
+    "apoio": "[Caso] ilustra essa relação: [análise passo a passo]."
+   },
+   {
+    "nome": "Limite",
+    "linhas": "6 a 8",
+    "faz": "Mostre em que condição a tese não vale ou precisa de cuidado.",
+    "apoio": "Isso não significa que [exagero]. Quando [condição], [ressalva]."
+   },
+   {
+    "nome": "Conclusão",
+    "linhas": "4 a 6",
+    "faz": "Reúna tese e limite em uma frase forte.",
+    "apoio": "Logo, [tese já com a ressalva]."
+   }
+  ],
+  "confere": [
+   "Defini o conceito principal?",
+   "Os parágrafos dependem um do outro?",
+   "Respeitei o mínimo de linhas?",
+   "Fugi de fórmulas prontas?"
+  ],
+  "dicas": [
+   "Troque adjetivo por explicação.",
+   "Um exemplo bem analisado vale mais do que três citados."
+  ],
+  "cuidado": "O edital do ITA diz que será bem avaliado quem fugir de fórmulas prontas."
+ },
+ {
+  "id": "militares",
+  "nome": "EsPCEx, ESA, AFA, EPCAR e EFOMM",
+  "grupo": "Militares",
+  "genero": "Dissertação argumentativa em prosa",
+  "linhas": 30,
+  "tempo": 70,
+  "exemplos": [
+   "militar"
+  ],
+  "regras": [
+   "v8",
+   "v9",
+   "v10",
+   "v11",
+   "v12",
+   "v13",
+   "n51",
+   "n95",
+   "n96",
+   "n106"
+  ],
+  "resumo": "Dissertação formal e impessoal. Cada escola tem um número de linhas e uma tabela de descontos própria.",
+  "passos": [
+   {
+    "nome": "Título",
+    "linhas": "1, se for exigido",
+    "faz": "Escreva um título curto quando o edital pedir.",
+    "apoio": "[Tema] e [ideia central]"
+   },
+   {
+    "nome": "Introdução",
+    "linhas": "5 a 6",
+    "faz": "Apresente o tema em terceira pessoa e a sua ideia.",
+    "apoio": "[Tema] é decisivo para [contexto]. Nesse cenário, [ideia], tendo em vista [argumento 1] e [argumento 2]."
+   },
+   {
+    "nome": "Dois desenvolvimentos",
+    "linhas": "14 a 16",
+    "faz": "Um argumento por parágrafo, com explicação e exemplo.",
+    "apoio": "Primeiramente, [argumento 1], pois [explicação]. Exemplo disso é [fato]."
+   },
+   {
+    "nome": "Conclusão",
+    "linhas": "4 a 6",
+    "faz": "Reafirme a ideia e aponte a consequência.",
+    "apoio": "Dessa forma, [ideia reafirmada], o que [consequência]."
+   }
+  ],
+  "confere": [
+   "Estou dentro da faixa de linhas da minha escola?",
+   "Usei terceira pessoa?",
+   "Coloquei título se o edital pede?",
+   "Revisei ortografia, crase e concordância?"
+  ],
+  "dicas": [
+   "Os descontos por erro de língua pesam muito. Guarde dez minutos para revisar.",
+   "Na EsPCEx, sair da faixa de 25 a 30 linhas já traz penalidade."
+  ],
+  "cuidado": "O edital da EEAR para o CFS 2027 não traz redação."
+ },
+ {
+  "id": "cebraspe",
+  "nome": "Cebraspe",
+  "grupo": "Concursos",
+  "genero": "Texto dissertativo com tópicos obrigatórios",
+  "linhas": 30,
+  "tempo": 60,
+  "exemplos": [
+   "cebraspe",
+   "tecnica"
+  ],
+  "regras": [
+   "b0",
+   "b3",
+   "b1",
+   "b4",
+   "n0",
+   "n1",
+   "n2",
+   "n3",
+   "n25",
+   "n26",
+   "n27",
+   "n28",
+   "n29",
+   "n30",
+   "n31",
+   "n32",
+   "n39",
+   "n40",
+   "n41",
+   "n42",
+   "n43",
+   "n44",
+   "n50",
+   "n52",
+   "n53",
+   "n54",
+   "n55",
+   "n56",
+   "n57",
+   "n67",
+   "n69",
+   "n70",
+   "n71",
+   "n72",
+   "n73",
+   "n74",
+   "n75",
+   "n76",
+   "n77",
+   "n97",
+   "n100",
+   "n101"
+  ],
+  "resumo": "O comando lista os aspectos que o texto precisa abordar, cada um com pontos. Responder a todos, com conteúdo certo, vale mais do que escrever bonito.",
+  "passos": [
+   {
+    "nome": "Divida as linhas pelos pontos",
+    "linhas": "antes de escrever",
+    "faz": "Se um aspecto vale metade dos pontos, ele merece perto de metade das linhas.",
+    "apoio": "Aspecto 1: [ ] pontos, [ ] linhas. Aspecto 2: [ ] pontos, [ ] linhas. Aspecto 3: [ ] pontos, [ ] linhas."
+   },
+   {
+    "nome": "Frase de entrada",
+    "linhas": "2 a 3",
+    "faz": "Situe o tema em uma frase. Não gaste um parágrafo inteiro.",
+    "apoio": "[Tema] é [definição curta], com impacto em [contexto do cargo]."
+   },
+   {
+    "nome": "Um parágrafo por aspecto",
+    "linhas": "20 a 24",
+    "faz": "Comece repetindo as palavras do aspecto e responda logo na primeira frase. Depois explique e dê o fundamento.",
+    "apoio": "Quanto a [palavras do aspecto], [resposta direta]. Isso ocorre porque [explicação], conforme [lei, conceito ou exemplo]."
+   },
+   {
+    "nome": "Fecho curto",
+    "linhas": "1 a 3",
+    "faz": "Se sobrar linha, ligue os aspectos. Se não sobrar, pare no último.",
+    "apoio": "Assim, [ligação entre os aspectos]."
+   }
+  ],
+  "confere": [
+   "Abordei cada aspecto, na ordem do comando?",
+   "A primeira frase de cada parágrafo já responde?",
+   "Usei os termos técnicos certos?",
+   "Reli para corrigir erros de língua?"
+  ],
+  "dicas": [
+   "Treine com as provas reais daqui: o padrão mostra o que a banca queria ler.",
+   "Não copie o texto motivador.",
+   "Se não souber um aspecto, escreva o que souber. Aspecto em branco vale zero."
+  ],
+  "cuidado": "A nota desconta os erros de língua divididos pelas linhas escritas. O número que multiplica essa conta muda de edital para edital."
+ },
+ {
+  "id": "fgv",
+  "nome": "FGV",
+  "grupo": "Concursos",
+  "genero": "Dissertação ou questões discursivas",
+  "linhas": 30,
+  "tempo": 70,
+  "exemplos": [
+   "fgv",
+   "tecnica"
+  ],
+  "regras": [
+   "b6",
+   "b7",
+   "v16",
+   "n4",
+   "n5",
+   "n6",
+   "n7",
+   "n8",
+   "n13",
+   "n14",
+   "n15",
+   "n16",
+   "n17",
+   "n18",
+   "n19",
+   "n20",
+   "n21",
+   "n22",
+   "n23",
+   "n24",
+   "n34",
+   "n49",
+   "n62",
+   "n78",
+   "n79",
+   "n80",
+   "n83",
+   "n84",
+   "n98"
+  ],
+  "resumo": "Na dissertação, a banca olha a argumentação e a língua. Nas questões, quer resposta objetiva a cada item.",
+  "passos": [
+   {
+    "nome": "Tese",
+    "linhas": "5 a 6",
+    "faz": "Apresente o recorte do tema e uma posição que admita discussão.",
+    "apoio": "[Recorte do tema]. Embora [vantagem ou senso comum], [posição], porque [razões]."
+   },
+   {
+    "nome": "Argumento principal",
+    "linhas": "7 a 9",
+    "faz": "Explique a razão mais forte e a sua prova.",
+    "apoio": "[Razão], na medida em que [mecanismo]. [Prova] confirma isso ao [ligação]."
+   },
+   {
+    "nome": "Ponderação",
+    "linhas": "6 a 8",
+    "faz": "Reconheça um limite e responda.",
+    "apoio": "Ainda que [limite], [resposta], desde que [condição]."
+   },
+   {
+    "nome": "Conclusão",
+    "linhas": "4 a 5",
+    "faz": "Conclua a partir do que foi discutido.",
+    "apoio": "Em síntese, [posição com a condição discutida]."
+   }
+  ],
+  "confere": [
+   "Há uma posição clara?",
+   "Cada item da questão foi respondido?",
+   "Evitei frases que caberiam em qualquer tema?",
+   "Estou dentro das linhas?"
+  ],
+  "dicas": [
+   "Em questão com itens a e b, responda com as letras separadas.",
+   "Cite a norma pelo que ela diz. Se não lembrar o número do artigo, explique a regra."
+  ],
+  "cuidado": "Os critérios mudam muito entre os concursos da banca. Leia o anexo do seu edital."
+ },
+ {
+  "id": "fcc",
+  "nome": "FCC",
+  "grupo": "Concursos",
+  "genero": "Dissertação ou estudo de caso",
+  "linhas": 30,
+  "tempo": 70,
+  "exemplos": [
+   "fcc",
+   "estudo"
+  ],
+  "regras": [
+   "b8",
+   "b9",
+   "b10",
+   "b11",
+   "n81",
+   "n82",
+   "n102",
+   "n103",
+   "n104",
+   "n105"
+  ],
+  "resumo": "Os temas costumam ser reflexivos, a partir de um trecho. A banca divide a nota entre conteúdo, estrutura e expressão.",
+  "passos": [
+   {
+    "nome": "Leitura do trecho",
+    "linhas": "4 a 6",
+    "faz": "Interprete a ideia do trecho com as suas palavras e diga o que pensa dela.",
+    "apoio": "A ideia de que [interpretação] sugere que [implicação]. Essa leitura se sustenta quando [posição]."
+   },
+   {
+    "nome": "Desenvolvimento 1",
+    "linhas": "7 a 9",
+    "faz": "Aprofunde o conceito principal com um exemplo analisado.",
+    "apoio": "[Conceito] envolve [explicação]. Em [exemplo], percebe-se que [análise]."
+   },
+   {
+    "nome": "Desenvolvimento 2",
+    "linhas": "7 a 9",
+    "faz": "Mostre outro lado do mesmo conceito.",
+    "apoio": "Por outro lado, [segundo ângulo], uma vez que [razão]."
+   },
+   {
+    "nome": "Conclusão",
+    "linhas": "4 a 5",
+    "faz": "Feche a reflexão sem criar argumento novo.",
+    "apoio": "Desse modo, [síntese dos dois ângulos]."
+   }
+  ],
+  "confere": [
+   "Discuti a ideia do trecho e não só o assunto?",
+   "Escrevi pelo menos 20 linhas?",
+   "O texto tem progressão?",
+   "Nada foi copiado de modelo?"
+  ],
+  "dicas": [
+   "Troque frases de efeito por análise do conceito.",
+   "No estudo de caso, responda ao que se pede, com o fato e a norma juntos."
+  ],
+  "cuidado": "Os editais lidos penalizam texto que repete modelo pronto. Veja a regra de cada concurso abaixo."
+ },
+ {
+  "id": "vunesp",
+  "nome": "Vunesp",
+  "grupo": "Concursos",
+  "genero": "Dissertação ou questões práticas",
+  "linhas": 30,
+  "tempo": 70,
+  "exemplos": [
+   "unesp",
+   "estudo"
+  ],
+  "regras": [
+   "b12",
+   "b13",
+   "b14"
+  ],
+  "resumo": "A proposta traz textos e uma pergunta ou tema polêmico. É preciso tomar posição e sustentar.",
+  "passos": [
+   {
+    "nome": "Posição",
+    "linhas": "5 a 6",
+    "faz": "Apresente a polêmica e o seu lado.",
+    "apoio": "[Polêmica] divide opiniões. [Seu lado], porque [razão 1] e [razão 2]."
+   },
+   {
+    "nome": "Razão 1",
+    "linhas": "7 a 8",
+    "faz": "Explique e prove.",
+    "apoio": "[Razão 1], já que [explicação]. [Exemplo] mostra [ligação]."
+   },
+   {
+    "nome": "Razão 2",
+    "linhas": "7 a 8",
+    "faz": "Explique, considerando quem pensa diferente.",
+    "apoio": "Embora [opinião contrária], [razão 2], pois [explicação]."
+   },
+   {
+    "nome": "Conclusão",
+    "linhas": "4 a 5",
+    "faz": "Retome a posição com o que você provou.",
+    "apoio": "Assim, [posição], sem que isso [excesso a evitar]."
+   }
+  ],
+  "confere": [
+   "Tomei posição?",
+   "Usei os textos sem copiar?",
+   "Passei do mínimo de linhas?",
+   "Todos os parágrafos são meus?"
+  ],
+  "dicas": [
+   "Leia os textos procurando o ponto em que eles discordam. A discussão está ali."
+  ],
+  "cuidado": "No TJSP, o edital trata a cópia de modelo como motivo de anulação."
+ },
+ {
+  "id": "cesgranrio",
+  "nome": "Cesgranrio",
+  "grupo": "Concursos",
+  "genero": "Dissertação argumentativa",
+  "linhas": 30,
+  "tempo": 60,
+  "exemplos": [
+   "cesgranrio"
+  ],
+  "regras": [
+   "b15",
+   "n9",
+   "n10",
+   "n11",
+   "n12",
+   "n58",
+   "n59",
+   "n60",
+   "n68"
+  ],
+  "resumo": "Comum em bancos e estatais. Os temas ligam trabalho, tecnologia e sociedade.",
+  "passos": [
+   {
+    "nome": "Introdução",
+    "linhas": "5 a 6",
+    "faz": "Mostre a mudança em discussão e a sua posição.",
+    "apoio": "[Mudança] trouxe [ganho], mas também [risco]. Para que [objetivo], é preciso [posição]."
+   },
+   {
+    "nome": "Ganho e condição",
+    "linhas": "7 a 8",
+    "faz": "Explique o benefício e de que ele depende.",
+    "apoio": "[Ganho] só se realiza quando [condição], porque [explicação]."
+   },
+   {
+    "nome": "Risco e resposta",
+    "linhas": "7 a 8",
+    "faz": "Explique o risco e como lidar com ele.",
+    "apoio": "Já [risco] atinge sobretudo [grupo], o que exige [resposta]."
+   },
+   {
+    "nome": "Conclusão",
+    "linhas": "4 a 5",
+    "faz": "Junte os dois lados.",
+    "apoio": "Portanto, [conciliação entre ganho e proteção]."
+   }
+  ],
+  "confere": [
+   "A posição está clara?",
+   "Os dois lados foram tratados?",
+   "O texto está em linguagem formal?"
+  ],
+  "dicas": [
+   "Leia notícias do setor da empresa e guarde dois exemplos reais."
+  ],
+  "cuidado": "O número de linhas não aparecia no edital lido. Confira no seu."
+ },
+ {
+  "id": "medio",
+  "nome": "IBFC, Quadrix, Idecan, AOCP e Consulplan",
+  "grupo": "Concursos",
+  "genero": "Dissertação ou questão discursiva",
+  "linhas": 30,
+  "tempo": 60,
+  "exemplos": [
+   "medio"
+  ],
+  "regras": [
+   "b16",
+   "b17",
+   "b18",
+   "b19",
+   "b21",
+   "b22",
+   "n33",
+   "n61",
+   "n63",
+   "n64",
+   "n65",
+   "n66",
+   "n85",
+   "n99"
+  ],
+  "resumo": "Pedem texto claro, dentro do mínimo e do máximo de linhas, com os critérios do edital bem cumpridos.",
+  "passos": [
+   {
+    "nome": "Introdução",
+    "linhas": "4 a 6",
+    "faz": "Apresente o tema e a ideia central.",
+    "apoio": "[Tema] influencia [área]. Por isso, [ideia central], seja por [razão 1], seja por [razão 2]."
+   },
+   {
+    "nome": "Desenvolvimento 1",
+    "linhas": "6 a 8",
+    "faz": "Explique a primeira razão com um exemplo do serviço público.",
+    "apoio": "[Razão 1] porque [explicação]. No atendimento ao cidadão, por exemplo, [caso]."
+   },
+   {
+    "nome": "Desenvolvimento 2",
+    "linhas": "6 a 8",
+    "faz": "Explique a segunda razão.",
+    "apoio": "Também [razão 2], o que [efeito]."
+   },
+   {
+    "nome": "Conclusão",
+    "linhas": "4 a 5",
+    "faz": "Conclua com a consequência.",
+    "apoio": "Logo, [ideia central] contribui para [resultado]."
+   }
+  ],
+  "confere": [
+   "Cheguei ao mínimo de linhas?",
+   "Cada parágrafo tem uma ideia só?",
+   "Corrigi pontuação e concordância?"
+  ],
+  "dicas": [
+   "Se a prova trouxer pergunta técnica, use a estrutura de resposta por tópicos do guia do Cebraspe."
+  ],
+  "cuidado": "Estas bancas mudam bastante de um concurso para outro. O edital decide."
+ },
+ {
+  "id": "cacd",
+  "nome": "CACD (diplomacia)",
+  "grupo": "Concursos",
+  "genero": "Redação em português, resumo e respostas discursivas longas",
+  "linhas": 80,
+  "tempo": 180,
+  "exemplos": [
+   "tecnica"
+  ],
+  "regras": [],
+  "resumo": "O concurso do Itamaraty cobra textos longos, com tese própria e leitura de autores. O Instituto Rio Branco publicou guias com as melhores respostas, e parte delas está analisada aqui.",
+  "passos": [
+   {
+    "nome": "Abertura",
+    "linhas": "8 a 12",
+    "faz": "Responda ao comando com uma tese que só caberia nesse tema e diga por quais passos vai prová-la.",
+    "apoio": "[Tese] fica clara quando se examina [aspecto 1] à luz de [aspecto 2]."
+   },
+   {
+    "nome": "Contexto que explica",
+    "linhas": "15 a 20",
+    "faz": "Escolha os fatos históricos que mudam a resposta. Data e nome só entram quando sustentam a tese.",
+    "apoio": "[Fato] alterou [condição], o que levou [ator] a [escolha]."
+   },
+   {
+    "nome": "Argumento central",
+    "linhas": "25 a 30",
+    "faz": "Compare posições, atores ou períodos e mostre a consequência de cada um.",
+    "apoio": "Enquanto [posição A] privilegia [critério], [posição B] parte de [critério]. A diferença aparece em [caso]."
+   },
+   {
+    "nome": "Fecho",
+    "linhas": "8 a 12",
+    "faz": "Volte à tese com o que a comparação ensinou e aponte um limite.",
+    "apoio": "A comparação permite concluir que [resposta], com a ressalva de que [limite]."
+   }
+  ],
+  "confere": [
+   "Respondi a todos os verbos do comando?",
+   "Cada data ou nome sustenta um argumento?",
+   "Há comparação, e não só narração de fatos?",
+   "O texto tem registro formal sem ficar rebuscado?",
+   "Fiquei dentro das linhas do edital do ano?"
+  ],
+  "dicas": [
+   "Leia primeiro as análises das respostas publicadas nos guias: elas mostram o nível de detalhe esperado.",
+   "Treine por questão, com tempo separado, antes de juntar a prova inteira.",
+   "Faça fichas de tratado, ator e consequência. Elas rendem mais que listas de datas."
+  ],
+  "cuidado": "A banca, o número de linhas e as disciplinas mudam entre as edições. As linhas acima são uma sugestão de divisão: confira o edital do ano."
+ },
+ {
+  "id": "estudo",
+  "nome": "Estudo de caso e questão técnica",
+  "grupo": "Concursos",
+  "genero": "Resposta aplicada a uma situação",
+  "linhas": 30,
+  "tempo": 45,
+  "exemplos": [
+   "estudo",
+   "tecnica"
+  ],
+  "regras": [
+   "b9",
+   "b11",
+   "b14",
+   "b4",
+   "n26",
+   "n31",
+   "n49",
+   "n56",
+   "n64",
+   "n65",
+   "n80",
+   "n83",
+   "n103",
+   "n105"
+  ],
+  "resumo": "Serve para qualquer banca que dê uma situação e faça perguntas. A resposta liga o fato à regra.",
+  "passos": [
+   {
+    "nome": "Conclusão primeiro",
+    "linhas": "1 a 2 por pergunta",
+    "faz": "Responda logo: pode ou não pode, é ou não é, qual medida.",
+    "apoio": "[Sim ou não], [resposta direta à pergunta]."
+   },
+   {
+    "nome": "Fundamento",
+    "linhas": "2 a 4",
+    "faz": "Diga a regra, o conceito ou a técnica que sustenta a resposta.",
+    "apoio": "Isso porque [regra ou conceito], segundo [lei, princípio ou norma técnica]."
+   },
+   {
+    "nome": "Aplicação",
+    "linhas": "2 a 4",
+    "faz": "Mostre onde a regra aparece no caso, com os dados do enunciado.",
+    "apoio": "No caso, [fato do enunciado] corresponde a [elemento da regra]."
+   },
+   {
+    "nome": "Consequência",
+    "linhas": "1 a 2",
+    "faz": "Diga o que deve ser feito ou o que acontece.",
+    "apoio": "Assim, [providência ou efeito]."
+   }
+  ],
+  "confere": [
+   "Respondi a todas as perguntas?",
+   "Usei os dados do caso?",
+   "Disse a regra e não só a opinião?"
+  ],
+  "dicas": [
+   "Se houver mais de um pedido na mesma pergunta, numere no rascunho.",
+   "Só cite artigo e súmula de que tiver certeza."
+  ],
+  "cuidado": ""
+ },
+ {
+  "id": "parecer",
+  "nome": "Parecer e documento técnico",
+  "grupo": "Concursos",
+  "genero": "Parecer, nota técnica ou relatório",
+  "linhas": 50,
+  "tempo": 75,
+  "exemplos": [
+   "parecer"
+  ],
+  "regras": [
+   "b5",
+   "n16",
+   "n19",
+   "n20",
+   "n24",
+   "n55"
+  ],
+  "resumo": "Texto de trabalho: diz do que se trata, analisa e conclui com uma recomendação.",
+  "passos": [
+   {
+    "nome": "Identificação",
+    "linhas": "2 a 4",
+    "faz": "Tipo do documento, interessado e assunto. Use só dados do enunciado.",
+    "apoio": "PARECER. Interessado: [ ]. Assunto: [ ]."
+   },
+   {
+    "nome": "Relatório",
+    "linhas": "5 a 8",
+    "faz": "Conte os fatos e a dúvida, sem opinar.",
+    "apoio": "Trata-se de [consulta] sobre [assunto]. Consta que [fatos]."
+   },
+   {
+    "nome": "Análise",
+    "linhas": "20 a 28",
+    "faz": "Um ponto por parágrafo: regra, aplicação e resultado.",
+    "apoio": "Quanto a [ponto], [regra]. No caso, [aplicação]. Logo, [resultado parcial]."
+   },
+   {
+    "nome": "Conclusão",
+    "linhas": "4 a 6",
+    "faz": "Diga se é favorável e em que condições.",
+    "apoio": "Diante do exposto, opina-se por [conclusão], desde que [condições]. É o parecer."
+   },
+   {
+    "nome": "Fecho",
+    "linhas": "2 a 3",
+    "faz": "Local, data e cargo, sem o seu nome.",
+    "apoio": "[Local], [data]. [Cargo]."
+   }
+  ],
+  "confere": [
+   "Separei fato de opinião?",
+   "A conclusão responde à consulta?",
+   "Não me identifiquei?"
+  ],
+  "dicas": [
+   "Títulos curtos em cada parte ajudam quem corrige."
+  ],
+  "cuidado": "Assinar ou inventar dados que identifiquem você pode anular a prova."
+ },
+ {
+  "id": "oab",
+  "nome": "OAB, 2ª fase",
+  "grupo": "Carreiras jurídicas",
+  "genero": "Peça profissional e quatro questões",
+  "linhas": 150,
+  "tempo": 300,
+  "exemplos": [
+   "peca",
+   "oab"
+  ],
+  "regras": [
+   "v15"
+  ],
+  "resumo": "Uma peça vale metade da nota e quatro questões valem a outra metade. A correção segue um espelho: ponto que não está escrito não conta.",
+  "passos": [
+   {
+    "nome": "Descubra a peça",
+    "linhas": "antes de escrever",
+    "faz": "Quem é o cliente, o que já aconteceu no processo, o que ele quer e qual prazo corre.",
+    "apoio": "Cliente: [ ]. Fase: [ ]. Última decisão ou ato: [ ]. Objetivo: [ ]. Peça: [ ]. Base legal: [ ]."
+   },
+   {
+    "nome": "Endereçamento e partes",
+    "linhas": "5 a 10",
+    "faz": "Juízo certo, qualificação das partes e nome da peça com fundamento.",
+    "apoio": "AO JUÍZO DA [ ]. [Parte], [qualificação], vem apresentar [PEÇA], com fundamento em [artigos], em face de [parte]."
+   },
+   {
+    "nome": "Fatos",
+    "linhas": "8 a 15",
+    "faz": "Resuma só o que serve ao pedido.",
+    "apoio": "[Fato relevante], em [data do enunciado]. Em seguida, [fato]."
+   },
+   {
+    "nome": "Preliminares e mérito",
+    "linhas": "60 a 90",
+    "faz": "Um tópico para cada tese: afirmação, artigo, aplicação e consequência.",
+    "apoio": "DA [TESE]. [Afirmação], nos termos de [artigo]. No caso, [fato]. Por isso, [consequência]."
+   },
+   {
+    "nome": "Pedidos e fecho",
+    "linhas": "15 a 25",
+    "faz": "Um pedido para cada tese, provas, valor da causa se couber, local, data e advogado.",
+    "apoio": "Requer: a) [ ]; b) [ ]; c) [ ]. [Local], [data]. Advogado, OAB."
+   },
+   {
+    "nome": "Questões",
+    "linhas": "até 30 cada",
+    "faz": "Responda aos itens A e B separados: conclusão, fundamento e aplicação.",
+    "apoio": "A) [Sim ou não]. [Fundamento com artigo]. No caso, [aplicação]."
+   }
+  ],
+  "confere": [
+   "A peça é a cabível?",
+   "Cada tese tem um pedido?",
+   "Citei o artigo e expliquei?",
+   "Os itens A e B estão separados?",
+   "Não criei dado que me identifique?"
+  ],
+  "dicas": [
+   "Citar só o artigo não pontua: explique a regra.",
+   "Faça a peça primeiro, com cerca de três horas, e deixe duas para as questões.",
+   "Treine o uso do vade-mécum com marcações permitidas."
+  ],
+  "cuidado": "Peça errada costuma zerar a parte da peça. Gaste tempo na identificação."
+ },
+ {
+  "id": "juridicas",
+  "nome": "Defensoria, Ministério Público e procuradorias",
+  "grupo": "Carreiras jurídicas",
+  "genero": "Peças e questões dissertativas",
+  "linhas": 120,
+  "tempo": 240,
+  "exemplos": [
+   "peca",
+   "oab"
+  ],
+  "regras": [
+   "b2",
+   "b25",
+   "b26",
+   "b27",
+   "b28",
+   "b20",
+   "n24",
+   "n77"
+  ],
+  "resumo": "Peças longas e questões com quesitos. O espelho traz teses, artigos e jurisprudência.",
+  "passos": [
+   {
+    "nome": "Mapa de teses",
+    "linhas": "antes de escrever",
+    "faz": "Liste todas as teses possíveis e ordene: preliminar, prejudicial, mérito, subsidiária.",
+    "apoio": "1. [preliminar] 2. [prejudicial] 3. [mérito] 4. [subsidiária]."
+   },
+   {
+    "nome": "Cabeçalho e cabimento",
+    "linhas": "6 a 12",
+    "faz": "Órgão, partes, nome da peça, cabimento e prazo.",
+    "apoio": "[Órgão]. [Instituição], por seu membro, vem [peça], cabível porque [ ], no prazo de [ ]."
+   },
+   {
+    "nome": "Fundamentos",
+    "linhas": "70 a 90",
+    "faz": "Uma tese por tópico, com norma, entendimento dos tribunais e aplicação.",
+    "apoio": "[Tese]. [Norma]. [Entendimento, se tiver certeza]. No caso, [fato]. Logo, [resultado]."
+   },
+   {
+    "nome": "Pedidos",
+    "linhas": "12 a 20",
+    "faz": "Do principal ao subsidiário, incluindo prerrogativas da instituição.",
+    "apoio": "Requer: a) [ ]; b) subsidiariamente, [ ]; c) [prerrogativas]."
+   }
+  ],
+  "confere": [
+   "Há tese subsidiária?",
+   "Pedi as prerrogativas da instituição?",
+   "Os pedidos repetem a ordem das teses?",
+   "Não assinei com o meu nome?"
+  ],
+  "dicas": [
+   "Os padrões de resposta reais do Cebraspe, aqui no aplicativo, mostram quantas teses a banca espera."
+  ],
+  "cuidado": "Só cite número de súmula ou tema se tiver certeza."
+ },
+ {
+  "id": "sentenca",
+  "nome": "Magistratura: sentença",
+  "grupo": "Carreiras jurídicas",
+  "genero": "Sentença cível ou criminal",
+  "linhas": 200,
+  "tempo": 300,
+  "exemplos": [
+   "sentenca"
+  ],
+  "regras": [
+   "b24",
+   "b23"
+  ],
+  "resumo": "A sentença resolve todas as questões, na ordem certa, e fecha com um dispositivo completo.",
+  "passos": [
+   {
+    "nome": "Relatório",
+    "linhas": "0 a 15",
+    "faz": "Escreva só se o enunciado não dispensar.",
+    "apoio": "Trata-se de ação [ ] proposta por [ ] contra [ ]. [Pedidos]. [Defesa]. É o relatório. Decido."
+   },
+   {
+    "nome": "Preliminares e prejudiciais",
+    "linhas": "20 a 40",
+    "faz": "Resolva uma por vez, com fundamento.",
+    "apoio": "Rejeito [ou acolho] a preliminar de [ ], porque [fundamento]."
+   },
+   {
+    "nome": "Mérito",
+    "linhas": "80 a 110",
+    "faz": "Fixe o ponto controvertido, aprecie a prova e aplique a norma a cada pedido. Na criminal, trate de materialidade, autoria e teses da defesa.",
+    "apoio": "A controvérsia está em [ ]. A prova mostra [ ]. Incide [norma], pois [ ]."
+   },
+   {
+    "nome": "Dosimetria (criminal)",
+    "linhas": "25 a 40",
+    "faz": "Três fases, uma a uma, para cada crime. Depois regime, substituição e prisão.",
+    "apoio": "1ª fase: [ ]. 2ª fase: [ ]. 3ª fase: [ ]. Pena definitiva: [ ]. Regime: [ ]."
+   },
+   {
+    "nome": "Dispositivo",
+    "linhas": "15 a 25",
+    "faz": "Diga o resultado de cada pedido, juros, correção, custas e honorários.",
+    "apoio": "Ante o exposto, julgo [ ] para [ ]. Condeno [ ]. Publique-se. Intimem-se."
+   }
+  ],
+  "confere": [
+   "Todos os pedidos foram decididos?",
+   "O dispositivo combina com a fundamentação?",
+   "Analisei todas as teses das partes?"
+  ],
+  "dicas": [
+   "Faça uma lista de pedidos e teses e risque cada item ao decidir.",
+   "Comece pelo rascunho do dispositivo."
+  ],
+  "cuidado": "Não assine nem crie nome de juiz."
+ }
+]

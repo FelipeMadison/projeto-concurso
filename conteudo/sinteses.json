@@ -1,0 +1,702 @@
+[
+ {
+  "exame": "CACD",
+  "quantas": 43,
+  "anos": [
+   1989,
+   2012
+  ],
+  "comuns": [
+   {
+    "nome": "Posição visível desde o começo",
+    "como": "A introdução já responde à pergunta ou diz a condição que a resposta defende. O resto do texto desenvolve essa ideia.",
+    "exemplos": [
+     "cacd-cacd-guia-1997-001",
+     "cacd-cacd-guia-2008-201",
+     "cacd-cacd-guia-2013-102"
+    ]
+   },
+   {
+    "nome": "Ordem fácil de acompanhar",
+    "como": "Escolhem um caminho e o seguem: linha do tempo, percurso no mapa ou um bloco para cada item. Cada parágrafo mostra onde o leitor está.",
+    "exemplos": [
+     "cacd-cacd-guia-2008-101",
+     "cacd-cacd-guia-2008-202",
+     "cacd-cacd-guia-2012-101"
+    ]
+   },
+   {
+    "nome": "Respondem a todas as partes do pedido",
+    "como": "Separam as tarefas do enunciado e dão espaço a cada uma. O corretor localiza as respostas sem esforço.",
+    "exemplos": [
+     "cacd-cacd-guia-2007-201",
+     "cacd-cacd-guia-2010-202",
+     "cacd-cacd-guia-2006-301"
+    ]
+   },
+   {
+    "nome": "Exemplos com nome, lugar ou data",
+    "como": "Não ficam na ideia geral. Ligam a afirmação a um porto, um acordo, uma obra ou um episódio.",
+    "exemplos": [
+     "cacd-cacd-guia-2007-202",
+     "cacd-cacd-guia-2008-203",
+     "cacd-cacd-guia-2011-203"
+    ]
+   },
+   {
+    "nome": "Posição com nuance",
+    "como": "Pesam os dois lados ou fazem uma ressalva antes de concluir. Mesmo assim, mantêm uma posição.",
+    "exemplos": [
+     "cacd-d-guia-2000-compressed-001",
+     "cacd-cacd-guia-2012-101",
+     "cacd-cacd-guia-2006-101"
+    ]
+   },
+   {
+    "nome": "O fim retoma o começo",
+    "como": "Voltam à imagem, ao dado, ao autor ou à ideia da abertura. A retomada amarra o texto e mostra o que mudou no caminho.",
+    "exemplos": [
+     "cacd-cacd-guia-2007-101",
+     "cacd-d-guia-2000-compressed-001",
+     "cacd-d-guia-2002-compressed-001"
+    ]
+   }
+  ],
+  "repertorio": [
+   "História como antecedente. O passado explica a causa do problema ou mostra que ele não nasceu agora (cacd-cacd-guia-2012-001, cacd-cacd-guia-2010-201, cacd-d-guia-1999-compressed-001).",
+   "Autores e conceitos com uma função clara. Servem para explicar um processo, comparar posições ou ser contestados (cacd-cacd-guia-1997-001, cacd-cacd-guia-2009-203, cacd-d-guia-2003-compressed-001).",
+   "Leis, tratados, instituições e acordos. Funcionam como prova de que uma mudança ou uma posição existiu na prática (cacd-cacd-guia-2010-202, cacd-cacd-guia-2013-001, cacd-cacd-guia-2013-101).",
+   "Literatura e pensamento sobre o Brasil. Um personagem, um poema ou uma obra torna concreta uma ideia abstrata (cacd-cacd-guia-2010-101, cacd-cacd-guia-2012-001, cacd-d-guia-2001-compressed-001)."
+  ],
+  "poderia": [
+   "Explicar melhor os exemplos. Não basta citar um país, um autor ou uma sigla: diga o que aconteceu e como isso prova a sua ideia (cacd-cacd-guia-1993-001, cacd-cacd-guia-2011-101, cacd-cacd-guia-2013-102).",
+   "Dar mais espaço ao centro da pergunta. Histórico e contexto às vezes tomam o lugar da análise pedida (cacd-cacd-guia-2007-201, cacd-cacd-guia-2009-202, cacd-cacd-guia-2010-203).",
+   "Enfrentar o outro lado. Vale testar o argumento contrário, um limite ou um caso que complique a tese (cacd-cacd-guia-2005-301, cacd-cacd-guia-2013-001, cacd-guia-1992-compressed-1-001).",
+   "Sustentar as afirmações fortes. Frases absolutas sem dado, exemplo ou ressalva são fáceis de contestar (cacd-cacd-guia-2005-101, cacd-cacd-guia-2011-101, cacd-cacd-guia-2013-101)."
+  ],
+  "cuidado": [
+   "Uma redação bem avaliada pode conter erros de data, nome ou classificação. Confira antes de repetir qualquer informação (cacd-cacd-guia-2007-203, cacd-cacd-guia-2010-203, cacd-guia-1992-compressed-1-001).",
+   "Não empilhe autores para parecer erudito. O texto pode virar catálogo e perder a análise própria (cacd-cacd-guia-1997-001, cacd-cacd-guia-2006-101, cacd-cacd-guia-2012-001).",
+   "Não copie frases longas e vocabulário rebuscado. Eles podem esconder a ideia e favorecer erros (cacd-cacd-guia-2008-101, cacd-cacd-guia-2009-202, cacd-cacd-guia-2013-102)."
+  ]
+ },
+ {
+  "exame": "Encceja",
+  "quantas": 64,
+  "anos": [
+   2019,
+   2025
+  ],
+  "comuns": [
+   {
+    "nome": "Anunciam o caminho e cumprem",
+    "como": "A introdução já diz quais causas ou pontos serão discutidos. Depois, o texto trata deles na mesma ordem.",
+    "exemplos": [
+     "encceja-2025-03",
+     "inep-024-ensino-fundamental-201",
+     "inep-25-redacao-fundamental-305"
+    ]
+   },
+   {
+    "nome": "Uma ideia por parágrafo",
+    "como": "Cada parágrafo do meio cuida de uma causa ou de um lado do problema. Os argumentos não se misturam.",
+    "exemplos": [
+     "inep-25-redacao-fundamental-201",
+     "inep-ceja-2022-ensino-medio-301",
+     "inep-ceja-2023-ensino-medio-301"
+    ]
+   },
+   {
+    "nome": "Abrem com algo ligado ao tema",
+    "como": "Começam com uma série, um conto ou um depoimento que mostra o próprio problema. Logo depois, passam para a realidade.",
+    "exemplos": [
+     "encceja-2025-05",
+     "inep-ceja-2024-ensino-medio-304",
+     "inep-eja-2025-redacao-medio-402"
+    ]
+   },
+   {
+    "nome": "Mostram o problema na prática",
+    "como": "Usam cenas e situações fáceis de ver, como agressões, hábitos em casa ou conversas em família. Assim, a ideia não fica vaga.",
+    "exemplos": [
+     "inep-024-ensino-fundamental-304",
+     "inep-023-ensino-fundamental-203",
+     "inep-25-redacao-fundamental-201"
+    ]
+   },
+   {
+    "nome": "Ligam as ideias com conectivos",
+    "como": "Marcam a ordem, o acréscimo, o contraste e a conclusão com palavras claras. Também retomam o que já foi dito.",
+    "exemplos": [
+     "encceja-2025-04",
+     "inep-ceja-2023-ensino-medio-201",
+     "inep-eja-2025-redacao-medio-201"
+    ]
+   },
+   {
+    "nome": "A solução responde ao que foi dito",
+    "como": "A proposta final ataca as causas discutidas no texto. Muitas vezes, diz quem vai agir e o que vai fazer.",
+    "exemplos": [
+     "encceja-2025-02",
+     "inep-ceja-2022-ensino-medio-303",
+     "inep-eja-2025-redacao-medio-301"
+    ]
+   },
+   {
+    "nome": "O fim volta ao começo",
+    "como": "Retomam na conclusão a obra, a lei ou o autor citado na abertura. Isso dá unidade ao texto.",
+    "exemplos": [
+     "encceja-2025-03",
+     "inep-024-ensino-fundamental-302",
+     "inep-ceja-2024-ensino-medio-303"
+    ]
+   }
+  ],
+  "repertorio": [
+   "Leis e documentos, como a Constituição, o ECA e a Declaração Universal dos Direitos Humanos. Servem para mostrar um direito ou dever que não está sendo cumprido (encceja-2025-03, inep-024-ensino-fundamental-302, inep-ceja-2022-ensino-medio-302).",
+   "Autores e pensadores, como Paulo Freire, Marx e Hobbes. A ideia do autor explica uma causa ou cobra uma ação (encceja-2025-01, inep-ceja-2024-ensino-medio-401, inep-024-ensino-fundamental-308).",
+   "Séries, filmes e livros. Uma personagem ou cena vira comparação com a vida real (encceja-2025-04, inep-ceja-2024-ensino-medio-404, inep-encceja-sem-ano-medio-201).",
+   "Dados e pesquisas. Servem para mostrar o tamanho do problema ou apoiar um argumento (inep-25-redacao-fundamental-203, inep-ceja-2022-ensino-medio-303, inep-eja-2025-redacao-medio-304)."
+  ],
+  "poderia": [
+   "Detalhar a proposta. Diga quem faz, o que faz, como faz e para quê (inep-024-ensino-fundamental-308, inep-25-redacao-fundamental-304, inep-ceja-2024-ensino-medio-201).",
+   "Explicar melhor as causas e os efeitos. Não basta citar o problema: mostre como uma coisa leva à outra (encceja-2025-02, inep-25-redacao-fundamental-303, inep-ceja-2024-ensino-medio-403).",
+   "Explicar a referência ou o dado. Diga de onde vem e o que ele prova no seu argumento (inep-25-redacao-fundamental-101, inep-eja-2025-redacao-medio-304, inep-encceja-sem-ano-medio-202).",
+   "Revisar antes de entregar. Olhe acentos, crase, vírgulas, concordância e frases longas demais (encceja-2025-01, inep-024-ensino-fundamental-305, inep-026-ensino-fundamental-303)."
+  ],
+  "cuidado": [
+   "Não copie uma citação ou obra só para enfeitar. Se você não sabe a autoria ou não sabe explicar a ligação, deixe de fora (encceja-2025-03, inep-023-ensino-fundamental-201, inep-eja-2025-redacao-medio-302).",
+   "Não afirme o que não tem certeza, como um número de memória ou que não existe lei sobre o assunto. Algumas redações bem avaliadas têm esse tipo de falha (encceja-2025-02, inep-022-ensino-fundamental-201, inep-024-ensino-fundamental-202).",
+   "Não force palavras difíceis nem frases muito compridas. Prefira o termo que você domina e use ponto para separar as ideias (encceja-2025-03, inep-ceja-2022-ensino-medio-301, inep-eja-2025-redacao-medio-301)."
+  ]
+ },
+ {
+  "exame": "Enem",
+  "quantas": 76,
+  "anos": [
+   2012,
+   2025
+  ],
+  "comuns": [
+   {
+    "nome": "Tese clara que já mostra o caminho",
+    "como": "A introdução diz o que o texto defende. Muitas vezes já anuncia as causas ou os efeitos que serão discutidos.",
+    "exemplos": [
+     "enem-2021-01",
+     "enem-2023-07",
+     "enem-2024-01"
+    ]
+   },
+   {
+    "nome": "Um parágrafo para cada argumento",
+    "como": "Cada desenvolvimento cuida de uma ideia. A ordem costuma ser a mesma anunciada na introdução.",
+    "exemplos": [
+     "enem-2021-04",
+     "enem-2024-02",
+     "fuvest-cartilha-redacoes-010"
+    ]
+   },
+   {
+    "nome": "Referência explicada e aplicada ao tema",
+    "como": "O autor, a obra ou o conceito não fica solto. O texto explica a ideia e mostra o que ela revela sobre o problema.",
+    "exemplos": [
+     "enem-2021-05",
+     "enem-2023-04",
+     "inep-cartilha-participante-101"
+    ]
+   },
+   {
+    "nome": "Exemplos que tornam o problema visível",
+    "como": "Mostram situações reconhecíveis, como perder férias remuneradas, receber anúncios ligados a pesquisas ou não conseguir usar o banco.",
+    "exemplos": [
+     "enem-2021-06",
+     "inep-cartilha-participante-107",
+     "enem-2025-10"
+    ]
+   },
+   {
+    "nome": "Ligações visíveis entre as ideias",
+    "como": "Usam conectivos para marcar acréscimo, contraste, causa e conclusão. Retomam o que foi dito com pronomes e expressões equivalentes.",
+    "exemplos": [
+     "enem-2021-02",
+     "inep-cartilha-participante-102",
+     "inep-e-redacao-do-enem-2018-106"
+    ]
+   },
+   {
+    "nome": "Proposta que responde aos argumentos",
+    "como": "A solução ataca os problemas discutidos antes. Nas mais completas, fica claro quem age, o que faz, por qual meio e para quê.",
+    "exemplos": [
+     "enem-2021-03",
+     "inep-cartilha-participante-105",
+     "inep-rtilha-do-participante-105"
+    ]
+   },
+   {
+    "nome": "Final que retoma o começo",
+    "como": "A obra, o autor ou a imagem da abertura volta no fim. Muitas vezes representa a mudança que se deseja.",
+    "exemplos": [
+     "enem-2023-01",
+     "enem-2025-07",
+     "inep-rtilha-do-participante-104"
+    ]
+   }
+  ],
+  "repertorio": [
+   "Constituição e leis: mostram um direito garantido e o comparam com o que acontece na prática.",
+   "Filmes, séries, livros e músicas: uma cena, um personagem ou um verso apresenta o problema. Depois o texto faz a ponte com a realidade brasileira.",
+   "Filósofos, sociólogos e outros pensadores: um conceito ajuda a explicar a causa ou o efeito do problema.",
+   "Fatos históricos, como a colonização e a escravidão: mostram a origem de desigualdades e preconceitos que continuam hoje."
+  ],
+  "poderia": [
+   "Usar a lei ou a política que trata diretamente do tema e discutir por que ela não basta ou não é cumprida.",
+   "Sustentar o argumento com um exemplo concreto ou um dado com fonte e ano.",
+   "Explicar melhor como a causa leva ao efeito, sem parar em expressões gerais como omissão do Estado ou preconceito.",
+   "Detalhar a proposta: quem executa, como, para quem e com que finalidade. Conferir se ela resolve todas as causas apontadas."
+  ],
+  "cuidado": [
+   "Uma redação bem avaliada pode ter erros de autoria, de enredo, de data ou de lei. Confira antes de repetir qualquer referência.",
+   "Não decore um autor ou uma obra para encaixar em qualquer tema. Só use se souber explicar a ligação.",
+   "Não imite frases longas e palavras rebuscadas. Elas podem esconder a ideia e provocar erros. Prefira o que você domina."
+  ]
+ },
+ {
+  "exame": "Fuvest",
+  "quantas": 9,
+  "anos": [
+   2022,
+   2022
+  ],
+  "comuns": [
+   {
+    "nome": "Tese que mostra mais de um lado",
+    "como": "Não tratam o riso como uma coisa só. A tese apresenta faces ou funções diferentes, como alívio, crítica ou dominação.",
+    "exemplos": [
+     "fuvest-cartilha-redacoes-001",
+     "fuvest-cartilha-redacoes-005",
+     "fuvest-cartilha-redacoes-007"
+    ]
+   },
+   {
+    "nome": "Cada parágrafo cuida de uma ideia",
+    "como": "Dividem o desenvolvimento em faces bem separadas. O leitor acompanha a divisão anunciada sem se perder.",
+    "exemplos": [
+     "fuvest-cartilha-redacoes-002",
+     "fuvest-cartilha-redacoes-003",
+     "fuvest-cartilha-redacoes-007"
+    ]
+   },
+   {
+    "nome": "Conectivos que mostram o caminho",
+    "como": "Usam marcadores de ordem, acréscimo, contraste ou conclusão. Também retomam a ideia anterior para ligar as frases.",
+    "exemplos": [
+     "fuvest-cartilha-redacoes-002",
+     "fuvest-cartilha-redacoes-004",
+     "fuvest-cartilha-redacoes-009"
+    ]
+   },
+   {
+    "nome": "O começo volta no final",
+    "como": "Retomam no fim uma obra, uma imagem ou um exemplo da abertura. Isso dá unidade ao texto.",
+    "exemplos": [
+     "fuvest-cartilha-redacoes-001",
+     "fuvest-cartilha-redacoes-004",
+     "fuvest-cartilha-redacoes-007"
+    ]
+   },
+   {
+    "nome": "Conclusão que reúne os argumentos",
+    "como": "Juntam as faces discutidas no desenvolvimento. Mantêm a posição apresentada no início.",
+    "exemplos": [
+     "fuvest-cartilha-redacoes-002",
+     "fuvest-cartilha-redacoes-003",
+     "fuvest-cartilha-redacoes-005"
+    ]
+   },
+   {
+    "nome": "Conceito explicado e aplicado",
+    "como": "Não deixam a ideia do autor solta. Dizem o que ela significa e a ligam ao argumento.",
+    "exemplos": [
+     "fuvest-cartilha-redacoes-003",
+     "fuvest-cartilha-redacoes-004",
+     "fuvest-cartilha-redacoes-005"
+    ]
+   },
+   {
+    "nome": "Título ligado ao argumento",
+    "como": "O título antecipa os eixos, as referências ou a imagem central do texto.",
+    "exemplos": [
+     "fuvest-cartilha-redacoes-001",
+     "fuvest-cartilha-redacoes-006",
+     "fuvest-cartilha-redacoes-007"
+    ]
+   }
+  ],
+  "repertorio": [
+   "Literatura: romances, peças e sátiras viram imagem do problema ou exemplo de crítica (fuvest-cartilha-redacoes-001, fuvest-cartilha-redacoes-003, fuvest-cartilha-redacoes-004, fuvest-cartilha-redacoes-006).",
+   "Pensadores: seus conceitos explicam o contexto, o cansaço, as normas ou as diferenças entre grupos (fuvest-cartilha-redacoes-001, fuvest-cartilha-redacoes-004, fuvest-cartilha-redacoes-005).",
+   "História: épocas antigas ou passadas servem de ponto de partida, contraste ou comparação com o presente (fuvest-cartilha-redacoes-002, fuvest-cartilha-redacoes-006, fuvest-cartilha-redacoes-007).",
+   "Humor e cultura do presente: sátiras, stand-up, sitcoms e charges mostram o riso como alívio ou crítica (fuvest-cartilha-redacoes-002, fuvest-cartilha-redacoes-003, fuvest-cartilha-redacoes-007, fuvest-cartilha-redacoes-009)."
+  ],
+  "poderia": [
+   "Trazer um caso concreto. Em vez de citar só “charges”, “stand-up” ou um problema geral, analise uma cena, uma piada ou uma situação.",
+   "Explicar melhor a ligação entre referência e argumento. Mostre como uma coisa leva à outra.",
+   "Explorar com mais força o lado que ficou de fora ou apareceu pouco, como o riso que humilha ou o riso que resiste.",
+   "Aprofundar a ideia do riso como correção social. Henri Bergson é uma sugestão recorrente nas análises para isso."
+  ],
+  "cuidado": [
+   "Não acumule referências para parecer culto. Escolha as que você consegue explicar e ligar à tese.",
+   "Não copie frases longas nem palavras difíceis. Elas podem esconder o raciocínio. Prefira dizer de forma simples.",
+   "Confira autor, época e sentido de cada citação. Algumas análises apontam detalhes imprecisos ou conceitos usados de forma frágil."
+  ]
+ },
+ {
+  "exame": "Olimpíada de Língua Portuguesa",
+  "quantas": 9,
+  "anos": [
+   2012,
+   2019
+  ],
+  "comuns": [
+   {
+    "nome": "Partem de um problema ligado ao lugar",
+    "como": "Trazem o debate para a cidade, a escola ou a comunidade. Mostram o que está em jogo para quem vive ali.",
+    "exemplos": [
+     "olp-textos-finalistas-2012-515",
+     "olp-textos-finalistas-2012-516",
+     "olp-textos-finalistas-2019-612"
+    ]
+   },
+   {
+    "nome": "Mostram o outro lado da polêmica",
+    "como": "Explicam o que pensa quem discorda ou o que pesa contra a própria posição. Fazem isso sem deboche.",
+    "exemplos": [
+     "olp-textos-finalistas-2012-516",
+     "olp-textos-finalistas-2012-602",
+     "olp-textos-finalistas-2019-610"
+    ]
+   },
+   {
+    "nome": "Cedem um ponto sem largar a opinião",
+    "como": "Admitem um limite ou uma razão do outro lado. Depois dizem por que mantêm a sua posição.",
+    "exemplos": [
+     "olp-textos-finalistas-2012-515",
+     "olp-textos-finalistas-2019-609",
+     "olp-textos-finalistas-2019-610"
+    ]
+   },
+   {
+    "nome": "Provam com fatos, dados e falas",
+    "como": "Usam números, casos locais ou depoimentos. A informação serve para apoiar ou contestar uma ideia.",
+    "exemplos": [
+     "olp-textos-finalistas-2012-603",
+     "olp-textos-finalistas-2019-608",
+     "olp-textos-finalistas-2019-610"
+    ]
+   },
+   {
+    "nome": "Usam o título para anunciar o conflito",
+    "como": "O título traz uma pergunta ou uma imagem ligada à polêmica. O leitor já sente o que será discutido.",
+    "exemplos": [
+     "olp-textos-finalistas-2012-516",
+     "olp-textos-finalistas-2019-611",
+     "olp-textos-finalistas-2019-612"
+    ]
+   },
+   {
+    "nome": "Amarram o final ao começo ou ao título",
+    "como": "Voltam a uma pergunta, imagem ou história já apresentada. Assim, o texto fecha o raciocínio.",
+    "exemplos": [
+     "olp-textos-finalistas-2012-603",
+     "olp-textos-finalistas-2019-609",
+     "olp-textos-finalistas-2019-610"
+    ]
+   },
+   {
+    "nome": "Guiam o leitor com conectivos e retomadas",
+    "como": "Marcam oposição, acréscimo e conclusão. Retomam palavras importantes para ligar os parágrafos.",
+    "exemplos": [
+     "olp-textos-finalistas-2012-515",
+     "olp-textos-finalistas-2012-516",
+     "olp-textos-finalistas-2019-612"
+    ]
+   }
+  ],
+  "repertorio": [
+   "História e cultura do lugar, como lenda, versos ou marcos locais. Elas mostram que o problema é antigo ou dão base para questionar o presente (olp-textos-finalistas-2019-608, olp-textos-finalistas-2012-516, olp-textos-finalistas-2012-603).",
+   "Falas de autoridades, especialistas ou moradores. Elas sustentam um argumento ou apresentam uma visão que o autor contesta (olp-textos-finalistas-2012-515, olp-textos-finalistas-2012-603, olp-textos-finalistas-2019-610).",
+   "Dados, leis e informações de instituições. Eles dimensionam o problema, comprovam um fato ou apoiam uma crítica (olp-textos-finalistas-2012-603, olp-textos-finalistas-2019-610, olp-textos-finalistas-2019-611).",
+   "Autores e frases citadas. Eles ajudam a explicar uma ideia ou reforçam o fechamento (olp-textos-finalistas-2012-515, olp-textos-finalistas-2019-609, olp-textos-finalistas-2019-611)."
+  ],
+  "poderia": [
+   "Detalhar a solução: diga quem deve agir, o que deve fazer e como (olp-textos-finalistas-2012-516, olp-textos-finalistas-2019-611, olp-textos-finalistas-2019-612).",
+   "Usar uma lei ou a Constituição quando tiver relação direta com o caso. Explique essa relação (olp-textos-finalistas-2012-515, olp-textos-finalistas-2012-516, olp-textos-finalistas-2019-609).",
+   "Explicar melhor as provas: informe a fonte e mostre como o dado ou a comparação sustenta a ideia (olp-textos-finalistas-2019-608, olp-textos-finalistas-2019-610, olp-textos-finalistas-2019-611)."
+  ],
+  "cuidado": [
+   "Não divida o mesmo raciocínio em muitos parágrafos curtos. As ideias podem se repetir ou ficar soltas (olp-textos-finalistas-2012-602, olp-textos-finalistas-2019-609, olp-textos-finalistas-2019-612).",
+   "Não faça afirmações ou use números sem mostrar de onde vêm (olp-textos-finalistas-2012-515, olp-textos-finalistas-2012-602, olp-textos-finalistas-2019-608).",
+   "Não use palavras rebuscadas só para impressionar. Prefira a forma clara e natural (olp-textos-finalistas-2012-515, olp-textos-finalistas-2019-608, olp-textos-finalistas-2019-610)."
+  ]
+ },
+ {
+  "exame": "PUC-Campinas",
+  "quantas": 20,
+  "anos": [
+   2010,
+   2025
+  ],
+  "comuns": [
+   {
+    "nome": "Posição clara e mantida até o fim",
+    "como": "Nas dissertações, dizem logo o que defendem. Depois, não largam essa ideia.",
+    "exemplos": [
+     "pucc-pucc-redacoes-2010-001",
+     "pucc-pucc-redacoes-2025-003",
+     "pucc-pucc-redacoes-2025-006"
+    ]
+   },
+   {
+    "nome": "Cada parágrafo com sua tarefa",
+    "como": "Separam conceitos, problemas ou efeitos em blocos próprios. O leitor sabe o que cada parte discute.",
+    "exemplos": [
+     "pucc-pucc-redacoes-2010-102",
+     "pucc-pucc-redacoes-2025-001",
+     "pucc-pucc-redacoes-2025-004"
+    ]
+   },
+   {
+    "nome": "Reconhecem o outro lado",
+    "como": "Admitem um benefício, uma objeção ou uma saída alternativa. Depois explicam por que a própria posição continua valendo.",
+    "exemplos": [
+     "pucc-pucc-redacoes-2010-003",
+     "pucc-pucc-redacoes-2010-004",
+     "pucc-pucc-redacoes-2025-005"
+    ]
+   },
+   {
+    "nome": "Mostram como a coisa acontece",
+    "como": "Não só afirmam que há um problema. Mostram o caminho, como o personagem que atrai a criança ou o estímulo rápido que prende à tela.",
+    "exemplos": [
+     "pucc-pucc-redacoes-2010-004",
+     "pucc-pucc-redacoes-2025-002",
+     "pucc-pucc-redacoes-2025-004"
+    ]
+   },
+   {
+    "nome": "Ligações que guiam a leitura",
+    "como": "Usam conectivos e retomam palavras para marcar oposição, causa, sequência e conclusão. Nas narrativas, marcam a passagem do tempo.",
+    "exemplos": [
+     "pucc-pucc-redacoes-2010-002",
+     "pucc-pucc-redacoes-2010-104",
+     "pucc-pucc-redacoes-2010-107"
+    ]
+   },
+   {
+    "nome": "O final retoma o começo",
+    "como": "Voltam a uma referência, ao título ou a uma ideia inicial. Assim o texto fecha sem parecer solto.",
+    "exemplos": [
+     "pucc-pucc-redacoes-2025-001",
+     "pucc-pucc-redacoes-2025-006",
+     "pucc-pucc-redacoes-2010-109"
+    ]
+   }
+  ],
+  "repertorio": [
+   "Fatos e processos históricos. Servem de prova, comparação ou ponto de partida: imperialismo, Renascimento, Revolução Industrial (pucc-pucc-redacoes-2010-102, pucc-pucc-redacoes-2010-104, pucc-pucc-redacoes-2025-003).",
+   "Pensadores e suas ideias. São ligados à tese para explicar uma dúvida, um contraste ou uma causa: Descartes, Milton Santos, Byung-Chul Han (pucc-pucc-redacoes-2010-101, pucc-pucc-redacoes-2025-002, pucc-pucc-redacoes-2025-005).",
+   "Filmes, documentários e livros. Abrem a discussão ou entram na trama para ilustrar um efeito ou uma mudança (pucc-pucc-redacoes-2025-001, pucc-pucc-redacoes-2025-004, pucc-pucc-redacoes-2010-107).",
+   "Debates e exemplos da vida pública. A regra da ANVISA, o veto ao cigarro ou a vacinação aproximam o argumento de um caso concreto (pucc-pucc-redacoes-2010-001, pucc-pucc-redacoes-2010-003, pucc-pucc-redacoes-2025-005)."
+  ],
+  "poderia": [
+   "Detalhar a solução. Diga quem age, o que faz e como (pucc-pucc-redacoes-2010-001, pucc-pucc-redacoes-2010-004, pucc-pucc-redacoes-2025-001).",
+   "Olhar as causas e os limites da própria ideia. Pense, por exemplo, na falta de tempo das famílias ou nas falhas da experiência pessoal (pucc-pucc-redacoes-2010-002, pucc-pucc-redacoes-2010-102, pucc-pucc-redacoes-2025-004).",
+   "Dar apoio mais preciso ao argumento. Use um exemplo identificável, uma fonte ou uma explicação melhor (pucc-pucc-redacoes-2010-002, pucc-pucc-redacoes-2010-005, pucc-pucc-redacoes-2010-105).",
+   "Revisar a escrita. Ajuste concordância, grafia e escolha das palavras (pucc-pucc-redacoes-2010-103, pucc-pucc-redacoes-2025-004, pucc-pucc-redacoes-2025-006)."
+  ],
+  "cuidado": [
+   "Não copie frases longas nem palavras rebuscadas. Elas podem confundir e gerar erros (pucc-pucc-redacoes-2010-105, pucc-pucc-redacoes-2025-002, pucc-pucc-redacoes-2025-005).",
+   "Não cite uma obra ou um autor sem conhecer bem a ideia. Confira também o nome e explique a ligação com o tema (pucc-pucc-redacoes-2010-107, pucc-pucc-redacoes-2025-001, pucc-pucc-redacoes-2025-003).",
+   "Não faça afirmações amplas ou absolutas sem sustentação. Um texto bem avaliado também pode ter esse ponto fraco (pucc-pucc-redacoes-2010-003, pucc-pucc-redacoes-2010-104, pucc-pucc-redacoes-2025-006)."
+  ]
+ },
+ {
+  "exame": "UEL",
+  "quantas": 46,
+  "anos": [
+   2010,
+   2026
+  ],
+  "comuns": [
+   {
+    "nome": "Fazem o que o comando pede",
+    "como": "Respeitam o gênero e o espaço pedidos. Quando a tarefa é continuar um texto, encaixam a frase sem abrir outro assunto.",
+    "exemplos": [
+     "uel-uel-doc5-201",
+     "uel-uel-doc16-306",
+     "uel-uel-doc27-602"
+    ]
+   },
+   {
+    "nome": "Mostram cedo o rumo do texto",
+    "como": "Nos textos de opinião, a posição ou os pontos que serão discutidos aparecem no começo. Depois, o desenvolvimento segue esse caminho.",
+    "exemplos": [
+     "uel-uel-doc7-203",
+     "uel-uel-doc23-401",
+     "uel-uel-doc31-401"
+    ]
+   },
+   {
+    "nome": "Dão uma função a cada parte",
+    "como": "Separam, por exemplo, causa e efeito, ganhos e riscos ou social e individual. O leitor percebe quando o assunto muda.",
+    "exemplos": [
+     "uel-uel-doc3-001",
+     "uel-uel-doc6-201",
+     "uel-uel-doc29-301"
+    ]
+   },
+   {
+    "nome": "Transformam o texto de apoio",
+    "como": "Não se limitam a copiar. Usam dados, falas ou imagens para provar e interpretar uma ideia.",
+    "exemplos": [
+     "uel-uel-doc27-601",
+     "uel-uel-doc4-602",
+     "uel-uel-doc20-301"
+    ]
+   },
+   {
+    "nome": "Tornam a ideia concreta",
+    "como": "Trazem cenas do cotidiano ou casos reconhecíveis, como furar fila, a pressão dos pais ou o emprego no telemarketing.",
+    "exemplos": [
+     "uel-uel-doc16-302",
+     "uel-uel-doc31-401",
+     "uel-uel-doc26-601"
+    ]
+   },
+   {
+    "nome": "Ligam as ideias com clareza",
+    "como": "Usam conectivos para marcar contraste, causa e conclusão. Retomam termos com pronomes ou palavras equivalentes.",
+    "exemplos": [
+     "uel-uel-doc10-201",
+     "uel-uel-doc14-301",
+     "uel-uel-doc16-304"
+    ]
+   },
+   {
+    "nome": "Fecham retomando o começo",
+    "como": "Voltam à imagem, à tese ou ao título. Isso dá unidade ao texto.",
+    "exemplos": [
+     "uel-uel-doc3-001",
+     "uel-uel-doc25-302",
+     "uel-uel-doc29-302"
+    ]
+   }
+  ],
+  "repertorio": [
+   "Dados e informações dos textos de apoio. Entram como prova de um problema ou de uma desigualdade (uel-uel-doc16-304, uel-uel-doc20-301, uel-uel-doc27-601).",
+   "Fatos e períodos históricos. Explicam a origem do problema ou comparam passado e presente (uel-uel-doc14-201, uel-uel-doc20-301, uel-uel-doc26-601).",
+   "Pensadores e filosofia. O conceito é ligado à tese, como o contrato social, o fato social ou a Alegoria da Caverna (uel-uel-doc14-301, uel-uel-doc23-401, uel-uel-doc31-401).",
+   "Constituição. Serve para mostrar um direito garantido ou o contraste entre a lei e a realidade (uel-uel-doc20-301, uel-uel-doc23-401, uel-uel-doc25-401)."
+  ],
+  "poderia": [
+   "Explicar melhor as ideias e dar exemplos. Não basta afirmar que há benefícios, riscos ou efeitos: mostre quais são e como acontecem (uel-uel-doc10-203, uel-uel-doc16-306, uel-uel-doc29-301).",
+   "Desenvolver o repertório. Diga o que o autor ou o conceito defende e por que isso apoia seu argumento (uel-uel-doc20-301, uel-uel-doc9-201, uel-uel-doc23-401).",
+   "Tornar as soluções precisas, quando o texto propuser alguma. Diga quem age e como (uel-uel-doc14-301, uel-uel-doc16-301, uel-uel-doc26-601).",
+   "Revisar a linguagem. Há problemas de regência, concordância ou grafia mesmo em textos bem avaliados (uel-uel-doc25-301, uel-uel-doc20-302, uel-uel-doc31-404)."
+  ],
+  "cuidado": [
+   "Não decore uma referência para encaixar em qualquer tema. Citada sem explicação ou de forma forçada, ela enfraquece o texto (uel-uel-doc3-001, uel-uel-doc23-401, uel-uel-doc31-402).",
+   "Não copie afirmações fortes ou dados sem conferir. Evite transformar uma possibilidade em certeza (uel-uel-doc10-201, uel-uel-doc14-201, uel-uel-doc31-403).",
+   "Não copie a fórmula de um gênero em outro. Narrativa, resumo, conclusão e dissertação pedem coisas diferentes (uel-uel-doc16-305, uel-uel-doc16-306, uel-uel-doc27-602)."
+  ]
+ },
+ {
+  "exame": "UFPR",
+  "quantas": 21,
+  "anos": [
+   2024,
+   2026
+  ],
+  "comuns": [
+   {
+    "nome": "Situar o leitor logo no começo",
+    "como": "Dizem de cara de onde vem o assunto: autor, título, veículo ou gráfico. Assim o leitor entende sem ter visto o material de apoio.",
+    "exemplos": [
+     "ufpr-pr-comentarios-pub8755-002",
+     "ufpr-pr-comentarios-pub8758-001",
+     "ufpr-pr-comentarios-pub8758-003"
+    ]
+   },
+   {
+    "nome": "Respeitar a voz que o gênero pede",
+    "como": "No resumo, atribuem as ideias ao autor e não opinam. No anúncio, falam com o leitor e chamam para a compra.",
+    "exemplos": [
+     "ufpr-pr-comentarios-pub8755-001",
+     "ufpr-pr-comentarios-pub8758-002",
+     "ufpr-pr-comentarios-pub9686-101"
+    ]
+   },
+   {
+    "nome": "Trocar o genérico por detalhe concreto",
+    "como": "Mostram atividades, cenas ou medidas que dá para imaginar. Citam, por exemplo, o grêmio, o dia da biblioteca ou o cardápio em braile.",
+    "exemplos": [
+     "ufpr-pr-comentarios-pub9686-001",
+     "ufpr-pr-comentarios-pub9686-005",
+     "ufpr-pr-comentarios-pub8755-005"
+    ]
+   },
+   {
+    "nome": "Explicar o efeito de cada informação",
+    "como": "Não deixam o dado solto. Ligam causa a consequência ou uma característica ao seu benefício.",
+    "exemplos": [
+     "ufpr-pr-comentarios-pub8755-003",
+     "ufpr-pr-comentarios-pub8758-002",
+     "ufpr-pr-comentarios-pub9686-102"
+    ]
+   },
+   {
+    "nome": "Seguir uma ordem fácil de acompanhar",
+    "como": "Avançam por etapas claras, como o tempo de escola ou a sequência do texto-base. Conectivos e marcadores mostram cada passagem.",
+    "exemplos": [
+     "ufpr-pr-comentarios-pub9686-002",
+     "ufpr-pr-comentarios-pub9686-004",
+     "ufpr-pr-comentarios-pub8758-001"
+    ]
+   },
+   {
+    "nome": "Manter um fio do início ao fim",
+    "como": "Escolhem um eixo, como a comunicação, a água ou o nome da marca. Quase tudo no texto volta a ele.",
+    "exemplos": [
+     "ufpr-pr-comentarios-pub9686-001",
+     "ufpr-pr-comentarios-pub9686-102",
+     "ufpr-pr-comentarios-pub9686-104"
+    ]
+   },
+   {
+    "nome": "Fechar retomando a ideia central",
+    "como": "O final volta ao assunto ou à imagem do começo. O texto não termina em um ponto solto.",
+    "exemplos": [
+     "ufpr-pr-comentarios-pub8755-004",
+     "ufpr-pr-comentarios-pub9686-003",
+     "ufpr-pr-comentarios-pub9686-103"
+    ]
+   }
+  ],
+  "repertorio": [
+   "Texto ou notícia de base. Serve de ponto de partida ou é a própria matéria do resumo, com as ideias atribuídas à fonte (ufpr-pr-comentarios-pub8755-001, ufpr-pr-comentarios-pub8758-001, ufpr-pr-comentarios-pub8758-005).",
+   "Vivências escolares, nos memoriais. Aulas, professores, concursos e projetos aparecem como motivos para a escolha do curso (ufpr-pr-comentarios-pub9686-002, ufpr-pr-comentarios-pub9686-004, ufpr-pr-comentarios-pub9686-005).",
+   "Conceitos, comparações e exemplos, nos textos argumentativos. A gentrificação explica a expulsão de moradores. Outras cidades e a calculadora servem de comparação para defender a posição (ufpr-pr-comentarios-pub8755-003, ufpr-pr-comentarios-pub8755-004, ufpr-pr-comentarios-pub8758-006).",
+   "Dados do gráfico ou da pesquisa. Os números aparecem ligados a uma mudança ou a um problema (ufpr-pr-comentarios-pub8758-001, ufpr-pr-comentarios-pub8758-002, ufpr-pr-comentarios-pub8758-004)."
+  ],
+  "poderia": [
+   "Dividir blocos e períodos longos. Uma ideia principal por frase ajuda o leitor (ufpr-pr-comentarios-pub8755-002, ufpr-pr-comentarios-pub8758-001, ufpr-pr-comentarios-pub9686-001).",
+   "Desenvolver o que só foi mencionado. Explique como a solução funciona ou o que a experiência ensinou (ufpr-pr-comentarios-pub8758-006, ufpr-pr-comentarios-pub9686-003, ufpr-pr-comentarios-pub9686-005).",
+   "Revisar a norma-padrão. Confira concordância, crase, pontuação e grafia (ufpr-pr-comentarios-pub8755-003, ufpr-pr-comentarios-pub8755-006, ufpr-pr-comentarios-pub9686-104)."
+  ],
+  "cuidado": [
+   "Boa avaliação não significa texto sem falhas. Não copie os desvios de linguagem nem entregue sem revisar (ufpr-pr-comentarios-pub8755-006, ufpr-pr-comentarios-pub8758-001, ufpr-pr-comentarios-pub9686-005).",
+   "Cada gênero pede um jeito de escrever. Não leve o resumo sem opinião nem a linguagem de propaganda para onde não cabem (ufpr-pr-comentarios-pub8755-002, ufpr-pr-comentarios-pub9686-103, ufpr-pr-comentarios-pub9686-104).",
+   "Palavras rebuscadas podem soar artificiais ou mudar o sentido. Prefira o termo simples e preciso (ufpr-pr-comentarios-pub8755-001, ufpr-pr-comentarios-pub8758-001, ufpr-pr-comentarios-pub9686-002)."
+  ]
+ }
+]

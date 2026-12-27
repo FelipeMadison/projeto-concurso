@@ -1,0 +1,1075 @@
+[
+ {
+  "id": "duas-causas",
+  "nome": "Duas causas e uma intervenção",
+  "guias": [
+   "enem",
+   "encceja"
+  ],
+  "quando": "Quando o tema apresenta um problema social que pode ser explicado por dois fatores distintos e permite propor uma intervenção.",
+  "evitar": "Quando a proposta pede uma discussão abstrata, uma comparação ou a defesa de uma opinião sem exigir soluções.",
+  "aviso": "As duas causas podem acabar dizendo a mesma coisa com palavras diferentes. Verifique se cada uma explica uma parte própria do problema e se a intervenção alcança ambas.",
+  "blocos": [
+   {
+    "nome": "Apresentação do problema",
+    "linhas": "5 a 6",
+    "pergunta": "Qual é o problema, quem ele afeta e quais são as duas causas que você pretende discutir?",
+    "apoio": "A dificuldade de [grupo] para [objetivo] está ligada a [causa A] e a [causa B]."
+   },
+   {
+    "nome": "Primeira causa",
+    "linhas": "6 a 7",
+    "pergunta": "Como a primeira causa contribui para o problema e em que situação isso fica evidente?",
+    "apoio": "Quando [situação concreta], [causa A] dificulta [resultado esperado] porque [explicação]."
+   },
+   {
+    "nome": "Segunda causa",
+    "linhas": "6 a 7",
+    "pergunta": "Que outro fator mantém o problema e como ele atua de maneira diferente do primeiro?",
+    "apoio": "Outro obstáculo surge de [causa B], que leva [grupo] a [consequência]."
+   },
+   {
+    "nome": "Intervenção",
+    "linhas": "6 a 8",
+    "pergunta": "Quem pode agir sobre as causas, o que deve fazer, por quais meios e com qual finalidade?",
+    "apoio": "[Agente] deve [ação], por meio de [meio], para [finalidade], com atenção a [detalhamento]."
+   }
+  ],
+  "exemplos": [
+   {
+    "tema": "Desafios para ampliar a inclusão digital de pessoas idosas no Brasil",
+    "partes": [
+     "Marcar uma consulta, pagar uma conta e acompanhar um pedido de aposentadoria são tarefas que podem exigir o uso de aplicativos. Para parte da população idosa, essa mudança trouxe uma nova dependência de familiares e conhecidos. A dificuldade de realizar essas atividades com autonomia decorre tanto da falta de oportunidades de aprendizagem quanto das barreiras presentes nos próprios serviços digitais.",
+     "Aprender a usar um celular exige tempo para experimentar recursos e corrigir erros. Em muitas famílias, porém, quem conhece o aparelho prefere executar a tarefa pelo parente idoso para ganhar tempo. A conta fica paga, mas a pessoa continua sem saber como proceder no mês seguinte. A ausência de espaços acessíveis para praticar essas operações prolonga a dependência de ajuda.",
+     "O desenho dos aplicativos também interfere na autonomia dos usuários. Letras pequenas, instruções vagas e mudanças frequentes na posição dos comandos dificultam até procedimentos já conhecidos. Uma pessoa que aprendeu a consultar o saldo bancário pode perder essa habilidade prática depois de uma atualização. Nesse caso, a dificuldade resulta de escolhas feitas por quem desenvolve o serviço.",
+     "As prefeituras devem oferecer oficinas gratuitas de uso do celular em bibliotecas e centros de convivência, com exercícios de operações cotidianas em ambientes de simulação. Bancos e órgãos públicos, por sua vez, devem testar seus aplicativos com usuários idosos antes de lançar atualizações e corrigir as dificuldades observadas. Essas medidas podem ampliar a autonomia desse público e reduzir a exposição de informações pessoais a terceiros."
+    ]
+   },
+   {
+    "tema": "Caminhos para combater o desperdício de alimentos nas cidades brasileiras",
+    "partes": [
+     "Uma fruta com formato irregular pode terminar no lixo de um supermercado mesmo quando ainda está própria para consumo. Dentro de casa, alimentos comprados em excesso também perdem a validade antes de chegar à mesa. O desperdício nas cidades brasileiras tem relação com os critérios comerciais de aparência dos produtos e com a dificuldade de planejar as compras domésticas.",
+     "O comércio costuma organizar as bancas de frutas e verduras de modo a transmitir uma impressão de uniformidade. Produtos menores ou com manchas superficiais encontram menos espaço nessas prateleiras, embora possam conservar suas qualidades alimentares. Ao associar a aparência à qualidade sem explicar a diferença entre defeito visual e deterioração, os estabelecimentos favorecem o descarte de mercadorias aproveitáveis.",
+     "Nas residências, o desperdício pode começar antes mesmo do preparo das refeições. Uma promoção de embalagens grandes parece vantajosa para quem observa apenas o preço por unidade. Se a família passa boa parte da semana fora de casa, entretanto, talvez não consiga consumir toda a compra. A economia prevista desaparece quando o excedente precisa ser jogado fora.",
+     "As secretarias municipais de abastecimento podem firmar parcerias com feiras e supermercados para criar bancas de produtos com pequenas irregularidades visuais, vendidos a preços reduzidos após avaliação das condições de consumo. Já as equipes de educação alimentar dos municípios devem promover oficinas de planejamento de compras, com demonstrações de cardápios adaptados à rotina familiar. Assim, comerciantes e consumidores terão alternativas práticas para evitar perdas."
+    ]
+   },
+   {
+    "tema": "Obstáculos à participação das mulheres na prática esportiva",
+    "partes": [
+     "A existência de uma quadra no bairro oferece pouco incentivo à prática esportiva quando as moradoras não encontram horários livres nem se sentem acolhidas no local. Para muitas mulheres, o acesso ao esporte esbarra em obstáculos que começam dentro de casa e continuam nos espaços coletivos. Entre eles estão a distribuição desigual das tarefas domésticas e a ocupação excludente das áreas de lazer.",
+     "O tempo disponível para o exercício depende da maneira como uma família divide suas responsabilidades. Quando uma mulher precisa preparar o jantar, acompanhar as tarefas escolares dos filhos e organizar a casa depois do trabalho, a atividade física tende a ficar para outra ocasião. A repetição dessa rotina dificulta a frequência necessária para aprender uma modalidade e integrar uma equipe.",
+     "Mesmo quem consegue reservar parte do dia para o esporte pode encontrar dificuldades na vizinhança. Em quadras públicas ocupadas regularmente pelos mesmos grupos, uma iniciante costuma depender de um convite para entrar no jogo. Comentários sobre sua habilidade ou sua aparência podem tornar essa aproximação ainda mais difícil. Sem regras claras de uso, o espaço coletivo acaba atendendo a um público restrito.",
+     "As secretarias municipais de esporte devem organizar turmas gratuitas para mulheres iniciantes em horários variados e publicar calendários de uso compartilhado das quadras. Nos centros esportivos com estrutura adequada, as equipes podem oferecer atividades infantis supervisionadas durante as aulas. Além disso, as escolas devem envolver as famílias em debates sobre a divisão dos cuidados domésticos, a fim de ampliar o tempo disponível para o lazer das mulheres."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "causa-consequencia",
+  "nome": "Da causa à consequência",
+  "guias": [
+   "enem",
+   "encceja",
+   "cesgranrio",
+   "medio"
+  ],
+  "quando": "Quando é possível explicar a origem de um problema, acompanhar seus efeitos e propor uma medida capaz de interromper esse processo.",
+  "evitar": "Quando o enunciado exige a análise de aspectos independentes ou apresenta uma questão que não pode ser explicada por uma relação clara de causa e efeito.",
+  "aviso": "Dois acontecimentos podem ocorrer juntos sem que um provoque o outro. Explique o mecanismo que liga a causa ao efeito e adapte a intervenção às exigências da proposta.",
+  "blocos": [
+   {
+    "nome": "Apresentação da relação",
+    "linhas": "5 a 6",
+    "pergunta": "Qual situação merece atenção, de onde ela surge e qual é seu principal efeito?",
+    "apoio": "[Problema], favorecido por [causa], compromete [aspecto afetado]."
+   },
+   {
+    "nome": "Origem do problema",
+    "linhas": "6 a 7",
+    "pergunta": "Por que essa situação acontece e quais condições permitem que ela se repita?",
+    "apoio": "[Condição] favorece [comportamento ou situação] porque [mecanismo]."
+   },
+   {
+    "nome": "Desdobramento",
+    "linhas": "6 a 7",
+    "pergunta": "Como o problema produz uma consequência concreta e por que ela merece atenção?",
+    "apoio": "Ao provocar [efeito imediato], essa situação acaba comprometendo [efeito mais amplo]."
+   },
+   {
+    "nome": "Interrupção do processo",
+    "linhas": "6 a 8",
+    "pergunta": "Que ação pode atingir a origem do problema e reduzir seus efeitos, respeitando o que a proposta solicita?",
+    "apoio": "Para reduzir [efeito], [agente] pode atuar sobre [causa] mediante [ação e meio]."
+   }
+  ],
+  "exemplos": [
+   {
+    "tema": "Os efeitos do uso de celulares durante as aulas",
+    "partes": [
+     "Uma explicação interrompida por uma mensagem pode parecer fácil de acompanhar novamente. Entretanto, o estudante que volta a olhar para o quadro talvez já tenha perdido a relação entre as etapas de um cálculo. O hábito de consultar o celular durante as aulas, estimulado pela chegada constante de notificações, dificulta a continuidade da atenção e pode prejudicar a aprendizagem.",
+     "Aplicativos de conversa e entretenimento disputam a atenção do usuário por meio de sons, vibrações e avisos na tela. Mesmo quando o aparelho permanece sobre a carteira, esses sinais despertam a curiosidade sobre o conteúdo recebido. Em uma turma na qual os colegas esperam respostas rápidas, adiar a leitura de uma mensagem também pode gerar receio de ficar de fora da conversa.",
+     "A dificuldade se torna mais evidente em atividades que dependem de uma sequência de raciocínio. Quem perde a explicação sobre a escolha de uma fórmula pode até copiar o resultado correto, mas terá dificuldade para resolver um exercício diferente. Com o acúmulo dessas lacunas, o aluno passa a depender de modelos prontos justamente quando precisa desenvolver autonomia para enfrentar novos problemas.",
+     "As equipes pedagógicas devem estabelecer com as turmas uma rotina de armazenamento dos celulares durante as atividades que exigem concentração, preservadas as necessidades de acessibilidade e saúde. Os professores podem reservar momentos específicos para o uso orientado dos aparelhos em pesquisas e exercícios. Também cabe à escola combinar com as famílias um canal para recados urgentes, de modo a diminuir a pressão por respostas durante as aulas."
+    ]
+   },
+   {
+    "tema": "A impermeabilização do solo e os alagamentos urbanos",
+    "partes": [
+     "Depois de uma chuva intensa, ruas inteiras podem ficar intransitáveis enquanto a água se acumula diante de casas e comércios. Parte dessa dificuldade de escoamento começa na maneira como as cidades ocupam seus terrenos. A substituição de áreas de vegetação por superfícies impermeáveis aumenta o volume de água que segue pelas ruas e amplia os prejuízos enfrentados pelos moradores.",
+     "Ao reformar uma residência, o proprietário pode decidir cobrir todo o quintal com cimento para facilitar a limpeza. Uma escolha semelhante ocorre na construção de estacionamentos e na pavimentação de praças. À medida que essas intervenções se acumulam no bairro, a chuva encontra menos terrenos capazes de absorvê-la. Uma parcela maior da água precisa chegar rapidamente às estruturas de drenagem.",
+     "Quando a rede de escoamento recebe mais água do que consegue conduzir, os pontos baixos das vias podem alagar. Além dos danos a móveis e mercadorias, a interrupção da circulação afeta pessoas que moram longe das áreas atingidas. Um ônibus impedido de atravessar determinada avenida deixa passageiros sem acesso ao trabalho, à escola e a consultas marcadas em outros bairros.",
+     "As prefeituras devem identificar os locais de alagamento recorrente e recuperar áreas de infiltração nos espaços públicos próximos, com jardins de chuva e pavimentos permeáveis onde houver condições técnicas. As equipes de obras precisam acompanhar o comportamento desses locais durante os períodos chuvosos e ajustar a drenagem quando necessário. A iniciativa pode diminuir a sobrecarga da rede e preservar a circulação dos moradores."
+    ]
+   },
+   {
+    "tema": "A dificuldade de compreender informações em serviços públicos",
+    "partes": [
+     "Receber uma resposta de um órgão público é apenas parte do caminho para resolver uma solicitação. Se o cidadão não entende qual documento precisa apresentar ou onde deve entregá-lo, o atendimento permanece incompleto. O uso excessivo de linguagem técnica nas comunicações administrativas cria dificuldades de compreensão que podem atrasar o acesso da população a serviços essenciais.",
+     "Muitos avisos destinados ao público aproveitam trechos de documentos escritos para a comunicação entre servidores. Nesse processo, expressões familiares a quem trabalha no órgão chegam ao cidadão sem qualquer explicação. Um pedido de regularização cadastral, por exemplo, pode omitir quais informações estão incorretas. O leitor precisa conhecer o funcionamento interno do serviço para descobrir o que fazer em seguida.",
+     "Diante de uma orientação imprecisa, o usuário pode reunir documentos desnecessários ou comparecer ao setor errado. Para quem precisa faltar ao trabalho e pagar pelo transporte, cada nova tentativa representa uma despesa. O próprio órgão também sofre os efeitos da comunicação confusa, pois seus funcionários dedicam parte do expediente a esclarecer dúvidas que poderiam ter sido resolvidas no aviso inicial.",
+     "Os órgãos responsáveis pelo atendimento devem revisar as mensagens mais associadas a dúvidas e retornos presenciais. Para isso, podem reunir servidores e usuários em oficinas de leitura, nas quais os participantes expliquem o que entenderam de cada orientação. A partir dessas respostas, as equipes devem elaborar avisos com instruções diretas, documentos identificados e canais de contato, facilitando a conclusão dos pedidos."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tese-ressalva",
+  "nome": "Tese, ressalva e resposta",
+  "guias": [
+   "fuvest",
+   "unesp",
+   "vunesp",
+   "fcc",
+   "ita",
+   "uerj",
+   "vestibulares"
+  ],
+  "quando": "Quando o tema admite posições divergentes e você consegue defender uma delas sem ignorar a força dos argumentos contrários.",
+  "evitar": "Quando a proposta exige outro gênero textual, uma exposição objetiva ou respostas separadas a perguntas específicas.",
+  "aviso": "Uma objeção fraca torna a resposta previsível. Escolha o argumento contrário que realmente desafia sua posição e explique até onde ele é válido.",
+  "blocos": [
+   {
+    "nome": "Posição inicial",
+    "linhas": "5 a 6",
+    "pergunta": "Qual posição você defende e qual é a principal razão para sustentá-la?",
+    "apoio": "Defendo que [posição], sobretudo porque [razão central]."
+   },
+   {
+    "nome": "Melhor argumento contrário",
+    "linhas": "6 a 7",
+    "pergunta": "Que argumento uma pessoa bem informada apresentaria contra sua tese e em que circunstâncias ele faz sentido?",
+    "apoio": "A defesa de [posição contrária] ganha força quando [circunstância], pois [justificativa]."
+   },
+   {
+    "nome": "Resposta à objeção",
+    "linhas": "6 a 8",
+    "pergunta": "O que você reconhece no argumento contrário e por que ele não invalida sua posição central?",
+    "apoio": "Embora [ponto válido], é preciso considerar [distinção ou limite], o que sustenta [tese]."
+   },
+   {
+    "nome": "Síntese da posição",
+    "linhas": "4 a 6",
+    "pergunta": "Como sua posição fica mais precisa depois de considerar a objeção?",
+    "apoio": "[Posição revista] se justifica desde que [condição ou limite]."
+   }
+  ],
+  "exemplos": [
+   {
+    "tema": "A escola deve preservar a leitura de obras literárias difíceis?",
+    "partes": [
+     "Uma das experiências mais valiosas da escola é o contato com obras que dificilmente escolheríamos por conta própria. Um romance de linguagem distante da nossa pode exigir releituras, consultas e conversas demoradas. Preservar esse tipo de leitura na formação escolar é importante porque permite ao estudante descobrir maneiras de pensar e de narrar que ultrapassam suas preferências imediatas.",
+     "Há bons motivos para questionar a escolha de livros muito exigentes para leitores iniciantes. Diante de páginas repletas de palavras desconhecidas, um aluno pode gastar tanto esforço para compreender cada frase que perde o interesse pela história. Quando a avaliação cobra detalhes do enredo, recorrer a um resumo parece uma saída razoável. A experiência pode acabar associando a literatura ao sentimento de incapacidade.",
+     "Esse risco merece atenção, mas a dificuldade de uma obra depende também das condições em que ela é apresentada. A leitura coletiva de uma cena, acompanhada de uma conversa sobre as escolhas dos personagens, oferece pontos de apoio para enfrentar capítulos mais complexos. Retirar do programa todo livro que exige mediação deixaria justamente os leitores menos experientes sem a oportunidade de aprender a enfrentá-lo.",
+     "A permanência de obras difíceis no currículo se justifica pelo trabalho de formação que a escola pode realizar em torno delas. Isso exige selecionar textos adequados ao percurso da turma e reservar tempo para dúvidas e interpretações divergentes. O desafio literário ganha sentido quando o estudante consegue reconhecer, ao final da leitura, algo que antes lhe parecia inacessível."
+    ]
+   },
+   {
+    "tema": "O anonimato deve ser admitido em avaliações de ambientes de trabalho?",
+    "partes": [
+     "Avaliar a conduta de uma chefia é uma tarefa delicada para quem depende dela para conseguir horários, projetos e oportunidades de crescimento. Nessas condições, a identificação obrigatória pode retirar das avaliações justamente as informações mais importantes. A possibilidade de responder anonimamente a consultas internas favorece uma compreensão mais fiel das relações de trabalho, sobretudo onde há forte desigualdade de poder.",
+     "Uma crítica sem autoria conhecida pode atingir injustamente a reputação de um profissional. Quem recebe uma acusação genérica de tratar mal a equipe talvez nem sequer consiga identificar o episódio que motivou a reclamação. Além disso, conflitos pessoais podem aparecer disfarçados de avaliações sobre o desempenho. Exigir identificação parece oferecer uma forma de responsabilizar quem usa o canal para prejudicar colegas.",
+     "A preocupação com a reputação é legítima e exige distinguir a coleta de opiniões da apuração de uma conduta. Uma avaliação anônima pode indicar que a distribuição de tarefas merece exame, sem servir como prova suficiente para punir alguém. Cabe aos responsáveis verificar registros, ouvir as pessoas envolvidas e abrir espaço para explicações antes de chegar a uma conclusão sobre o caso.",
+     "O anonimato tem lugar nas avaliações internas quando funciona como instrumento para identificar questões que merecem investigação. Seu valor está em permitir que experiências difíceis de relatar cheguem ao conhecimento da organização. A responsabilidade pela decisão permanece com quem examina os fatos e precisa justificar qualquer medida que afete a trajetória profissional de outra pessoa."
+    ]
+   },
+   {
+    "tema": "É desejável que os museus devolvam objetos retirados de seus povos de origem em situações de violência?",
+    "partes": [
+     "Um objeto cerimonial exposto em uma vitrine pode representar, para a comunidade que o produziu, um vínculo ainda vivo com seus antepassados. Quando a peça foi retirada em uma situação de violência, sua permanência em outra instituição prolonga uma perda sobre a qual os antigos donos tiveram pouca escolha. Nesses casos, considero justificável dar prioridade à devolução solicitada pela comunidade de origem.",
+     "Os defensores da permanência dessas peças em grandes museus destacam uma contribuição importante das coleções internacionais. Reunir objetos de diferentes regiões permite que visitantes comparem técnicas, reconheçam influências e conheçam sociedades distantes. Algumas instituições também dispõem de equipes especializadas na conservação de materiais frágeis. Uma transferência mal preparada poderia comprometer a integridade de um objeto que sobreviveu a muitas gerações.",
+     "A capacidade de conservar uma peça merece peso na escolha das condições de transporte e de guarda. Ela dificilmente basta, contudo, para justificar que uma instituição decida sozinha o destino de um bem obtido pela força. A comunidade pode desejar retomar a posse e negociar empréstimos para exposições internacionais. Também pode solicitar apoio técnico para preparar um espaço de conservação em seu território.",
+     "A devolução deve ter como ponto de partida a recuperação do poder de escolha de quem sofreu a retirada. A investigação da origem da peça e o diálogo com os representantes da comunidade ajudam a definir como esse retorno pode ocorrer. O intercâmbio cultural conserva seu valor quando os envolvidos têm liberdade para estabelecer os termos da circulação de seus bens."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dilema",
+  "nome": "Dois valores e um critério de escolha",
+  "guias": [
+   "fuvest",
+   "ita",
+   "uerj",
+   "unb",
+   "fcc",
+   "vestibulares"
+  ],
+  "quando": "Quando a questão coloca em conflito dois valores defensáveis e pede uma posição sobre qual deve prevalecer em determinadas circunstâncias.",
+  "evitar": "Quando um dos lados depende de uma afirmação falsa ou quando a situação permite atender plenamente aos dois valores sem precisar escolher entre eles.",
+  "aviso": "Reconhecer os méritos dos dois lados pode levar a uma conclusão vaga. Defina um critério que permita tomar uma decisão concreta e mostre em que situação a prioridade mudaria.",
+  "blocos": [
+   {
+    "nome": "Formulação do dilema",
+    "linhas": "5 a 6",
+    "pergunta": "Quais valores entram em conflito e por que a defesa de um pode limitar o outro?",
+    "apoio": "Em [situação], preservar [valor A] pode exigir uma restrição a [valor B]."
+   },
+   {
+    "nome": "Razões do primeiro valor",
+    "linhas": "6 a 7",
+    "pergunta": "O que a defesa do primeiro valor protege e quais perdas podem ocorrer se ele for ignorado?",
+    "apoio": "Dar prioridade a [valor A] protege [interesse legítimo] diante de [risco]."
+   },
+   {
+    "nome": "Razões do segundo valor",
+    "linhas": "6 a 7",
+    "pergunta": "Por que o segundo valor também merece proteção e qual é o custo de sacrificá-lo?",
+    "apoio": "A preservação de [valor B] importa porque [razão], especialmente quando [circunstância]."
+   },
+   {
+    "nome": "Critério e escolha",
+    "linhas": "5 a 7",
+    "pergunta": "Que critério permite estabelecer uma prioridade, qual decisão ele produz e quando essa escolha poderia mudar?",
+    "apoio": "O critério de [critério] favorece [valor escolhido] quando [condição], mas admite [limite]."
+   }
+  ],
+  "exemplos": [
+   {
+    "tema": "Até onde os pais devem acompanhar a vida digital dos filhos adolescentes?",
+    "partes": [
+     "Ao perceber que o filho adolescente passou a esconder a tela do celular, um pai pode se perguntar se deve ler suas mensagens. A preocupação com possíveis ameaças convive com o reconhecimento de que o jovem precisa de um espaço próprio. O dilema surge porque o acesso às conversas, capaz de revelar uma situação de perigo, também pode comprometer a privacidade necessária ao amadurecimento.",
+     "A responsabilidade de proteger os filhos ganha importância diante de situações que um adolescente ainda tem dificuldade de avaliar. Uma pessoa conhecida pela internet pode pedir fotografias íntimas ou insistir em um encontro secreto. Por vergonha ou medo de perder o acesso ao celular, o jovem talvez evite pedir ajuda. A atenção dos responsáveis pode permitir que uma ameaça seja percebida a tempo.",
+     "A intimidade também cumpre uma função na formação de um adolescente. Conversas com amigos oferecem oportunidades para expressar inseguranças, testar opiniões e buscar conselhos sobre assuntos que ainda causam constrangimento em casa. Quando toda mensagem pode ser examinada pelos pais, o jovem aprende a esconder melhor suas conversas e pode perder a confiança necessária para procurar a família em momentos difíceis.",
+     "A gravidade dos indícios de perigo deve orientar o grau de acompanhamento. Uma mudança de hábito, por si só, recomenda uma conversa que preserve a intimidade do adolescente. Já sinais concretos de ameaça ou chantagem justificam uma intervenção mais direta, limitada às informações necessárias para protegê-lo. Superado o risco, os responsáveis devem devolver ao jovem o controle sobre suas conversas particulares."
+    ]
+   },
+   {
+    "tema": "A preservação do patrimônio histórico deve limitar a construção de moradias?",
+    "partes": [
+     "Um antigo conjunto de galpões ocupa um terreno próximo a escolas, hospitais e linhas de transporte. Sua transformação em área residencial poderia aproximar famílias de serviços importantes, mas a demolição eliminaria vestígios da história industrial do bairro. Decidir o destino desse espaço exige enfrentar um conflito entre a preservação da memória coletiva e a necessidade de oferecer moradias em regiões bem atendidas.",
+     "Edifícios antigos permitem compreender como outras gerações trabalharam e organizaram a vida urbana. A disposição das oficinas, os materiais empregados e as marcas de uso das construções oferecem informações que uma fotografia dificilmente consegue reunir. Para os antigos trabalhadores e seus familiares, esses lugares também guardam lembranças compartilhadas. Uma vez destruídos, certos elementos dessa experiência coletiva ficam fora do alcance das gerações seguintes.",
+     "Manter grandes áreas desocupadas em locais com boa infraestrutura também impõe perdas à população. Famílias que encontram aluguéis acessíveis apenas em bairros distantes precisam gastar parte considerável do dia em deslocamentos. A distância reduz o tempo disponível para o descanso e a convivência. Preservar integralmente uma construção sem uso pode, assim, prolongar dificuldades que atingem diariamente quem procura onde morar.",
+     "A decisão deve considerar quais perdas seriam irreversíveis e que alternativas existem para cada uso. Se os galpões conservam características únicas, vale adaptar suas estruturas para receber moradias e preservar os elementos de maior interesse histórico. Caso as edificações tenham poucos traços originais e existam exemplares semelhantes bem conservados nas proximidades, a construção de novas habitações pode receber prioridade."
+    ]
+   },
+   {
+    "tema": "Um jornalista deve divulgar imediatamente uma informação de interesse público ainda incompleta?",
+    "partes": [
+     "Uma redação recebe relatos de moradores que perceberam cheiro estranho na água distribuída em seus bairros. A origem da alteração ainda é desconhecida, e a resposta dos responsáveis pelo abastecimento pode demorar. Publicar a informação naquele momento permitiria alertar os consumidores, mas uma notícia imprecisa também poderia provocar decisões precipitadas. A urgência de informar entra em conflito com o dever de verificar os fatos.",
+     "A rapidez tem valor particular quando o conhecimento de uma ocorrência permite que as pessoas reduzam sua exposição a um possível perigo. Moradores que desconhecem uma alteração no abastecimento podem continuar usando a água sem buscar orientações. A divulgação de relatos já confirmados também pode reunir testemunhos de outras regiões e chamar a atenção das autoridades para a extensão do problema.",
+     "Uma notícia que sugere contaminação sem evidências suficientes pode levar famílias a gastar dinheiro com água engarrafada e provocar uma procura repentina pelo produto. Mesmo que a suspeita seja descartada depois, parte do público talvez nunca tenha contato com a correção. A precisão protege os leitores dessas decisões e preserva a confiança nos alertas que o veículo precisará emitir no futuro.",
+     "O jornalista deve avaliar se os fatos já verificados permitem ao público tomar alguma providência útil. No caso da água, cabe divulgar os relatos confirmados, indicar as regiões envolvidas e esclarecer que a causa permanece desconhecida. A afirmação de que existe contaminação exige evidências próprias. Se houver apenas uma mensagem de origem incerta, a prioridade deve ser verificar sua procedência antes de publicar."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "conceito-em-disputa",
+  "nome": "Conceito em disputa",
+  "guias": [
+   "fuvest",
+   "unesp",
+   "uerj",
+   "ita",
+   "vestibulares"
+  ],
+  "quando": "Quando o tema contém uma palavra que admite interpretações diferentes e a escolha de uma delas muda a resposta à questão proposta.",
+  "evitar": "Quando o enunciado já fixa o significado do conceito ou pede a análise de um problema com causas e consequências bem delimitadas.",
+  "aviso": "O texto pode virar uma discussão de dicionário. Mostre como cada interpretação produz consequências concretas e justifique a definição que você defende.",
+  "blocos": [
+   {
+    "nome": "Identificar a disputa",
+    "linhas": "5 a 6",
+    "pergunta": "Qual palavra admite mais de uma interpretação e que diferença isso faz para a resposta ao tema?",
+    "apoio": "Entender [conceito] como [primeiro sentido] leva a [conclusão], enquanto [outro sentido] permite [outra conclusão]."
+   },
+   {
+    "nome": "Examinar o sentido mais comum",
+    "linhas": "6 a 7",
+    "pergunta": "Por que a interpretação mais comum parece convincente e em que situação ela deixa de explicar o problema?",
+    "apoio": "A ideia de que [interpretação comum] parece razoável diante de [situação], mas encontra um limite em [caso concreto]."
+   },
+   {
+    "nome": "Defender uma interpretação",
+    "linhas": "6 a 7",
+    "pergunta": "Qual definição explica melhor o problema e que exemplo demonstra a vantagem dessa escolha?",
+    "apoio": "Se [conceito] envolve [critério defendido], então [exemplo] revela [consequência]."
+   },
+   {
+    "nome": "Responder à questão",
+    "linhas": "5 a 6",
+    "pergunta": "Que resposta ao tema decorre da definição defendida e até onde essa resposta é válida?",
+    "apoio": "Ao adotar [critério], é possível concluir que [resposta], desde que [condição ou limite]."
+   }
+  ],
+  "exemplos": [
+   {
+    "tema": "É possível ser livre em uma sociedade cheia de regras?",
+    "partes": [
+     "Quem encontra uma rua fechada para obras perde a possibilidade de escolher aquele caminho. Quem atravessa uma avenida com o auxílio de um semáforo ganha condições de circular com segurança. As duas situações envolvem restrições. A diferença ajuda a compreender por que a resposta à questão da liberdade depende do sentido atribuído a ela. Uma sociedade com regras pode ampliar as possibilidades reais de escolha de seus integrantes.",
+     "A associação entre liberdade e ausência de impedimentos tem uma razão compreensível. Uma pessoa impedida de expressar uma opinião por medo de punição dispõe de menos alternativas para participar da vida pública. Essa interpretação, porém, enfrenta dificuldades quando as escolhas individuais entram em conflito. Se qualquer motorista puder estacionar onde quiser, quem depende de uma cadeira de rodas poderá encontrar todas as rampas de uma calçada bloqueadas.",
+     "Outra maneira de compreender a liberdade consiste em observar o que cada pessoa consegue efetivamente fazer. Sob esse critério, a proibição de ocupar uma rampa protege a autonomia de quem precisa dela para sair de casa. A legitimidade da restrição decorre da possibilidade de justificar seu custo perante os envolvidos. O motorista precisa procurar outra vaga para que o pedestre possa exercer uma escolha tão básica quanto a de circular.",
+     "A existência de regras é compatível com a liberdade quando elas preservam condições de escolha que poderiam desaparecer diante do poder de outros indivíduos. Isso também fornece um motivo para contestar restrições arbitrárias. Uma autoridade que proíbe manifestações apenas para evitar críticas protege a própria conveniência. Julgar uma regra exige investigar quais possibilidades ela retira, quais assegura e quem participa dessa decisão."
+    ]
+   },
+   {
+    "tema": "O sucesso profissional é uma medida adequada de uma vida bem-sucedida?",
+    "partes": [
+     "Uma profissional recebe uma proposta de promoção que exige viagens frequentes. Ela recusa o cargo para continuar perto dos filhos e participar de um grupo de teatro. A decisão pode parecer um fracasso a quem identifica sucesso com ascensão na carreira. Para quem considera a realização de projetos pessoais, a mesma escolha pode representar uma conquista. Essa divergência expõe a dificuldade de avaliar uma vida inteira pelo desempenho profissional.",
+     "A carreira oferece sinais de progresso que outras experiências raramente fornecem. A conquista de um emprego desejado indica que alguém desenvolveu habilidades e conseguiu reconhecimento por elas. A remuneração também permite realizar planos antes inviáveis. O problema aparece quando esses sinais passam a determinar o valor de qualquer escolha. Um trabalhador que reduz a jornada para cuidar dos pais pode perder renda enquanto cumpre uma responsabilidade que considera essencial.",
+     "Uma medida mais adequada de sucesso levaria em conta a capacidade de sustentar compromissos escolhidos com alguma autonomia. Pense em uma cozinheira que deixa um restaurante de prestígio para abrir um pequeno negócio perto de casa. Ainda que seu nome circule menos entre especialistas, ela passa a decidir o que preparar e como organizar o trabalho. Esses ganhos têm importância porque correspondem ao que ela pretendia alcançar com a profissão.",
+     "O êxito profissional pode integrar uma vida bem-sucedida, mas seu peso depende dos projetos aos quais a pessoa atribui valor. Essa conclusão exige atenção também às condições materiais de cada escolha. Quem abandona uma carreira por falta de alternativas vive uma experiência diferente de quem decide mudar de rumo. Avaliar o sucesso de alguém requer conhecer tanto suas prioridades quanto a margem de decisão de que dispõe."
+    ]
+   },
+   {
+    "tema": "A originalidade artística exige romper com a tradição?",
+    "partes": [
+     "Um músico aprende a tocar ouvindo gravações antigas e, anos depois, compõe uma obra que surpreende até os admiradores daquele repertório. Há uma aparente contradição entre a familiaridade de suas referências e a novidade do resultado. Ela surge quando se entende originalidade como ausência de semelhanças com o passado. Se o conceito incluir a capacidade de transformar materiais conhecidos, a tradição poderá favorecer a criação artística.",
+     "A ruptura costuma chamar atenção porque torna a novidade fácil de perceber. Uma peça que abandona o palco convencional e ocupa as ruas modifica de imediato a experiência do público. Ainda assim, o simples abandono de uma convenção pode se tornar uma fórmula previsível. Se os atores repetirem gestos e conflitos já conhecidos, a mudança de espaço talvez acrescente pouco ao que os espectadores conseguem imaginar.",
+     "O trabalho criativo também se manifesta na escolha de novas relações entre elementos familiares. Uma escritora pode recontar uma história conhecida pela perspectiva de uma personagem antes relegada ao silêncio. Os acontecimentos permanecem reconhecíveis, mas os motivos dos protagonistas passam a receber outro julgamento. Nesse caso, a memória que o leitor guarda da narrativa anterior é justamente o recurso que permite perceber a novidade da obra.",
+     "Uma criação original pode nascer tanto da recusa de uma convenção quanto de seu uso inesperado. O critério decisivo é a capacidade da obra de oferecer uma experiência que suas referências, tomadas isoladamente, dificilmente produziriam. A tradição fornece materiais e expectativas com os quais o artista trabalha. Romper com ela constitui uma possibilidade legítima, cuja importância depende do resultado alcançado em cada criação."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "passado-presente",
+  "nome": "Passado e presente",
+  "guias": [
+   "enem",
+   "fuvest",
+   "militares",
+   "unb",
+   "vestibulares"
+  ],
+  "quando": "Quando uma mudança histórica, social ou tecnológica ajuda a explicar uma tensão atual e ainda existem práticas ou desigualdades herdadas de outro contexto.",
+  "evitar": "Quando você desconhece o contexto anterior ou quando a comparação histórica não contribui para responder ao recorte do tema.",
+  "aviso": "A comparação pode idealizar o passado ou sugerir que tudo permaneceu igual. Delimite o período, explique o mecanismo da permanência e inclua uma proposta de intervenção completa quando a prova exigir.",
+  "blocos": [
+   {
+    "nome": "Apresentar a tensão atual",
+    "linhas": "5 a 6",
+    "pergunta": "Que situação do presente chama atenção quando comparada ao passado e qual é sua posição sobre ela?",
+    "apoio": "Embora [mudança] tenha alterado [aspecto da vida], [permanência] ainda influencia [problema atual]."
+   },
+   {
+    "nome": "Explicar o que mudou",
+    "linhas": "6 a 7",
+    "pergunta": "Como funcionava a situação anterior, o que provocou a mudança e quais possibilidades surgiram?",
+    "apoio": "Antes de [transformação], [prática anterior] dependia de [condição]. Com [novidade], tornou-se possível [resultado]."
+   },
+   {
+    "nome": "Investigar o que ficou",
+    "linhas": "6 a 7",
+    "pergunta": "Que comportamento, interesse ou desigualdade sobreviveu à mudança e por qual motivo?",
+    "apoio": "A permanência de [fator] ajuda a explicar por que [problema] continua mesmo após [avanço]."
+   },
+   {
+    "nome": "Extrair uma consequência",
+    "linhas": "6 a 7",
+    "pergunta": "O que a comparação permite concluir sobre o presente e, se a prova exigir, quem deve agir, como e com qual finalidade?",
+    "apoio": "A comparação indica que [conclusão]. Para enfrentar [obstáculo], [agente] pode [ação] por meio de [estratégia], a fim de [finalidade]."
+   }
+  ],
+  "exemplos": [
+   {
+    "tema": "Desafios para democratizar o acesso à leitura no Brasil",
+    "partes": [
+     "Hoje, um estudante pode encontrar obras literárias em bibliotecas digitais sem precisar viajar até uma livraria. Essa possibilidade representa uma mudança importante em relação ao tempo em que o acesso dependia sobretudo da circulação de exemplares impressos. Ainda assim, a disponibilidade dos livros convive com dificuldades de formação de leitores. Democratizar a leitura exige enfrentar também a distribuição desigual de espaços, tempo e orientação para essa prática.",
+     "Quando o livro impresso era o principal meio de acesso à literatura, a distância de uma biblioteca podia restringir bastante as escolhas de uma família. A expansão dos acervos digitais alterou parte desse cenário. Um professor consegue selecionar obras de domínio público e compartilhá-las com a turma antes de uma atividade. Os alunos que dispõem de conexão e de equipamentos adequados podem consultar o material em horários variados.",
+     "Permanece, contudo, uma diferença importante entre encontrar um livro e conseguir explorá-lo. Crianças que convivem com leitores podem pedir explicações, receber sugestões e conversar sobre personagens. Em famílias cujos adultos enfrentam jornadas extensas de trabalho, essas oportunidades tendem a ser mais difíceis de organizar. Quando a escola também carece de momentos dedicados à leitura orientada, a ampliação do acervo disponível deixa parte dessa desigualdade intacta.",
+     "As secretarias municipais de educação devem organizar programas de leitura compartilhada nas escolas, com encontros regulares conduzidos por professores e profissionais das bibliotecas. Para isso, podem reservar horários na jornada escolar, distribuir exemplares impressos e oferecer acesso aos acervos digitais em equipamentos da própria unidade. A discussão das obras em pequenos grupos permitirá que os estudantes esclareçam dúvidas e descubram interesses, ampliando as oportunidades de formação de leitores."
+    ]
+   },
+   {
+    "tema": "As novas formas de trabalho ampliaram a autonomia do trabalhador?",
+    "partes": [
+     "Responder a mensagens profissionais durante o jantar tornou-se uma experiência possível até para quem passou o dia trabalhando em casa. A cena revela uma ambiguidade das formas de trabalho mediadas por tecnologias digitais. A possibilidade de escolher onde cumprir uma tarefa ampliou a autonomia de parte dos trabalhadores. O controle sobre o próprio tempo, entretanto, continua sujeito às expectativas de quem distribui e avalia as atividades.",
+     "Em muitas ocupações administrativas, consultar documentos e conversar com colegas dependia da presença no escritório. A digitalização de arquivos e a comunicação a distância permitiram reorganizar essas tarefas. Um profissional que prepara relatórios pode realizar parte de suas atividades em casa e aproveitar o tempo antes gasto no deslocamento. Para quem precisa conciliar o emprego com responsabilidades familiares, essa flexibilidade abre possibilidades concretas de organização da rotina.",
+     "A relação de dependência entre empregado e empregador ajuda a explicar por que a flexibilidade de lugar nem sempre alcança os horários. Um funcionário que teme perder oportunidades de promoção pode responder imediatamente a solicitações recebidas durante o descanso. A antiga valorização da presença no escritório reaparece, nesse contexto, como expectativa de disponibilidade constante. O instrumento de comunicação permite que essa cobrança ultrapasse os limites físicos da empresa.",
+     "A autonomia cresceu nas atividades em que o trabalhador conquistou poder para decidir como organizar as entregas e quando encerrar o expediente. Onde a avaliação ainda depende da rapidez de resposta a qualquer hora, o benefício permanece parcial. Uma forma de distinguir essas situações é observar se a pessoa consegue adiar uma solicitação recebida durante o descanso sem receio de sofrer prejuízos profissionais."
+    ]
+   },
+   {
+    "tema": "A preservação da memória coletiva na era digital",
+    "partes": [
+     "Fotografias de uma festa de bairro podem circular entre moradores no mesmo dia em que são produzidas. Décadas atrás, registrar e compartilhar essas imagens exigia outros recursos e mais tempo. A facilidade atual de produzir registros parece garantir a preservação da memória coletiva. Essa expectativa merece cautela, pois a sobrevivência das lembranças continua ligada às escolhas de quem organiza, identifica e conserva os documentos.",
+     "Nos álbuns de família, o custo da revelação e o espaço ocupado pelas fotografias impunham limites à quantidade de imagens guardadas. O uso de câmeras digitais e celulares reduziu essas restrições. Moradores de uma comunidade podem registrar diferentes momentos de uma celebração e reunir perspectivas que dificilmente caberiam no álbum de uma única pessoa. Com isso, experiências antes pouco documentadas ganham a oportunidade de integrar um acervo comum.",
+     "A necessidade de atribuir contexto aos registros atravessa essas mudanças. Uma fotografia antiga sem nomes ou datas pode se tornar incompreensível para os descendentes de quem a guardou. Algo semelhante ocorre com arquivos digitais dispersos em contas abandonadas. Mesmo quando a imagem permanece acessível, a falta de informações sobre seus protagonistas impede que novos moradores compreendam o papel daquela celebração na história do bairro.",
+     "Preservar a memória coletiva exige transformar registros dispersos em materiais que outras pessoas consigam interpretar. Associações de moradores podem reunir fotografias com a autorização dos envolvidos e promover encontros para identificar lugares, personagens e acontecimentos. A manutenção de cópias organizadas em uma biblioteca comunitária ajudaria a conservar essas informações. Assim, a facilidade de registrar o presente poderia contribuir para que as gerações seguintes compreendessem o passado local."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "topicos-do-comando",
+  "nome": "Tópicos do comando",
+  "guias": [
+   "cebraspe",
+   "fgv",
+   "unb",
+   "medio"
+  ],
+  "quando": "Quando o enunciado apresenta aspectos específicos que precisam ser definidos, explicados, comparados ou avaliados separadamente.",
+  "evitar": "Quando a proposta exige uma dissertação com tese própria e não apresenta tópicos obrigatórios que orientem a organização da resposta.",
+  "aviso": "Responder ao assunto geral pode deixar um verbo do comando sem atendimento. Ajuste a quantidade de blocos aos tópicos reais e reserve mais espaço para aqueles que exigem justificativa ou avaliação.",
+  "blocos": [
+   {
+    "nome": "Responder ao primeiro tópico",
+    "linhas": "4 a 5",
+    "pergunta": "O que o primeiro verbo do comando exige e qual é a resposta mais direta que posso oferecer?",
+    "apoio": "[Resposta ao primeiro tópico] caracteriza-se por [elemento essencial], como ocorre em [exemplo]."
+   },
+   {
+    "nome": "Desenvolver o segundo tópico",
+    "linhas": "4 a 5",
+    "pergunta": "Qual é a resposta ao segundo pedido e que relação, motivo ou exemplo ajuda a explicá-la?",
+    "apoio": "[Resposta ao segundo tópico] ocorre porque [explicação], o que pode gerar [efeito]."
+   },
+   {
+    "nome": "Completar o último tópico",
+    "linhas": "4 a 5",
+    "pergunta": "O que ainda falta responder e qual justificativa, condição ou aplicação completa o último pedido?",
+    "apoio": "Quanto a [último aspecto], [resposta direta] se justifica por [fundamento ou aplicação]."
+   }
+  ],
+  "exemplos": [
+   {
+    "tema": "Defina a transparência ativa, diferencie-a da transparência passiva e apresente uma medida para facilitar o acesso às informações públicas.",
+    "partes": [
+     "A transparência ativa consiste na divulgação de informações de interesse coletivo ou geral por iniciativa do próprio órgão público. É o que ocorre quando uma prefeitura disponibiliza em seu portal os contratos celebrados e as despesas realizadas, sem aguardar uma solicitação individual.",
+     "Na transparência passiva, a atuação do órgão decorre de um pedido de acesso apresentado pelo interessado. Um cidadão pode, por exemplo, solicitar informações sobre a execução de determinada obra. A diferença central está na iniciativa que dá origem à divulgação ou ao fornecimento da informação.",
+     "Uma medida útil é organizar o portal por assuntos reconhecíveis pelo cidadão, com filtros de período e de unidade responsável. Essa organização permite localizar despesas de uma escola, por exemplo, mesmo quando o interessado desconhece a estrutura administrativa da prefeitura."
+    ]
+   },
+   {
+    "tema": "Identifique uma causa das enchentes urbanas, explique uma consequência para a população e proponha uma medida preventiva.",
+    "partes": [
+     "A impermeabilização do solo contribui para as enchentes urbanas. Quando áreas de terra e vegetação são substituídas por asfalto e concreto, uma parcela menor da água da chuva consegue penetrar no terreno. Com isso, aumenta o volume que escoa pela superfície em direção às regiões mais baixas.",
+     "O alagamento de vias pode interromper o acesso dos moradores a serviços essenciais. Uma família que depende de uma única linha de ônibus para chegar à unidade de saúde, por exemplo, corre o risco de perder consultas quando o trajeto fica bloqueado.",
+     "O município pode implantar jardins de chuva em pontos adequados de ruas e praças. Essas áreas recebem parte da água que escorre pelo pavimento e favorecem sua infiltração no solo. A escolha dos locais deve considerar as características do terreno e o funcionamento da drenagem existente."
+    ]
+   },
+   {
+    "tema": "Conceitue escuta ativa, explique sua importância no atendimento ao público e descreva uma conduta que demonstre sua aplicação.",
+    "partes": [
+     "A escuta ativa é uma forma de comunicação em que o atendente procura compreender a demanda apresentada e verifica se interpretou corretamente o relato. Essa prática envolve atenção às informações fornecidas e disposição para esclarecer pontos que possam gerar dúvidas.",
+     "No atendimento ao público, compreender a necessidade do usuário ajuda a evitar encaminhamentos inadequados. Uma pessoa que pede a emissão de outro documento talvez precise apenas corrigir uma informação cadastral. Identificar essa diferença desde o início pode poupar deslocamentos e reduzir o retrabalho da equipe.",
+     "O atendente pode resumir com suas próprias palavras o problema relatado e pedir ao usuário que confirme o entendimento. Caso exista alguma divergência, deve esclarecer a informação antes de indicar o procedimento. Dessa maneira, a orientação final corresponde à demanda efetivamente apresentada."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "politica-publica",
+  "nome": "Análise de política pública",
+  "guias": [
+   "cebraspe",
+   "fgv",
+   "cesgranrio",
+   "fcc"
+  ],
+  "quando": "Quando a questão pede a análise de uma ação governamental, a escolha de uma medida administrativa ou a avaliação dos resultados de uma política pública.",
+  "evitar": "Quando o comando solicita apenas a exposição de uma norma, a definição de um conceito ou a defesa de uma posição filosófica.",
+  "aviso": "A resposta pode confundir atividade realizada com resultado alcançado. Escolha um instrumento compatível com a causa do problema e explique como verificar seus efeitos sem atribuir ao governo resultados que dependem de outros fatores.",
+  "blocos": [
+   {
+    "nome": "Diagnosticar o problema",
+    "linhas": "5 a 6",
+    "pergunta": "Qual é o problema público, quem é afetado e que fator ajuda a explicar sua ocorrência?",
+    "apoio": "[Grupo afetado] enfrenta [problema] em razão de [fator], com efeitos sobre [interesse coletivo]."
+   },
+   {
+    "nome": "Escolher o instrumento",
+    "linhas": "5 a 6",
+    "pergunta": "Que ação o poder público pode executar e como ela atua sobre a causa identificada?",
+    "apoio": "[Órgão responsável] pode adotar [instrumento] para [objetivo], mediante [forma de execução]."
+   },
+   {
+    "nome": "Examinar os limites",
+    "linhas": "5 a 6",
+    "pergunta": "Que restrições ou efeitos indesejados podem comprometer a medida e como reduzi-los?",
+    "apoio": "A eficácia de [medida] depende de [condição], pois [risco] pode ser reduzido com [ajuste]."
+   },
+   {
+    "nome": "Definir o controle",
+    "linhas": "5 a 6",
+    "pergunta": "Quem acompanhará a execução, que indicador mostrará o resultado e como as informações orientarão correções?",
+    "apoio": "[Responsável] deve acompanhar [indicador] e comparar [referências] para decidir sobre [correção]."
+   }
+  ],
+  "exemplos": [
+   {
+    "tema": "Medidas municipais para reduzir as faltas a consultas na rede pública de saúde",
+    "partes": [
+     "A ausência de pacientes em consultas agendadas pode deixar horários ociosos enquanto outras pessoas aguardam atendimento. Uma das causas possíveis é a dificuldade de comunicar desistências ou alterações de disponibilidade à unidade de saúde. Quando o paciente precisa comparecer pessoalmente para cancelar uma consulta, o custo do deslocamento pode desestimular o aviso e impedir que a vaga seja oferecida a outro usuário.",
+     "A secretaria municipal de saúde pode instituir um serviço de confirmação e cancelamento de consultas por telefone e mensagem. A unidade enviaria um lembrete com antecedência suficiente para que o paciente informasse eventual impedimento. As vagas liberadas seriam oferecidas aos usuários da fila de espera, conforme os critérios de prioridade do serviço. O instrumento facilitaria a comunicação e permitiria aproveitar melhor os horários disponíveis.",
+     "A adesão ao serviço pode ser prejudicada por cadastros desatualizados e pelo acesso irregular aos meios digitais. Para reduzir esse obstáculo, as equipes devem conferir os dados de contato durante os atendimentos e manter alternativas presenciais e telefônicas. A falta de resposta ao lembrete, por si só, não deve provocar o cancelamento da consulta, pois o usuário pode nem sequer ter recebido a mensagem.",
+     "A gestão municipal deve acompanhar a proporção de consultas agendadas que terminam em ausência e a parcela das vagas liberadas que recebe nova marcação. A comparação entre períodos semelhantes e unidades com perfis próximos ajudará a interpretar as mudanças. Se as ausências persistirem apesar da entrega dos lembretes, a equipe deverá investigar outros obstáculos, como dificuldades de transporte ou incompatibilidade de horários."
+    ]
+   },
+   {
+    "tema": "Política pública para ampliar a coleta seletiva de resíduos urbanos",
+    "partes": [
+     "Em bairros sem recolhimento regular de materiais recicláveis, moradores podem acabar descartando papel, vidro e plástico junto aos resíduos comuns. Mesmo famílias dispostas a separar esses materiais encontram dificuldades quando os pontos de entrega ficam distantes. A ausência de um serviço acessível reduz o aproveitamento dos resíduos e aumenta a quantidade de material encaminhado para disposição final, com custos para a administração municipal.",
+     "O município pode organizar rotas de coleta seletiva com dias definidos para cada bairro e divulgar o calendário nos canais locais de comunicação. A implantação pode começar pelas áreas em que a distância dos pontos de entrega dificulta a participação dos moradores. A articulação com cooperativas de catadores permite planejar o recebimento e a triagem dos materiais conforme a capacidade disponível.",
+     "A expansão das rotas pode sobrecarregar as instalações de triagem se a quantidade recolhida superar a capacidade de processamento. Outro risco é a mistura de recicláveis com restos de alimentos, que compromete o aproveitamento dos materiais. O planejamento deve prever espaço para armazenamento, condições adequadas de trabalho e orientação aos moradores sobre quais resíduos separar e como prepará-los para a coleta.",
+     "O órgão municipal responsável pela limpeza urbana deve registrar a regularidade das rotas e a quantidade de material efetivamente encaminhada à reciclagem. Convém acompanhar também a parcela rejeitada durante a triagem e os motivos desse descarte. Se o volume coletado crescer sem aumento correspondente do aproveitamento, a administração poderá revisar as orientações aos moradores ou corrigir dificuldades de transporte e processamento."
+    ]
+   },
+   {
+    "tema": "Estratégias para reduzir o abandono escolar no ensino médio da rede estadual",
+    "partes": [
+     "O abandono escolar pode ser precedido por faltas frequentes que passam despercebidas até o estudante perder o vínculo com a turma. Entre os jovens que precisam contribuir para a renda familiar, a incompatibilidade entre o horário de trabalho e as aulas pode desencadear esse processo. A demora em identificar a dificuldade reduz as possibilidades de oferecer apoio enquanto o aluno ainda frequenta a escola.",
+     "A secretaria estadual de educação pode criar uma rotina de acompanhamento da frequência com atendimento individual aos estudantes que apresentam ausências recorrentes. A equipe escolar entraria em contato com o jovem e sua família para conhecer os motivos das faltas. Conforme a situação, poderia oferecer apoio pedagógico, avaliar a mudança de turno ou articular o atendimento com os serviços locais de assistência social.",
+     "A identificação de faltas perde utilidade quando a escola dispõe de poucas alternativas para atender às necessidades descobertas. Uma mudança de turno, por exemplo, depende da oferta de vagas e das condições de deslocamento do estudante. Também é preciso evitar que o acompanhamento exponha dificuldades familiares aos colegas. O acesso aos registros individuais deve ficar restrito aos profissionais que necessitam dessas informações para prestar atendimento.",
+     "As equipes gestoras devem acompanhar a evolução da frequência dos estudantes atendidos e verificar se eles permanecem matriculados e participam das atividades até o encerramento do período letivo. A secretaria pode comparar os resultados entre escolas de contextos semelhantes e examinar os motivos das saídas. Onde houver retorno temporário seguido de novas ausências, será necessário reavaliar a adequação do apoio oferecido."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "questao-curta",
+  "nome": "Resposta direta, fundamento e aplicação",
+  "guias": [
+   "cebraspe",
+   "fgv",
+   "estudo",
+   "oab"
+  ],
+  "quando": "Quando a questão pede uma resposta objetiva acompanhada de justificativa e análise de uma situação concreta.",
+  "evitar": "Quando o enunciado exige uma peça completa, uma discussão ampla ou a comparação entre várias correntes teóricas.",
+  "aviso": "Acertar a conclusão pode render poucos pontos se você deixar de explicar o fundamento ou de relacioná-lo aos fatos apresentados.",
+  "blocos": [
+   {
+    "nome": "Resposta direta",
+    "linhas": "1 a 2",
+    "pergunta": "Qual é a resposta exata à pergunta do enunciado?",
+    "apoio": "[Conduta ou situação] é [classificação ou resposta] porque [motivo central]."
+   },
+   {
+    "nome": "Fundamento",
+    "linhas": "2 a 3",
+    "pergunta": "Qual regra, conceito ou princípio sustenta essa resposta?",
+    "apoio": "Segundo [regra ou conceito], [explicação do critério aplicável]."
+   },
+   {
+    "nome": "Aplicação ao caso",
+    "linhas": "2 a 3",
+    "pergunta": "Que fato do enunciado permite aplicar esse fundamento e qual consequência decorre disso?",
+    "apoio": "Como [fato específico], [consequência justificada]."
+   }
+  ],
+  "exemplos": [
+   {
+    "tema": "Uma prefeitura pode exigir que o cidadão explique por que deseja consultar os gastos com merenda escolar?",
+    "partes": [
+     "A prefeitura não pode condicionar o acesso aos registros públicos de despesas com merenda escolar à apresentação de uma justificativa pelo cidadão.",
+     "A Lei de Acesso à Informação veda exigências relativas aos motivos de pedidos de informações de interesse público. O solicitante deve identificar-se e especificar a informação desejada.",
+     "O cidadão já indicou quais despesas pretende consultar. Cabe à prefeitura processar o pedido sem exigir explicações sobre a finalidade da consulta, resguardando eventuais informações protegidas."
+    ]
+   },
+   {
+    "tema": "Uma loja pode concluir que seus clientes estão satisfeitos após ouvir apenas os consumidores que voltaram a comprar?",
+    "partes": [
+     "A conclusão é inadequada, pois o grupo consultado pode representar de maneira insuficiente o conjunto de clientes da loja.",
+     "O viés de seleção ocorre quando a escolha dos participantes favorece determinados perfis e compromete a possibilidade de estender os resultados à população de interesse.",
+     "Consumidores insatisfeitos podem ter abandonado a loja após a primeira experiência. Para avaliar a satisfação geral, a empresa precisa incluir também clientes que deixaram de comprar."
+    ]
+   },
+   {
+    "tema": "É adequada a divulgação de uma lista pública com os diagnósticos médicos dos funcionários afastados de uma empresa?",
+    "partes": [
+     "A divulgação pública dos diagnósticos é inadequada nas circunstâncias apresentadas, pois expõe informações pessoais sensíveis sem necessidade demonstrada.",
+     "A LGPD classifica as informações sobre saúde como dados pessoais sensíveis. O princípio da necessidade limita o tratamento aos dados indispensáveis para a finalidade pretendida.",
+     "Para reorganizar as escalas, a equipe precisa conhecer a disponibilidade dos funcionários. A empresa pode informar os períodos de ausência aos responsáveis pelo setor e preservar os respectivos diagnósticos."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "estudo-de-caso",
+  "nome": "Diagnóstico e solução fundamentada",
+  "guias": [
+   "estudo",
+   "fcc",
+   "vunesp"
+  ],
+  "quando": "Quando o enunciado apresenta uma situação concreta e pede diagnóstico, análise de condutas ou medidas para resolver um problema.",
+  "evitar": "Quando a questão solicita apenas a definição de um conceito ou uma resposta objetiva sem desenvolvimento do caso.",
+  "aviso": "Recontar todos os acontecimentos consome espaço e pode esconder o problema central. Cada medida proposta deve responder a uma causa identificada no caso.",
+  "blocos": [
+   {
+    "nome": "Fato relevante",
+    "linhas": "3 a 4",
+    "pergunta": "Quais acontecimentos do enunciado interferem diretamente na decisão?",
+    "apoio": "Em [contexto], ocorreu [fato relevante], com [efeito observado]."
+   },
+   {
+    "nome": "Problema",
+    "linhas": "3 a 4",
+    "pergunta": "Qual falha explica a situação e que consequências ela produz?",
+    "apoio": "A dificuldade decorre de [falha], que compromete [resultado esperado]."
+   },
+   {
+    "nome": "Norma ou critério",
+    "linhas": "4 a 5",
+    "pergunta": "Qual regra jurídica, princípio administrativo ou conhecimento técnico permite avaliar a situação?",
+    "apoio": "O critério de [referência] exige [conduta esperada] para [finalidade]."
+   },
+   {
+    "nome": "Solução",
+    "linhas": "4 a 5",
+    "pergunta": "Quem deve agir, o que deve fazer e como verificar se o problema foi resolvido?",
+    "apoio": "[Responsável] deve [medida] por meio de [procedimento], acompanhando [resultado]."
+   }
+  ],
+  "exemplos": [
+   {
+    "tema": "Acúmulo de pedidos em um setor municipal de atendimento",
+    "partes": [
+     "Uma unidade municipal recebe solicitações pelo balcão, pelo telefone e pelo correio eletrônico. Cada atendente mantém seu próprio registro e encaminha os pedidos conforme a disponibilidade dos colegas. Alguns cidadãos recebem respostas repetidas, enquanto outros precisam retornar à unidade para descobrir se a solicitação chegou ao setor responsável.",
+     "A dispersão dos registros impede que a equipe acompanhe o andamento de cada demanda. Sem uma referência comum, os servidores podem trabalhar sobre o mesmo pedido e deixar outras solicitações pendentes. A dificuldade de localizar os responsáveis também prolonga o atendimento e reduz a confiança dos usuários no serviço.",
+     "O princípio da eficiência, previsto no artigo 37 da Constituição Federal, orienta a administração pública a empregar adequadamente seus recursos na prestação dos serviços. Nesse contexto, um fluxo de trabalho eficiente precisa permitir a identificação das demandas, a distribuição das tarefas e o acompanhamento das respostas encaminhadas aos cidadãos.",
+     "A chefia deve reunir as solicitações em um registro compartilhado, com identificação do pedido, responsável e situação do atendimento. Os servidores precisam consultar esse registro antes de iniciar uma nova tarefa. A revisão periódica das pendências e das ocorrências de duplicidade permitirá avaliar se a reorganização reduziu as falhas."
+    ]
+   },
+   {
+    "tema": "Desperdício de alimentos na cozinha de uma escola",
+    "partes": [
+     "A cozinha de uma escola prepara diariamente a mesma quantidade de refeições, embora a frequência dos alunos varie conforme as atividades escolares. Nos dias de visitas externas, parte das turmas permanece fora da unidade durante o almoço. A equipe responsável pela alimentação recebe essa informação somente depois de concluir o preparo.",
+     "O desperdício tem origem na falta de comunicação entre a coordenação pedagógica e a cozinha. O planejamento das refeições ignora eventos conhecidos pela escola e mantém a produção acima da demanda em determinados dias. Isso aumenta o consumo desnecessário de ingredientes e dificulta o aproveitamento adequado dos recursos disponíveis.",
+     "O planejamento da produção de alimentos deve considerar a previsão de consumo e as condições de conservação dos ingredientes. A quantidade preparada precisa acompanhar a demanda esperada, com margem para variações de frequência. Qualquer decisão sobre o aproveitamento de alimentos também deve respeitar os procedimentos de segurança alimentar aplicáveis à unidade.",
+     "A coordenação pedagógica deve compartilhar antecipadamente o calendário de atividades com a equipe da cozinha. Com essas informações, o responsável pela alimentação poderá ajustar as quantidades previstas e organizar o preparo em etapas, quando possível. O registro das sobras e de eventuais faltas ajudará a aperfeiçoar as estimativas ao longo do tempo."
+    ]
+   },
+   {
+    "tema": "Conflito de interesses na escolha de fornecedores de um órgão público",
+    "partes": [
+     "Um servidor encarregado de avaliar propostas em uma contratação pública informou aos colegas que sua irmã é proprietária de uma das empresas participantes. Apesar do vínculo familiar, ele continuou examinando a documentação dos concorrentes e pretende participar da decisão sobre a proposta vencedora. A chefia ainda não analisou formalmente a ocorrência.",
+     "A participação do servidor cria um conflito entre o dever de avaliar as propostas com imparcialidade e o interesse econômico de uma pessoa próxima. Sua permanência na avaliação pode comprometer a igualdade entre os concorrentes e gerar questionamentos sobre a legitimidade da escolha, mesmo que os demais integrantes da equipe desconheçam qualquer favorecimento efetivo.",
+     "A Lei 14.133/2021 estabelece restrições à participação em licitações de pessoas que mantenham determinados vínculos com agentes públicos envolvidos no procedimento. A relação de parentesco apresentada exige exame à luz dessas restrições. A administração também deve observar os princípios da impessoalidade e da igualdade ao conduzir a contratação.",
+     "A autoridade competente deve registrar a ocorrência, afastar o servidor da avaliação e designar um substituto imparcial. Também precisa verificar a incidência do impedimento legal sobre a empresa participante e revisar os atos já praticados pelo agente. A decisão fundamentada deve integrar o processo para permitir o controle das providências adotadas."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "parecer-tecnico",
+  "nome": "Relatório, fundamentação e conclusão",
+  "guias": [
+   "parecer",
+   "juridicas"
+  ],
+  "quando": "Quando uma autoridade ou um setor solicita uma manifestação fundamentada sobre a viabilidade, a regularidade ou a conveniência de determinada medida.",
+  "evitar": "Quando o comando exige uma sentença, uma petição, uma decisão administrativa ou outro documento com estrutura própria.",
+  "aviso": "O parecer pode perder precisão se você apresentar opiniões no relatório ou formular uma conclusão que vá além dos fatos examinados. Confira também as formalidades exigidas pelo enunciado.",
+  "blocos": [
+   {
+    "nome": "Relatório",
+    "linhas": "4 a 5",
+    "pergunta": "Quem solicitou a análise, quais fatos foram apresentados e qual dúvida precisa ser esclarecida?",
+    "apoio": "[Solicitante] pede análise de [objeto], diante de [circunstâncias relevantes]."
+   },
+   {
+    "nome": "Fundamentação",
+    "linhas": "6 a 8",
+    "pergunta": "Quais critérios se aplicam e como eles orientam a avaliação dos fatos, dos riscos e das alternativas?",
+    "apoio": "À luz de [fundamento], [fato analisado] implica [consequência ou condição]."
+   },
+   {
+    "nome": "Conclusão",
+    "linhas": "4 a 5",
+    "pergunta": "Qual é a orientação final e quais condições ou providências decorrem da análise?",
+    "apoio": "Opina-se por [orientação], observadas [condições ou providências]."
+   }
+  ],
+  "exemplos": [
+   {
+    "tema": "Publicação de dados pessoais de candidatos em processo seletivo municipal",
+    "partes": [
+     "A comissão responsável por um processo seletivo municipal solicita orientação sobre a divulgação do resultado em página de acesso público. A proposta apresentada inclui o nome completo dos candidatos, a classificação, a pontuação, o endereço residencial e o telefone de contato. A consulta busca esclarecer quais informações podem integrar a lista destinada à conferência do resultado.",
+     "A publicidade administrativa, prevista no artigo 37 da Constituição Federal, permite o acompanhamento dos critérios de seleção e da ordem de classificação. A LGPD exige que o tratamento dos dados pessoais fique limitado ao necessário para a finalidade pretendida. A identificação dos candidatos e a divulgação das notas podem servir ao controle do resultado. Endereços e telefones, por sua vez, não contribuem para essa conferência e ampliam a exposição dos participantes.",
+     "Este parecer é favorável à publicação de uma lista limitada às informações necessárias para identificar os candidatos e conferir a classificação, observadas as regras do edital. Recomenda-se excluir os endereços residenciais e os telefones da versão pública. Esses dados devem permanecer acessíveis apenas aos responsáveis por atividades administrativas que justifiquem sua utilização."
+    ]
+   },
+   {
+    "tema": "Viabilidade de substituir o atendimento presencial de uma biblioteca por um sistema exclusivamente digital",
+    "partes": [
+     "A direção de uma biblioteca pública encaminha proposta de transferência dos serviços de cadastro, reserva e renovação de empréstimos para uma plataforma digital. A unidade atende moradores que utilizam os computadores da própria biblioteca para acessar a internet. A direção pretende saber se a mudança pode ser realizada com a retirada completa do atendimento presencial.",
+     "A avaliação da proposta deve considerar a facilidade de acesso aos serviços e a capacidade dos usuários de realizar as operações disponíveis. A plataforma pode reduzir deslocamentos e agilizar renovações para quem possui conexão e familiaridade com recursos digitais. Entretanto, parte do público depende dos equipamentos da biblioteca e pode necessitar de orientação. A retirada integral do apoio presencial criaria uma dificuldade de acesso justamente para esses usuários.",
+     "Recomenda-se implementar a plataforma de forma gradual e manter um ponto de atendimento assistido na biblioteca. A equipe poderá orientar os usuários durante as operações e registrar as dificuldades encontradas. Uma avaliação posterior da procura por auxílio e das solicitações interrompidas fornecerá elementos para decidir sobre a distribuição dos funcionários entre os canais de atendimento."
+    ]
+   },
+   {
+    "tema": "Pedido de acesso a documentos de uma obra pública em andamento",
+    "partes": [
+     "A secretaria municipal de obras consulta a assessoria jurídica sobre um pedido de acesso ao contrato e aos relatórios de medição de uma reforma ainda em execução. O setor responsável sugere aguardar o encerramento dos trabalhos para fornecer os documentos. A justificativa apresentada é a possibilidade de mudanças nas etapas restantes da obra e nos pagamentos futuros.",
+     "A Lei de Acesso à Informação adota a publicidade como regra e admite restrições nas hipóteses legalmente previstas. A possibilidade de alterações futuras na execução contratual não justifica, por si só, a retenção de documentos já produzidos. O contrato e as medições existentes permitem acompanhar a utilização dos recursos públicos. Caso algum trecho contenha informação protegida, a administração deve avaliar a possibilidade de fornecer a parte acessível do documento.",
+     "Conclui-se que a secretaria deve disponibilizar o contrato e os relatórios de medição já existentes, após verificar a presença de informações sujeitas a restrição legal. A resposta poderá esclarecer que a obra permanece em andamento e que novas medições ainda serão realizadas. Eventual negativa parcial deverá indicar o fundamento correspondente e delimitar o conteúdo protegido."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "carta-argumentativa",
+  "nome": "Interlocução, pedido e defesa de uma posição",
+  "guias": [
+   "unicamp"
+  ],
+  "quando": "Quando a proposta coloca o estudante em um papel social definido e pede uma carta dirigida a um destinatário específico para defender uma posição ou solicitar uma providência.",
+  "evitar": "Quando a proposta exige outro gênero textual ou uma carta cuja finalidade principal seja narrar, agradecer ou transmitir informações sem defender uma posição.",
+  "aviso": "Uma carta pode virar uma dissertação disfarçada se o destinatário desaparecer depois da saudação. Mantenha a interlocução e respeite as instruções sobre identificação, assinatura, local e data.",
+  "blocos": [
+   {
+    "nome": "Quem fala e para quem",
+    "linhas": "3 a 4",
+    "pergunta": "Qual papel assumo na proposta, a quem me dirijo e por que essa pessoa ou instituição deve me ouvir?",
+    "apoio": "[Vocativo], escrevo como [papel social] diante de [situação compartilhada]."
+   },
+   {
+    "nome": "Pedido ou posição",
+    "linhas": "3 a 4",
+    "pergunta": "O que desejo que o destinatário faça, reveja ou compreenda?",
+    "apoio": "Peço a [destinatário] que [providência] para [objetivo]."
+   },
+   {
+    "nome": "Razões e diálogo",
+    "linhas": "5 a 6",
+    "pergunta": "Que exemplos sustentam meu pedido e como posso responder a uma possível objeção do destinatário?",
+    "apoio": "Embora [possível objeção], [razão concreta] justifica [posição defendida]."
+   },
+   {
+    "nome": "Fecho",
+    "linhas": "3 a 4",
+    "pergunta": "Como encerrar a carta de maneira coerente com a relação entre os interlocutores e indicar o próximo passo esperado?",
+    "apoio": "Espero que [encaminhamento] e me disponho a [forma de colaboração]."
+   }
+  ],
+  "exemplos": [
+   {
+    "tema": "Carta de um representante estudantil à direção sobre o uso do pátio durante o intervalo",
+    "partes": [
+     "Prezada diretora, escrevo em nome do grêmio estudantil para tratar da convivência no pátio durante o intervalo. Nas conversas com as turmas, ouvimos tanto os colegas que gostam de jogar bola quanto aqueles que procuram um lugar tranquilo para conversar e fazer o lanche. Os dois grupos têm encontrado dificuldades para compartilhar o espaço disponível.",
+     "Gostaríamos que a direção discutisse conosco uma divisão do pátio por atividades. Nossa proposta é reservar a área próxima à quadra para as brincadeiras com bola e manter os bancos e as mesas em uma região de circulação mais tranquila. Também pedimos que os estudantes possam participar da escolha dos limites de cada área.",
+     "Entendemos que a senhora precisa garantir a segurança dos alunos e que a escola dispõe de pouco espaço para novas instalações. Uma organização com marcações no chão poderia aproveitar a estrutura atual. Hoje, quem atravessa o pátio com um prato de comida precisa desviar das partidas improvisadas. Os jogadores também interrompem a atividade com frequência para dar passagem aos colegas, o que acaba gerando discussões evitáveis.",
+     "Podemos apresentar um desenho da divisão sugerida na próxima reunião com a direção e recolher opiniões das turmas depois de um período de experiência. Esperamos contar com a sua participação para encontrar uma solução que torne o intervalo agradável para todos. Agradecemos a atenção e aguardamos seu retorno. Atenciosamente, representação do grêmio estudantil."
+    ]
+   },
+   {
+    "tema": "Carta de uma moradora à redação de um jornal sobre a cobertura das enchentes no bairro",
+    "partes": [
+     "À equipe de redação do jornal, acompanho as notícias sobre as enchentes como moradora de uma das ruas atingidas pelas últimas chuvas. Reconheci nas fotografias publicadas a esquina onde costumo esperar o ônibus e as lojas em que faço minhas compras. Senti falta, porém, de ouvir as pessoas que enfrentam as consequências desses alagamentos depois que a água baixa.",
+     "Sugiro que vocês dediquem uma reportagem aos dias que se seguem às enchentes. Seria importante mostrar como as famílias recuperam os móveis, reorganizam a rotina das crianças e tentam voltar ao trabalho. Gostaria também que a equipe perguntasse aos órgãos municipais quais serviços de limpeza e manutenção estão previstos para as ruas afetadas.",
+     "Sei que uma chuva forte exige cobertura imediata e que os leitores precisam conhecer os caminhos bloqueados. A experiência de quem vive aqui, contudo, continua muito depois da liberação das vias. Na minha rua, comerciantes passam dias retirando lama dos estabelecimentos e moradores dependem de vizinhos para guardar seus pertences. Ao acompanhar essa recuperação, o jornal poderia esclarecer quais dificuldades persistem e cobrar respostas das autoridades responsáveis.",
+     "Caso decidam voltar ao bairro, terei prazer em apresentar a vocês moradores interessados em compartilhar suas experiências. Uma conversa na associação comunitária também permitiria conhecer demandas de ruas que raramente aparecem nas fotografias. Espero encontrar nas próximas edições espaço para essas histórias e para as respostas do poder público. Cordialmente, uma moradora do bairro."
+    ]
+   },
+   {
+    "tema": "Carta de um jovem ao avô em defesa da preservação das receitas de família",
+    "partes": [
+     "Querido avô, desde o nosso último almoço de domingo, tenho pensado naquela conversa sobre o caderno de receitas que ficou guardado na gaveta da cozinha. Você comentou que as páginas estão soltas e que quase ninguém consegue entender a letra antiga. Para mim, algumas das melhores lembranças da nossa família começam justamente naquelas folhas manchadas de farinha.",
+     "Queria pedir que você guardasse o caderno e me ajudasse a preparar uma versão que todos os primos pudessem consultar. Posso fotografar as páginas e passar as receitas para o computador. Você ficaria com a parte que ninguém mais sabe fazer tão bem, explicar os detalhes que a família aprendeu na prática e esqueceu de anotar.",
+     "Imagino que pareça trabalhoso recuperar receitas que hoje encontramos facilmente na internet. O problema é que nenhuma delas explica como a sua mãe descobria o ponto da massa só de apertá-la entre os dedos. Também não contam por que vocês preparavam determinado bolo nas festas de aniversário. Se juntarmos essas lembranças às instruções de preparo, cada prato poderá ensinar aos mais novos um pouco da história de quem veio antes deles.",
+     "No próximo domingo, posso levar o computador e começar pela receita dos biscoitos que você fazia nas férias. Enquanto a primeira fornada estiver no forno, teremos tempo de escolher as outras páginas e conversar sobre as histórias que merecem entrar no caderno novo. Guarde um pouco de farinha para mim. Com carinho, seu neto."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "relato-com-reflexao",
+  "nome": "Relato com reflexão",
+  "guias": [
+   "unicamp",
+   "fuvest"
+  ],
+  "quando": "Quando a proposta pedir uma experiência pessoal, real ou imaginada, que permita refletir sobre uma questão mais ampla.",
+  "evitar": "Em propostas que exijam uma dissertação impessoal ou uma análise feita exclusivamente a partir dos textos de apoio.",
+  "aviso": "A reflexão precisa nascer do acontecimento. Uma lição de moral acrescentada ao final pode parecer desconectada da história.",
+  "blocos": [
+   {
+    "nome": "Cena",
+    "linhas": "5 a 6",
+    "pergunta": "Onde eu estava, o que fazia e qual detalhe ajuda o leitor a entrar naquela situação?",
+    "apoio": "Enquanto [ação cotidiana], percebi [detalhe da cena]."
+   },
+   {
+    "nome": "Conflito",
+    "linhas": "5 a 6",
+    "pergunta": "Que acontecimento contrariou minha expectativa e como reagi naquele momento?",
+    "apoio": "Eu esperava [expectativa], mas [acontecimento] me fez [reação]."
+   },
+   {
+    "nome": "Mudança",
+    "linhas": "5 a 6",
+    "pergunta": "O que descobri ou fiz de diferente depois de enfrentar o conflito?",
+    "apoio": "Ao observar [nova informação], decidi [mudança de atitude]."
+   },
+   {
+    "nome": "Sentido",
+    "linhas": "5 a 6",
+    "pergunta": "O que essa experiência me permite compreender sobre o tema e sobre minha maneira de agir?",
+    "apoio": "Hoje, quando [situação semelhante], lembro que [reflexão]."
+   }
+  ],
+  "exemplos": [
+   {
+    "tema": "A dificuldade de pedir ajuda",
+    "partes": [
+     "Cheguei à biblioteca com o caderno aberto na página dos exercícios que precisava entregar. Escolhi uma mesa perto da janela e espalhei os livros ao redor, como se a quantidade de material pudesse compensar minha dificuldade com a matéria. Na mesa ao lado, alguns colegas discutiam as respostas. Eu acompanhava a conversa em silêncio e fingia fazer cálculos.",
+     "Quando uma colega perguntou se eu queria estudar com o grupo, respondi que já estava terminando. Ela voltou para a mesa e eu fiquei diante da mesma questão. Conhecia o significado de cada palavra do enunciado, mas não sabia por onde começar. A possibilidade de admitir aquela dificuldade diante dos outros me incomodava mais do que entregar a atividade incompleta.",
+     "Guardei os livros e me aproximei do grupo com o caderno na mão. Antes que eu explicasse meu problema, um colega confessou que também havia travado naquele exercício. Comparamos nossas tentativas e descobrimos que cada um tinha entendido uma parte diferente da questão. Consegui explicar a ele uma passagem que parecia complicada e finalmente compreendi o cálculo que faltava.",
+     "Ainda sinto algum desconforto quando preciso levantar a mão durante uma aula. A lembrança daquela tarde, porém, me ajuda a reconhecer o preço do silêncio. Eu havia passado boa parte do tempo tentando proteger uma imagem de competência que ninguém me cobrava. Ao expor minha dúvida, também ofereci ao colega a oportunidade de resolver a dele."
+    ]
+   },
+   {
+    "tema": "A memória de um bairro em transformação",
+    "partes": [
+     "Voltei à rua em que cresci para buscar uma caixa de fotografias na casa de minha avó. Desci do ônibus perto da antiga padaria e segui pelo caminho que costumava fazer depois da escola. Havia fachadas novas e árvores mais altas. No terreno onde ficava o pequeno cinema do bairro, encontrei um estacionamento cercado por grades verdes.",
+     "Durante o almoço, perguntei à minha avó por que ninguém havia tentado preservar o cinema. Eu me lembrava das filas na calçada e do cheiro de pipoca que chegava até a esquina. Ela me contou que, nos últimos tempos, quase todas as sessões ficavam vazias. Tentei recordar a última vez em que eu mesmo tinha comprado um ingresso ali.",
+     "Passamos a tarde separando fotografias. Em uma delas, reconheci o porteiro do cinema ao lado de uma turma de crianças. Minha avó sabia o nome dele e ainda mantinha contato com sua família. Pedi que me contasse outras histórias enquanto eu anotava no verso das fotos os lugares, as ocasiões e os nomes que ela conseguia lembrar.",
+     "Saí de lá com uma caixa bem mais interessante do que aquela que esperava encontrar. Percebi como era fácil lamentar o desaparecimento de um lugar depois de passar anos sem frequentá-lo. Desde então, procuro conhecer melhor os espaços que ainda fazem parte da vida do bairro. Algumas lembranças dependem da atenção que damos ao presente."
+    ]
+   },
+   {
+    "tema": "O julgamento precipitado nas redes sociais",
+    "partes": [
+     "Meu celular começou a vibrar enquanto eu preparava o café. No grupo da turma, circulava um vídeo curto em que um rapaz derrubava as caixas de um vendedor ambulante. Reconheci o uniforme da nossa escola e abri os comentários. Algumas pessoas já tentavam descobrir o nome do estudante. Assisti à gravação novamente, dessa vez com o som ligado.",
+     "Compartilhei o vídeo com uma mensagem de indignação. Pouco depois, uma amiga perguntou se eu sabia o que havia ocorrido antes da cena. Achei a pergunta exagerada, pois as imagens me pareciam suficientes. Então apareceu outra gravação, feita do lado oposto da rua. Nela, dava para ver uma bicicleta atingir o rapaz pelas costas e projetá-lo contra as caixas.",
+     "Apaguei minha publicação e escrevi uma correção no mesmo grupo. Também procurei as pessoas para quem havia encaminhado o primeiro vídeo em conversas privadas. Uma delas respondeu que já tinha enviado as imagens a outros contatos. Passei o restante da manhã tentando acompanhar um caminho que eu mesmo havia ajudado a abrir e sobre o qual tinha pouco controle.",
+     "A cena que mais me incomoda nessa história continua sendo a do café. Em poucos instantes, transformei uma impressão em acusação e convidei outras pessoas a fazer o mesmo. Agora, diante de uma gravação que desperta minha indignação, procuro identificar o que ficou fora do enquadramento. Às vezes, a decisão mais responsável é deixar o celular sobre a mesa."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "artigo-de-opiniao",
+  "nome": "Artigo de opinião com posição e chamada",
+  "guias": [
+   "unicamp",
+   "unb",
+   "militares"
+  ],
+  "quando": "Quando a proposta pedir uma opinião destinada a um público definido, como leitores de jornal, integrantes de uma comunidade ou estudantes de uma escola.",
+  "evitar": "Quando o enunciado exigir outro gênero, proibir marcas de interlocução ou estabelecer uma estrutura incompatível com o artigo.",
+  "aviso": "O gancho pode ocupar espaço demais e esconder a posição do autor. A chamada final também perde força quando pede uma atitude que o leitor não tem condições de tomar.",
+  "blocos": [
+   {
+    "nome": "Gancho",
+    "linhas": "4 a 5",
+    "pergunta": "Que situação reconhecível pode despertar o interesse do público e apresentar a questão em debate?",
+    "apoio": "Quem já passou por [situação] conhece [problema]."
+   },
+   {
+    "nome": "Posição",
+    "linhas": "4 a 5",
+    "pergunta": "Qual posição defendo diante dessa questão e qual é o limite da minha defesa?",
+    "apoio": "Defendo [posição] desde que [condição ou limite]."
+   },
+   {
+    "nome": "Primeiro argumento",
+    "linhas": "5 a 6",
+    "pergunta": "Qual é a principal razão para aceitar minha posição e como ela aparece na prática?",
+    "apoio": "Quando [circunstância], ocorre [efeito] porque [explicação]."
+   },
+   {
+    "nome": "Segundo argumento",
+    "linhas": "5 a 6",
+    "pergunta": "Que outra razão sustenta minha opinião ou responde a uma objeção relevante?",
+    "apoio": "Embora [objeção], é preciso considerar [outra razão]."
+   },
+   {
+    "nome": "Chamada",
+    "linhas": "4 a 5",
+    "pergunta": "Que decisão ou atitude concreta o público desse artigo pode tomar diante do problema?",
+    "apoio": "Na próxima [oportunidade], podemos [ação possível]."
+   }
+  ],
+  "exemplos": [
+   {
+    "tema": "A participação dos estudantes nas decisões da escola",
+    "partes": [
+     "O sinal do intervalo toca e a fila da cantina logo ocupa parte do corredor. Quem tenta chegar à biblioteca precisa atravessar uma pequena multidão. A direção já mudou a posição das mesas, os professores sugeriram novas regras e o problema continua. Curiosamente, os estudantes que enfrentam essa dificuldade todos os dias ainda aguardam uma oportunidade para apresentar suas ideias.",
+     "Nossa escola deveria reservar espaço regular para que os alunos participem das decisões sobre a rotina escolar. Defendo que os representantes das turmas possam apresentar propostas, discutir alternativas com a direção e receber uma resposta fundamentada. Questões técnicas e responsabilidades administrativas continuariam sob os cuidados dos profissionais encarregados de conduzir a instituição.",
+     "A experiência de quem utiliza um espaço revela dificuldades que podem escapar a quem organiza seu funcionamento. Um estudante que depende da cantina sabe em quais momentos a fila aumenta e quais caminhos ficam bloqueados. Reunir essas observações antes de mudar os móveis ou os horários ajudaria a direção a escolher soluções mais próximas das necessidades de quem circula pelo prédio.",
+     "Há quem receie que esse tipo de participação transforme qualquer reclamação em uma reunião interminável. Uma pauta organizada pelos representantes pode reduzir esse risco. Ao selecionar demandas coletivas e justificar prioridades, os próprios alunos aprendem a negociar interesses diferentes. Esse exercício tem valor educativo e ajuda a distinguir um incômodo particular de um problema que merece atenção da comunidade inteira.",
+     "A próxima assembleia estudantil oferece uma boa oportunidade para começar. Cada turma pode levar uma dificuldade observada na escola e uma sugestão acompanhada de justificativa. Ao grêmio cabe reunir as propostas e solicitar uma conversa com a direção. Se queremos participar das decisões, vale mostrar desde já que sabemos ouvir os colegas e construir alternativas em conjunto."
+    ]
+   },
+   {
+    "tema": "A preservação das árvores nas calçadas urbanas",
+    "partes": [
+     "Em uma tarde de calor, basta observar onde os passageiros esperam pelo ônibus. Mesmo quando o ponto tem cobertura, muita gente prefere se acomodar sob a copa de uma árvore próxima. Essa pequena escolha diz bastante sobre a qualidade das nossas ruas. Ainda assim, diante de uma raiz que levanta a calçada, a retirada da árvore costuma aparecer como solução imediata.",
+     "Sou favorável à preservação das árvores urbanas sempre que houver condições de mantê-las com segurança e garantir a circulação dos pedestres. A prefeitura deveria avaliar alternativas de manejo e adaptação das calçadas antes de autorizar cortes. Nos casos em que a remoção for necessária, o planejamento da substituição precisa considerar as características de cada rua.",
+     "Uma árvore adulta oferece sombra a quem caminha até o trabalho, leva crianças à escola ou espera pelo transporte coletivo. Essa proteção torna o percurso mais confortável e pode favorecer deslocamentos a pé. Sua retirada produz uma mudança imediata na experiência dos moradores. Uma muda recém-plantada, por sua vez, precisa de tempo e cuidados para oferecer uma cobertura semelhante.",
+     "Também merece atenção o morador que precisa desviar de raízes expostas com uma cadeira de rodas ou um carrinho de bebê. Preservar a arborização exige enfrentar esse obstáculo. Conforme o espaço disponível e a avaliação técnica, ampliar o canteiro ou reorganizar o passeio pode recuperar a passagem. O plantio adequado de novas espécies ajuda a prevenir conflitos semelhantes no futuro.",
+     "Antes de solicitar o corte de uma árvore da sua rua, registre o problema e peça uma avaliação ao serviço municipal responsável. As associações de moradores podem reunir os pedidos e acompanhar as respostas da prefeitura. Uma fotografia da passagem obstruída e a descrição das dificuldades de circulação oferecem um bom ponto de partida para discutir a solução adequada."
+    ]
+   },
+   {
+    "tema": "O hábito de enviar mensagens profissionais fora do expediente",
+    "partes": [
+     "Você encerra o trabalho, guarda o computador e se senta para jantar. O celular acende com uma pergunta sobre a reunião de amanhã. A resposta parece simples, mas exige consultar um arquivo, conferir uma informação e avisar um colega. Quando a conversa termina, parte da noite já foi ocupada por uma tarefa que poderia esperar até a manhã seguinte.",
+     "Empresas e equipes deveriam estabelecer um acordo claro sobre o envio de mensagens profissionais fora do expediente. Assuntos rotineiros podem aguardar o próximo período de trabalho. Situações que realmente exigem atendimento imediato precisam de canais próprios e responsáveis previamente definidos. Essa distinção protege o descanso de quem encerrou suas atividades e dá segurança a quem precisa comunicar uma emergência.",
+     "O problema começa quando o trabalhador passa a considerar qualquer notificação uma possível cobrança. Mesmo durante uma atividade de lazer, ele acompanha a tela para evitar a impressão de descaso. Essa expectativa dificulta o afastamento das preocupações profissionais. Uma orientação explícita sobre os horários de resposta permite que cada pessoa organize seu tempo livre sem precisar adivinhar o que a chefia espera.",
+     "Alguns profissionais preferem adiantar tarefas à noite ou trabalham em horários diferentes dos colegas. É possível preservar essa flexibilidade com recursos de agendamento de mensagens e registros compartilhados de pendências. Assim, quem teve uma ideia fora do horário habitual consegue anotá-la no momento conveniente. O restante da equipe recebe a informação quando estiver disponível para tratar do assunto.",
+     "Na próxima reunião de equipe, proponha uma conversa sobre o que merece contato imediato e o que pode entrar na pauta do dia seguinte. Gestores podem dar o primeiro exemplo ao programar o envio de solicitações rotineiras. Um acordo simples, conhecido por todos e respeitado pela liderança, facilita até o reconhecimento das mensagens que realmente precisam de atenção urgente."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "texto-de-divulgacao",
+  "nome": "Texto de divulgação a partir de uma dúvida",
+  "guias": [
+   "unicamp",
+   "medio"
+  ],
+  "quando": "Quando a tarefa pedir a explicação de um conhecimento científico, técnico ou cultural para leitores que não dominam o assunto.",
+  "evitar": "Quando o objetivo principal for defender uma opinião, produzir um relatório especializado ou narrar uma experiência pessoal.",
+  "aviso": "Simplificar demais pode transformar uma comparação em uma explicação falsa. Deixe claro até onde o exemplo ajuda e quais condições alteram o fenômeno.",
+  "blocos": [
+   {
+    "nome": "Dúvida do leitor",
+    "linhas": "4 a 5",
+    "pergunta": "Que pergunta do cotidiano pode aproximar o leitor do assunto que vou explicar?",
+    "apoio": "Você já percebeu [fenômeno] e se perguntou [dúvida]?"
+   },
+   {
+    "nome": "Explicação",
+    "linhas": "5 a 6",
+    "pergunta": "Como o fenômeno acontece e quais conceitos preciso apresentar em linguagem acessível?",
+    "apoio": "Isso acontece porque [mecanismo], o que provoca [resultado]."
+   },
+   {
+    "nome": "Exemplo",
+    "linhas": "5 a 6",
+    "pergunta": "Em que situação concreta o leitor consegue observar o mecanismo explicado?",
+    "apoio": "Imagine [situação]. Nesse caso, [aplicação do conceito]."
+   },
+   {
+    "nome": "Cuidado",
+    "linhas": "4 a 5",
+    "pergunta": "Que conclusão equivocada o leitor pode tirar e que limite da explicação precisa conhecer?",
+    "apoio": "Esse exemplo ajuda a entender [aspecto], mas depende de [condição]."
+   }
+  ],
+  "exemplos": [
+   {
+    "tema": "Por que o espelho do banheiro embaça?",
+    "partes": [
+     "Depois de um banho quente, você tenta olhar o próprio rosto no espelho e encontra uma superfície esbranquiçada. Basta passar a mão sobre o vidro para recuperar parte da imagem. Pouco tempo depois, a região limpa pode ficar embaçada novamente. De onde vem toda aquela água se o chuveiro está distante e nenhum jato atingiu o espelho?",
+     "Durante o banho, parte da água evapora e aumenta a quantidade de vapor de água no ar. Quando esse ar entra em contato com o espelho mais frio, ele se resfria. Se o resfriamento for suficiente, parte do vapor passa ao estado líquido e forma pequenas gotas sobre o vidro. Essa transformação recebe o nome de condensação.",
+     "Uma cena parecida ocorre quando você retira uma garrafa gelada da geladeira e a coloca sobre a mesa. Depois de algum tempo, pequenas gotas aparecem do lado de fora da embalagem, mesmo que ela esteja bem fechada. A superfície fria resfria o ar próximo, e parte do vapor presente nesse ar se transforma na água que molha a garrafa.",
+     "O vapor de água é invisível. A camada que dificulta a visão no espelho é formada por gotículas líquidas que espalham a luz. A intensidade do embaçamento varia conforme a temperatura do vidro e a umidade do ambiente. Por isso, melhorar a ventilação do banheiro pode ajudar a reduzir o problema ao favorecer a saída do ar úmido."
+    ]
+   },
+   {
+    "tema": "Como os aplicativos de navegação escolhem uma rota?",
+    "partes": [
+     "Ao procurar o caminho até uma praça conhecida, você recebe a sugestão de seguir por uma avenida que parece dar uma volta desnecessária. Existe uma rua mais curta, e você sabe disso porque já passou por ela muitas vezes. Por que um aplicativo de navegação recomendaria um trajeto mais comprido para chegar exatamente ao mesmo destino?",
+     "Um aplicativo pode representar as ruas como trechos ligados por pontos de conexão, como os cruzamentos. Para comparar caminhos, o sistema atribui a cada trecho um valor relacionado ao objetivo da busca. Se a prioridade for chegar mais cedo, esse valor pode ser o tempo estimado de viagem. O programa então procura uma sequência de trechos com menor tempo total previsto.",
+     "Pense em uma rua estreita que passa diante de uma escola e em uma avenida que contorna o bairro. Na saída das aulas, os carros que aguardam os estudantes podem tornar a rua estreita bastante lenta. Se o aplicativo receber informações sobre essa condição, poderá estimar que o percurso pela avenida levará menos tempo, apesar da distância adicional.",
+     "A previsão apresentada na tela depende das informações disponíveis e dos critérios escolhidos pelo aplicativo. Uma obra recente pode ainda não aparecer no mapa, e o trânsito pode mudar durante a viagem. Além disso, o percurso mais rápido pode envolver pedágios ou vias inadequadas ao veículo utilizado. Convém conferir as preferências de navegação e respeitar a sinalização encontrada pelo caminho."
+    ]
+   },
+   {
+    "tema": "Por que um mesmo alimento recebe nomes diferentes conforme a região?",
+    "partes": [
+     "Uma pessoa chega à feira procurando mandioca e encontra uma placa com a palavra aipim. Em outra cidade, alguém oferece macaxeira para acompanhar o almoço. A semelhança entre os alimentos desperta uma dúvida comum entre viajantes. Como falantes de uma mesma língua podem usar nomes tão diferentes para se referir a um alimento que conhecem desde a infância?",
+     "As línguas mudam à medida que circulam entre grupos de pessoas. O contato com outros idiomas, os deslocamentos de famílias e os hábitos de cada comunidade influenciam as palavras que se tornam mais frequentes em determinado lugar. Quando o uso de uma expressão varia conforme a região, temos um exemplo de variação linguística regional, também chamada de variação geográfica.",
+     "Observe o que acontece quando colegas de lugares diferentes organizam uma festa. Alguém pode sugerir a compra de um refrigerante de tangerina, enquanto outra pessoa conhece a fruta pelo nome de bergamota ou mexerica. Ao conversarem sobre o sabor, a aparência e o modo de descascar a fruta, os participantes encontram pistas para entender o que cada palavra designa naquela conversa.",
+     "É preciso ter cuidado ao tratar nomes regionais como equivalentes em qualquer situação. Uma comunidade pode usar termos diferentes para distinguir variedades de uma fruta ou formas de preparar um alimento. Também há diferenças de vocabulário entre moradores da mesma cidade. Perguntar como alguém emprega determinada palavra ajuda a compreender seu sentido sem transformar a maneira de falar daquela pessoa em erro."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "responsabilidade-dividida",
+  "nome": "Responsabilidade dividida entre Estado, sociedade e indivíduo",
+  "guias": [
+   "militares",
+   "cesgranrio",
+   "enem",
+   "medio"
+  ],
+  "quando": "Quando o problema envolver decisões públicas, práticas coletivas e escolhas individuais que se influenciam e exigem respostas complementares.",
+  "evitar": "Quando o tema exigir a análise de uma causa específica, a comparação entre conceitos ou a atuação de um único responsável claramente definido.",
+  "aviso": "Dividir responsabilidades não significa distribuir a culpa igualmente. Identifique quem tem poder, recursos e obrigação de agir. Evite cobrar da população uma solução que depende de infraestrutura pública.",
+  "blocos": [
+   {
+    "nome": "Problema e tese",
+    "linhas": "5 a 6",
+    "pergunta": "Qual é o problema, quem sofre seus efeitos e por que a solução depende de responsabilidades diferentes?",
+    "apoio": "A persistência de [problema] envolve [falha pública] e [prática social]."
+   },
+   {
+    "nome": "Papel do Estado",
+    "linhas": "5 a 6",
+    "pergunta": "Que condição depende do poder público e como sua ausência contribui para o problema?",
+    "apoio": "Cabe a [órgão público] garantir [condição] para que [resultado]."
+   },
+   {
+    "nome": "Papel da sociedade",
+    "linhas": "5 a 6",
+    "pergunta": "Que organizações ou grupos conseguem alterar práticas coletivas que mantêm o problema?",
+    "apoio": "Ao adotar [prática], [grupo ou instituição] pode reduzir [obstáculo]."
+   },
+   {
+    "nome": "Papel do indivíduo",
+    "linhas": "5 a 6",
+    "pergunta": "Que escolha concreta está ao alcance de uma pessoa e quais condições permitem que ela produza efeito?",
+    "apoio": "Com acesso a [condição], cada pessoa pode [atitude] e contribuir para [efeito]."
+   },
+   {
+    "nome": "Articulação e conclusão",
+    "linhas": "5 a 6",
+    "pergunta": "Como reunir essas responsabilidades em uma ação viável, com agente, meio de execução, finalidade e detalhamento?",
+    "apoio": "[Agente] deve [ação], por meio de [meio e detalhe], para [finalidade]."
+   }
+  ],
+  "exemplos": [
+   {
+    "tema": "O descarte inadequado de resíduos eletrônicos",
+    "partes": [
+     "Um celular quebrado pode permanecer esquecido em uma gaveta durante anos ou acabar misturado ao lixo doméstico. As duas situações revelam dificuldades para devolver equipamentos sem uso a um destino adequado. Enfrentar esse problema exige uma rede acessível de recebimento, a participação das empresas que comercializam os produtos e decisões responsáveis dos consumidores diante das alternativas disponíveis.",
+     "O poder público municipal tem condições de identificar bairros com poucas opções de descarte e organizar a divulgação dos locais de recebimento. Quando as orientações são difíceis de encontrar ou os pontos ficam distantes das áreas residenciais, a devolução exige tempo e deslocamento. Essa dificuldade pesa especialmente sobre moradores que dependem do transporte coletivo para levar equipamentos maiores.",
+     "Fabricantes, comerciantes e organizações de reciclagem podem aproximar o descarte da rotina de consumo. Uma loja que recebe aparelhos antigos e informa quais materiais aceita oferece ao cliente uma oportunidade de devolução durante uma visita habitual. A articulação com operadores especializados também permite encaminhar os componentes para tratamento adequado e recuperar materiais que ainda possuem utilidade.",
+     "Ao substituir um equipamento, o consumidor pode verificar se há possibilidade de reparo ou reaproveitamento antes de descartá-lo. Caso o aparelho tenha perdido sua utilidade, cabe consultar os canais de recebimento e seguir as orientações de entrega. Essa escolha se torna mais viável quando existem informações claras sobre os itens aceitos e opções de coleta compatíveis com a rotina dos moradores.",
+     "As secretarias municipais de meio ambiente devem organizar, em parceria com comerciantes e operadores especializados, uma rede divulgada de recebimento de eletrônicos. Um mapa atualizado dos pontos de entrega, acompanhado de avisos em lojas e unidades públicas, pode orientar os consumidores. Nos bairros com atendimento insuficiente, campanhas itinerantes de recolhimento ajudariam a ampliar o acesso e reduzir o descarte no lixo comum."
+    ]
+   },
+   {
+    "tema": "A inclusão de pessoas com deficiência nos espaços culturais",
+    "partes": [
+     "Comprar um ingresso para uma peça de teatro não garante que todos os espectadores consigam acompanhar a apresentação. Uma escada na entrada, a ausência de recursos de comunicação ou informações incompletas sobre o espaço podem impedir a participação de parte do público. Ampliar o acesso à cultura requer planejamento estatal, compromisso dos produtores culturais e atenção dos frequentadores às condições de convivência.",
+     "Órgãos públicos responsáveis pela cultura podem incorporar critérios de acessibilidade aos projetos que recebem financiamento estatal. Para isso, precisam avaliar as condições de circulação, os recursos de comunicação previstos e os custos necessários à sua oferta. Sem essa previsão, adaptações importantes acabam disputando espaço com despesas já contratadas e podem ser abandonadas quando a produção se aproxima da estreia.",
+     "Companhias de teatro, museus e casas de espetáculo conhecem as particularidades de suas atividades e podem envolver pessoas com deficiência no planejamento das experiências oferecidas. Uma visita de avaliação antes da abertura de uma exposição, por exemplo, permite identificar obstáculos no percurso e dificuldades de compreensão das obras. Esse diálogo orienta ajustes que uma inspeção limitada à entrada do prédio poderia ignorar.",
+     "Os frequentadores também influenciam a experiência de quem compartilha o ambiente. Manter as áreas de circulação livres, respeitar os lugares reservados e perguntar antes de oferecer ajuda são atitudes possíveis durante uma visita. Quem percebe uma barreira pode comunicá-la à administração. Essas condutas favorecem a autonomia do público e complementam as adaptações que competem aos responsáveis pelo espaço.",
+     "As secretarias de cultura devem incluir planos de acessibilidade nos editais de apoio a eventos, com previsão de recursos e avaliação das medidas propostas. Os organizadores poderão testar as condições de acesso com representantes do público interessado e divulgar os serviços disponíveis junto à programação. Um canal de avaliação após as atividades permitirá identificar falhas e orientar melhorias nas edições seguintes."
+    ]
+   },
+   {
+    "tema": "A redução do desperdício de alimentos nas cidades",
+    "partes": [
+     "Ao final de uma feira, frutas maduras podem perder o valor comercial mesmo quando ainda apresentam condições de consumo. Dentro das casas, alimentos comprados em excesso acabam esquecidos até se deteriorarem. O desperdício percorre diferentes etapas do abastecimento urbano. Sua redução depende tanto da organização dos serviços públicos e das práticas comerciais quanto da maneira como os consumidores planejam suas compras.",
+     "As administrações municipais podem facilitar o aproveitamento de excedentes ao organizar serviços de coleta e espaços adequados de recebimento. Alimentos perecíveis exigem cuidados de transporte, conservação e seleção que muitas instituições beneficentes têm dificuldade de garantir sozinhas. A disponibilidade de equipes capacitadas e de rotas compatíveis com o encerramento das feiras amplia as possibilidades de distribuir produtos em condições seguras.",
+     "Supermercados, feirantes e restaurantes têm acesso direto às informações sobre os produtos que costumam sobrar. Com base nesses registros, podem ajustar encomendas, oferecer porções variadas e criar descontos para mercadorias próximas do fim de sua vida útil. Parcerias com entidades que recebem doações também ajudam a aproveitar excedentes próprios para consumo antes que a deterioração inviabilize seu uso.",
+     "Em casa, consultar a despensa antes de sair para as compras ajuda a evitar a aquisição de itens que já estão disponíveis. Organizar os alimentos conforme a necessidade de consumo também facilita o aproveitamento dos mais perecíveis. Essas práticas precisam considerar a renda, o tempo e as condições de armazenamento de cada família, pois tais fatores influenciam as escolhas feitas no mercado.",
+     "A prefeitura, por meio das equipes de abastecimento e assistência social, deve articular uma rede de aproveitamento dos excedentes das feiras. O cadastro de comerciantes interessados e a definição de horários de coleta permitirão encaminhar alimentos avaliados como próprios para consumo às entidades participantes. Nos mesmos locais, orientações sobre compra e conservação podem ajudar os consumidores a reduzir as perdas domésticas."
+    ]
+   }
+  ]
+ }
+]
