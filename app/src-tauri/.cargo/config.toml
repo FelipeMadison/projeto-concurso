@@ -1,0 +1,4 @@
+[env]
+SQLITE3_LIB_DIR = { value = "sqlite", relative = true }
+SQLITE3_INCLUDE_DIR = { value = "sqlite", relative = true }
+SQLITE3_STATIC = "1"

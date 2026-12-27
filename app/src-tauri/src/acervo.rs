@@ -1,0 +1,146 @@
+//! Acervo que acompanha o aplicativo: banco so de leitura, sem cifra (sao provas publicas). As respostas da pessoa nunca ficam aqui.
+use crate::{sha_de, simples, txt, Config, Res};
+use rusqlite::{Connection, OpenFlags, OptionalExtension};
+use serde_json::{json, Value};
+use std::{path::Path, sync::{Mutex, MutexGuard}};
+
+/// Documento de mentira a que os cadernos do acervo se ligam: o texto deles vem de `acervo.db`.
+pub const SHA_ACERVO: &str = "acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac";
+/// Pacote da OAB da versao 0.7.0. Ele nao precisa mais estar na pasta.
+pub const SHA_OAB: &str = "0d490f5cf8a94c120b9b4c192d87780c64f96b6370ab7d1e30c85560fd259c66";
+pub fn sem_arquivo(sha: &str) -> bool { sha == SHA_ACERVO || sha == SHA_OAB }
+
+pub struct Acervo(Mutex<Connection>);
+/// Banco pequeno que vem no instalador: so o material e as leis.
+pub struct Material(Mutex<Connection>);
+/// Formato do acervo que este programa le. Arquivo sem a marca e de antes dela, no mesmo formato.
+const FORMATO: &str = "1";
+pub struct Prova { pub sha: String, pub nome: String, pub config: Config, pub eventos: Vec<(String, String, Value)> }
+/// Identificador fixo: a mesma prova tem os mesmos registros em qualquer computador.
+pub fn fixo(t: &str) -> String { let h = sha_de(t.as_bytes()); format!("{}-{}-8{}-a{}-{}", &h[..8], &h[8..12], &h[13..16], &h[17..20], &h[20..32]) }
+const TEXTO: &str = "SELECT q.id,q.enunciado,a.texto,q.alternativas,q.ce,q.figura,q.comentario IS NOT NULL,m.nome,p.nome,p.banca,p.orgao,p.ano,i.codigo,i.numero,p.uid FROM questao q LEFT JOIN apoio a ON a.id=q.apoio LEFT JOIN materia m ON m.id=q.materia";
+
+impl Acervo {
+    pub fn abrir(arq: &Path) -> Res<Self> {
+        let c = Connection::open_with_flags(arq, OpenFlags::SQLITE_OPEN_READ_ONLY).map_err(txt)?;
+        c.execute_batch("PRAGMA query_only=ON; PRAGMA mmap_size=1073741824; PRAGMA cache_size=-8000").map_err(txt)?;
+        let ruim = || "O acervo de questões está danificado ou não é um acervo. Suas respostas continuam guardadas.".to_string();
+        c.query_row("SELECT count(*) FROM meta WHERE nome='indice'", [], |r| r.get::<_, i64>(0)).ok().filter(|n| *n == 1).ok_or_else(ruim)?;
+        // as tabelas e colunas que o programa consulta precisam existir
+        for p in ["SELECT uid,config,legado FROM prova", "SELECT gabarito,materia,h FROM questao", "SELECT b FROM imagem", "SELECT questao,ordem,imagem FROM figura", "SELECT rowid FROM busca", &format!("{TEXTO} JOIN item i ON i.questao=q.id JOIN prova p ON p.id=i.prova")] { c.prepare(p).map_err(|_| ruim())?; }
+        let f: Option<String> = c.query_row("SELECT valor FROM meta WHERE nome='acervo_formato'", [], |r| r.get(0)).optional().map_err(|_| ruim())?;
+        if f.is_some_and(|f| f != FORMATO) { return Err("Este acervo é de um formato que esta versão não conhece. Atualize o aplicativo.".into()); }
+        Ok(Self(Mutex::new(c)))
+    }
+    /// Le o arquivo inteiro atras de defeito. Demora: so na troca de acervo.
+    pub fn inteiro(&self) -> Res<()> {
+        let ok: String = self.db().query_row("PRAGMA quick_check(1)", [], |r| r.get(0)).map_err(|_| "O arquivo de questões está danificado.")?;
+        if ok == "ok" { Ok(()) } else { Err("O arquivo de questões está danificado.".into()) }
+    }
+    /// Numero crescente de publicacao; arquivo sem ele e de antes: 0.
+    pub fn ordem(&self) -> i64 { self.db().query_row("SELECT valor FROM meta WHERE nome='acervo_ordem'", [], |r| r.get::<_, String>(0)).ok().and_then(|v| v.parse().ok()).unwrap_or(0) }
+    /// Versao escrita no arquivo e quantas questoes ele tem.
+    pub fn resumo(&self) -> Res<(Option<String>, i64)> {
+        let db = self.db();
+        Ok((db.query_row("SELECT valor FROM meta WHERE nome='acervo_versao'", [], |r| r.get(0)).optional().map_err(txt)?, db.query_row("SELECT count(*) FROM questao", [], |r| r.get(0)).map_err(txt)?))
+    }
+    fn db(&self) -> MutexGuard<'_, Connection> { self.0.lock().unwrap_or_else(|e| e.into_inner()) }
+    /// JSON pronto, uma linha por questao, para os filtros.
+    pub fn indice(&self) -> Res<Vec<u8>> { self.db().query_row("SELECT valor FROM meta WHERE nome='indice'", [], |r| r.get::<_, String>(0)).map(String::into_bytes).map_err(txt) }
+    pub fn tem(&self, uid: &str) -> bool { self.db().query_row("SELECT 1 FROM prova WHERE uid=?", [uid], |_| Ok(())).optional().is_ok_and(|x| x.is_some()) }
+    /// Questao do acervo em cada numero da prova, em ordem.
+    pub fn itens(&self, uid: &str) -> Res<Vec<(i64, i64)>> {
+        let db = self.db(); let mut q = db.prepare_cached("SELECT i.numero,i.questao FROM item i JOIN prova p ON p.id=i.prova WHERE p.uid=? ORDER BY i.numero").map_err(txt)?;
+        let l = q.query_map([uid], |r| Ok((r.get(0)?, r.get(1)?))).map_err(txt)?.collect::<Result<_, _>>().map_err(txt); l
+    }
+    pub fn item(&self, uid: &str, numero: i64) -> Res<Option<i64>> { self.db().prepare_cached("SELECT i.questao FROM item i JOIN prova p ON p.id=i.prova WHERE p.uid=? AND i.numero=?").map_err(txt)?.query_row((uid, numero), |r| r.get(0)).optional().map_err(txt) }
+    pub fn por_h(&self, h: &str) -> Option<i64> { self.db().prepare_cached("SELECT id FROM questao WHERE h=?").ok()?.query_row([h], |r| r.get(0)).ok() }
+    /// Faixas de materia na ordem da prova.
+    pub fn faixas(&self, uid: &str) -> Res<Vec<Value>> {
+        let db = self.db(); let mut q = db.prepare_cached("SELECT i.numero,m.nome FROM item i JOIN prova p ON p.id=i.prova JOIN questao q ON q.id=i.questao LEFT JOIN materia m ON m.id=q.materia WHERE p.uid=? ORDER BY i.numero").map_err(txt)?;
+        let l: Vec<(i64, Option<String>)> = q.query_map([uid], |r| Ok((r.get(0)?, r.get(1)?))).map_err(txt)?.collect::<Result<_, _>>().map_err(txt)?; Ok(faixas(l))
+    }
+    /// O que um caderno desta prova precisa ter gravado. O texto fica so no acervo.
+    pub fn prova(&self, uid: &str) -> Res<Prova> {
+        let (config, legado): (String, Option<String>) = self.db().query_row("SELECT config,legado FROM prova WHERE uid=?", [uid], |r| Ok((r.get(0)?, r.get(1)?))).optional().map_err(txt)?.ok_or("Esta prova não está no acervo.")?;
+        if let Some(l) = legado { let v: Value = serde_json::from_str(&l).map_err(txt)?;
+            let eventos = v["eventos"].as_array().into_iter().flatten().map(|e| (e[0].as_str().unwrap_or_default().to_string(), e[1].as_str().unwrap_or_default().to_string(), e[2].clone())).collect();
+            return Ok(Prova { sha: v["sha"].as_str().unwrap_or(SHA_OAB).into(), nome: "Questões da OAB".into(), config: serde_json::from_value(v["config"].clone()).map_err(txt)?, eventos }); }
+        let itens = self.itens(uid)?; let chave = self.chave(&itens)?;
+        Ok(Prova { sha: SHA_ACERVO.into(), nome: "Acervo do aplicativo".into(), config: serde_json::from_str(&config).map_err(txt)?, eventos: vec![(fixo(&format!("{uid} modo")), "modo".into(), json!({ "modo": "aprendizagem", "minutos": null, "vista": false })), (fixo(&format!("{uid} chave")), "chave".into(), chave)] })
+    }
+    /// Gabarito no formato do caderno: `itens` traz (numero no caderno, questao do acervo).
+    pub fn chave(&self, itens: &[(i64, i64)]) -> Res<Value> {
+        let db = self.db(); let mut q = db.prepare_cached("SELECT gabarito FROM questao WHERE id=?").map_err(txt)?; let mut l = vec![];
+        for (n, k) in itens { let g: String = q.query_row([k], |r| r.get(0)).map_err(txt)?; let nula = g == "X"; l.push(json!({ "questao": n, "gabarito": if nula { Value::Null } else { json!(g) }, "anulada": nula })); }
+        Ok(json!({ "itens": l }))
+    }
+    pub fn so_ce(&self, itens: &[(i64, i64)]) -> Res<(bool, bool)> { // (todas certo/errado, alguma com a letra E ou de certo/errado)
+        let db = self.db(); let mut q = db.prepare_cached("SELECT ce,json_array_length(alternativas)=5 OR ce OR gabarito='E' OR json_array_length(alternativas)=0 FROM questao WHERE id=?").map_err(txt)?; let (mut t, mut e) = (true, false);
+        for (_, k) in itens { let (c, x): (bool, bool) = q.query_row([k], |r| Ok((r.get(0)?, r.get(1)?))).map_err(txt)?; t &= c; e |= x; } Ok((t, e))
+    }
+    fn figuras(db: &Connection, k: i64) -> Res<Vec<i64>> { let mut q = db.prepare_cached("SELECT imagem FROM figura WHERE questao=? ORDER BY ordem").map_err(txt)?; let l = q.query_map([k], |r| r.get(0)).map_err(txt)?.collect::<Result<_, _>>().map_err(txt); l }
+    fn ler(db: &Connection, fim: &str, p: impl rusqlite::Params) -> Res<Vec<Value>> {
+        let mut q = db.prepare_cached(&format!("{TEXTO} {fim}")).map_err(txt)?; let mut l = q.query(p).map_err(txt)?; let mut v = vec![];
+        while let Some(r) = l.next().map_err(txt)? {
+            let k: i64 = r.get(0).map_err(txt)?; let s = |i: usize| r.get::<_, Option<String>>(i).map_err(txt); let alt: Value = serde_json::from_str(&s(3)?.unwrap_or_default()).map_err(txt)?; let fig: i64 = r.get(5).map_err(txt)?;
+            v.push(json!({ "k": k, "questao": r.get::<_, i64>(13).map_err(txt)?, "caderno": s(14)?, "enunciado": s(1)?, "apoio": s(2)?, "alternativas": alt, "ce": r.get::<_, bool>(4).map_err(txt)?, "figura": fig > 0, "soImagem": fig == 2, "imagens": if fig > 0 { Self::figuras(db, k)? } else { vec![] },
+                "comentada": r.get::<_, bool>(6).map_err(txt)?, "materia": s(7)?, "assunto": null, "prova": s(8)?, "banca": s(9)?, "orgao": s(10)?, "ano": r.get::<_, Option<i64>>(11).map_err(txt)?, "codigo": s(12)?, "areas": [], "figuras": [] }));
+        }
+        Ok(v)
+    }
+    pub fn textos(&self, uid: &str) -> Res<Vec<Value>> { Self::ler(&self.db(), "JOIN item i ON i.questao=q.id JOIN prova p ON p.id=i.prova WHERE p.uid=? ORDER BY i.numero", [uid]) }
+    /// Texto de questoes soltas, na ordem pedida, cada uma vista pela prova informada.
+    pub fn textos_de(&self, itens: &[(String, i64)]) -> Res<Vec<Value>> {
+        let db = self.db(); let mut v = vec![];
+        for (uid, n) in itens { v.push(Self::ler(&db, "JOIN item i ON i.questao=q.id JOIN prova p ON p.id=i.prova WHERE p.uid=?1 AND i.numero=?2", (uid, n))?.pop().unwrap_or(Value::Null)); }
+        Ok(v)
+    }
+    pub fn comentario(&self, k: i64) -> Res<Option<String>> { self.db().query_row("SELECT comentario FROM questao WHERE id=?", [k], |r| r.get(0)).optional().map(Option::flatten).map_err(txt) }
+    pub fn imagem(&self, id: i64) -> Res<Vec<u8>> { self.db().query_row("SELECT b FROM imagem WHERE id=?", [id], |r| r.get(0)).map_err(|_| "A figura não está no acervo.".into()) }
+    /// Numeros das questoes que tem todas as palavras (inicio de palavra, sem acento). So as que entram na lista.
+    /// Questoes da mesma materia com mais palavras raras em comum. A propria questao fica de fora.
+    fn parecidas(&self, id: i64) -> Res<Vec<i64>> {
+        let db = self.db(); let Ok((m, t)) = db.query_row("SELECT materia,enunciado||' '||alternativas FROM questao WHERE id=?", [id], |r| Ok((r.get::<_, Option<i64>>(0)?, r.get::<_, String>(1)?))) else { return Ok(vec![]) };
+        let mut p: Vec<String> = simples(&t).split(|c: char| !c.is_alphabetic()).filter(|x| x.chars().count() > 5).map(String::from).collect(); p.sort_by(|a, b| b.chars().count().cmp(&a.chars().count()).then(a.cmp(b))); p.dedup(); p.truncate(18); if p.is_empty() { return Ok(vec![]); }
+        let mut q = db.prepare_cached("SELECT b.rowid FROM busca b JOIN questao q ON q.id=b.rowid WHERE busca MATCH ?1 AND q.id<>?2 AND q.materia IS ?3 ORDER BY bm25(busca) LIMIT 40").map_err(txt)?;
+        let l = q.query_map(rusqlite::params![p.iter().map(|x| format!("\"{x}\"")).collect::<Vec<_>>().join(" OR "), id, m], |r| r.get(0)).map_err(txt)?.collect::<Result<_, _>>().map_err(txt); l
+    }
+    pub fn procurar(&self, busca: &str) -> Res<Vec<i64>> {
+        let s = simples(busca); if let Some(id) = s.strip_prefix("parecidas com a questao ").and_then(|x| x.trim().parse().ok()) { return self.parecidas(id); }
+        let p: Vec<String> = s.split(|c: char| !c.is_alphanumeric()).filter(|x| !x.is_empty()).take(60).map(|x| format!("\"{x}\"*")).collect(); if p.is_empty() { return Ok(vec![]); }
+        let db = self.db(); let mut q = db.prepare_cached("SELECT rowid FROM busca WHERE busca MATCH ?").map_err(txt)?;
+        let l = q.query_map([p.join(" ")], |r| r.get(0)).map_err(txt)?.collect::<Result<_, _>>().map_err(txt); l
+    }
+    /// Material de estudo pronto em JSON: indice, fichas, leis e guia de redacao. `None` quando nao existe.
+    pub fn material(&self, chave: &str) -> Res<Option<String>> { ler_material(&self.db(), chave) }
+    /// Artigos das leis que tem todas as palavras, os mais parecidos primeiro.
+    pub fn procurar_lei(&self, busca: &str) -> Res<Vec<Value>> { ler_leis(&self.db(), busca) }
+}
+impl Material {
+    /// Sem o arquivo, `None`. Arquivo estragado aparece como falha na leitura.
+    pub fn abrir(arq: &Path) -> Option<Self> {
+        if !arq.is_file() { return None; }
+        Connection::open_with_flags(arq, OpenFlags::SQLITE_OPEN_READ_ONLY).inspect_err(|e| eprintln!("material: {e}")).ok().map(|c| Self(Mutex::new(c)))
+    }
+    pub fn material(&self, chave: &str) -> Res<Option<String>> { ler_material(&self.0.lock().unwrap_or_else(|e| e.into_inner()), chave) }
+    pub fn procurar_lei(&self, busca: &str) -> Res<Vec<Value>> { ler_leis(&self.0.lock().unwrap_or_else(|e| e.into_inner()), busca) }
+}
+const SEM_MATERIAL: &str = "Não foi possível ler o material de estudo. Atualize ou instale o aplicativo de novo; suas respostas continuam guardadas.";
+/// Tabela que nao existe e o mesmo que nao ter o registro; o resto e falha de leitura.
+fn sem_tabela(e: &rusqlite::Error) -> bool { e.to_string().contains("no such table") }
+fn ler_material(db: &Connection, chave: &str) -> Res<Option<String>> {
+    match db.query_row("SELECT valor FROM material WHERE chave=?", [chave], |r| r.get(0)).optional() { Ok(v) => Ok(v), Err(e) if sem_tabela(&e) => Ok(None), Err(_) => Err(SEM_MATERIAL.into()) }
+}
+fn ler_leis(db: &Connection, busca: &str) -> Res<Vec<Value>> {
+    let s = simples(busca); let p: Vec<String> = s.split(|c: char| !c.is_alphanumeric()).filter(|x| !x.is_empty()).take(20).map(|x| format!("\"{x}\"*")).collect(); if p.is_empty() { return Ok(vec![]); }
+    let r = (|| { let mut q = db.prepare_cached("SELECT a.lei,a.ordem,a.texto FROM busca_lei b JOIN artigo a ON a.id=b.rowid WHERE busca_lei MATCH ? ORDER BY bm25(busca_lei) LIMIT 80")?;
+        let l = q.query_map([p.join(" ")], |r| Ok(json!([r.get::<_, String>(0)?, r.get::<_, i64>(1)?, r.get::<_, String>(2)?])))?.collect::<Result<Vec<_>, _>>(); l })();
+    match r { Ok(l) => Ok(l), Err(e) if sem_tabela(&e) => Ok(vec![]), Err(_) => Err(SEM_MATERIAL.into()) }
+}
+/// Junta numeros seguidos da mesma materia.
+pub fn faixas(l: Vec<(i64, Option<String>)>) -> Vec<Value> {
+    let mut f: Vec<(String, i64, i64)> = vec![];
+    for (n, m) in l { let Some(m) = m else { continue }; match f.last_mut() { Some(u) if u.0 == m && u.2 == n - 1 => u.2 = n, _ => f.push((m, n, n)) } }
+    f.into_iter().map(|(nome, de, ate)| json!({ "nome": nome, "de": de, "ate": ate })).collect()
+}

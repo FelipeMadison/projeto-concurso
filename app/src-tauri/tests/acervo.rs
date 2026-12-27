@@ -1,0 +1,76 @@
+use nucleo::*; use rusqlite::Connection; use serde_json::{json, Value}; use std::{fs, path::{Path, PathBuf}};
+const SENHA: &str = "uma senha longa aqui"; const P1: &str = "11111111-1111-8111-a111-111111111111"; const P2: &str = "22222222-2222-8222-a222-222222222222";
+fn pasta() -> PathBuf { let p = std::env::temp_dir().join(format!("concurso-{}", uuid::Uuid::new_v4())); fs::create_dir_all(&p).unwrap(); p }
+fn uid() -> String { uuid::Uuid::new_v4().to_string() }
+fn modo(m: &str) -> Value { json!({ "modo": m, "minutos": null, "vista": false }) }
+fn resp(q: i64, l: &str) -> Value { json!({ "questao": q, "letra": l, "confianca": null, "pagina": 1 }) }
+/// Acervo com as mesmas tabelas de ferramentas/acervo.py. P1: certo ou errado, 1 a 3 (a 3 anulada). P2: cinco alternativas; a de numero 2 e a questao 1 de P1.
+fn acervo(p: &Path) -> Acervo {
+    let a = p.join("acervo.db"); let d = Connection::open(&a).unwrap();
+    d.execute_batch(&format!(r#"CREATE TABLE prova(id INTEGER PRIMARY KEY, uid TEXT NOT NULL UNIQUE, nome TEXT NOT NULL, banca TEXT, orgao TEXT, ano INTEGER, colecao INTEGER NOT NULL, config TEXT NOT NULL, legado TEXT);
+      CREATE TABLE questao(id INTEGER PRIMARY KEY, materia INTEGER, apoio INTEGER, enunciado TEXT NOT NULL, alternativas TEXT NOT NULL, gabarito TEXT NOT NULL, ce INTEGER NOT NULL, figura INTEGER NOT NULL, comentario TEXT, h TEXT);
+      CREATE TABLE apoio(id INTEGER PRIMARY KEY, texto TEXT NOT NULL); CREATE TABLE materia(id INTEGER PRIMARY KEY, nome TEXT NOT NULL); CREATE TABLE item(prova INTEGER NOT NULL, numero INTEGER NOT NULL, questao INTEGER NOT NULL, codigo TEXT, PRIMARY KEY(prova,numero)) WITHOUT ROWID;
+      CREATE TABLE imagem(id INTEGER PRIMARY KEY, b BLOB NOT NULL); CREATE TABLE figura(questao INTEGER NOT NULL, ordem INTEGER NOT NULL, imagem INTEGER NOT NULL, PRIMARY KEY(questao,ordem)) WITHOUT ROWID; CREATE TABLE meta(nome TEXT PRIMARY KEY, valor TEXT NOT NULL); CREATE VIRTUAL TABLE busca USING fts5(texto, content='', tokenize="unicode61 remove_diacritics 2");
+      INSERT INTO materia VALUES(1,'Direito Administrativo'); INSERT INTO apoio VALUES(1,'Texto de apoio.'); INSERT INTO imagem VALUES(1,x'52494646');
+      INSERT INTO questao VALUES(1,1,1,'Julgue: a AÇÃO é válida?','[]','C',1,0,'Porque sim.','H_CE'),(2,1,NULL,'O prazo é de dez dias úteis.','[]','E',1,1,NULL,NULL),(3,NULL,NULL,'Assinale a opção correta sobre prazos.','["um","dois","três","quatro"]','D',0,0,NULL,'H_AB'),(4,NULL,NULL,'Item anulado pela banca.','[]','X',1,0,NULL,NULL);
+      INSERT INTO figura VALUES(2,0,1); INSERT INTO busca(rowid,texto) VALUES(1,'Julgue a AÇÃO é válida TRF 2024'),(2,'O prazo é de dez dias'),(3,'Assinale a opção correta sobre prazos'),(4,'Item anulado');
+      INSERT INTO prova VALUES(1,'{P1}','TRF 2024','Cebraspe','TRF',2024,0,'{{"nome":"TRF 2024","primeira":1,"quantidade":3,"alternativas":"CE","descontoErro":1,"anuladaPontua":true}}',NULL),(2,'{P2}','ENEM 2020','Inep','ENEM',2020,2,'{{"nome":"ENEM 2020","primeira":1,"quantidade":2,"alternativas":"ABCDE","descontoErro":0,"anuladaPontua":true}}',NULL);
+      INSERT INTO item VALUES(1,1,1,'TRF 1'),(1,2,2,'TRF 2'),(1,3,4,'TRF 3'),(2,1,3,'ENEM 1'),(2,2,1,'ENEM 2'); INSERT INTO meta VALUES('indice','{{"provas":[]}}');
+      CREATE TABLE material(chave TEXT PRIMARY KEY, valor TEXT NOT NULL); CREATE TABLE artigo(id INTEGER PRIMARY KEY, lei TEXT NOT NULL, ordem INTEGER NOT NULL, texto TEXT NOT NULL); CREATE VIRTUAL TABLE busca_lei USING fts5(texto, content='', tokenize="unicode61 remove_diacritics 2");
+      INSERT INTO material VALUES('ficha:Física','{{"visao":"Movimento"}}'); INSERT INTO artigo VALUES(1,'CF',0,'Art. 5º Todos são iguais perante a lei.'),(2,'CF',1,'Art. 37. A administração pública obedecerá à legalidade.'); INSERT INTO busca_lei(rowid,texto) SELECT id,texto FROM artigo;"#).replace("H_CE", H_CE).replace("H_AB", H_AB)).unwrap();
+    drop(d); Acervo::abrir(&a).unwrap()
+}
+// calculados por h_de em ferramentas/acervo.py: os dois lados precisam dar o mesmo numero
+const H_CE: &str = "24ac15c6c109dbc4"; const H_AB: &str = "d6add62996e00a91";
+fn app(p: &Path) -> Biblioteca { let a = p.join("acervo"); fs::create_dir_all(&a).unwrap(); Biblioteca::abrir_com(&p.join("app"), Some(acervo(&a))).unwrap() }
+
+#[test] fn prova_do_acervo_entra_na_primeira_resposta_sem_copiar_o_texto() {
+    let p = pasta(); let b = app(&p); assert_eq!(b.listar().unwrap().len(), 0); b.adotar(P1).unwrap(); b.adotar(P1).unwrap(); assert!(b.adotar(&uid()).is_err());
+    let l = b.listar().unwrap(); assert_eq!((l.len(), l[0].id.as_str(), l[0].tem_pdf, l[0].config.quantidade), (1, P1, true, 3));
+    let e = b.eventos(P1).unwrap(); let tudo = serde_json::to_string(&e).unwrap(); assert!(!tudo.contains("\"gabarito\":\"C\""), "a chave fica escondida"); assert!(tudo.contains("Direito Administrativo"), "a matéria vem do acervo");
+    let t = b.textos(P1).unwrap(); assert_eq!((t.len(), t[0]["apoio"].as_str(), t[0]["comentada"].as_bool(), t[1]["imagens"].clone()), (3, Some("Texto de apoio."), Some(true), json!([1]))); assert!(!serde_json::to_string(&t).unwrap().contains("Porque sim"));
+    assert!(b.comentario(P1, 1).is_err(), "comentário entrega a resposta"); b.registrar(&uid(), P1, "resposta", &resp(1, "E")).unwrap(); assert!(b.comentario(P1, 1).is_err()); b.registrar(&uid(), P1, "conferida", &json!({ "questoes": [1] })).unwrap(); assert_eq!(b.comentario(P1, 1).unwrap().as_deref(), Some("Porque sim."));
+    let atual = b.eventos(P1).unwrap().into_iter().rfind(|e| e.tipo == "modo").unwrap().corpo; b.registrar(&uid(), P1, "modo", &atual).unwrap(); assert!(b.registrar(&uid(), P1, "modo", &modo("simulado")).is_err(), "modalidade mudou depois de conferir");
+    assert!(b.comentario(P1, 2).is_err()); assert_eq!(b.imagem(1).unwrap(), b"RIFF"); assert!(b.imagem(9).is_err());
+}
+#[test] fn simulado_montado_esconde_tudo_ate_concluir() {
+    let p = pasta(); let b = app(&p); let id = uid(); let itens = [(P1.to_string(), 1), (P2.to_string(), 1)];
+    assert!(b.montar(&uid(), "x", &[(P1.into(), 1), (P2.into(), 2)], &modo("simulado")).is_err(), "a mesma questão por duas provas"); assert!(b.montar(&uid(), "x", &[(P1.into(), 9)], &modo("simulado")).is_err()); assert!(b.montar(&uid(), "x", &[], &modo("simulado")).is_err()); assert_eq!(b.listar().unwrap().len(), 0);
+    b.montar(&id, "Simulado", &itens, &modo("simulado")).unwrap(); let t = b.textos(&id).unwrap(); assert_eq!(t.iter().map(|x| (x["questao"].as_i64().unwrap(), x["k"].as_i64().unwrap())).collect::<Vec<_>>(), [(1, 1), (2, 3)]);
+    b.registrar(&uid(), &id, "resposta", &resp(2, "D")).unwrap(); assert!(b.registrar(&uid(), &id, "conferida", &json!({ "questoes": [2] })).is_err()); assert!(b.comentario(&id, 1).is_err()); assert!(!serde_json::to_string(&b.eventos(&id).unwrap()).unwrap().contains("\"gabarito\":\"D\""));
+    b.concluir(&id, &uid(), &Value::Null, &uid()).unwrap(); assert_eq!(b.comentario(&id, 1).unwrap().as_deref(), Some("Porque sim.")); assert!(serde_json::to_string(&b.eventos(&id).unwrap()).unwrap().contains("\"gabarito\":\"D\""));
+}
+#[test] fn questao_da_pessoa_e_a_do_acervo_sao_reconhecidas_como_iguais() {
+    let p = pasta(); let b = app(&p); let a = p.join("p.pdf"); fs::write(&a, b"%PDF-1.4 x").unwrap(); let sha = b.importar(&a).unwrap().sha; let id = uid(); b.criar(&id, &sha, &Config { nome: "minha".into(), primeira: 1, quantidade: 2, alternativas: "ABCDE".into(), desconto_erro: 0.0, anulada_pontua: true }).unwrap();
+    let q = |n: i64, apoio: Value, e: &str, alt: Value, ce: bool| json!({ "questao": n, "materia": null, "assunto": null, "codigo": null, "banca": null, "orgao": null, "prova": null, "ano": null, "apoio": apoio, "enunciado": e, "alternativas": alt, "areas": [], "figuras": [], "figura": false, "ce": ce });
+    b.registrar(&uid(), &id, "questoes", &json!({ "itens": [q(1, json!("Texto de apoio."), "Julgue: a ação  é VÁLIDA?", json!([]), true), q(2, Value::Null, "Assinale a opção correta sobre prazos.", json!(["um", "dois", "três", "quatro"]), false)] })).unwrap();
+    b.adotar(P2).unwrap(); let i = b.indice().unwrap(); let k: Vec<_> = i.iter().filter(|x| x["c"] == json!(id)).map(|x| x["k"].as_i64()).collect(); assert_eq!(k, [Some(1), Some(3)]); assert_eq!(i.iter().find(|x| x["c"] == json!(P2)).unwrap()["ks"], json!([[1, 3], [2, 1]]));
+    let (minhas, ids) = b.procurar("ACAO valida").unwrap(); assert_eq!((minhas, ids), (vec![(id.clone(), 1)], vec![1])); assert_eq!(b.procurar("trf").unwrap().1, [1]); assert!(!b.procurar("parecidas com a questão 1").unwrap().1.contains(&1)); assert!(b.procurar("parecidas com a questão 999999").unwrap().1.is_empty());
+    let t = b.textos_de(&[(P1.into(), 2), (P1.into(), 77)]).unwrap(); assert_eq!((t[0]["codigo"].as_str(), t[1].is_null()), (Some("TRF 2"), true));
+}
+#[test] fn copia_leva_respostas_do_acervo_e_abre_sem_ele() {
+    let (p, q) = (pasta(), pasta()); let b = app(&p); b.adotar(P1).unwrap(); b.registrar(&uid(), P1, "resposta", &resp(2, "E")).unwrap(); b.registrar(&uid(), P1, "conferida", &json!({ "questoes": [2] })).unwrap(); let m = uid(); b.montar(&m, "Meu", &[(P2.into(), 1)], &modo("simulado")).unwrap();
+    b.registrar_geral(&uid(), "favorita", &json!({ "caderno": P1, "questao": 2, "sim": true })).unwrap(); b.registrar_geral(&uid(), "lista", &json!({ "nome": "Prazos", "filtros": "{}", "sim": true })).unwrap(); b.registrar_geral(&uid(), "colecoes", &json!({ "ocultas": ["OAB"] })).unwrap();
+    for (t, v) in [("favorita", json!({ "caderno": "x", "questao": 2, "sim": true })), ("lista", json!({ "nome": "", "filtros": "{}", "sim": true })), ("lista", json!({ "nome": "a", "filtros": "x".repeat(8001), "sim": true })), ("colecoes", json!({ "ocultas": [1] }))] { assert!(b.registrar_geral(&uid(), t, &v).is_err(), "{t}"); }
+    let arq = p.join("c.concurso"); b.copiar(&arq, SENHA).unwrap(); let n = app(&q); let r = n.restaurar(&arq, SENHA).unwrap(); assert_eq!((r.novas, r.pdfs_faltando), (2, 0)); assert_eq!(n.eventos(P1).unwrap().len(), b.eventos(P1).unwrap().len()); assert_eq!(n.textos(&m).unwrap(), b.textos(&m).unwrap()); assert_eq!(n.gerais().unwrap().len(), 3); assert_eq!(n.restaurar(&arq, SENHA).unwrap().iguais, 2);
+    let o = Biblioteca::abrir(&pasta().join("app")).unwrap(); o.restaurar(&arq, SENHA).unwrap(); assert_eq!((o.listar().unwrap().len(), o.eventos(P1).unwrap().iter().filter(|e| e.tipo == "conferida").count()), (2, 1)); assert_eq!(serde_json::to_string(&o.todos_eventos().unwrap()[P1]).unwrap(), serde_json::to_string(&o.eventos(P1).unwrap()).unwrap());
+}
+/// Ate a 0.7.0 o caderno da OAB guardava os enunciados. Restaurar essa copia por cima da prova ja aberta aqui nao pode perder respostas, e vice-versa.
+#[test] fn copia_antiga_com_enunciado_no_caderno_junta_com_a_prova_do_acervo() {
+    let (p, q) = (pasta(), pasta()); let novo = app(&p); novo.adotar(P1).unwrap(); let c = novo.listar().unwrap().remove(0);
+    let item = json!({ "questao": 1, "materia": null, "assunto": null, "codigo": null, "banca": null, "orgao": null, "prova": null, "ano": null, "apoio": null, "enunciado": "Julgue: a AÇÃO é válida?", "alternativas": [], "areas": [], "figuras": [], "figura": false, "ce": true });
+    let mut ev = Acervo::abrir(&p.join("acervo").join("acervo.db")).unwrap().prova(P1).unwrap().eventos; ev.insert(1, (uid(), "questoes".into(), json!({ "itens": [item] })));
+    let velho = app(&q); velho.adotar(P2).unwrap(); let sha = c.sha.clone();
+    velho.guardar(&[Nova { id: P1.into(), sha, config: c.config.clone(), eventos: ev }]).unwrap();
+    velho.registrar(&uid(), P1, "resposta", &resp(1, "C")).unwrap(); velho.registrar(&uid(), P1, "conferida", &json!({ "questoes": [1] })).unwrap();
+    let arq = p.join("velha.concurso"); velho.copiar(&arq, SENHA).unwrap(); let r = novo.restaurar(&arq, SENHA).unwrap(); assert!(r.divergentes.is_empty(), "{:?}", r.divergentes); assert_eq!((r.novas, r.atualizadas), (1, 1));
+    let n = |b: &Biblioteca, t: &str| b.eventos(P1).unwrap().iter().filter(|e| e.tipo == t).count(); assert_eq!((n(&novo, "resposta"), n(&novo, "conferida"), n(&novo, "chave")), (1, 1, 1)); assert_eq!(novo.restaurar(&arq, SENHA).unwrap().iguais, 2);
+    novo.registrar(&uid(), P1, "resposta", &resp(2, "E")).unwrap(); novo.registrar(&uid(), P1, "conferida", &json!({ "questoes": [2] })).unwrap(); let arq = p.join("nova.concurso"); novo.copiar(&arq, SENHA).unwrap();
+    let r = velho.restaurar(&arq, SENHA).unwrap(); assert!(r.divergentes.is_empty()); assert_eq!((r.atualizadas, n(&velho, "resposta"), n(&velho, "conferida")), (1, 2, 2)); velho.adotar(P1).unwrap();
+}
+#[test] fn material_e_leis_saem_do_acervo() {
+    let p = pasta(); let b = app(&p);
+    assert_eq!(serde_json::from_slice::<Value>(&b.material("ficha:Física").unwrap()).unwrap()["visao"], "Movimento"); assert_eq!(b.material("ficha:Nada").unwrap(), b"null");
+    assert_eq!(b.procurar_lei("ADMINISTRACAO publ").unwrap(), vec![json!(["CF", 1, "Art. 37. A administração pública obedecerá à legalidade."])]); assert!(b.procurar_lei("\" * ( -").unwrap().is_empty()); assert!(b.procurar_lei("xyz").unwrap().is_empty());
+    let s = pasta(); let c = Biblioteca::abrir(&s.join("app")).unwrap(); assert_eq!(c.material("indice").unwrap(), b"null"); assert!(c.procurar_lei("lei").unwrap().is_empty()); // sem o acervo
+}

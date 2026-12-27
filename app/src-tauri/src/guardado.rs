@@ -1,0 +1,194 @@
+//! Onde o acervo fica: na pasta de dados (acervo/atual.json) ou no recurso instalado. Nada aqui toca nas respostas.
+use super::*;
+
+/// `arquivo` e `anterior` sao nomes dentro da pasta acervo. `novo`: trocado e ainda nao aberto.
+#[derive(Serialize, Deserialize, PartialEq)]
+struct Atual { arquivo: String, anterior: Option<String>, #[serde(default)] novo: bool }
+#[derive(Serialize, Debug, PartialEq, Default)]
+pub struct AcervoEstado { pub tem: bool, pub versao: Option<String>, pub questoes: i64, pub bytes: u64,
+    /// Questoes do arquivo maior que ficou guardado e pode voltar.
+    pub anterior: Option<i64>,
+    /// Arquivo recusado nesta abertura.
+    pub aviso: Option<String> }
+#[derive(Serialize, Debug)]
+pub struct Comparacao { pub agora: i64, pub arquivo: AcervoEstado, pub menor: bool }
+
+fn nome_de(a: &Path) -> Option<String> { a.file_name().map(|n| n.to_string_lossy().into_owned()) }
+fn ler_atual(dir: &Path) -> Option<Atual> {
+    let a: Atual = serde_json::from_slice(&fs::read(dir.join("atual.json")).ok()?).ok()?;
+    let so_nome = |n: &String| Path::new(n).file_name().is_some_and(|f| f == n.as_str()) && n.ends_with(".db");
+    (so_nome(&a.arquivo) && a.anterior.as_ref().is_none_or(so_nome)).then_some(a)
+}
+fn gravar_atual(dir: &Path, a: &Atual) -> Res<()> { gravar(&dir.join("atual.json"), &serde_json::to_vec(a).map_err(txt)?) }
+fn novo_nome() -> String { format!("acervo-{}.db", &uuid::Uuid::new_v4().simple().to_string()[..12]) }
+fn bancos(dir: &Path, fim: &str) -> Vec<PathBuf> { fs::read_dir(dir).into_iter().flatten().flatten().map(|e| e.path()).filter(|p| p.extension().is_some_and(|x| x == fim)).collect() }
+/// A escolha recusada muda de nome para nao ser tentada de novo. Nada e apagado.
+fn separar(dir: &Path, (nome, motivo): (String, String)) -> String {
+    let de = dir.join(&nome); let para = dir.join(format!("{nome}.recusado"));
+    let onde = if fs::rename(&de, &para).is_ok() { para } else { de };
+    format!("O arquivo de questões escolhido não foi usado. {motivo} Ele continua guardado em {}.", onde.display())
+}
+/// Grava o que abriu. O outro so e apagado quando nao tinha mais questoes; o maior da pasta fica como `anterior`.
+fn arrumar(dir: &Path, nome: &str, aberto: &Acervo, antes: Option<&Atual>) {
+    let Ok((_, n)) = aberto.resumo() else { return };
+    let outros: Vec<(i64, String)> = bancos(dir, "db").iter().filter_map(|p| Some((quantas(p)?, nome_de(p)?))).filter(|x| x.1 != nome).collect();
+    let fica = Atual { arquivo: nome.into(), anterior: outros.iter().filter(|x| x.0 > n).max().map(|x| x.1.clone()), novo: false };
+    if antes == Some(&fica) || gravar_atual(dir, &fica).is_err() { return; }
+    // so mexe nos que o atual.json citava, e so quando quem abriu era um deles
+    let Some(v) = antes.filter(|v| v.arquivo == nome || v.anterior.as_deref() == Some(nome)) else { return };
+    for x in std::iter::once(&v.arquivo).chain(&v.anterior) { if outros.iter().any(|o| o.1 == *x && o.0 <= n) { let _ = fs::remove_file(dir.join(x)); } }
+}
+fn livre(pasta: &Path) -> Option<u64> {
+    use std::os::windows::ffi::OsStrExt;
+    let p: Vec<u16> = pasta.as_os_str().encode_wide().chain([0]).collect(); let mut n = 0u64;
+    // SAFETY: caminho terminado em zero e ponteiro valido durante a chamada.
+    let ok = unsafe { windows_sys::Win32::Storage::FileSystem::GetDiskFreeSpaceExW(p.as_ptr(), &mut n, std::ptr::null_mut(), std::ptr::null_mut()) };
+    (ok != 0).then_some(n)
+}
+fn resumo(a: &Acervo, arq: &Path) -> Res<AcervoEstado> { let (versao, questoes) = a.resumo()?; Ok(AcervoEstado { tem: true, versao, questoes, bytes: fs::metadata(arq).map_err(txt)?.len(), ..Default::default() }) }
+fn quantas(arq: &Path) -> Option<i64> { Acervo::abrir(arq).ok()?.resumo().ok().map(|x| x.1) }
+
+impl Biblioteca {
+    /// Abertura do programa instalado. `mover`: leva o acervo do recurso para a pasta de dados (desligado nos testes de tela).
+    pub fn abrir_instalado(pasta: &Path, recurso: Option<&Path>, material: Option<&Path>, mover: bool) -> Res<Self> {
+        let mut b = Self::abrir(pasta)?; // a trava vem antes de mexer em qualquer arquivo
+        b.material = material.and_then(Material::abrir);
+        let (achado, avisos) = b.localizar(recurso, mover);
+        if let Some((a, arq)) = achado { b.acervo = Some(a); b.em_uso = Some(arq); }
+        b.aviso = (!avisos.is_empty()).then(|| avisos.join(" "));
+        Ok(b)
+    }
+    /// O instalador completo trouxe um acervo de ordem maior: passa a ser a escolha pendente, se servir.
+    fn adotar_do_instalador(&self, dir: &Path, r: &Path, atual: &mut Option<Atual>, avisos: &mut Vec<String>) {
+        let Some(a) = atual.as_ref() else { return };
+        let (Ok(em), Ok(novo)) = (Acervo::abrir(&dir.join(&a.arquivo)), Acervo::abrir(r)) else { return };
+        if novo.ordem() <= em.ordem() { return; }
+        // a conferencia das provas e rapida e vem antes da leitura do arquivo inteiro
+        if let Err(e) = self.conferir_acervo(&novo, Some(&em)).and_then(|()| novo.inteiro()) { avisos.push(format!("O acervo mais novo que veio com o instalador não foi usado. {e}")); return; }
+        drop((em, novo));
+        let n = Atual { arquivo: novo_nome(), anterior: Some(a.arquivo.clone()), novo: true };
+        let destino = dir.join(&n.arquivo);
+        if fs::rename(r, &destino).is_ok() { if gravar_atual(dir, &n).is_ok() { *atual = Some(n); return; } let _ = fs::rename(&destino, r); }
+        avisos.push("O acervo mais novo que veio com o instalador não pôde ser movido agora. Ele será tentado na próxima abertura.".into());
+    }
+    fn localizar(&self, recurso: Option<&Path>, mover: bool) -> (Option<(Acervo, PathBuf)>, Vec<String>) {
+        let dir = self.pasta.join("acervo"); let mut avisos = vec![];
+        for p in bancos(&dir, "parcial") { let _ = fs::remove_file(p); } // copia interrompida
+        let mut atual = ler_atual(&dir);
+        if mover { if let Some(r) = recurso.filter(|r| r.is_file()) { self.adotar_do_instalador(&dir, r, &mut atual, &mut avisos); } }
+        // (nome, precisa conferir as provas antes de aceitar)
+        let mut nomes: Vec<(String, bool)> = vec![];
+        if let Some(a) = &atual { nomes.push((a.arquivo.clone(), a.novo)); nomes.extend(a.anterior.clone().map(|n| (n, false))); }
+        // sem atual.json legivel (ou nada nele abre): o que houver na pasta, o mais novo primeiro
+        let mut soltos: Vec<(std::time::SystemTime, String)> = bancos(&dir, "db").iter().filter_map(|p| Some((fs::metadata(p).ok()?.modified().ok()?, nome_de(p)?))).filter(|(_, n)| !nomes.iter().any(|x| x.0 == *n)).collect();
+        soltos.sort(); nomes.extend(soltos.into_iter().rev().map(|x| (x.1, true)));
+        let mut base = atual.as_ref().and_then(|a| a.anterior.as_ref()).and_then(|n| Acervo::abrir(&dir.join(n)).ok()).or_else(|| recurso.and_then(|r| Acervo::abrir(r).ok()));
+        let mut recusado: Option<(String, String)> = None; // a escolha que nao serviu, e por que
+        for (nome, conferir) in nomes {
+            let arq = dir.join(&nome);
+            let a = match Acervo::abrir(&arq).and_then(|a| { if conferir { self.conferir_acervo(&a, base.as_ref())?; } Ok(a) }) {
+                Ok(a) => a,
+                Err(e) => { eprintln!("acervo {nome}: {e}"); if atual.as_ref().is_some_and(|v| v.novo && v.arquivo == nome) && arq.is_file() { recusado = Some((nome, e)); } continue; }
+            };
+            drop(base.take()); // o Windows nao apaga nem renomeia arquivo aberto
+            if let Some(r) = recusado { avisos.push(separar(&dir, r)); }
+            arrumar(&dir, &nome, &a, atual.as_ref());
+            return (Some((a, arq)), avisos);
+        }
+        drop(base);
+        let achado = (|| {
+            let r = recurso.filter(|r| r.is_file())?;
+            let a = Acervo::abrir(r).inspect_err(|e| eprintln!("acervo: {e}")).ok()?;
+            // o novo que nao abriu sai de cena: fica o instalado
+            if atual.as_ref().is_some_and(|v| v.novo) { let _ = fs::remove_file(dir.join("atual.json")); }
+            if let Some(x) = recusado.take() { avisos.push(separar(&dir, x)); }
+            if !mover { return Some((a, r.into())); }
+            drop(a); // o Windows nao renomeia arquivo aberto
+            let nome = novo_nome(); let destino = dir.join(&nome);
+            // so renomeia (mesmo volume, sem copiar). Se nao der, usa onde esta.
+            if fs::create_dir_all(&dir).and_then(|()| fs::rename(r, &destino)).is_ok() {
+                match Acervo::abrir(&destino) {
+                    Ok(a) => { if let Err(e) = gravar_atual(&dir, &Atual { arquivo: nome, anterior: None, novo: false }) { eprintln!("acervo: {e}"); } return Some((a, destino)); }
+                    Err(_) => { if fs::rename(&destino, r).is_err() { return None; } } // a proxima abertura procura na pasta
+                }
+            }
+            Acervo::abrir(r).ok().map(|a| (a, r.into()))
+        })();
+        (achado, avisos)
+    }
+    /// As provas do acervo que a pessoa usou precisam existir em `novo` com os mesmos numeros e gabaritos.
+    fn conferir_acervo(&self, novo: &Acervo, base: Option<&Acervo>) -> Res<()> {
+        let db = self.db(); let mut faltam: Vec<String> = vec![];
+        let mut q = db.prepare("SELECT id,config,(SELECT corpo FROM evento WHERE caderno=c.id AND tipo='chave' ORDER BY seq LIMIT 1) FROM caderno c WHERE sha IN (?1,?2)").map_err(txt)?;
+        let mut l = q.query([SHA_ACERVO, SHA_OAB]).map_err(txt)?;
+        while let Some(r) = l.next().map_err(txt)? {
+            let (id, config, chave): (String, String, Option<String>) = (r.get(0).map_err(txt)?, r.get(1).map_err(txt)?, r.get(2).map_err(txt)?);
+            let itens = match Self::montada(&db, &id)? {
+                Some(m) => { let mut v = vec![]; for (i, (u, n)) in m.iter().enumerate() { if let Some(k) = novo.item(u, *n)? { v.push((i as i64 + 1, k)); } } if v.len() == m.len() { v } else { vec![] } }
+                None => { if base.is_some_and(|a| !a.tem(&id)) { continue; } novo.itens(&id)? }
+            };
+            let chave: Option<Value> = chave.map(|c| serde_json::from_str(&c).map_err(txt)).transpose()?;
+            let igual = !itens.is_empty() && match chave { Some(c) => novo.chave(&itens)? == c, None => true };
+            if !igual { faltam.push(serde_json::from_str::<Config>(&config).map_err(txt)?.nome); }
+        }
+        match faltam.first() { None => Ok(()), Some(n) => Err(format!("Este arquivo não serve: {} prova(s) que você já usou não estão nele ou mudaram de número ou gabarito (por exemplo, “{n}”). Nada foi trocado.", faltam.len())) }
+    }
+    pub fn acervo_estado(&self) -> Res<AcervoEstado> {
+        let mut e = match &self.acervo { Some(a) => { let (versao, questoes) = a.resumo()?; AcervoEstado { tem: true, versao, questoes, bytes: self.em_uso.as_ref().and_then(|p| fs::metadata(p).ok()).map_or(0, |m| m.len()), ..Default::default() } } None => AcervoEstado::default() };
+        let dir = self.pasta.join("acervo");
+        e.anterior = ler_atual(&dir).filter(|a| !a.novo).and_then(|a| quantas(&dir.join(a.anterior?))).filter(|n| *n > e.questoes);
+        e.aviso = self.aviso.clone();
+        Ok(e)
+    }
+    /// O que a pessoa ve antes de trocar: quantas questoes tem agora e quantas no arquivo.
+    pub fn comparar_acervo(&self, origem: &Path) -> Res<Comparacao> {
+        let arquivo = resumo(&Acervo::abrir(origem)?, origem)?; let agora = self.acervo_estado()?.questoes;
+        Ok(Comparacao { agora, menor: arquivo.questoes < agora, arquivo })
+    }
+    /// Volta ao arquivo maior que ficou guardado. Vale na proxima abertura.
+    pub fn voltar_acervo(&self) -> Res<()> {
+        let _vez = self.troca.try_lock().map_err(|_| "Já há uma troca de acervo em andamento.")?;
+        let dir = self.pasta.join("acervo");
+        let nome = ler_atual(&dir).filter(|a| !a.novo).and_then(|a| a.anterior).ok_or("Não há arquivo anterior guardado.")?;
+        let v = Acervo::abrir(&dir.join(&nome))?; v.inteiro()?; self.conferir_acervo(&v, self.acervo.as_ref())?;
+        let em_uso = self.em_uso.as_deref().filter(|p| p.parent() == Some(dir.as_path())).and_then(nome_de);
+        gravar_atual(&dir, &Atual { arquivo: nome, anterior: em_uso, novo: true })
+    }
+    /// Copia o arquivo escolhido para a pasta de dados e aponta para ele. Vale na proxima abertura.
+    /// Arquivo com menos questoes so entra com `aceitar_menor`, confirmado na tela.
+    pub fn trocar_acervo(&self, origem: &Path, aceitar_menor: bool, mut progresso: impl FnMut(u64, u64)) -> Res<AcervoEstado> {
+        use std::io::Read;
+        let _vez = self.troca.try_lock().map_err(|_| "Já há uma troca de acervo em andamento.")?;
+        let c = self.comparar_acervo(origem)?; // recusa cedo o que nao e acervo
+        if c.menor && !aceitar_menor { return Err(format!("O arquivo tem menos questões ({}) que o de agora ({}). Confirme a troca.", c.arquivo.questoes, c.agora)); }
+        let total = fs::metadata(origem).map_err(|_| "Não foi possível ler o arquivo.")?.len();
+        let dir = self.pasta.join("acervo"); fs::create_dir_all(&dir).map_err(txt)?;
+        if livre(&dir).is_some_and(|l| l < total.saturating_add(200 * 1024 * 1024)) { return Err(format!("Falta espaço no disco: o acervo precisa de {} MB livres.", total / 1_048_576 + 200)); }
+        let nome = novo_nome(); let (tmp, destino) = (dir.join(format!("{nome}.parcial")), dir.join(&nome));
+        let r = (|| {
+            let mut de = fs::File::open(origem).map_err(|_| "Não foi possível ler o arquivo.")?;
+            let mut para = fs::File::create_new(&tmp).map_err(txt)?;
+            let (mut bloco, mut feito) = (vec![0u8; 4 << 20], 0u64);
+            loop { let n = de.read(&mut bloco).map_err(|_| "Não foi possível ler o arquivo.")?; if n == 0 { break; } para.write_all(&bloco[..n]).map_err(|e| format!("Não foi possível gravar o acervo: {e}"))?; feito += n as u64; progresso(feito, total); }
+            para.sync_all().map_err(txt)?; drop(para);
+            let novo = Acervo::abrir(&tmp)?; novo.inteiro()?; self.conferir_acervo(&novo, self.acervo.as_ref())?;
+            let estado = resumo(&novo, &tmp)?; drop(novo);
+            fs::rename(&tmp, &destino).map_err(txt)?;
+            let antes = ler_atual(&dir);
+            let em_uso = self.em_uso.as_deref().filter(|p| p.parent() == Some(dir.as_path())).and_then(nome_de);
+            gravar_atual(&dir, &Atual { arquivo: nome.clone(), anterior: em_uso.clone(), novo: true })?;
+            // uma escolha que ainda nao chegou a ser aberta sai, se nao tinha mais questoes que a de agora
+            let teto = c.agora.min(estado.questoes);
+            if let Some(a) = antes.filter(|a| a.novo && Some(&a.arquivo) != em_uso.as_ref()) { if quantas(&dir.join(&a.arquivo)).is_some_and(|n| n <= teto) { let _ = fs::remove_file(dir.join(a.arquivo)); } }
+            Ok(estado)
+        })();
+        if r.is_err() { let _ = fs::remove_file(&tmp); let _ = fs::remove_file(&destino); }
+        r
+    }
+    /// Antes de o instalador fechar o programa: copia do dia, WAL no arquivo principal e banco parado ate o fim.
+    pub fn antes_de_sair<T>(&self, f: impl FnOnce() -> T) -> T {
+        let db = self.db(); let _ = copia_automatica(&self.pasta, &self.chave, &db);
+        let _ = db.query_row("PRAGMA wal_checkpoint(TRUNCATE)", [], |r| r.get::<_, i64>(0));
+        f()
+    }
+}
