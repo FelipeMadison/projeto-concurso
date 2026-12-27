@@ -1,3 +1,4 @@
+from pathlib import Path
 import sqlite3
 from contextlib import closing
 
@@ -65,3 +66,18 @@ def test_nao_grava_por_cima_da_origem(acervo):
         pacotes.questoes(acervo, acervo)
     with pytest.raises(SystemExit):
         pacotes.material(acervo.with_name('nao-ha.db'), acervo.with_name('s.db'))
+
+
+def test_o_comando_exige_ordem_e_que_ela_cresca(acervo, tmp_path):
+    saida = str(tmp_path / 'q.db')
+    for extra in ([], ['--ordem', '0']):
+        with pytest.raises(SystemExit):
+            pacotes.main(['questoes', str(acervo), saida, *extra])
+    assert not Path(saida).exists()
+    pacotes.main(['questoes', str(acervo), saida, '--ordem', '3'])
+    for n in ('3', '2'):
+        with pytest.raises(SystemExit):
+            pacotes.main(['questoes', str(acervo), saida, '--ordem', n])
+    pacotes.main(['questoes', str(acervo), saida, '--ordem', '4'])
+    assert consulta(saida, "SELECT valor FROM meta WHERE nome='acervo_ordem'") == [('4',)]
+    pacotes.main(['material', str(acervo), str(tmp_path / 'm.db')])

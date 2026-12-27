@@ -80,14 +80,28 @@ def questoes(origem, saida, versao=None, ordem=None):
     return versao
 
 
+def ordem_de(arq):
+    """A ordem de publicação gravada no arquivo; sem arquivo ou sem marca, 0."""
+    if not Path(arq).is_file():
+        return 0
+    with closing(sqlite3.connect(somente_leitura(arq), uri=True)) as d:
+        achado = d.execute("SELECT valor FROM meta WHERE nome='acervo_ordem'").fetchone()
+    return int(achado[0]) if achado else 0
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('o_que', choices=['material', 'questoes'])
     p.add_argument('origem')
     p.add_argument('saida')
     p.add_argument('--versao', help='texto mostrado no aplicativo; sem isto, sai do conteúdo')
-    p.add_argument('--ordem', type=int, help='questoes: número que cresce a cada acervo publicado')
+    p.add_argument('--ordem', type=int, help='questoes: obrigatório; número que cresce a cada acervo publicado')
     a = p.parse_args(argv)
+    if a.o_que == 'questoes':
+        # o instalador só troca o acervo da pessoa por um de ordem maior: sem ela, ou repetida, a versão nova não chega
+        antes = max(ordem_de(a.origem), ordem_de(a.saida))
+        if a.ordem is None or a.ordem <= antes:
+            p.error(f'--ordem é obrigatório e tem de ser maior que {antes}.')
     if a.o_que == 'material':
         v = material(a.origem, a.saida, a.versao)
     else:
