@@ -1,0 +1,49 @@
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
+
+# dependencias e saidas
+node_modules/
+app/dist/
+app/src-tauri/target/
+app/src-tauri/gen/
+app/instalador/
+app/public/pdfjs/
+app/src-tauri/sqlite/*.lib
+__pycache__/
+.pytest_cache/
+*.pyc
+*.log
+
+# segredos
+.env
+.env.*
+*.key
+*.key.pub
+*.pem
+
+# dados da pessoa e bancos
+*.concurso
+*.db
+*.db-*
+*.zst
+*.jsonl
+
+# conteudo de terceiros: provas, textos de candidatos, propostas das bancas e livros
+/Materiais abertos/
+app/src-tauri/acervo/oab.json
+/conteudo/discursivas.json
+/conteudo/redacoes_referencia.json
+/conteudo/leitura-inep/
+
+# so neste computador: rascunhos, pesquisas, capturas e ferramentas
+.claude/
+.codegraph/
+/.ignore
+/graphify-out/
+/_trab_*/
+/etapa-0/
+/app/telas/
+/Pesquisa-*.md
+/Planejamento-completo.md
+/Planejamento-0.13-a-1.0.md
+/O-que-foi-feito.md
