@@ -1,0 +1,17 @@
+// Atualizacao da 0.7.0: as respostas dadas na versao antiga continuam na nova, com o acervo completo.
+// Uso: node testes/app/atualiza.mjs <exe de teste da 0.7.0> <exe de teste novo> <acervo.db> <pasta das capturas>
+import { readFileSync, writeFileSync, rmSync } from "node:fs"; import { join, resolve } from "node:path"; import { pathToFileURL } from "node:url";
+const [velho, novo, db, saida] = process.argv.slice(2), base = readFileSync(join(import.meta.dirname, "percurso.mjs"), "utf8"), corte = base.search(/^try \{/m);
+const teste = `
+const art = (k) => \`document.querySelectorAll("article.q")[\${k}]\`, prontas = () => ate(\`document.querySelectorAll("article.q .alternativas").length>=5\`), conta = () => js(\`document.querySelector(".contagem strong")?.textContent\`);
+const responder = async (k) => { await js(\`\${art(k)}.querySelectorAll(".alternativas input")[0].click()\`); await js(\`[...\${art(k)}.querySelectorAll("button")].find(b=>b.textContent==="Responder").click()\`); await ate(\`/Você (acertou|errou)/.test(\${art(k)}.innerText)\`); return js(\`(()=>{const a=\${art(k)};return [/OAB \\\\d{4}-\\\\w+-\\\\w+/.exec(a.innerText)?.[0]??a.querySelector(".q-cod")?.textContent,/Você acertou/.test(a.innerText)]})()\`); };
+const fechar = async () => { filho.stdin.write("fechar\\n"); await Promise.race([new Promise((r) => filho.once("exit", r)), dorme(15000).then(() => { throw new Error("nao fechou"); })]); await dorme(500); };
+try {
+  await abrir(); for (let i = 0; i < 100 && !(await js(\`document.querySelector(".contagem strong")?.textContent?.match(/^(3|194)[.]/)!=null\`)); i++) await dorme(300); await prontas(); const v = [await responder(0), await responder(1), await responder(2)]; await fechar(); passo("versao antiga: tres respostas " + JSON.stringify(v));
+  exe = ${JSON.stringify(resolve(novo))}; const t = performance.now(); await abrir(); await prontas(); passo("versao nova abre os dados antigos em " + Math.round(performance.now() - t) + " ms: " + (await conta()));
+  await botao(v.some((x) => !x[1]) ? "Errei na primeira vez" : "Que acertei"); await ate(\`/^[1-3] quest/.test(document.querySelector(".contagem strong").textContent)\`); assert.equal(await conta(), ((n) => n + (n === 1 ? " questão" : " questões"))(v.filter((x) => x[1] === !v.some((y) => !y[1])).length)); await ate(\`document.querySelectorAll(".q-cod").length>0\`); const vistos = await js(\`[...document.querySelectorAll(".q-cod")].map(x=>x.textContent)\`); for (const x of v.filter((x) => x[1] === !v.some((y) => !y[1]))) assert.ok(vistos.includes(x[0]), x[0] + " em " + vistos); await foto("u1-atualizada");
+  await aba("Provas"); await foto("u2-provas"); await aba("Desempenho"); await ate(\`!!document.querySelector(".tabela tbody tr")\`); await foto("u3-desempenho");
+  await matar(); await abrir(); await prontas(); passo("reabre: " + (await conta())); assert.deepEqual(falhas, []); console.log("ATUALIZACAO COMPLETA");
+} catch (e) { await foto("falha").catch(() => {}); console.log("FALHOU", e.stack, falhas); process.exitCode = 1; } finally { await matar(); process.exit(); }`;
+const pronto = join(import.meta.dirname, ".atualiza-pronto.mjs"); writeFileSync(pronto, base.slice(0, corte).replace("const [exe, pdf, saida]", "let [exe, pdf, saida]") + teste); process.env.CONCURSO_ACERVO_TESTE = resolve(db); process.on("exit", () => rmSync(pronto, { force: true }));
+process.argv = [process.argv[0], pronto, resolve(velho), "sem.pdf", resolve(saida)]; await import(pathToFileURL(pronto).href);
