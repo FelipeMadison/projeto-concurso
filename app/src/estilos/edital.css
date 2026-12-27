@@ -1,0 +1,22 @@
+/* edital verticalizado */
+.edital { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; overflow-wrap: anywhere; }
+.edital h3 { font-size: 1rem; font-weight: 650; margin: 0; }
+.edital fieldset { border: 1px solid var(--fina); border-radius: 12px; padding: 16px; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; background: var(--papel); }
+.edital legend { font-weight: 650; padding: 0 4px; }
+.ed-campo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; max-width: 560px; }
+.ed-campo input, .ed-campo select, .ed-campo textarea { width: 100%; min-width: 0; }
+.ed-campo textarea { resize: vertical; }
+.ed-acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.ed-barras { display: grid; gap: 8px; max-width: 560px; font-size: .9375rem; font-variant-numeric: tabular-nums; }
+.ed-barras progress { display: block; width: 100%; height: 8px; accent-color: var(--acao); }
+.ed-proximos { display: grid; gap: 8px; }
+.ed-proximos ol { margin: 0; padding-left: 24px; display: grid; gap: 8px; }
+.ed-proximos li > * { display: block; }
+.ed-proximos strong { font-weight: 600; }
+.ed-corpo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 4px 20px 20px; }
+.ed-topicos, .ed-escolhas { list-style: none; margin: 0; padding: 0; }
+.ed-topicos li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; padding: 8px 0; border-top: 1px solid var(--fina); }
+.ed-topicos li > span { flex: 1 1 260px; min-width: 0; }
+.ed-marcas { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.ed-marca { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; min-width: 40px; cursor: pointer; }
+@media (max-width: 700px) { .ed-corpo { padding-inline: 12px; } }

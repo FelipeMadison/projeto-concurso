@@ -1,0 +1,62 @@
+import { invoke } from "@tauri-apps/api/core";
+import type { Acervo } from "../nucleo/tabela.ts";
+import type { Caderno, Config, Evento, Geral, Indice, Item, Modo, Texto } from "../nucleo/tipos.ts";
+export type Restauro = { novas: number; atualizadas: number; iguais: number; divergentes: string[]; pdfsFaltando: number };
+/** Copias automaticas do dia, e se esta abertura precisou recuperar uma. */
+export type Protecao = { recuperada: string | null; automatica: string | null; falhou: boolean };
+export type Nova = { id: string; sha: string; config: Config; eventos: [id: string, tipo: string, corpo: unknown][] };
+/** Acervo de questoes em uso. */
+export type AcervoEstado = { tem: boolean; versao: string | null; questoes: number; bytes: number; anterior: number | null; aviso: string | null };
+export type Comparacao = { agora: number; arquivo: AcervoEstado; menor: boolean };
+export type VersaoNova = { versao: string; notas: string | null; data: string | null };
+export type Andamento = { feito: number; total: number };
+const voo = new Set<Promise<unknown>>();
+/** Gravacao em curso: fechar a janela espera por ela. */
+const grava = <T,>(p: Promise<T>) => { const f = () => { voo.delete(p); }; voo.add(p); p.then(f, f); return p; };
+/** Espera o que esta sendo gravado, no maximo 4 segundos. Falso quando algo falhou ou demorou. */
+export const tudoGravado = async () => { let ok = true; const fim = Date.now() + 4000; while (voo.size) { if (Date.now() >= fim) return false; const r = await Promise.race([Promise.allSettled([...voo]), new Promise<null>((s) => setTimeout(() => s(null), fim - Date.now()))]); if (r?.some((x) => x.status === "rejected")) ok = false; await new Promise((s) => setTimeout(s, 0)); } return ok; };
+export const api = {
+  acervoEstado: () => invoke<AcervoEstado>("acervo_estado"),
+  /** Janela do Windows para escolher o arquivo de questoes, sem trocar nada. Nulo quando a pessoa desiste. */
+  escolherAcervo: () => invoke<Comparacao | null>("escolher_acervo"),
+  usarAcervo: (aceitarMenor: boolean) => grava(invoke<AcervoEstado>("usar_acervo", { aceitarMenor })),
+  voltarAcervo: () => grava(invoke<void>("voltar_acervo")),
+  /** Unica chamada que usa a internet. */
+  procurarVersao: () => invoke<VersaoNova | null>("procurar_versao"),
+  baixarVersao: () => invoke<VersaoNova>("baixar_versao"),
+  /** Fecha o aplicativo. So depois de baixar, do clique e de tudo gravado. */
+  instalarVersao: () => invoke<void>("instalar_versao"),
+  ultimaCopia: () => invoke<string | null>("ultima_copia"),
+  protecao: () => invoke<Protecao>("protecao"),
+  copiar: (senha: string, nome: string) => invoke<{ provas: number; respostas: number; pdfsFaltando: number } | null>("copiar", { senha, nome }),
+  escolherCopia: () => invoke<string | null>("escolher_copia"),
+  restaurar: (senha: string) => invoke<Restauro>("restaurar", { senha }),
+  importar: () => invoke<{ documentos: { sha: string; nome: string }[]; falhas: string[] } | null>("importar"),
+  /** Filtros de todas as questoes que vem com o aplicativo. Nulo quando o arquivo do acervo nao esta la. */
+  acervo: async () => JSON.parse(new TextDecoder().decode(await invoke<ArrayBuffer>("acervo_indice"))) as Acervo | null,
+  adotar: (uid: string) => grava(invoke<void>("adotar", { uid })),
+  montar: (id: string, nome: string, itens: [string, number][], modo: Modo, desconto = 0) => grava(invoke<void>("montar", { id, nome, itens, modo, desconto })),
+  itens: (uid: string) => invoke<[number, number][]>("itens", { uid }),
+  textosDe: (itens: [string, number][]) => invoke<(Texto | null)[]>("textos_de", { itens }),
+  comentario: (caderno: string, questao: number) => invoke<string | null>("comentario", { caderno, questao }),
+  imagem: (id: number) => invoke<ArrayBuffer>("imagem", { id }),
+  /** Material de estudo. Nulo quando nao existe; falha de leitura rejeita com a mensagem. */
+  material: async <T>(chave: string) => JSON.parse(new TextDecoder().decode(await invoke<ArrayBuffer>("material", { chave }))) as T | null,
+  /** Artigos com todas as palavras: lei, posicao do artigo e texto. */
+  procurarLei: (busca: string) => invoke<[string, number, string][]>("procurar_lei", { busca }),
+  descartar: (sha: string) => invoke<boolean>("descartar", { sha }),
+  todosEventos: () => invoke<Record<string, Evento[]>>("todos_eventos"),
+  guardar: (novas: Nova[]) => grava(invoke<void>("guardar", { novas })), // todas ou nenhuma
+  indice: () => invoke<(Indice | { c: string; ks: [number, number][] })[]>("indice"),
+  textos: (caderno: string) => invoke<Texto[]>("textos", { caderno }),
+  procurar: (busca: string) => invoke<[[string, number][], number[]]>("procurar", { busca }),
+  pdf: (sha: string) => invoke<ArrayBuffer>("ler_pdf", { sha }),
+  listar: () => invoke<Caderno[]>("listar"),
+  criar: (id: string, sha: string, config: Config) => grava(invoke<void>("criar", { id, sha, config })),
+  eventos: (caderno: string) => invoke<Evento[]>("eventos", { caderno }),
+  registrar: (id: string, caderno: string, tipo: string, corpo: unknown) => grava(invoke<Evento>("registrar", { id, caderno, tipo, corpo })),
+  concluir: (caderno: string, idGabarito: string, itens: Item[] | null, idConclusao: string) => grava(invoke<void>("concluir", { caderno, idGabarito, gabarito: itens && { itens }, idConclusao })), // sem itens, vale o gabarito ja guardado
+  gerais: () => invoke<Geral[]>("gerais"),
+  registrarGeral: (id: string, tipo: string, corpo: unknown) => grava(invoke<Geral>("registrar_geral", { id, tipo, corpo })),
+  posicao: (caderno: string, pagina: number, questao: number) => invoke<void>("posicao", { caderno, pagina, questao }),
+};

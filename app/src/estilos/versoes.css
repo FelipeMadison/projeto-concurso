@@ -1,0 +1,9 @@
+.versoes { justify-items: stretch; }
+.versoes .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.versoes .lado-versao { min-width: 0; display: grid; gap: 8px; align-content: start; }
+.versoes-texto { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.versoes-texto p { margin: 0; line-height: 1.75; overflow-wrap: anywhere; }
+/* riscado e sublinhado marcam sem depender da cor */
+.versoes-texto del { background: var(--erro-leve); color: var(--texto); text-decoration: line-through; }
+.versoes-texto ins { background: var(--certo-leve); color: var(--texto); text-decoration: underline; }
+@media (max-width: 640px) { .versoes .duas { grid-template-columns: 1fr; } }
