@@ -8,7 +8,7 @@ import { Fila, type EstadoFila } from "../nucleo/fila.ts";
 import { lerGabarito } from "../nucleo/gabarito.ts";
 import { PorQue } from "./Erros.tsx";
 import { Folha, type Marca } from "../componentes/Folha.tsx";
-import { Comentario, Corpo, letrasDe, Opcoes } from "../componentes/Completa.tsx";
+import { Comentario, Corpo, letrasDe, Opcoes, Resolucao } from "../componentes/Completa.tsx";
 import { ListaProva } from "./ListaProva.tsx";
 import { esquecerTextos, textosDe, useTextos } from "../apoio/textos.ts";
 import { lerArquivo, motivo as porque } from "../apoio/ler.ts";
@@ -120,7 +120,7 @@ export function Prova({ caderno, sair, inicio }: { caderno: Caderno; sair: () =>
             await assentar();
             const e = await fila.por(() => api.registrar(id, caderno.id, "materias", { faixas: f }), true); setEventos((l) => [...l!.filter((x) => x.id !== e.id), e]); setEditando(false);
           })} />
-        : concluido ? <Notas caderno={caderno} refazer={setRevendo} ver={emLista ? (i) => { const t = textos!.get(i.questao); return t ? <div className="q"><Corpo t={t} sha={caderno.sha} ordem={i.questao} /><Opcoes opcoes={letrasDe(t, c)} escolha={i.marcada} mudar={() => {}} travada certa={i.gabarito} />{t.comentada && <Comentario caderno={caderno.id} questao={i.questao} />}</div> : null; } : undefined} versao={versao} setVersao={setVersao} materias={() => setEditando(true)} c={c} eventos={eventos} irPara={(p, q) => { setPagina(p); setQuestao(q); }} relatar={(x, id) => acompanhar(async () => { const e = await fila.por(() => api.registrar(id, caderno.id, "relato", x), true); setEventos((l) => [...l!.filter((y) => y.id !== e.id), e]); })} novo={(i, id) => acompanhar(async () => { const e = await fila.por(() => api.registrar(id, caderno.id, "gabarito", { itens: i }), true); setEventos((l) => (l!.some((x) => x.id === e.id) ? l : [...l!, e])); })} />
+        : concluido ? <Notas caderno={caderno} refazer={setRevendo} ver={emLista ? (i) => { const t = textos!.get(i.questao); return t ? <div className="q"><Corpo t={t} sha={caderno.sha} ordem={i.questao} /><Opcoes opcoes={letrasDe(t, c)} escolha={i.marcada} mudar={() => {}} travada certa={i.gabarito} />{t.comentada && <Comentario caderno={caderno.id} questao={i.questao} />}<Resolucao h={t.h} gabarito={i.gabarito} /></div> : null; } : undefined} versao={versao} setVersao={setVersao} materias={() => setEditando(true)} c={c} eventos={eventos} irPara={(p, q) => { setPagina(p); setQuestao(q); }} relatar={(x, id) => acompanhar(async () => { const e = await fila.por(() => api.registrar(id, caderno.id, "relato", x), true); setEventos((l) => [...l!.filter((y) => y.id !== e.id), e]); })} novo={(i, id) => acompanhar(async () => { const e = await fila.por(() => api.registrar(id, caderno.id, "gabarito", { itens: i }), true); setEventos((l) => (l!.some((x) => x.id === e.id) ? l : [...l!, e])); })} />
         : mudandoModo ? <FormModo c={c} atual={modo} temChave={guardada} cancelar={() => setMudandoModo(false)} salvar={(m, k, ids) => acompanhar(async () => {
             await assentar();
             await fila.por(() => api.registrar(ids[0], caderno.id, "modo", m), true); if (k) await fila.por(() => api.registrar(ids[1], caderno.id, "chave", { itens: k }), true);

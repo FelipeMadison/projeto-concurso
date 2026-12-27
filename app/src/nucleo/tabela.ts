@@ -15,9 +15,9 @@ export type Ordem = "" | "recentes" | "antigas" | "acaso";
 const ESTADOS = ["novas", "certas", "erradas", "primeira", "favoritas", "teimosas", "convicta", "chute", "anotadas", "escondidas"] as const;
 /** Situacoes em que a questao volta sem mostrar a resposta, para tentar de novo. */
 export const REFAZ = new Set<string>(["erradas", "primeira", "teimosas", "convicta", "chute"]);
-export type Filtros = Record<Campo, string[]> & { estado: "" | (typeof ESTADOS)[number]; busca: string; ordem: Ordem; semente: number };
-export const SEM_FILTRO: Filtros = { colecao: [], materia: [], assunto: [], banca: [], orgao: [], ano: [], prova: [], formato: [], estado: "", busca: "", ordem: "", semente: 1 };
-export const semFiltro = (f: Filtros) => CAMPOS.every((c) => !f[c].length) && !f.estado && !f.busca.trim();
+export type Filtros = Record<Campo, string[]> & { estado: "" | (typeof ESTADOS)[number]; resolucao: boolean; busca: string; ordem: Ordem; semente: number };
+export const SEM_FILTRO: Filtros = { colecao: [], materia: [], assunto: [], banca: [], orgao: [], ano: [], prova: [], formato: [], estado: "", resolucao: false, busca: "", ordem: "", semente: 1 };
+export const semFiltro = (f: Filtros) => CAMPOS.every((c) => !f[c].length) && !f.estado && !f.resolucao && !f.busca.trim();
 export const POR_PAGINA = 10, MINHAS = "Minhas provas", CE = "Certo ou errado", ME = "Múltipla escolha";
 export type Ref = { c: string; q: number };
 type Coluna = { v: Int32Array; nomes: string[]; codigo: Map<string, number> };
@@ -92,7 +92,7 @@ export function situar(t: Tabela, provas: Lida[]): Quadro {
   for (const [l, em] of jaVira) { const a = onde.get(l); if (a?.total1 && em <= a.quando) { a.certasR += a.certas1; a.totalR++; a.certas1 = a.total1 = 0; } }
   return { estado, onde, reservadas };
 }
-export type Extra = { achadas?: Uint8Array | null; favoritas?: Set<number>; ocultas?: Set<string>; /** questoes que a pessoa escondeu */ escondidas?: Set<number>; naProva?: Set<number> | null };
+export type Extra = { achadas?: Uint8Array | null; favoritas?: Set<number>; ocultas?: Set<string>; /** questoes que a pessoa escondeu */ escondidas?: Set<number>; naProva?: Set<number> | null; /** linhas com resolucao comentada */ comentadas?: Set<number> };
 export type Resumo = { resolvidas: number; certas1: number; total1: number; certasR: number; totalR: number };
 export type Resultado = { linhas: number[]; contagem: Record<Campo, Int32Array>; resumo: Resumo };
 /** Acertos das questoes da lista. A primeira vez e as repetidas ficam sempre separadas. */
@@ -117,7 +117,7 @@ export function filtrar(t: Tabela, s: Quadro, f: Filtros, x: Extra = {}): Result
   const fora = new Uint8Array(t.col.colecao.nomes.length); t.col.colecao.nomes.forEach((n, i) => { if (x.ocultas?.has(n) && !f.colecao.some((y) => igual(y) === igual(n))) fora[i] = 1; });
   const quer = ({ novas: 0, certas: 2, erradas: 3 } as Record<string, number>)[f.estado] ?? null, historico = SO_HISTORICO[f.estado], linhas: number[] = [];
   for (let l = 0; l < t.total; l++) {
-    const e = s.estado[l]; if (e === 5 || (quer !== null && e !== quer) || (x.achadas && !x.achadas[l]) || (f.estado === "favoritas" && !x.favoritas?.has(l)) || !!x.escondidas?.has(l) !== (f.estado === "escondidas")) continue;
+    const e = s.estado[l]; if (e === 5 || (quer !== null && e !== quer) || (x.achadas && !x.achadas[l]) || (f.resolucao && !x.comentadas?.has(l)) || (f.estado === "favoritas" && !x.favoritas?.has(l)) || !!x.escondidas?.has(l) !== (f.estado === "escondidas")) continue;
     if (historico) { const o = s.onde.get(l); if (!o || !historico(o)) continue; }
     const eu = t.minhas.size ? t.minhas.get(l) : undefined; let falhou = -1, n = 0; for (let c = 0; c < cs.length && n < 2; c++) { const { ok, v } = cs[c]; if (ok && !(c === PROVA && x.naProva ? x.naProva.has(l) : v[l] >= 0 && ok[v[l]]) && !(eu && (c === COL ? ok[minha] : c === PROVA && [...eu].some((y) => ok[y])))) { n++; falhou = c; } }
     if (n > 1) continue; if (!eu && fora[cs[COL].v[l]]) { if (n === 0) cs[COL].conta[cs[COL].v[l]]++; continue; }
@@ -135,7 +135,7 @@ export function opcoes(t: Tabela, r: Resultado, f: Filtros, c: Campo): [string, 
 /** Le filtros guardados em outra versao sem quebrar a tela. */
 export function lerFiltros(v: unknown): Filtros {
   const x = (v ?? {}) as Partial<Record<string, unknown>>, f: Filtros = { ...SEM_FILTRO }; for (const c of CAMPOS) if (Array.isArray(x[c])) f[c] = (x[c] as unknown[]).filter((y): y is string => typeof y === "string").slice(0, 60);
-  if ((ESTADOS as readonly string[]).includes(String(x.estado))) f.estado = x.estado as Filtros["estado"]; if (typeof x.busca === "string") f.busca = x.busca.slice(0, 200); if (["recentes", "antigas", "acaso"].includes(String(x.ordem))) f.ordem = x.ordem as Ordem; if (Number.isInteger(x.semente)) f.semente = x.semente as number; return f;
+  if ((ESTADOS as readonly string[]).includes(String(x.estado))) f.estado = x.estado as Filtros["estado"]; f.resolucao = x.resolucao === true; if (typeof x.busca === "string") f.busca = x.busca.slice(0, 200); if (["recentes", "antigas", "acaso"].includes(String(x.ordem))) f.ordem = x.ordem as Ordem; if (Number.isInteger(x.semente)) f.semente = x.semente as number; return f;
 }
 /** Sorteia sem repetir. `acaso` devolve um numero de 0 a 1. */
 export function sortear<T>(l: T[], n: number, acaso: () => number = Math.random): T[] { const a = [...l]; for (let i = 0; i < Math.min(n, a.length); i++) { const j = i + Math.floor(acaso() * (a.length - i)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, n); }

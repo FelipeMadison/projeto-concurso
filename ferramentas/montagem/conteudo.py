@@ -38,6 +38,14 @@ def dar_cartoes(t):
         frente, verso = c['frente'].strip(), c['verso'].strip(); k = ' '.join(simples(frente).split())
         if frente and verso and k not in vistas: vistas.add(k); s.append({'id': 'c' + hashlib.sha1(f"{t['id']}|{frente}".encode()).hexdigest()[:10], 'frente': frente, 'verso': verso})
     return s
+def conferir_ficha(materia, f):
+    """O banco recusa a resposta de um cartao fora desta forma, e a sessao de estudo pararia nele."""
+    assert 1 <= len(materia) <= 120 and materia.isprintable(), f'materia da ficha: de 1 a 120 caracteres ({materia[:40]!r})'
+    ids = [c['id'] for t in f['topicos'] for c in t['cartoes']]
+    assert all(re.fullmatch(r'c[0-9a-f]{10}', i) for i in ids) and len(set(ids)) == len(ids), f'id de cartao invalido ou repetido em {materia}'
+def conferir_quesitos(uid, quesitos):
+    """O banco guarda ate 20 quesitos, com notas de 0 a 1000."""
+    assert len(quesitos) <= 20 and all(0 <= c <= 1000 for _, b in quesitos for c, _t in b), f'quesitos que o aplicativo nao guarda na proposta {uid}'
 def guia_de(x):
     """Guia pelo tipo e pela banca. Quando a banca nao e conhecida, o guia geral."""
     ev, tipo = x['evento'], x['tipo']; fgv = bool(re.search(r'(?i)^(TRF1|CPNU ?2)', ev))
@@ -45,6 +53,19 @@ def guia_de(x):
     if tipo in ('Sentença', 'Parecer', 'Estudo de caso'): return {'Sentença': 'sentenca', 'Parecer': 'parecer', 'Estudo de caso': 'estudo'}[tipo]
     if tipo.startswith('Peça'): return 'juridicas'
     return 'fgv' if fgv else 'cebraspe'
+def resolucoes(d, f, por):
+    """Resolucoes comentadas (arquivo opcional). A questao e achada pelo h; a lista [id, h] serve ao filtro da tela."""
+    if not f.exists(): return 0
+    lista, vistos = [], set()
+    for r in J(f):
+        h = r['h']; assert h not in vistos, f'resolução {h}: h repetido'; vistos.add(h)
+        q = d.execute('SELECT id,alternativas,gabarito,ce FROM questao WHERE h=?', (h,)).fetchone(); assert q, f'resolução {h}: não há questão com esse h no acervo'
+        k, alternativas, gabarito, ce = q; letras = ['C', 'E'] if ce else list('ABCDE'[:len(json.loads(alternativas))])
+        assert r['gabarito'] == gabarito, f"resolução {h}: gabarito {r['gabarito']} diferente do acervo ({gabarito})"
+        assert [a['letra'] for a in r['alternativas']] == letras, f'resolução {h}: as alternativas precisam ser {letras}, nesta ordem'
+        assert [a['letra'] for a in r['alternativas'] if a['certa'] is True] == [gabarito] and all(isinstance(a['certa'], bool) for a in r['alternativas']), f'resolução {h}: "certa" só pode ser verdadeiro na letra {gabarito}'
+        por('resolucao:' + h, {c: v for c, v in r.items() if c != 'h'}); lista.append([k, h])
+    por('resolucoes', sorted(lista)); return len(lista)
 def main(pasta, arq):
     pasta = pathlib.Path(pasta); d = sqlite3.connect(arq); nomes = dict(d.execute('SELECT nome,id FROM materia')); na_lista = {}
     d.executescript("""DROP TABLE IF EXISTS material; DROP TABLE IF EXISTS artigo; DROP TABLE IF EXISTS busca_lei;
@@ -65,7 +86,7 @@ def main(pasta, arq):
             if n < 5: b, n = '', 0; sem += 1
             t['busca'], t['questoes'] = b, n; t['cartoes'] = dar_cartoes(t)
         # a contagem vem de busca por palavras, nao de quanto a banca cobra: a tela diz "questoes encontradas"
-        f['topicos'].sort(key=lambda t: -t['questoes']); por('ficha:' + m, f)
+        f['topicos'].sort(key=lambda t: -t['questoes']); conferir_ficha(m, f); por('ficha:' + m, f)
     total = dict(d.execute('SELECT m.nome,count(*) FROM questao q JOIN materia m ON m.id=q.materia WHERE q.id<=? GROUP BY 1', (ultimo,)))
     # leis
     leis = []; k = 0
@@ -95,6 +116,7 @@ def main(pasta, arq):
         if x['ruim'] or len(en) < 80 or re.search(r'(?i)no caderno de rascunho|folha de texto definitivo', en): continue
         n = len(P) + 1; pad = limpar(x['padrao']); uid = int(hashlib.sha1((x['uid'] + x['prova'] + str(x['rotulo']) + en[:200]).encode()).hexdigest()[:11], 16)
         ev = re.sub(r'\s+', ' ', x['evento'].replace('_', ' ')).strip(); ev = re.sub(rf'\s{(x["ano"] or 0) % 100:02d}\b', '', ev); org = (x['orgao'] or '').replace('_', ' '); org = re.sub(rf'\s{(x["ano"] or 0) % 100:02d}\b', '', org).strip(); org = '' if org.lower() in ev.lower() else org
+        conferir_quesitos(uid, x['quesitos'])
         p = dict(id=uid, evento=ev, orgao=org, ano=x['ano'], prova=x['prova'], rotulo=x['rotulo'], tipo=x['tipo'], linhas=x['linhas'])
         P.append([uid, ev, org, x['ano'], x['prova'], x['tipo'], x['linhas'], bool(pad), re.sub(r'\s+', ' ', en)[:420], guia_de(x)]); d.execute('INSERT OR IGNORE INTO material VALUES(?,?)', (f'proposta:{uid}', T(p | dict(enunciado=en, padrao=pad, definitivo=x['definitivo'], quesitos=[[limpar(a), [[c, limpar(t)] for c, t in b]] for a, b in x['quesitos']]))))
     vistos = set(); P = [p for p in P if not (p[0] in vistos or vistos.add(p[0]))]; P.sort(key=lambda p: (-(p[3] or 0), p[1]))
@@ -116,6 +138,7 @@ def main(pasta, arq):
         for c in z['comuns']: c['exemplos'] = [dict(id=i, ano=porid[i]['ano']) for i in c['exemplos']]
     por('sinteses', Z)
     por('redacao', dict(guias=[{c: g[c] for c in ('id', 'nome', 'grupo', 'genero', 'linhas', 'tempo', 'resumo')} for g in G], eixos=[dict(eixo=e['eixo'], perguntas=e['perguntas']) for e in R['eixos']], enem=enem, propostas=len(P)))
+    resolvidas = resolucoes(d, pasta / 'resolucoes.json', por)
     d.commit(); d.execute("INSERT INTO busca_lei(busca_lei) VALUES('optimize')"); d.commit(); d.execute('VACUUM'); d.close()
-    print(dict(fichas=len(F), topicos=sum(len(f['topicos']) for f in F.values()), buscas_trocadas=trocadas, topicos_sem_questao=sem, cartoes=sum(len(t['cartoes']) for f in F.values() for t in f['topicos']), topicos_sem_cartao=sum(not t['cartoes'] for f in F.values() for t in f['topicos']), leis=len(leis), artigos=k, guias=len(G), exemplos=len(ex), eixos=len(R['eixos']), propostas=len(P), com_padrao=sum(p[7] for p in P)))
+    print(dict(resolucoes=resolvidas, fichas=len(F), topicos=sum(len(f['topicos']) for f in F.values()), buscas_trocadas=trocadas, topicos_sem_questao=sem, cartoes=sum(len(t['cartoes']) for f in F.values() for t in f['topicos']), topicos_sem_cartao=sum(not t['cartoes'] for f in F.values() for t in f['topicos']), leis=len(leis), artigos=k, guias=len(G), exemplos=len(ex), eixos=len(R['eixos']), propostas=len(P), com_padrao=sum(p[7] for p in P)))
 if __name__ == '__main__': main(*sys.argv[1:3])

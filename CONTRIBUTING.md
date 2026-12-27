@@ -24,9 +24,18 @@ Obrigado por querer ajudar. Você não precisa saber programar.
 3. Não mude o `id` do assunto. O progresso de quem estuda está ligado a ele. Nos cartões, você pode melhorar o `verso` à vontade; mudar a `frente` cria um cartão novo.
 4. Envie a proposta (pull request) e diga a fonte.
 
+**Resolução comentada** (`conteudo/resolucoes.json`): lista com um item por questão do acervo:
+
+```json
+{"h": "marca da questão no acervo", "materia": "Direito Penal", "gabarito": "C", "cobra": "conceito em uma frase", "caminho": ["passo"],
+ "alternativas": [{"letra": "A", "certa": false, "porque": "..."}], "guarde": "frase", "base": ["art. 64, I, do Código Penal"]}
+```
+
+Liste todas as alternativas, na ordem (`C` e `E` em certo ou errado); `certa` é verdadeiro só na letra do gabarito. `cobra` vai até 160 caracteres, `caminho` de 1 a 4 passos, `porque` até 400, sem markdown nem LaTeX. A resolução não pode copiar o texto da questão nem das alternativas: o repositório é público.
+
 **Regras do conteúdo**
 - Escreva com as suas palavras. Não copie de cursos, livros, sites pagos ou provas.
-- Toda afirmação sobre lei ou número precisa de fonte oficial em `base`.
+- Toda afirmação sobre lei ou número precisa de fonte oficial em `base`. Em conta ou raciocínio puro, sem fonte a citar, deixe a lista vazia.
 - Frases curtas e diretas, em português do Brasil.
 
 ## Mudar o programa

@@ -12,4 +12,5 @@ Textos que aparecem no aplicativo, em JSON. Como editar: [CONTRIBUTING.md](../CO
 | `sinteses.json` | O que se repete nas redações bem avaliadas, por prova |
 | `coringas.json` | Estruturas adaptáveis de redação |
 | `materiais.json` | Livros e cursos gratuitos, com órgão e licença |
+| `resolucoes.json` | Resolução comentada de questões, alternativa por alternativa (arquivo opcional) |
 | `temas_enem.json` | Temas de redação do Enem por ano |

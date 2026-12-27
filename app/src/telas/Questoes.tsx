@@ -1,15 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { api } from "../apoio/api.ts";
-import { Certeza, Comentario, Corpo, letrasDe, Opcoes, type Filtra } from "../componentes/Completa.tsx";
+import { Certeza, Comentario, Corpo, letrasDe, Opcoes, Resolucao, type Filtra } from "../componentes/Completa.tsx";
 import { PorQue } from "./Erros.tsx";
 import { Escolha } from "../componentes/Filtros.tsx";
+import { useMaterial } from "../apoio/material.ts";
+import type { Resolvidas } from "../nucleo/resolucao.ts";
 import { useTeclado } from "../apoio/teclado.ts";
 import { useSoltos } from "../apoio/textos.ts";
 import { relatos } from "../nucleo/diagnostico.ts";
 import { jaVistas, modoDe, resultados, temChave } from "../nucleo/estado.ts";
 import { confereNaHora, historico, situacoes } from "../nucleo/lista.ts";
 import { igual } from "../nucleo/materias.ts";
-import { achar, CAMPOS, dividir, filtrar, lerFiltros, opcoes, ordenar, padrao, POR_PAGINA, REFAZ, resumir, SEM_FILTRO, semFiltro, situar, sortear, virtual, type Campo, type Filtros, type Onde, type Ordem, type Ref, type Tabela } from "../nucleo/tabela.ts";
+import { achar, CAMPOS, dividir, filtrar, lerFiltros, linhaDe, opcoes, ordenar, padrao, POR_PAGINA, REFAZ, resumir, SEM_FILTRO, semFiltro, situar, sortear, virtual, type Campo, type Filtros, type Onde, type Ordem, type Ref, type Tabela } from "../nucleo/tabela.ts";
 import type { Evento, Geral, Lida, Texto } from "../nucleo/tipos.ts";
 
 const plural = (n: number) => `${n.toLocaleString("pt-BR")} ${n === 1 ? "questão" : "questões"}`;
@@ -31,9 +33,10 @@ export function Questoes({ t, provas, gerais, filtros: f, mudar, pagina, irPagin
   const favoritas = useMemo(() => new Set(achar(t, ultimos(gerais.flatMap((g): [string, Ref & { sim: boolean }][] => (g.tipo === "favorita" ? [[`${g.corpo.caderno} ${g.corpo.questao}`, { c: g.corpo.caderno, q: g.corpo.questao, sim: g.corpo.sim }]] : []))).filter((x) => x.sim))), [gerais, t]);
   const escondidas = useMemo(() => new Set(achar(t, ultimos(gerais.flatMap((g): [string, Ref & { sim: boolean }][] => (g.tipo === "oculta" ? [[`${g.corpo.caderno} ${g.corpo.questao}`, { c: g.corpo.caderno, q: g.corpo.questao, sim: g.corpo.sim }]] : []))).filter((x) => x.sim))), [gerais, t]);
   const salvas = useMemo(() => ultimos(gerais.flatMap((g): [string, { nome: string; filtros: string; sim: boolean }][] => (g.tipo === "lista" ? [[igual(g.corpo.nome), g.corpo]] : []))).filter((x) => x.sim), [gerais]);
+  const resolucoes = useMaterial<Resolvidas>("resolucoes"), comentadas = useMemo(() => new Set((resolucoes.dado ?? []).map(([k]) => linhaDe(t, k)).filter((l) => l >= 0)), [resolucoes.dado, t]), esperaResolucoes = f.resolucao && resolucoes.dado === undefined;
   // a lista so se refaz quando os filtros mudam: a questao que acabou de ser respondida continua na tela
   const quadro = useMemo(() => situar(t, provas), [t, provas]), agora = useRef({ quadro, favoritas }); agora.current = { quadro, favoritas }; const [recemEscondida, setRecem] = useState<Ref | null>(null);
-  const daProva = f.prova.join("\n"), procurando = (!!f.busca.trim() && achadas?.busca !== f.busca) || (!!daProva && naProva?.de !== daProva), digitando = busca.trim() !== f.busca.trim(), r = useMemo(() => filtrar(t, agora.current.quadro, f, { achadas: f.busca.trim() ? achadas?.l ?? new Uint8Array(t.total) : null, favoritas: agora.current.favoritas, ocultas, escondidas, naProva: naProva?.de === daProva && daProva ? naProva.l : null }), [t, f, achadas, naProva, ocultas, escondidas]);
+  const daProva = f.prova.join("\n"), procurando = (!!f.busca.trim() && achadas?.busca !== f.busca) || (!!daProva && naProva?.de !== daProva) || esperaResolucoes, digitando = busca.trim() !== f.busca.trim(), r = useMemo(() => filtrar(t, agora.current.quadro, f, { achadas: f.busca.trim() ? achadas?.l ?? new Uint8Array(t.total) : null, favoritas: agora.current.favoritas, ocultas, escondidas, comentadas, naProva: naProva?.de === daProva && daProva ? naProva.l : null }), [t, f, achadas, naProva, ocultas, escondidas, comentadas]);
   const l = useMemo(() => ordenar(t, r.linhas, f), [r]), resumo = useMemo(() => resumir(quadro, l), [quadro, l]), paginas = Math.max(1, Math.ceil(l.length / POR_PAGINA)), p = Math.min(pagina, paginas), tela = useMemo(() => l.slice((p - 1) * POR_PAGINA, p * POR_PAGINA).map((linha) => { const o = agora.current.quadro.onde.get(linha); return { linha, ...(o ? { c: o.c, q: o.q } : padrao(t, linha)) }; }), [l, p]);
   const porId = useMemo(() => new Map(provas.map((x) => [x.caderno.id, x])), [provas]), textos = useSoltos(tela, (c) => t.provaDe.has(c)), virtuais = useRef(new Map<string, Lida | null>()), provaDe = (c: string) => { const x = porId.get(c); if (x) return x; if (!virtuais.current.has(c)) virtuais.current.set(c, virtual(t, c)); return virtuais.current.get(c) ?? null; };
   useEffect(() => {
@@ -59,12 +62,13 @@ export function Questoes({ t, provas, gerais, filtros: f, mudar, pagina, irPagin
     <div className="papel">
       <div ref={topo} tabIndex={-1} className="filtros" role="search" aria-label="Filtrar questões">
         <div className="busca"><input type="search" value={busca} placeholder="Buscar por palavra, prova ou código" aria-label="Buscar por palavra, prova ou código" onChange={(e) => setBusca(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") mudar({ ...novos.current, busca }); }} /><button className="somar" disabled={ocupado} onClick={adicionar}>{ocupado ? "Abrindo…" : "Adicionar provas"}</button></div>
-        <div className="campos">{PRIMEIROS.map(campo)}{mais && OUTROS.map(campo)}<button className="discreto" aria-expanded={mais} onClick={() => setMais(!mais)}>{mais ? "Menos filtros" : "Mais filtros"}</button></div>
+        <div className="campos">{PRIMEIROS.map(campo)}{mais && OUTROS.map(campo)}{comentadas.size > 0 && <button type="button" className="so-resolucao" aria-pressed={f.resolucao} onClick={() => mudar({ ...novos.current, resolucao: !f.resolucao })}>Com resolução comentada</button>}<button className="discreto" aria-expanded={mais} onClick={() => setMais(!mais)}>{mais ? "Menos filtros" : "Mais filtros"}</button></div>
         <div className="estados" role="group" aria-label="Situação">{estados.map(([v, n]) => <button key={v} aria-pressed={f.estado === v} onClick={() => mudar({ ...novos.current, estado: v })}>{n}</button>)}</div>
-        {!limpo && <div className="chips">{chips.map(([c, v]) => <button key={c + v} aria-label={`Tirar o filtro ${NOMES[c]}: ${v}`} onClick={() => mudar({ ...novos.current, [c]: f[c].filter((x) => x !== v) })}><span>{v}</span> ×</button>)}<button className="discreto" onClick={() => { setBusca(""); mudar(semFiltros); }}>Limpar filtros</button><SalvarLista parada={digitando || procurando} nomes={salvas.map((x) => x.nome)} salvar={(nome) => gravarGeral("lista", { nome, filtros: JSON.stringify(f), sim: true })} /></div>}
-        {salvas.length > 0 && <details className="menor"><summary>Listas salvas ({salvas.length})</summary><ul className="salvas">{salvas.map((x) => <li key={x.nome}><button onClick={() => { let v: unknown = null; try { v = JSON.parse(x.filtros); } catch { /* lista ilegivel abre sem filtros */ } const y = lerFiltros(v); setBusca(y.busca); mudar(y); }}>{x.nome}<Andamento t={t} quadro={quadro} filtros={x.filtros} extra={{ favoritas, ocultas, escondidas }} /></button><button className="discreto" aria-label={`Apagar a lista ${x.nome}`} onClick={() => void gravarGeral("lista", { ...x, sim: false }).catch((e) => setErro(String(e)))}>Apagar</button></li>)}</ul></details>}
+        {!limpo && <div className="chips">{chips.map(([c, v]) => <button key={c + v} aria-label={`Tirar o filtro ${NOMES[c]}: ${v}`} onClick={() => mudar({ ...novos.current, [c]: f[c].filter((x) => x !== v) })}><span>{v}</span> ×</button>)}{f.resolucao && <button aria-label="Tirar o filtro Com resolução comentada" onClick={() => mudar({ ...novos.current, resolucao: false })}><span>Com resolução comentada</span> ×</button>}<button className="discreto" onClick={() => { setBusca(""); mudar(semFiltros); }}>Limpar filtros</button><SalvarLista parada={digitando || procurando} nomes={salvas.map((x) => x.nome)} salvar={(nome) => gravarGeral("lista", { nome, filtros: JSON.stringify(f), sim: true })} /></div>}
+        {salvas.length > 0 && <details className="menor"><summary>Listas salvas ({salvas.length})</summary><ul className="salvas">{salvas.map((x) => <li key={x.nome}><button onClick={() => { let v: unknown = null; try { v = JSON.parse(x.filtros); } catch { /* lista ilegivel abre sem filtros */ } const y = lerFiltros(v); setBusca(y.busca); mudar(y); }}>{x.nome}<Andamento t={t} quadro={quadro} filtros={x.filtros} extra={{ favoritas, ocultas, escondidas, comentadas }} /></button><button className="discreto" aria-label={`Apagar a lista ${x.nome}`} onClick={() => void gravarGeral("lista", { ...x, sim: false }).catch((e) => setErro(String(e)))}>Apagar</button></li>)}</ul></details>}
       </div>
       {erro && <p role="alert" className="erro">{erro}</p>}
+      {f.resolucao && resolucoes.erro && <p role="alert" className="erro">{resolucoes.erro} <button type="button" onClick={resolucoes.tentar}>Tentar de novo</button></p>}
       <div className="contagem"><p role="status"><strong>{procurando ? "Procurando…" : plural(l.length)}</strong>{resumo.total1 > 0 && <span>Primeira vez: {resumo.certas1} de {resumo.total1}</span>}{resumo.totalR > 0 && <span>Repetidas: {resumo.certasR} de {resumo.totalR}</span>}{hoje > 0 && <span>Hoje: {hoje}</span>}{limpo && quadro.reservadas > 0 && <span>{plural(quadro.reservadas)} em simulados abertos</span>}</p><div className="acoes"><select aria-label="Ordem das questões" value={f.ordem} onChange={(e) => mudar({ ...novos.current, ordem: e.target.value as Ordem, semente: 1 + Math.floor(Math.random() * 1e9) })}>{ORDENS.map(([v, n]) => <option key={v} value={v}>{n}</option>)}</select>{t.base.acervo && l.some((x) => x >= t.donos.length) && !procurando && <button className="leve" disabled={digitando} onClick={() => setSimulado(true)}>Criar simulado</button>}</div></div>
       {recemEscondida && <p className="aviso-linha" role="status">Questão escondida. Ela fica em Mais filtros, Escondidas. <button className="discreto" onClick={() => { const y = recemEscondida; void gravarGeral("oculta", { caderno: y.c, questao: y.q, sim: false, motivo: "" }).then(() => setRecem(null), (e) => setErro(String(e))); }}>Desfazer</button></p>}
       {simulado && <NovoSimulado t={t} linhas={l} estado={quadro.estado} nome={chips.map(([, v]) => v).slice(0, 2).join(", ")} fechar={() => setSimulado(false)} criado={(id) => { setSimulado(false); abrirProva(id); }} />}
@@ -79,7 +83,7 @@ export function Questoes({ t, provas, gerais, filtros: f, mudar, pagina, irPagin
 
 /** Quanto de uma lista salva ja foi resolvido. Lista com busca ou prova depende de outra leitura, entao fica sem o numero. */
 function Andamento({ t, quadro, filtros, extra }: { t: Tabela; quadro: ReturnType<typeof situar>; filtros: string; extra: Parameters<typeof filtrar>[3] }) {
-  const n = useMemo(() => { try { const f = lerFiltros(JSON.parse(filtros)); if (f.busca || f.prova.length) return null; const r = filtrar(t, quadro, ["favoritas", "anotadas", "escondidas"].includes(f.estado) ? f : { ...f, estado: "" }, extra); return [r.resumo.resolvidas, r.linhas.length]; } catch { return null; } }, [t, quadro, filtros]);
+  const n = useMemo(() => { try { const f = lerFiltros(JSON.parse(filtros)); if (f.busca || f.prova.length) return null; const r = filtrar(t, quadro, ["favoritas", "anotadas", "escondidas"].includes(f.estado) ? f : { ...f, estado: "" }, extra); return [r.resumo.resolvidas, r.linhas.length]; } catch { return null; } }, [t, quadro, filtros, extra?.comentadas]);
   return n && <small className="suave"> {n[0].toLocaleString("pt-BR")} de {n[1].toLocaleString("pt-BR")} resolvidas</small>;
 }
 const TECLAS = [["J e K", "Próxima questão e anterior"], ["A a E, ou 1 a 5", "Escolher a alternativa"], ["Enter", "Responder"], ["F", "Marcar ou tirar das favoritas"], ["/", "Ir para a busca"], ["?", "Abrir esta ajuda"]];
@@ -170,6 +174,7 @@ function Resolver({ verMaterial, parecidas, onde, provas, filtrar, escondida, es
       </div>
       {fechada && vez.vezes > 0 && <Historico prova={prova} q={q} provas={provas} />}
       {fechada && t.comentada && <Comentario caderno={caderno.id} questao={q} />}
+      {fechada && <Resolucao h={t.h} gabarito={vez.gabarito} />}
       {fechada && item && item.gabarito !== null && <PorQue key={`${q}${item.gabarito}`} i={item} atual={dito} salvar={async (x, id) => { await api.registrar(id, caderno.id, "relato", x); await api.eventos(caderno.id).then((e) => mudou(prova, e), () => {}); }} />}
       {erro && <p role="alert" className="erro">Não foi gravado: {erro}</p>}
     </article>

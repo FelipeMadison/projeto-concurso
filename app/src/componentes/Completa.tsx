@@ -1,7 +1,9 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { api } from "../apoio/api.ts";
 import { documento, motivo } from "../apoio/ler.ts";
+import { useMaterial } from "../apoio/material.ts";
 import { CONFIANCA } from "../nucleo/diagnostico.ts";
+import { temResolucao, type Resolvida, type Resolvidas } from "../nucleo/resolucao.ts";
 import type { Area, Config, Texto } from "../nucleo/tipos.ts";
 
 /** Pedaco da prova original, desenhado do PDF so quando chega perto da tela. */
@@ -46,7 +48,7 @@ export function Corpo({ t, sha, ordem, titulo, apoioVisto, extra, filtrar }: { t
   const [original, setOriginal] = useState(false), [apoio, setApoio] = useState(!apoioVisto), fotos = t.imagens ?? [], mostrar = original || (t.figura && !fotos.length), dizer = `Questão ${t.questao} como está na prova`;
   return (
     <>
-      <header className="q-cima"><h2 className="q-num" aria-label={`Questão ${ordem}`}>{ordem}</h2>{t.codigo && <span className="q-cod">{t.codigo}</span>}<span className="q-tema">{t.materia ? <Dado campo="materia" valor={t.materia} filtrar={filtrar} /> : titulo}{t.materia && t.assunto && <><i aria-hidden="true"> &gt; </i><Dado campo="assunto" valor={t.assunto} filtrar={filtrar} /></>}</span>{!t.figura && t.areas.length > 0 && <button type="button" className="discreto menor ver-original" aria-expanded={original} onClick={() => setOriginal(!original)}>{original ? "Fechar original" : "Ver original"}</button>}{extra}</header>
+      <header className="q-cima"><h2 className="q-num" aria-label={`Questão ${ordem}`}>{ordem}</h2>{t.codigo && <span className="q-cod">{t.codigo}</span>}<span className="q-tema">{t.materia ? <Dado campo="materia" valor={t.materia} filtrar={filtrar} /> : !t.prova && titulo}{t.materia && t.assunto && <><i aria-hidden="true"> &gt; </i><Dado campo="assunto" valor={t.assunto} filtrar={filtrar} /></>}</span>{!t.figura && t.areas.length > 0 && <button type="button" className="discreto menor ver-original" aria-expanded={original} onClick={() => setOriginal(!original)}>{original ? "Fechar original" : "Ver original"}</button>}{extra}</header>
       <Ficha t={t} filtrar={filtrar} />
       {fotos.length > 0 && <figure className="original">{fotos.map((i) => <Figura key={i} id={i} nome={t.enunciado || dizer} />)}</figure>}
       {fotos.length > 0 ? <details className="menor"><summary>Ver em texto</summary>{t.soImagem && <p className="suave">O texto pode ter falhas. Na dúvida, vale a imagem.</p>}{t.apoio && <p className="enunciado">{t.apoio}</p>}<p className="enunciado">{t.enunciado}</p></details> : <>
@@ -62,6 +64,22 @@ export function Corpo({ t, sha, ordem, titulo, apoioVisto, extra, filtrar }: { t
 export function Comentario({ caderno, questao }: { caderno: string; questao: number }) {
   const [texto, setTexto] = useState<string | null>(null), [erro, setErro] = useState("");
   return <details className="menor" onToggle={(e) => { if (e.currentTarget.open && texto === null) api.comentario(caderno, questao).then((t) => { setTexto(t ?? "A banca não deixou comentário."); setErro(""); }, (x) => setErro(String(x))); }}><summary>Comentário da banca</summary>{erro ? <p className="erro">{erro}</p> : <p className="enunciado">{texto ?? "Abrindo…"}</p>}</details>;
+}
+
+/** Resolucao escrita pelo projeto. Como o comentario, so depois de conferir; e so vale para o gabarito com que foi escrita. */
+export function Resolucao({ h, gabarito }: { h?: string | null; gabarito: string | null }) {
+  const [aberta, setAberta] = useState(false), { dado: lista } = useMaterial<Resolvidas>("resolucoes"), { dado: r, erro, tentar } = useMaterial<Resolvida>(aberta && h ? `resolucao:${h}` : null);
+  if (gabarito === null || !temResolucao(lista, h)) return null;
+  return (
+    <details className="resolucao menor" onToggle={(e) => { if (e.currentTarget.open) setAberta(true); }}><summary>Resolução comentada</summary>
+      {erro || r === null ? <p className="erro" role="alert">{erro || "A resolução não abriu."} <button type="button" onClick={tentar}>Tentar de novo</button></p>
+        : !r ? <p className="suave">Abrindo…</p>
+        : r.gabarito !== gabarito ? <p className="suave">O gabarito desta questão mudou, então a resolução não aparece.</p>
+        : <div><h3>O que a questão cobra</h3><p>{r.cobra}</p><h3>Caminho</h3><ol>{r.caminho.map((x, i) => <li key={i}>{x}</li>)}</ol>
+          <h3>Alternativas</h3><ul>{r.alternativas.map((a) => <li key={a.letra} className={a.certa ? "certa" : undefined}><b>{a.letra}</b><p>{a.certa && <strong>Resposta certa. </strong>}{a.porque}</p></li>)}</ul>
+          <h3>Para guardar</h3><p>{r.guarde}</p>{r.base.length > 0 && <p className="suave">Base: {r.base.map((x) => x.trim().replace(/\.$/, "")).join("; ")}.</p>}</div>}
+    </details>
+  );
 }
 
 /** Letras e textos das alternativas. Sem texto lido, sobram so as letras. */
