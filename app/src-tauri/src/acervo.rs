@@ -18,7 +18,7 @@ const FORMATO: &str = "1";
 pub struct Prova { pub sha: String, pub nome: String, pub config: Config, pub eventos: Vec<(String, String, Value)> }
 /// Identificador fixo: a mesma prova tem os mesmos registros em qualquer computador.
 pub fn fixo(t: &str) -> String { let h = sha_de(t.as_bytes()); format!("{}-{}-8{}-a{}-{}", &h[..8], &h[8..12], &h[13..16], &h[17..20], &h[20..32]) }
-const TEXTO: &str = "SELECT q.id,q.enunciado,a.texto,q.alternativas,q.ce,q.figura,q.comentario IS NOT NULL,m.nome,p.nome,p.banca,p.orgao,p.ano,i.codigo,i.numero,p.uid FROM questao q LEFT JOIN apoio a ON a.id=q.apoio LEFT JOIN materia m ON m.id=q.materia";
+const TEXTO: &str = "SELECT q.id,q.enunciado,a.texto,q.alternativas,q.ce,q.figura,q.comentario IS NOT NULL,m.nome,p.nome,p.banca,p.orgao,p.ano,i.codigo,i.numero,p.uid,q.h FROM questao q LEFT JOIN apoio a ON a.id=q.apoio LEFT JOIN materia m ON m.id=q.materia";
 
 impl Acervo {
     pub fn abrir(arq: &Path) -> Res<Self> {
@@ -36,6 +36,17 @@ impl Acervo {
     pub fn inteiro(&self) -> Res<()> {
         let ok: String = self.db().query_row("PRAGMA quick_check(1)", [], |r| r.get(0)).map_err(|_| "O arquivo de questões está danificado.")?;
         if ok == "ok" { Ok(()) } else { Err("O arquivo de questões está danificado.".into()) }
+    }
+    /// O indice dos filtros precisa ser JSON e bater com o banco. Barato perto de `inteiro`.
+    pub fn utilizavel(&self) -> Res<()> {
+        let ruim = || "O índice deste arquivo de questões está incompleto ou não bate com as questões.".to_string();
+        let v: Value = serde_json::from_slice(&self.indice().map_err(|_| ruim())?).map_err(|_| ruim())?;
+        let provas = v["provas"].as_array().ok_or_else(ruim)?.len() as i64;
+        if ["p", "n", "m"].iter().all(|c| v.get(c).is_none()) { return Ok(()); }
+        let lista = |c: &str| v[c].as_array().ok_or_else(ruim);
+        let (p, n, m, questoes) = (lista("p")?, lista("n")?, lista("m")?, self.resumo()?.1);
+        if p.len() != n.len() || p.len() != m.len() || p.len() as i64 > questoes || !p.iter().all(|x| x.as_i64().is_some_and(|x| (0..provas).contains(&x))) { return Err(ruim()); }
+        Ok(())
     }
     /// Numero crescente de publicacao; arquivo sem ele e de antes: 0.
     pub fn ordem(&self) -> i64 { self.db().query_row("SELECT valor FROM meta WHERE nome='acervo_ordem'", [], |r| r.get::<_, String>(0)).ok().and_then(|v| v.parse().ok()).unwrap_or(0) }
@@ -75,8 +86,8 @@ impl Acervo {
         for (n, k) in itens { let g: String = q.query_row([k], |r| r.get(0)).map_err(txt)?; let nula = g == "X"; l.push(json!({ "questao": n, "gabarito": if nula { Value::Null } else { json!(g) }, "anulada": nula })); }
         Ok(json!({ "itens": l }))
     }
-    pub fn so_ce(&self, itens: &[(i64, i64)]) -> Res<(bool, bool)> { // (todas certo/errado, alguma com a letra E ou de certo/errado)
-        let db = self.db(); let mut q = db.prepare_cached("SELECT ce,json_array_length(alternativas)=5 OR ce OR gabarito='E' OR json_array_length(alternativas)=0 FROM questao WHERE id=?").map_err(txt)?; let (mut t, mut e) = (true, false);
+    pub fn so_ce(&self, itens: &[(i64, i64)]) -> Res<(bool, bool)> { // (todas certo/errado, alguma com a letra E ou de certo/errado); a A solta no enunciado e do Enem que a tela conserta (nucleo/enem.ts) e tem cinco
+        let db = self.db(); let mut q = db.prepare_cached("SELECT ce,json_array_length(alternativas)=5 OR ce OR gabarito='E' OR json_array_length(alternativas)=0 OR instr(enunciado,char(10)||'A') FROM questao WHERE id=?").map_err(txt)?; let (mut t, mut e) = (true, false);
         for (_, k) in itens { let (c, x): (bool, bool) = q.query_row([k], |r| Ok((r.get(0)?, r.get(1)?))).map_err(txt)?; t &= c; e |= x; } Ok((t, e))
     }
     fn figuras(db: &Connection, k: i64) -> Res<Vec<i64>> { let mut q = db.prepare_cached("SELECT imagem FROM figura WHERE questao=? ORDER BY ordem").map_err(txt)?; let l = q.query_map([k], |r| r.get(0)).map_err(txt)?.collect::<Result<_, _>>().map_err(txt); l }
@@ -85,7 +96,7 @@ impl Acervo {
         while let Some(r) = l.next().map_err(txt)? {
             let k: i64 = r.get(0).map_err(txt)?; let s = |i: usize| r.get::<_, Option<String>>(i).map_err(txt); let alt: Value = serde_json::from_str(&s(3)?.unwrap_or_default()).map_err(txt)?; let fig: i64 = r.get(5).map_err(txt)?;
             v.push(json!({ "k": k, "questao": r.get::<_, i64>(13).map_err(txt)?, "caderno": s(14)?, "enunciado": s(1)?, "apoio": s(2)?, "alternativas": alt, "ce": r.get::<_, bool>(4).map_err(txt)?, "figura": fig > 0, "soImagem": fig == 2, "imagens": if fig > 0 { Self::figuras(db, k)? } else { vec![] },
-                "comentada": r.get::<_, bool>(6).map_err(txt)?, "materia": s(7)?, "assunto": null, "prova": s(8)?, "banca": s(9)?, "orgao": s(10)?, "ano": r.get::<_, Option<i64>>(11).map_err(txt)?, "codigo": s(12)?, "areas": [], "figuras": [] }));
+                "comentada": r.get::<_, bool>(6).map_err(txt)?, "materia": s(7)?, "assunto": null, "prova": s(8)?, "banca": s(9)?, "orgao": s(10)?, "ano": r.get::<_, Option<i64>>(11).map_err(txt)?, "codigo": s(12)?, "areas": [], "figuras": [], "h": s(15)? }));
         }
         Ok(v)
     }

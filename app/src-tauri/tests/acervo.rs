@@ -29,6 +29,7 @@ fn app(p: &Path) -> Biblioteca { let a = p.join("acervo"); fs::create_dir_all(&a
     let l = b.listar().unwrap(); assert_eq!((l.len(), l[0].id.as_str(), l[0].tem_pdf, l[0].config.quantidade), (1, P1, true, 3));
     let e = b.eventos(P1).unwrap(); let tudo = serde_json::to_string(&e).unwrap(); assert!(!tudo.contains("\"gabarito\":\"C\""), "a chave fica escondida"); assert!(tudo.contains("Direito Administrativo"), "a matéria vem do acervo");
     let t = b.textos(P1).unwrap(); assert_eq!((t.len(), t[0]["apoio"].as_str(), t[0]["comentada"].as_bool(), t[1]["imagens"].clone()), (3, Some("Texto de apoio."), Some(true), json!([1]))); assert!(!serde_json::to_string(&t).unwrap().contains("Porque sim"));
+    assert_eq!((t[0]["h"].as_str(), t[1]["h"].clone()), (Some(H_CE), Value::Null), "a marca da questão liga a resolução comentada"); assert_eq!(b.textos_de(&[(P2.to_string(), 1)]).unwrap()[0]["h"].as_str(), Some(H_AB));
     assert!(b.comentario(P1, 1).is_err(), "comentário entrega a resposta"); b.registrar(&uid(), P1, "resposta", &resp(1, "E")).unwrap(); assert!(b.comentario(P1, 1).is_err()); b.registrar(&uid(), P1, "conferida", &json!({ "questoes": [1] })).unwrap(); assert_eq!(b.comentario(P1, 1).unwrap().as_deref(), Some("Porque sim."));
     let atual = b.eventos(P1).unwrap().into_iter().rfind(|e| e.tipo == "modo").unwrap().corpo; b.registrar(&uid(), P1, "modo", &atual).unwrap(); assert!(b.registrar(&uid(), P1, "modo", &modo("simulado")).is_err(), "modalidade mudou depois de conferir");
     assert!(b.comentario(P1, 2).is_err()); assert_eq!(b.imagem(1).unwrap(), b"RIFF"); assert!(b.imagem(9).is_err());
@@ -73,4 +74,15 @@ fn app(p: &Path) -> Biblioteca { let a = p.join("acervo"); fs::create_dir_all(&a
     assert_eq!(serde_json::from_slice::<Value>(&b.material("ficha:Física").unwrap()).unwrap()["visao"], "Movimento"); assert_eq!(b.material("ficha:Nada").unwrap(), b"null");
     assert_eq!(b.procurar_lei("ADMINISTRACAO publ").unwrap(), vec![json!(["CF", 1, "Art. 37. A administração pública obedecerá à legalidade."])]); assert!(b.procurar_lei("\" * ( -").unwrap().is_empty()); assert!(b.procurar_lei("xyz").unwrap().is_empty());
     let s = pasta(); let c = Biblioteca::abrir(&s.join("app")).unwrap(); assert_eq!(c.material("indice").unwrap(), b"null"); assert!(c.procurar_lei("lei").unwrap().is_empty()); // sem o acervo
+}
+// a conclusao da copia antiga aponta para o registro do enunciado, que a restauracao descarta
+#[test] fn copia_antiga_concluida_restaura_sobre_a_prova_do_acervo() {
+    let (p, q) = (pasta(), pasta()); let novo = app(&p); novo.adotar(P1).unwrap(); let c = novo.listar().unwrap().remove(0);
+    let item = json!({ "questao": 1, "materia": null, "assunto": null, "codigo": null, "banca": null, "orgao": null, "prova": null, "ano": null, "apoio": null, "enunciado": "Julgue: a AÇÃO é válida?", "alternativas": [], "areas": [], "figuras": [], "figura": false, "ce": true });
+    let mut ev = Acervo::abrir(&p.join("acervo").join("acervo.db")).unwrap().prova(P1).unwrap().eventos; ev.push((uid(), "questoes".into(), json!({ "itens": [item] })));
+    let velho = app(&q); velho.adotar(P2).unwrap(); velho.guardar(&[Nova { id: P1.into(), sha: c.sha.clone(), config: c.config.clone(), eventos: ev }]).unwrap();
+    velho.concluir(P1, &uid(), &Value::Null, &uid()).unwrap();
+    let arq = p.join("velha.concurso"); velho.copiar(&arq, SENHA).unwrap(); let r = novo.restaurar(&arq, SENHA).unwrap(); assert_eq!((r.atualizadas, r.divergentes.len()), (1, 0));
+    let e = novo.eventos(P1).unwrap(); let fim = e.iter().find(|e| e.tipo == "conclusao").unwrap(); let chave = e.iter().find(|e| e.tipo == "chave").unwrap(); assert_eq!(fim.corpo["limiteSeq"], json!(chave.seq));
+    assert_eq!(novo.restaurar(&arq, SENHA).unwrap().iguais, 2);
 }
