@@ -1,0 +1,6 @@
+# o que os testes usam; as ferramentas de coleta pedem outras bibliotecas, indicadas em cada arquivo
+numpy
+pillow
+pymupdf
+pytest
+python-docx
