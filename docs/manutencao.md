@@ -19,6 +19,7 @@ Rodam numa área de trabalho separada do Windows e não aparecem na tela.
 | `node testes/app/melhorias.mjs <exe> <telas> <acervo.db>` | Plano de hoje, erros e desempenho |
 | `node testes/app/materiais.mjs` | Materiais e leis |
 | `node testes/app/estudo.mjs <exe> <telas> <material.db> <acervo.db>` | Edital, cartões, revisão e versões da redação |
+| `node testes/app/resolucao.mjs <exe> <telas> <material.db> <acervo.db>` | Resoluções comentadas, alternativas do Enem, edital durante o envio e teclas dos cartões |
 | `node testes/app/atualiza.mjs <exe antigo> <exe> <acervo.db> <telas>` | Respostas preservadas ao atualizar |
 | `node testes/app/baixa.mjs <exe com número menor> <telas> <versão>` | Atualização pela internet |
 
@@ -39,4 +40,4 @@ Estas etapas usam o acervo de questões, que não é distribuído.
 
 A chave de assinatura fica em `~/.tauri/projeto-concurso.key`, fora do projeto. Guarde uma cópia em outro lugar e não a envie a ninguém: sem ela, os programas instalados não aceitam mais atualizações. A chave pública está em `app/src-tauri/tauri.conf.json` e não deve ser trocada depois de distribuir o aplicativo.
 
-O instalador com as questões não vai para a internet. Ele sai de `pacotes.py questoes <acervo.db> app/src-tauri/acervo/acervo-completo.db --ordem N`, com N maior que o anterior, seguido de `npm run tauri build -- --config src-tauri/tauri.completo.conf.json`. A 0.13.0 usa a ordem 1.
+O instalador com as questões não vai para a internet. Ele sai de `pacotes.py questoes <acervo.db> app/src-tauri/acervo/acervo-completo.db --ordem N`, com N maior que o anterior (obrigatório: o comando recusa a falta dele e um N que não seja maior que o do arquivo de saída já existente; para refazer a mesma publicação, mova antes a saída antiga), seguido de `npm run tauri build -- --config src-tauri/tauri.completo.conf.json`. A 0.13.0 usa a ordem 1.

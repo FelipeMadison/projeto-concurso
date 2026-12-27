@@ -1,5 +1,14 @@
 # Histórico de versões
 
+## 0.14.0 (27/12/2026)
+- Resolução comentada em 117 questões de dez matérias, com o motivo de cada alternativa e filtro na lista. Aparece só depois da resposta.
+- Exemplo resolvido, quadro comparativo e erros comuns em mais 16 matérias: agora são 41 (418 assuntos), com mais 835 cartões de memória.
+- Corrigido: em 448 questões do Enem, as alternativas apareciam fora do lugar. O conserto vale para o arquivo de questões que você já tem; respostas antigas não mudam.
+- Corrigido: texto digitado enquanto o edital era gravado podia se perder.
+- Corrigido: a atualização só começa com tudo gravado e com a cópia de segurança feita.
+- Corrigido: a troca do arquivo de questões confere cada questão usada e volta ao arquivo que estava mesmo em uso.
+- Corrigido: rascunho de redação recusado pode ser aberto e copiado; cópias antigas com prova concluída voltam a ser restauradas.
+
 ## 0.13.0 (27/12/2026)
 Primeira versão pública e de código aberto.
 - Atualização pela internet, com assinatura conferida e só com o seu clique.
