@@ -40,10 +40,6 @@ app/src-tauri/acervo/oab.json
 .codegraph/
 /.ignore
 /graphify-out/
+/local/
 /_trab_*/
-/etapa-0/
 /app/telas/
-/Pesquisa-*.md
-/Planejamento-completo.md
-/Planejamento-0.13-a-1.0.md
-/O-que-foi-feito.md
