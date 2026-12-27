@@ -1,0 +1,16 @@
+name: Erro no aplicativo
+description: Algo travou, sumiu ou não funcionou
+labels: [bug]
+body:
+  - type: input
+    id: versao
+    attributes: { label: Versão, description: "Aparece em Ajustes, Versão e acervo", placeholder: "0.13.0" }
+    validations: { required: true }
+  - type: textarea
+    id: passos
+    attributes: { label: "O que você fez, passo a passo" }
+    validations: { required: true }
+  - type: textarea
+    id: aconteceu
+    attributes: { label: O que aconteceu e o que você esperava, description: "Não envie provas, senhas nem dados pessoais" }
+    validations: { required: true }

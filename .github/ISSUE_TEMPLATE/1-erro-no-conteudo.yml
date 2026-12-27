@@ -1,0 +1,19 @@
+name: Erro no conteúdo
+description: Uma ficha, lei, cartão ou guia está errado ou desatualizado
+labels: [conteúdo]
+body:
+  - type: input
+    id: onde
+    attributes: { label: Onde está, placeholder: "Direito Administrativo, Atos administrativos, cartão 2" }
+    validations: { required: true }
+  - type: textarea
+    id: errado
+    attributes: { label: O que está errado }
+    validations: { required: true }
+  - type: textarea
+    id: certo
+    attributes: { label: Como deveria ser }
+  - type: input
+    id: fonte
+    attributes: { label: Fonte, description: "Lei e artigo, ou endereço oficial" }
+    validations: { required: true }

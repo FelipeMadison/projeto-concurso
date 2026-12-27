@@ -1,0 +1,26 @@
+name: Testes
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  interface:
+    runs-on: windows-latest
+    defaults: { run: { working-directory: app } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm, cache-dependency-path: app/package-lock.json }
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm run teste
+  conteudo:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: ferramentas/requirements.txt }
+      - run: pip install -r ferramentas/requirements.txt
+      - run: python -X utf8 -m pytest -q
+        working-directory: ferramentas

@@ -1,0 +1,11 @@
+name: Sugestão
+description: Uma função, matéria ou melhoria
+labels: [sugestão]
+body:
+  - type: textarea
+    id: problema
+    attributes: { label: Que dificuldade isso resolve no seu estudo }
+    validations: { required: true }
+  - type: textarea
+    id: ideia
+    attributes: { label: Como você imagina }
