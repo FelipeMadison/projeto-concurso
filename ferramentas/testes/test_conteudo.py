@@ -55,7 +55,7 @@ def test_resolucoes_completas_curtas_e_sem_marcacao():
         if [a['letra'] for a in r['alternativas'] if a['certa']] != [r['gabarito']]: erros.append(f'{onde}: "certa" não bate com o gabarito')
         if any(len(a['porque']) > 400 for a in r['alternativas']): erros.append(f'{onde}: "porque" passa de 400 caracteres')
         textos = [r['cobra'], r['guarde'], *r['caminho'], *r['base'], *(a['porque'] for a in r['alternativas'])]
-        if any(marcas.search(t) for t in textos): erros.append(f'{onde}: tem markdown ou LaTeX')
+        if any(marcas.search(re.sub(r'\$_[A-Z]+', '', t)) for t in textos): erros.append(f'{onde}: tem markdown ou LaTeX')   # $_ENV e afins sao variaveis do PHP
     assert not erros, '\n'.join(erros)
 
 

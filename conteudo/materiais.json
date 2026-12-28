@@ -3659,5 +3659,64 @@
   "url": "https://repositorio.enap.gov.br/handle/1/2491",
   "licenca": "",
   "paginas": null
+ },
+ {
+  "titulo": "Código Penal (Decreto-Lei nº 2.848/1940) — Edição 2026",
+  "orgao": "Senado Federal — Biblioteca Digital",
+  "materias": [
+   "Direito Penal"
+  ],
+  "url": "https://www2.senado.leg.br/bdsf/handle/id/863831",
+  "licenca": "Publicação institucional de acesso livre (Senado Federal)"
+ },
+ {
+  "titulo": "Coletânea Básica Penal (CP, CPP, Execução Penal e Leis Penais Especiais)",
+  "orgao": "Senado Federal — Biblioteca Digital",
+  "materias": [
+   "Direito Penal",
+   "Legislação Penal Especial"
+  ],
+  "url": "https://www2.senado.leg.br/bdsf/handle/id/685737",
+  "licenca": "Publicação institucional de acesso livre (Senado Federal)"
+ },
+ {
+  "titulo": "Código de Trânsito Brasileiro (Lei nº 9.503/1997) e normas correlatas",
+  "orgao": "Senado Federal — Biblioteca Digital",
+  "materias": [
+   "Legislação de Trânsito"
+  ],
+  "url": "https://www2.senado.leg.br/bdsf/handle/id/70315",
+  "licenca": "Publicação institucional de acesso livre (Senado Federal)"
+ },
+ {
+  "titulo": "Criminologia e Direito — Clóvis Beviláqua (Coleção Obras Raras)",
+  "orgao": "Senado Federal — Biblioteca Digital",
+  "materias": [
+   "Criminologia"
+  ],
+  "url": "https://www2.senado.leg.br/bdsf/handle/id/518626",
+  "licenca": "Domínio público (Biblioteca Digital do Senado Federal)"
+ },
+ {
+  "titulo": "Vade Mecum do Senado Federal — Legislação Consolidada",
+  "orgao": "Senado Federal — Biblioteca Digital",
+  "materias": [
+   "Direito Penal",
+   "Direito do Consumidor",
+   "Legislação Penal Especial",
+   "Direito Militar"
+  ],
+  "url": "https://www2.senado.leg.br/bdsf/handle/id/863839",
+  "licenca": "Publicação institucional de acesso livre (Senado Federal)"
+ },
+ {
+  "titulo": "Curso EV.G/ENAP — Legislação e Administração Pública",
+  "orgao": "Escola Virtual de Governo (EV.G / ENAP)",
+  "materias": [
+   "Direito Administrativo",
+   "Administração Pública"
+  ],
+  "url": "https://www.escolavirtual.gov.br/curso/703",
+  "licenca": "Curso público gratuito (EV.G / ENAP)"
  }
 ]

@@ -4959,5 +4959,3738 @@
    "NBC TA 705 – Modificações na Opinião do Auditor Independente, itens 7(b), 8 e 9.",
    "NBC TA 700 – Formação da Opinião e Emissão do Relatório do Auditor Independente, itens 16 e 17."
   ]
+ },
+ {
+  "h": "47db9a3c052fab25",
+  "materia": "Desenvolvimento de Software",
+  "gabarito": "C",
+  "cobra": "Reconhecer o padrão Builder pela construção de objetos em etapas reutilizáveis e combináveis.",
+  "caminho": [
+   "Identifique que o problema envolve a criação de objetos com configurações variadas.",
+   "Observe que cada configuração pode ser definida em uma etapa separada.",
+   "O Builder permite combinar essas etapas para produzir diferentes versões do objeto."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "Singleton restringe a instanciação de uma classe a uma única instância e fornece um ponto de acesso a ela."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "Mediator centraliza a comunicação entre objetos para reduzir o acoplamento entre eles."
+   },
+   {
+    "letra": "C",
+    "certa": true,
+    "porque": "Builder permite montar objetos progressivamente, reutilizando etapas de construção para obter diferentes configurações."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "Observer estabelece um mecanismo de assinatura pelo qual objetos interessados recebem notificações sobre mudanças."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "Chain of Responsibility encaminha uma solicitação por uma sequência de possíveis tratadores."
+   }
+  ],
+  "guarde": "Quando a construção de um objeto complexo ocorre em etapas combináveis, pense em Builder.",
+  "base": [
+   "Gamma, Helm, Johnson e Vlissides. Design Patterns: Elements of Reusable Object-Oriented Software, 1994."
+  ]
+ },
+ {
+  "h": "1183821a0d023e6d",
+  "materia": "Desenvolvimento de Software",
+  "gabarito": "A",
+  "cobra": "Identificar a autorização exigida para desenvolver software destinado às atividades de área-meio.",
+  "caminho": [
+   "A gestão eletrônica de documentos aparece entre os exemplos de atividades de área-meio.",
+   "A norma restringe o desenvolvimento contratado de sistemas dessa categoria.",
+   "A exceção exige autorização do órgão central do SISP ou do respectivo sistema estruturador.",
+   "A alternativa A apresenta uma dessas possibilidades, embora empregue terminologia imprecisa."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": true,
+    "porque": "A autorização do órgão central do sistema estruturador permite o desenvolvimento. A norma também admite autorização do órgão central do SISP. O termo normativo correto é estruturador."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "A sequência está invertida. O Estudo Técnico Preliminar antecede e fundamenta a elaboração do Termo de Referência."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "Cabe à contratada indicar formalmente um preposto apto a representá-la. A norma não estabelece essa avaliação técnica como obrigação específica da contratante."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "O Documento de Formalização da Demanda registra a necessidade da contratação. Fornecer condições para a fiscalização é uma obrigação da contratada durante a execução."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "A descrição corresponde à identificação de riscos. A avaliação compara os resultados da análise para decidir se os riscos são aceitáveis ou toleráveis."
+   }
+  ],
+  "guarde": "O desenvolvimento contratado de software de área-meio exige autorização do órgão central do SISP ou do sistema estruturador correspondente.",
+  "base": [
+   "Instrução Normativa SGD/ME nº 94/2022, Anexo I, itens 3.1 e 3.1.1.",
+   "Instrução Normativa SGD/ME nº 94/2022, arts. 2º, 9º e 17."
+  ]
+ },
+ {
+  "h": "b82b4555b8b1d6a3",
+  "materia": "Desenvolvimento de Software",
+  "gabarito": "B",
+  "cobra": "Distinguir o teste de sistema dos testes de integração e de aceitação.",
+  "caminho": [
+   "I é falsa. Na sequência tradicional, a integração antecede o teste do sistema completo.",
+   "II é verdadeira. O sistema integrado é avaliado quanto às funções e aos atributos de qualidade em condições representativas de uso.",
+   "III é falsa. Alfa e beta são modalidades de aceitação, com participação de usuários no beta.",
+   "Somente a afirmativa II está correta."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "I inverte a sequência tradicional dos níveis de teste. Primeiro se verificam as interações entre componentes e depois o sistema completo."
+   },
+   {
+    "letra": "B",
+    "certa": true,
+    "porque": "II descreve adequadamente a avaliação do sistema integrado, incluindo funcionalidades e características como desempenho e segurança."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "III confunde teste de sistema com aceitação. O beta envolve usuários externos à equipe de desenvolvimento em condições reais de utilização."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "II está correta, mas I erra ao colocar o teste de sistema antes da verificação da integração dos componentes."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "II está correta, mas III classifica indevidamente alfa e beta como subdivisões do teste de sistema e desconsidera a participação dos usuários."
+   }
+  ],
+  "guarde": "Integração verifica interações, sistema verifica o conjunto e aceitação verifica se a solução atende às necessidades de uso.",
+  "base": [
+   "ISTQB Certified Tester Foundation Level Syllabus, versão 4.0.1, seção 2.2.1."
+  ]
+ },
+ {
+  "h": "ff58bee899f1030c",
+  "materia": "Desenvolvimento de Software",
+  "gabarito": "B",
+  "cobra": "Aplicar a precedência da potência, da multiplicação e do operador de resto em Python.",
+  "caminho": [
+   "Considere a atribuição e a impressão em linhas separadas, pois a transcrição perdeu a quebra de linha.",
+   "Resolva a potência primeiro. 3² = 9.",
+   "Multiplicação e resto têm a mesma precedência. Da esquerda para a direita, 7 × 9 = 63 e 63 % 4 = 3.",
+   "Confira pela divisão inteira. 63 = 4 × 15 + 3. Logo, o resto é 3."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "O resultado 1 surgiria ao calcular 9 % 4 isoladamente. A multiplicação anterior deve ser realizada antes do resto."
+   },
+   {
+    "letra": "B",
+    "certa": true,
+    "porque": "A potência resulta em 9, a multiplicação produz 63 e o resto da divisão de 63 por 4 é 3."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "O resultado 7 surgiria ao calcular 7 × (9 % 4). Esses parênteses alterariam a ordem original das operações."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "15 é o quociente inteiro de 63 por 4. Em Python, esse resultado seria obtido com //, enquanto % fornece o resto."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "15,75 é o resultado da divisão comum de 63 por 4. O operador usado na expressão calcula o resto."
+   }
+  ],
+  "guarde": "Em Python, a potência vem antes da multiplicação, da divisão, da divisão inteira (//) e do resto (%). Essas quatro têm a mesma precedência e são avaliadas da esquerda para a direita.",
+  "base": [
+   "Python 3.8 Language Reference, seção 6.17 — Operator precedence.",
+   "Python 3.8 Language Reference, seção 6.7 — Binary arithmetic operations."
+  ]
+ },
+ {
+  "h": "2c81f8af17931e76",
+  "materia": "Desenvolvimento de Software",
+  "gabarito": "A",
+  "cobra": "Contar as chamadas recursivas da busca binária usando índices iniciados em 1 e divisão inteira.",
+  "caminho": [
+   "Primeira chamada. p = (1 + 10) ÷ 2 = 5,5 → 5. Na posição 5 está o valor 14.",
+   "Como 14 < 20, a busca continua entre as posições 6 e 10.",
+   "Segunda chamada. p = (6 + 10) ÷ 2 = 8. Na posição 8 está o valor 20.",
+   "Confira os centros visitados. 5 → 8, com valores 14 → 20. Foram duas chamadas, incluindo a inicial."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": true,
+    "porque": "A primeira execução examina a posição 5 e a segunda encontra o elemento na posição 8, encerrando a busca."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "Quatro comparações podem ocorrer no pior caso para dez elementos, mas o alvo desta busca é encontrado já na segunda execução."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "O número 6 indica o limite inferior do segundo intervalo pesquisado. A função é executada somente duas vezes."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "O número 8 é o índice devolvido pela função. A quantidade de execuções necessárias para chegar a esse índice é 2."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "Dez é a quantidade de elementos do vetor. A busca binária descarta parte do intervalo a cada comparação sem sucesso."
+   }
+  ],
+  "guarde": "Na busca binária recursiva, conte cada intervalo efetivamente examinado, incluindo a chamada inicial.",
+  "base": [
+   "Cormen, Leiserson, Rivest e Stein. Introduction to Algorithms, 4ª edição, 2022."
+  ]
+ },
+ {
+  "h": "f041775fec8d3140",
+  "materia": "Desenvolvimento de Software",
+  "gabarito": "C",
+  "cobra": "Diferenciar testes unitários, funcionais e de integração, sobretudo quanto ao controle do estado dos dados.",
+  "caminho": [
+   "I é verdadeira no contexto usual de testes unitários automatizados, que verificam unidades isoladas.",
+   "II é verdadeira. O comportamento funcional pode ser verificado por cenários automatizados de utilização.",
+   "III é falsa. Testes que usam banco de dados precisam controlar também as condições iniciais dos dados.",
+   "A sequência defendida é V → V → F."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "II é verdadeira, pois testes funcionais verificam comportamentos especificados e admitem automação. I também descreve uma prática usual de teste unitário."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "Classifica II como falsa, embora ferramentas como Selenium permitam automatizar cenários funcionais de aplicações web."
+   },
+   {
+    "letra": "C",
+    "certa": true,
+    "porque": "I e II descrevem práticas usuais de teste. III é falsa porque a repetibilidade exige condições iniciais conhecidas para os dados utilizados."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "III é falsa porque o estado inicial do banco interfere no resultado. Além disso, I descreve o uso convencional dos testes unitários automatizados."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "III não pode ser considerada verdadeira. Controlar apenas o estado final do banco permite que dados preexistentes comprometam a execução e a independência dos testes."
+   }
+  ],
+  "guarde": "Testes com banco de dados devem partir de um estado conhecido e evitar que uma execução interfira nas seguintes.",
+  "base": [
+   "Roy Osherove. The Art of Unit Testing, 2ª edição, 2013.",
+   "Gerard Meszaros. xUnit Test Patterns: Refactoring Test Code, 2007.",
+   "ISTQB Certified Tester Foundation Level Syllabus, versão 4.0, seções 2.2.1 e 2.2.2."
+  ]
+ },
+ {
+  "h": "f374da86439bfe49",
+  "materia": "Desenvolvimento de Software",
+  "gabarito": "E",
+  "cobra": "Uma superchave identifica unicamente cada tupla de uma relação, mesmo que contenha atributos redundantes.",
+  "caminho": [
+   "Identifique a propriedade essencial de uma superchave, que é a unicidade.",
+   "Duas tuplas distintas não podem apresentar os mesmos valores em todos os atributos da superchave.",
+   "A minimalidade é exigida apenas para chaves candidatas."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "Uma tupla representa uma linha da relação. A superchave reúne atributos capazes de distinguir essa linha das demais."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "A arquitetura de três esquemas trata dos níveis externo, conceitual e interno. A superchave é uma restrição de identificação das tuplas."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "A chave estrangeira estabelece uma referência entre relações. A superchave garante a identificação única dentro de uma relação."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "Uma sequência de operações para executar consultas caracteriza um plano de execução. Superchaves são conjuntos de atributos."
+   },
+   {
+    "letra": "E",
+    "certa": true,
+    "porque": "O conjunto escolhido permite distinguir todas as tuplas da relação. Pode inclusive conter atributos desnecessários para essa identificação."
+   }
+  ],
+  "guarde": "Toda chave candidata é uma superchave mínima, mas uma superchave pode conter atributos redundantes.",
+  "base": [
+   "Silberschatz, Korth e Sudarshan. Sistema de Banco de Dados. Capítulo sobre o modelo relacional.",
+   "Elmasri e Navathe. Sistemas de Banco de Dados. Modelo relacional e restrições de integridade."
+  ]
+ },
+ {
+  "h": "2020f2f9da6f41f0",
+  "materia": "Desenvolvimento de Software",
+  "gabarito": "B",
+  "cobra": "Confiabilidade envolve evitar falhas, continuar funcionando diante delas e recuperar o funcionamento.",
+  "caminho": [
+   "Observe as três subcaracterísticas apresentadas.",
+   "Maturidade trata da ocorrência de falhas, tolerância trata da continuidade e recuperabilidade trata da restauração.",
+   "O modelo ISO/IEC 9126 reúne essas propriedades na confiabilidade."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "Funcionalidade avalia se o software oferece funções adequadas às necessidades especificadas e implícitas dos usuários."
+   },
+   {
+    "letra": "B",
+    "certa": true,
+    "porque": "Confiabilidade abrange a capacidade de preservar o funcionamento esperado ao longo do tempo, inclusive diante de falhas e durante a recuperação."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "Usabilidade considera aspectos como facilidade de compreensão, aprendizagem e operação do software pelo usuário."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "Manutenibilidade avalia a facilidade de analisar, corrigir, modificar e testar o software. Recuperar a operação após uma falha pertence à confiabilidade."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "Eficiência relaciona o desempenho aos recursos consumidos, incluindo tempo de resposta e utilização de recursos computacionais."
+   }
+  ],
+  "guarde": "Associe maturidade, tolerância a falhas e recuperabilidade à confiabilidade.",
+  "base": [
+   "ABNT NBR ISO/IEC 9126-1:2003 — Engenharia de software — Qualidade de produto — Parte 1: Modelo de qualidade.",
+   "ISO/IEC 25010:2011 — Systems and software quality models."
+  ]
+ },
+ {
+  "h": "c6c8fe6fe3371577",
+  "materia": "Desenvolvimento de Software",
+  "gabarito": "B",
+  "cobra": "O eixo child do XPath seleciona filhos diretos, e o teste de nome restringe os elementos selecionados.",
+  "caminho": [
+   "A busca deve alcançar apenas o primeiro nível abaixo do nó atual.",
+   "Escolha o eixo child.",
+   "Acrescente o separador :: e o nome do elemento, formando child::livro."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "A construção não atende à sintaxe de um passo XPath. Além disso, o eixo descendant alcançaria também descendentes indiretos."
+   },
+   {
+    "letra": "B",
+    "certa": true,
+    "porque": "O eixo child limita a seleção aos filhos imediatos. O teste de nome livro seleciona todos os elementos correspondentes nesse nível."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "O eixo correto se chama child. Com aspas válidas, children seria interpretado como nome de elemento, e o predicado com texto não vazio seria verdadeiro."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "Falta o separador ::. Mesmo com a sintaxe corrigida, descendant-or-self incluiria o próprio nó e descendentes de qualquer profundidade que passassem no teste."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "A expressão apresenta sintaxe inválida. O eixo namespace, quando aplicável, seleciona nós de espaço de nomes, enquanto child seleciona filhos."
+   }
+  ],
+  "guarde": "Em XPath, child::livro equivale à forma abreviada livro e alcança somente filhos diretos.",
+  "base": [
+   "W3C. XML Path Language (XPath) 1.0, Recomendação de 16/11/1999, seções 2.2, 2.3 e 2.5."
+  ]
+ },
+ {
+  "h": "7dfc2f9acfbe1427",
+  "materia": "Desenvolvimento de Software",
+  "gabarito": "A",
+  "cobra": "O useEffect depende da configuração das dependências, enquanto useMemo e useCallback oferecem memoização.",
+  "caminho": [
+   "I é verdadeira. O efeito e sua função de limpeza permitem reproduzir comportamentos de montagem, atualização e desmontagem.",
+   "II é verdadeira. useMemo memoriza resultados de cálculos e useCallback preserva referências de funções.",
+   "III é falsa. Sem a lista de dependências, o efeito roda após cada renderização confirmada.",
+   "A combinação correta reúne somente I e II."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": true,
+    "porque": "I descreve corretamente o uso de efeitos e limpeza. II identifica as funções de memoização. III confunde a ausência de dependências declaradas com o uso de []."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "II está correta, mas III erra a frequência de execução do efeito. I também deve ser incluída, pois o efeito pode reproduzir comportamentos do ciclo de vida."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "I está correta. III é falsa porque omitir o segundo argumento permite novas execuções após atualizações. II também está correta."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "A inclusão de III invalida a combinação. Para evitar novas execuções motivadas por atualizações comuns, utiliza-se uma lista vazia de dependências."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "I está correta, mas II também. A memoização pode evitar cálculos repetidos e preservar referências de funções entre renderizações."
+   }
+  ],
+  "guarde": "No useEffect, omitir as dependências permite execução após cada renderização confirmada, enquanto [] limita o efeito à montagem, ressalvadas as verificações do Strict Mode em desenvolvimento.",
+  "base": [
+   "React — Documentação oficial de useEffect.",
+   "React — Documentação oficial de useMemo e useCallback.",
+   "React — Documentação oficial de Component, seção sobre substituição de métodos de ciclo de vida por efeitos."
+  ]
+ },
+ {
+  "h": "52c7ce2e7b7c1b46",
+  "materia": "Desenvolvimento de Software",
+  "gabarito": "B",
+  "cobra": "O gerenciamento interno das credenciais permite à equipe de TI controlar diretamente os dados de autenticação.",
+  "caminho": [
+   "Observe que a pergunta destaca o controle da equipe de TI sobre as próprias credenciais.",
+   "A administração interna permite à organização controlar o armazenamento e a gestão desses dados.",
+   "A aplicação de políticas de senha é outro benefício, relacionado às regras de criação e utilização das senhas."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "A autenticação multifator exige fatores adicionais para verificar a identidade. Ela pode complementar o SSO, mas sua finalidade principal é reforçar a autenticação."
+   },
+   {
+    "letra": "B",
+    "certa": true,
+    "porque": "A organização pode manter a administração das credenciais sob seu controle, reduzindo a dependência de terceiros para gerir os dados de autenticação."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "Agilizar a recuperação facilita o restabelecimento do acesso. Esse benefício diz respeito ao tempo de atendimento e à experiência do usuário."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "Centralizar a entrada das credenciais reduz a necessidade de autenticações repetidas. Isso, por si só, não determina quem administra ou armazena esses dados."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "A gestão centralizada facilita exigir comprimento mínimo e outras regras de senha. A pergunta destaca o controle sobre as credenciais em si, o que favorece B."
+   }
+  ],
+  "guarde": "No SSO, diferencie a administração das credenciais, a aplicação das políticas de senha e a redução das autenticações repetidas.",
+  "base": [
+   "Cloudflare Learning Center, What is SSO? (vantagens do SSO: armazenamento interno das credenciais, sob maior controle da equipe de TI)."
+  ]
+ },
+ {
+  "h": "e17b66ef4bcdc03b",
+  "materia": "Desenvolvimento de Software",
+  "gabarito": "A",
+  "cobra": "A superglobal $_ENV disponibiliza ao script PHP as variáveis provenientes do ambiente de execução.",
+  "caminho": [
+   "Identifique a origem dos dados solicitados, que é o ambiente de execução.",
+   "Associe ENV ao termo inglês environment.",
+   "A superglobal correspondente é $_ENV."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": true,
+    "porque": "$_ENV é o array associativo destinado às variáveis de ambiente. Seu preenchimento depende da configuração do PHP, especialmente de variables_order."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "$_VARIABLE não integra as superglobais predefinidas do PHP. Os dados do ambiente são disponibilizados por $_ENV."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "$_REQUEST reúne dados de entrada provenientes de GET, POST e COOKIE, conforme a configuração do PHP."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "$_SCRIPT não é uma superglobal predefinida. Informações sobre o script e o servidor podem ser encontradas em $_SERVER."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "$_SESSION armazena dados associados à sessão do usuário, permitindo preservar informações entre requisições."
+   }
+  ],
+  "guarde": "No PHP, ENV indica ambiente, REQUEST indica dados da requisição e SESSION indica dados da sessão.",
+  "base": [
+   "Manual oficial do PHP — Variáveis predefinidas: $_ENV, $_REQUEST, $_SERVER e $_SESSION.",
+   "Manual oficial do PHP — Diretiva variables_order."
+  ]
+ },
+ {
+  "h": "13e27c219ceefb25",
+  "materia": "Segurança da Informação",
+  "gabarito": "E",
+  "cobra": "Estrutura do AES, tamanho dos blocos e diferenças entre cifração e decifração.",
+  "caminho": [
+   "O AES trabalha com blocos fixos de 128 bits e admite três tamanhos de chave.",
+   "Sua estrutura é uma rede de substituição e permutação.",
+   "A decifração emprega transformações inversas e percorre as chaves de rodada na ordem contrária."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "Somente AddRoundKey incorpora diretamente a chave de rodada ao estado. As outras três transformações operam sobre os dados sem utilizar diretamente essa chave."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "O AES realmente sucedeu o DES, mas emprega uma rede de substituição e permutação. A estrutura de Feistel caracteriza o DES."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "A decifração do AES exige operações inversas específicas. A diferença entre os algoritmos vai além da utilização das chaves de rodada."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "Os valores de 128, 192 e 256 bits correspondem aos tamanhos possíveis da chave. O bloco do AES tem sempre 128 bits."
+   },
+   {
+    "letra": "E",
+    "certa": true,
+    "porque": "A decifração convencional percorre as chaves de rodada da última para a primeira e utiliza transformações inversas, como InvSubBytes e InvShiftRows."
+   }
+  ],
+  "guarde": "No AES, o bloco tem sempre 128 bits, enquanto a chave pode ter 128, 192 ou 256 bits.",
+  "base": [
+   "NIST FIPS 197, Advanced Encryption Standard (AES), atualização de 2023, seções 5.1 a 5.3."
+  ]
+ },
+ {
+  "h": "bb04d69cfb96d4d4",
+  "materia": "Segurança da Informação",
+  "gabarito": "E",
+  "cobra": "Classificação da exposição de mensagens de erro detalhadas no OWASP Top 10 de 2021.",
+  "caminho": [
+   "Identifique a origem da exposição de informações internas.",
+   "O servidor foi configurado para apresentar detalhes técnicos aos usuários.",
+   "O OWASP Top 10 de 2021 enquadra essa situação na categoria A05."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "A categoria A09 trata de deficiências na geração de registros, no monitoramento e na detecção de incidentes. O problema descrito está na exposição dos erros ao público."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "A categoria A08 abrange falhas na garantia de integridade de software e dados, como atualizações recebidas sem verificação adequada."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "A categoria A07 envolve deficiências na comprovação de identidade, na autenticação e no gerenciamento de sessões. Nenhuma dessas falhas foi descrita."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "A categoria A06 envolve componentes com vulnerabilidades conhecidas ou versões obsoletas. O caso não apresenta evidência de desatualização."
+   },
+   {
+    "letra": "E",
+    "certa": true,
+    "porque": "O OWASP inclui na A05 situações em que configurações inadequadas permitem divulgar rastros de execução e outros detalhes técnicos sensíveis nas respostas de erro."
+   }
+  ],
+  "guarde": "No OWASP Top 10 de 2021, erros excessivamente detalhados exibidos ao usuário são exemplo de A05.",
+  "base": [
+   "OWASP Top 10:2021, A05 – Security Misconfiguration."
+  ]
+ },
+ {
+  "h": "cf404712f9969007",
+  "materia": "Segurança da Informação",
+  "gabarito": "C",
+  "cobra": "Preparação e qualificação da equipe de resposta a incidentes segundo o controle 5.24 da ISO/IEC 27002:2022.",
+  "caminho": [
+   "Localize o controle 5.24, dedicado ao planejamento e à preparação para incidentes.",
+   "Observe a orientação sobre a definição de papéis e responsabilidades.",
+   "A alínea e recomenda identificar as necessidades de formação, certificação e aperfeiçoamento contínuo da equipe."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "As exigências legais são relevantes para a gestão de incidentes, mas a orientação específica trata das necessidades de qualificação dos profissionais responsáveis pela resposta."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "Indicadores permitem avaliar o desempenho da equipe. A recomendação examinada busca levantar as necessidades de capacitação dos profissionais."
+   },
+   {
+    "letra": "C",
+    "certa": true,
+    "porque": "O controle 5.24 recomenda estabelecer um processo para determinar quais capacitações, certificações e atividades de atualização profissional os responsáveis pela resposta precisam realizar."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "Definir autoridade e atribuições ajuda a organizar a resposta. Entretanto, o processo de identificação mencionado na orientação normativa tem como objeto a qualificação da equipe."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "Procedimentos e comunicação fazem parte da preparação para incidentes. A orientação específica exige identificar as necessidades de formação e desenvolvimento dos profissionais."
+   }
+  ],
+  "guarde": "O controle 5.24 inclui a preparação contínua das pessoas que responderão aos incidentes.",
+  "base": [
+   "ABNT NBR ISO/IEC 27002:2022, controle 5.24."
+  ]
+ },
+ {
+  "h": "16069bfab44f7759",
+  "materia": "Segurança da Informação",
+  "gabarito": "B",
+  "cobra": "Diferença entre mecanismos criptográficos destinados a dados em repouso e em trânsito.",
+  "caminho": [
+   "Dados gravados em dispositivos estão em repouso.",
+   "Dados transmitidos por uma rede estão em trânsito.",
+   "A criptografia de disco protege o armazenamento, e a VPN criptografada protege a comunicação.",
+   "Ambas contribuem principalmente para impedir a leitura não autorizada dos dados."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "O HTTPS utiliza TLS para proteger a comunicação entre cliente e servidor. A proteção dos arquivos armazenados exige mecanismos próprios de armazenamento seguro."
+   },
+   {
+    "letra": "B",
+    "certa": true,
+    "porque": "A cifração do disco dificulta a leitura indevida dos dados armazenados. A VPN criptografada preserva o sigilo das informações durante a transmissão pela rede."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "FDE protege o conteúdo do disco, enquanto TDE protege dados armazenados, especialmente em bancos de dados. Ambos se aplicam a dados em repouso."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "A finalidade comum destacada é a confidencialidade. VPNs também podem oferecer autenticação e integridade, mas a cifração de disco, por si só, não garante autenticidade."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "O SFTP protege a transferência de arquivos. O S/MIME protege mensagens de correio eletrônico e pode preservar o sigilo após o armazenamento, mas isso não torna o SFTP uma solução para dados em repouso."
+   }
+  ],
+  "guarde": "Disco e banco de dados remetem ao repouso, enquanto túneis e protocolos seguros remetem ao trânsito.",
+  "base": [
+   "NIST SP 800-111, Guide to Storage Encryption Technologies for End User Devices.",
+   "NIST SP 800-77 Rev. 1, Guide to IPsec VPNs.",
+   "NIST SP 800-209, Security Guidelines for Storage Infrastructure.",
+   "RFC 8551, S/MIME Version 4.0 Message Specification."
+  ]
+ },
+ {
+  "h": "dcb6e1039efbd726",
+  "materia": "Segurança da Informação",
+  "gabarito": "D",
+  "cobra": "Propriedade que distingue uma função de hash forte na classificação clássica de segurança criptográfica.",
+  "caminho": [
+   "Uma função de hash pode atender a requisitos básicos sem ser classificada como forte.",
+   "A resistência à pré-imagem impede recuperar uma entrada a partir do resumo.",
+   "A classificação forte acrescenta a resistência à descoberta de quaisquer duas entradas distintas com o mesmo resumo."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "Aceitar mensagens de comprimentos diferentes é uma característica funcional comum das funções de hash. Essa flexibilidade não determina sua classificação como forte."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "A unidirecionalidade corresponde à resistência à pré-imagem. É uma propriedade importante, mas insuficiente para caracterizar uma função de hash como forte na classificação cobrada."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "A aparência aleatória dos resultados é desejável, porém não constitui o requisito específico que distingue as funções fortes na classificação clássica."
+   },
+   {
+    "letra": "D",
+    "certa": true,
+    "porque": "A resistência forte a colisões exige que seja computacionalmente inviável encontrar duas mensagens distintas que produzam o mesmo resumo, com liberdade para escolher ambas."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "A eficiência permite calcular o resumo com baixo custo computacional. Uma função pode ser rápida e ainda apresentar propriedades criptográficas insuficientes."
+   }
+  ],
+  "guarde": "Na resistência forte a colisões, as duas mensagens podem ser escolhidas livremente.",
+  "base": [
+   "William Stallings, Criptografia e segurança de redes: princípios e práticas, capítulo sobre funções hash criptográficas.",
+   "NIST FIPS 180-4, Secure Hash Standard.",
+   "NIST CSRC, Hash Functions, propriedades de segurança das funções hash."
+  ]
+ },
+ {
+  "h": "615c3066d2a9fada",
+  "materia": "Segurança da Informação",
+  "gabarito": "D",
+  "cobra": "Identificação do estouro de buffer como falha de segurança relacionada aos limites da memória.",
+  "caminho": [
+   "A pista central é a ultrapassagem do espaço de memória reservado.",
+   "Essa falha pode provocar corrupção de regiões adjacentes da memória.",
+   "O nome técnico dessa vulnerabilidade é buffer overflow."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "A negação de serviço compromete a disponibilidade de um recurso. Pode decorrer de uma falha de memória, mas não identifica especificamente a ultrapassagem dos limites de um buffer."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "O tratamento de erros verifica como o sistema reage a falhas e exceções, incluindo a prevenção da exposição de informações sensíveis."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "A proteção de dados abrange controles destinados a preservar informações contra acesso, alteração ou divulgação indevida. É uma categoria mais ampla que a falha descrita."
+   },
+   {
+    "letra": "D",
+    "certa": true,
+    "porque": "O estouro de buffer ocorre quando a escrita ultrapassa a capacidade da área de memória reservada. Entre as possíveis consequências estão corrupção de memória e elevação de privilégios."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "A validação de entradas verifica se os dados recebidos atendem a limites e formatos permitidos. Pode prevenir estouros de buffer, mas não é o nome da vulnerabilidade apresentada."
+   }
+  ],
+  "guarde": "Quando a escrita ultrapassa o espaço reservado na memória, pense em buffer overflow.",
+  "base": [
+   "MITRE CWE-120, Buffer Copy without Checking Size of Input.",
+   "MITRE CWE-787, Out-of-bounds Write."
+  ]
+ },
+ {
+  "h": "409e0a3ca480e6b4",
+  "materia": "Segurança da Informação",
+  "gabarito": "D",
+  "cobra": "Conceito de risco residual após a aplicação de um controle de segurança segundo a ISO/IEC 27005.",
+  "caminho": [
+   "Antes do WAF, o cenário combina probabilidade média e impacto alto.",
+   "Após o controle, a probabilidade passa a baixa e o impacto permanece alto.",
+   "O risco que permanece após o tratamento recebe o nome de residual.",
+   "A organização ainda precisa decidir se aceita esse risco ou adota outras medidas."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "O risco inerente corresponde à exposição considerada antes dos efeitos dos controles. O cenário solicitado já incorpora a redução proporcionada pelo WAF."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "Risco bruto é uma expressão normalmente associada à exposição inicial, antes da consideração dos controles. A questão solicita a exposição remanescente."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "Um risco é aceitável quando atende aos critérios de aceitação da organização. A redução da probabilidade, isoladamente, não demonstra que esses critérios foram satisfeitos."
+   },
+   {
+    "letra": "D",
+    "certa": true,
+    "porque": "O risco residual é aquele que permanece depois do tratamento. Sua existência independe de uma decisão posterior de aceitação ou da implementação de controles adicionais."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "Mitigado indica que houve redução do risco. A denominação normativa para a parcela que permanece depois do tratamento é risco residual."
+   }
+  ],
+  "guarde": "Risco residual é o que sobra após o tratamento e ainda pode exigir novas medidas.",
+  "base": [
+   "ISO/IEC 27005:2022, Information security, cybersecurity and privacy protection — Guidance on managing information security risks.",
+   "ISO/IEC 27000:2018, definição de risco residual."
+  ]
+ },
+ {
+  "h": "433fce6684cc0fc5",
+  "materia": "Segurança da Informação",
+  "gabarito": "B",
+  "cobra": "Identificar o risco de conectar-se a um ponto de acesso Wi-Fi falso sem verificar sua origem.",
+  "caminho": [
+   "O usuário presume que a rede disponível pertence ao estabelecimento.",
+   "Um criminoso pode criar uma rede com nome semelhante ao da rede oficial.",
+   "A precaução diretamente ignorada é confirmar a origem da rede antes de se conectar."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "Uma VPN ajuda a proteger o tráfego, mas o caso não informa se ela foi utilizada. Seu uso também não comprova a identidade do ponto de acesso."
+   },
+   {
+    "letra": "B",
+    "certa": true,
+    "porque": "O usuário deveria confirmar com o estabelecimento qual é a rede oficial. A disponibilidade da conexão e o nome exibido não garantem sua autenticidade."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "Evitar operações sensíveis em redes desconhecidas é uma precaução válida. O caso não informa quais páginas foram visitadas."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "A rede móvel pode ser uma opção mais segura. O problema demonstrado é aceitar uma rede desconhecida sem confirmar sua procedência."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "O enunciado não informa se existe proteção contra malware no aparelho. Mesmo instalada, essa proteção não garante que a rede seja legítima."
+   }
+  ],
+  "guarde": "Antes de entrar em uma rede Wi-Fi pública, confirme sua origem para reduzir o risco de ataques do tipo Evil Twin.",
+  "base": [
+   "CERT.br, Cartilha de Segurança para Internet, 2ª edição, capítulo 13, Segurança de redes"
+  ]
+ },
+ {
+  "h": "0191318889a65910",
+  "materia": "Segurança da Informação",
+  "gabarito": "C",
+  "cobra": "Distinguir os papéis de controlador, operador, titular e encarregado na LGPD.",
+  "caminho": [
+   "Identifique quem possui poder de decisão sobre o tratamento.",
+   "O art. 5º, VI, da LGPD atribui essa função ao controlador."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "O encarregado atua como canal de comunicação entre o agente de tratamento, os titulares e a ANPD. Essa função não lhe atribui automaticamente poder decisório sobre o tratamento."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "O titular é a pessoa física à qual os dados se referem. Ele possui direitos sobre suas informações, mas não assume por isso a função de decidir o tratamento empresarial."
+   },
+   {
+    "letra": "C",
+    "certa": true,
+    "porque": "O controlador determina as finalidades e os elementos essenciais do tratamento. Essa função pode ser exercida por pessoa física ou jurídica, pública ou privada."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "O operador realiza o tratamento em nome do controlador e deve observar as instruções lícitas recebidas."
+   }
+  ],
+  "guarde": "O controlador decide, o operador executa, o encarregado facilita a comunicação e o titular é a pessoa a quem os dados pertencem.",
+  "base": [
+   "Lei nº 13.709/2018, art. 5º, V a VIII, e arts. 39 e 41"
+  ]
+ },
+ {
+  "h": "5583bae5e3b9e077",
+  "materia": "Segurança da Informação",
+  "gabarito": "D",
+  "cobra": "Reconhecer o phishing pela tentativa de enganar a vítima para obter informações confidenciais.",
+  "caminho": [
+   "A mensagem simula uma comunicação de uma instituição confiável.",
+   "O pedido de confirmação induz a vítima a fornecer informações ou acessar um endereço fraudulento.",
+   "Essa técnica de engenharia social caracteriza phishing, mesmo quando não envolve malware."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "Hoax é um boato ou uma mensagem enganosa divulgada como verdadeira. A característica central do caso é a tentativa de obter informações por falsificação de identidade."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "Spam é o envio de mensagens não solicitadas, geralmente em massa. Pode transportar uma tentativa de phishing, mas não identifica especificamente essa fraude."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "Trojan é um programa que aparenta ter função legítima enquanto executa ações maliciosas. Pode ser distribuído por phishing, mas designa o software."
+   },
+   {
+    "letra": "D",
+    "certa": true,
+    "porque": "O phishing explora a confiança em uma instituição conhecida para induzir a vítima a revelar credenciais, acessar páginas falsas ou executar ações prejudiciais."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "A grafia correta é ransomware. Esse malware restringe o acesso a dados ou sistemas, frequentemente por criptografia, e exige pagamento de resgate."
+   }
+  ],
+  "guarde": "Phishing explora a confiança da vítima, spam descreve o envio indesejado e trojan identifica um programa disfarçado.",
+  "base": [
+   "CERT.br, Cartilha de Segurança para Internet, 2ª edição, capítulos 2, 4 e 5",
+   "CERT.br, fascículo Ransomware"
+  ]
+ },
+ {
+  "h": "a9da99557a18ebaa",
+  "materia": "Segurança da Informação",
+  "gabarito": "A",
+  "cobra": "Reconhecer o antivírus de nova geração pelo uso de aprendizado de máquina e análise comportamental.",
+  "caminho": [
+   "A solução deve reconhecer ameaças mesmo quando ainda não existem assinaturas conhecidas.",
+   "O aprendizado de máquina permite identificar características suspeitas e padrões de comportamento malicioso.",
+   "Entre as opções, o NGAV reúne essas características como parte central de sua proposta de proteção."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": true,
+    "porque": "NGAV significa antivírus de nova geração. Essa categoria combina análise de comportamento, modelos de aprendizado de máquina e outras técnicas para prevenir ataques conhecidos e inéditos."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "O IPS detecta e bloqueia atividades intrusivas. Embora versões modernas possam empregar inteligência artificial, sua característica definidora é a prevenção de intrusões."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "O IDS monitora eventos e gera alertas sobre possíveis invasões. O bloqueio automático de ameaças não é sua função característica."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "O NIST é uma instituição dos Estados Unidos que produz padrões e orientações técnicas, inclusive sobre segurança cibernética. Não é um produto de proteção."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "Um proxy web intermedeia o acesso a recursos da internet e pode filtrar conteúdos. Sua função principal é controlar as comunicações web."
+   }
+  ],
+  "guarde": "Associe NGAV à prevenção baseada em comportamento, IDS à detecção e IPS ao bloqueio de intrusões.",
+  "base": [
+   "CrowdStrike, What Is Next-Generation Antivirus (NGAV)?",
+   "NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems (IDPS), 2007"
+  ]
+ },
+ {
+  "h": "3f0b3a020e382c7c",
+  "materia": "Segurança da Informação",
+  "gabarito": "B",
+  "cobra": "Identificar o uso de funções hash autenticadas para verificar a integridade do tráfego em VPNs.",
+  "caminho": [
+   "Integridade significa detectar alterações indevidas nos dados transmitidos.",
+   "Em VPNs IPsec, um mecanismo tradicional é o HMAC, que combina uma função hash com uma chave secreta.",
+   "O destinatário verifica o código recebido para detectar modificações.",
+   "Entre as alternativas, hash é a resposta adequada, embora um hash simples não baste contra adulteração intencional."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "O controle de banda administra a capacidade de transmissão disponível. Ele não oferece verificação criptográfica do conteúdo."
+   },
+   {
+    "letra": "B",
+    "certa": true,
+    "porque": "Funções hash integram mecanismos como o HMAC, usados para detectar adulterações com auxílio de uma chave secreta. VPNs modernas também podem usar criptografia autenticada, como AES-GCM."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "A autenticação multifator reforça a comprovação da identidade do usuário. Ela não verifica diretamente se os pacotes sofreram alterações durante o transporte."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "O controle de congestionamento ajusta a transmissão conforme a capacidade da rede, reduzindo sobrecargas. Não autentica o conteúdo dos pacotes."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "O controle de fluxo ajusta o envio à capacidade de processamento do receptor. Sua finalidade é evitar sobrecarga no destino."
+   }
+  ],
+  "guarde": "Em questões de VPN, associe integridade ao HMAC ou à criptografia autenticada e confidencialidade à cifragem.",
+  "base": [
+   "RFC 2104, HMAC: Keyed-Hashing for Message Authentication, 1997",
+   "RFC 4303, IP Encapsulating Security Payload (ESP), 2005",
+   "RFC 4868, Using HMAC-SHA-256, HMAC-SHA-384, and HMAC-SHA-512 with IPsec, 2007",
+   "RFC 4106, The Use of Galois/Counter Mode (GCM) in IPsec ESP, 2005"
+  ]
+ },
+ {
+  "h": "b6e8c348f84541ef",
+  "materia": "Banco de Dados",
+  "gabarito": "D",
+  "cobra": "Serializabilidade e equivalência entre escalonamentos concorrentes e seriais.",
+  "caminho": [
+   "Um escalonamento serial executa uma transação por vez.",
+   "Um escalonamento concorrente pode intercalar operações de várias transações.",
+   "Se houver equivalência com algum escalonamento serial, ele será serializável."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "Protocolos de bloqueio podem assegurar a serializabilidade. O bloqueio em duas fases (2PL), por exemplo, garante a serializabilidade por conflito."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "Duas leituras do mesmo dado não conflitam. Mesmo quando há conflito envolvendo escrita, o escalonamento pode ser serializável."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "A execução sem intercalação caracteriza um escalonamento serial. Um escalonamento serializável admite operações intercaladas."
+   },
+   {
+    "letra": "D",
+    "certa": true,
+    "porque": "A serializabilidade permite que transações concorrentes produzam efeitos equivalentes aos de alguma ordem serial dessas transações."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "Se cada transação preservar a consistência quando executada isoladamente, a serializabilidade preservará essa consistência diante da concorrência."
+   }
+  ],
+  "guarde": "Todo escalonamento serial é serializável, mas um escalonamento serializável pode intercalar operações.",
+  "base": [
+   "Silberschatz, Korth e Sudarshan. Database System Concepts. 7ª edição."
+  ]
+ },
+ {
+  "h": "3f6be0585e671f6c",
+  "materia": "Banco de Dados",
+  "gabarito": "C",
+  "cobra": "Identificação do serviço gerenciado de banco de dados NoSQL do Microsoft Azure.",
+  "caminho": [
+   "A questão exige um banco NoSQL gerenciado.",
+   "O serviço deve oferecer expansão automática de capacidade.",
+   "O Azure Cosmos DB reúne essas características."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "O Azure Data Factory é um serviço de integração de dados que permite criar e orquestrar fluxos de movimentação e transformação de dados."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "O Azure Synapse Analytics reúne recursos de análise de grandes volumes de dados e armazenamento analítico."
+   },
+   {
+    "letra": "C",
+    "certa": true,
+    "porque": "O Azure Cosmos DB oferece banco NoSQL gerenciado, distribuição global e ajuste automático da capacidade de processamento na modalidade autoscale."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "O nome correto é Azure Databricks. Trata-se de uma plataforma de engenharia de dados, análise e aprendizado de máquina."
+   }
+  ],
+  "guarde": "No Azure, associe Cosmos DB a NoSQL, Data Factory a integração e Synapse a análise de dados.",
+  "base": [
+   "Microsoft Learn. Azure Cosmos DB overview.",
+   "Microsoft Learn. Create containers and databases with autoscale throughput (Azure Cosmos DB)."
+  ]
+ },
+ {
+  "h": "73a12d330a455a2b",
+  "materia": "Banco de Dados",
+  "gabarito": "D",
+  "cobra": "Propriedade ACID responsável pela persistência das alterações após a confirmação da transação.",
+  "caminho": [
+   "A transação terminou com sucesso e recebeu confirmação de commit.",
+   "Uma falha posterior não deve desfazer seus efeitos confirmados.",
+   "Essa garantia corresponde à durabilidade."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "A atomicidade exige que todas as operações da transação sejam efetivadas em conjunto ou que nenhuma delas produza efeito definitivo."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "A consistência exige que uma transação correta leve o banco de um estado válido para outro, respeitando as regras de integridade."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "O isolamento disciplina a interferência entre transações simultâneas, conforme o nível de isolamento adotado."
+   },
+   {
+    "letra": "D",
+    "certa": true,
+    "porque": "A durabilidade assegura que os efeitos de uma transação confirmada sobrevivam às falhas cobertas pelos mecanismos de recuperação do banco."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "A integridade está ligada à validade dos dados e ao cumprimento de restrições. A persistência após o commit corresponde ao D de ACID."
+   }
+  ],
+  "guarde": "Atomicidade é tudo ou nada, consistência é validade, isolamento é controle da interferência e durabilidade é permanência.",
+  "base": [
+   "Elmasri e Navathe. Fundamentals of Database Systems. 7ª edição.",
+   "Silberschatz, Korth e Sudarshan. Database System Concepts. 7ª edição."
+  ]
+ },
+ {
+  "h": "105e70f01f3f5fcd",
+  "materia": "Banco de Dados",
+  "gabarito": "C",
+  "cobra": "Tipos de índices nativos do PostgreSQL adequados à busca textual completa.",
+  "caminho": [
+   "A busca textual completa trabalha com termos normalizados, chamados lexemas.",
+   "O GIN mantém uma estrutura invertida que associa lexemas aos registros.",
+   "O GiST também suporta busca textual, utilizando assinaturas.",
+   "A documentação recomenda preferencialmente o GIN e admite o GiST."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "O GiST suporta busca textual completa. O índice Hash é direcionado a comparações de igualdade e não oferece esse suporte especializado."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "O GIN é apropriado para busca textual. O B-tree atende principalmente a igualdade, ordenação e intervalos, sem indexar diretamente a busca por lexemas."
+   },
+   {
+    "letra": "C",
+    "certa": true,
+    "porque": "GIN e GiST suportam busca textual completa. O GIN é geralmente preferido, enquanto o GiST pode exigir verificações adicionais por trabalhar com assinaturas."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "O GiST é adequado, mas o B-tree não oferece o mecanismo especializado necessário para acelerar consultas textuais com o operador @@."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "O GIN é adequado. O BRIN resume faixas de blocos físicos e é especialmente útil quando os valores apresentam correlação com a ordem de armazenamento."
+   }
+  ],
+  "guarde": "Para busca textual completa no PostgreSQL, memorize GIN e GiST, com preferência geral pelo GIN.",
+  "base": [
+   "PostgreSQL 15 Documentation. Seção 12.9, Preferred Index Types for Text Search.",
+   "PostgreSQL 15 Documentation. Seção 11.2, Index Types."
+  ]
+ },
+ {
+  "h": "57f970199409351c",
+  "materia": "Banco de Dados",
+  "gabarito": "C",
+  "cobra": "Abstração e independência de dados na arquitetura de três esquemas.",
+  "caminho": [
+   "A arquitetura clássica separa os níveis externo, conceitual e interno.",
+   "Cada nível oculta detalhes desnecessários aos níveis superiores.",
+   "Essa abstração permite alterar o armazenamento e evoluir o esquema com menor impacto nas aplicações."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "A replicação mantém cópias dos dados para favorecer disponibilidade, tolerância a falhas e desempenho de leitura. Ela não estabelece a separação entre os níveis da arquitetura."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "Ponteiros são mecanismos de referência usados em estruturas de armazenamento. A independência de dados decorre da separação entre os níveis de representação."
+   },
+   {
+    "letra": "C",
+    "certa": true,
+    "porque": "A abstração separa a visão dos usuários, a estrutura lógica e a organização física. Isso permite otimizar o armazenamento e modificar estruturas com menor impacto nas aplicações."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "Os arquivos pertencem à organização física dos dados. A arquitetura de abstração permite que seus detalhes fiquem ocultos das aplicações."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "A indexação acelera determinados acessos aos dados. A possibilidade de criar ou remover índices sem alterar as aplicações exemplifica a independência física proporcionada pela abstração."
+   }
+  ],
+  "guarde": "A abstração separa os níveis externo, conceitual e interno e fundamenta a independência lógica e física.",
+  "base": [
+   "Elmasri e Navathe. Fundamentals of Database Systems. 7ª edição. Arquitetura de três esquemas e independência de dados."
+  ]
+ },
+ {
+  "h": "89237295a9072a6d",
+  "materia": "Banco de Dados",
+  "gabarito": "C",
+  "cobra": "Diferenças entre processamento analítico em Data Warehouse e processamento transacional em OLTP.",
+  "caminho": [
+   "Comparar vendas entre anos exige dados históricos e agregações.",
+   "O Data Warehouse favorece consultas analíticas sobre grandes volumes.",
+   "O esquema estrela utiliza dimensões frequentemente desnormalizadas para simplificar consultas.",
+   "C é a melhor opção, embora generalize a desnormalização no esquema floco de neve."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "A normalização intensa e a prioridade a operações de escrita são típicas de sistemas OLTP. Um DW pode ter estruturas normalizadas, mas sua finalidade principal é analítica."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "A alternativa inverte as finalidades. O OLTP atende operações transacionais curtas e frequentes, enquanto o DW favorece consultas complexas e agregações históricas."
+   },
+   {
+    "letra": "C",
+    "certa": true,
+    "porque": "É a melhor opção porque a modelagem dimensional favorece consultas analíticas. Há uma ressalva técnica. O esquema estrela costuma desnormalizar dimensões, enquanto o floco de neve as normaliza e pode exigir mais junções."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "O DW clássico é não volátil e mantém informações históricas. Correções e cargas incrementais são possíveis, mas alterações operacionais frequentes caracterizam o OLTP."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "A descrição troca os papéis. O OLTP atende ao estado operacional corrente e o DW consolida dados para análise histórica, embora também existam soluções analíticas em tempo real."
+   }
+  ],
+  "guarde": "OLTP prioriza operações do dia a dia e OLAP prioriza análise histórica. Estrela desnormaliza dimensões e floco de neve as normaliza.",
+  "base": [
+   "Kimball e Ross. The Data Warehouse Toolkit. 3ª edição.",
+   "Inmon. Building the Data Warehouse. 4ª edição."
+  ]
+ },
+ {
+  "h": "1856cb5864413099",
+  "materia": "Banco de Dados",
+  "gabarito": "C",
+  "cobra": "Características de desempenho do PostgreSQL e suporte às propriedades transacionais ACID.",
+  "caminho": [
+   "O PostgreSQL utiliza MVCC e mecanismos que favorecem cargas concorrentes de escrita.",
+   "A comparação didática usual associa ao PostgreSQL uma vantagem em cargas intensivas de gravação.",
+   "O PostgreSQL oferece suporte nativo às propriedades ACID.",
+   "A combinação esperada é I e III, embora o desempenho dependa da carga e a durabilidade possa ser flexibilizada por configuração."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "O item I corresponde ao perfil de desempenho atribuído ao PostgreSQL na comparação usual, mas a opção desconsidera seu suporte nativo a ACID."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "O PostgreSQL também pode ter excelente desempenho em leituras, mas não existe superioridade geral demonstrada pelo enunciado. A opção ainda ignora o suporte a ACID."
+   },
+   {
+    "letra": "C",
+    "certa": true,
+    "porque": "É a combinação mais defensável na interpretação didática. O PostgreSQL favorece gravações concorrentes e oferece suporte nativo a ACID. O termo sempre exige ressalva, pois configurações podem reduzir a durabilidade."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "Reconhece o suporte a ACID, mas troca o perfil de gravação intensiva pelo de leitura intensiva da comparação didática usual."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "Não há fundamento para afirmar vantagem simultânea e geral em leituras e gravações. Seria necessário definir o sistema de comparação e a carga de trabalho."
+   }
+  ],
+  "guarde": "O PostgreSQL oferece ACID e MVCC, mas qualquer comparação de desempenho depende do cenário e das configurações.",
+  "base": [
+   "PostgreSQL 16, documentação oficial, capítulo 13 — Concurrency Control",
+   "PostgreSQL 16, documentação oficial, seção 20.5 — Write Ahead Log",
+   "AWS — What's the Difference Between MySQL and PostgreSQL?"
+  ]
+ },
+ {
+  "h": "7bb77e317ece9ead",
+  "materia": "Banco de Dados",
+  "gabarito": "C",
+  "cobra": "Escolha de índice agrupado para favorecer consultas por intervalo e recuperação ordenada de registros.",
+  "caminho": [
+   "Consultas por intervalo se beneficiam da proximidade física dos registros com chaves próximas.",
+   "Um índice agrupado organiza os dados conforme a ordem da chave escolhida.",
+   "Uma chave composta pode favorecer a leitura sequencial dos intervalos usados nos relatórios.",
+   "Essas características justificam avaliar a criação de um índice agrupado."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "A decisão geral de criar um índice também considera seletividade, frequência de acesso e custo de manutenção. A pista específica sobre intervalos aponta para o agrupamento físico."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "Escolher as colunas exige conhecer os atributos empregados nas condições das consultas. A questão destaca a vantagem de manter registros próximos pela ordem da chave."
+   },
+   {
+    "letra": "C",
+    "certa": true,
+    "porque": "O agrupamento aproxima fisicamente registros com valores de chave próximos, reduzindo os acessos a páginas durante a recuperação de intervalos."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "O hashing favorece buscas por igualdade e não preserva a ordenação necessária para percorrer intervalos. Índices em árvore são mais apropriados para essa finalidade."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "O hashing dinâmico permite ajustar a estrutura ao crescimento do arquivo. Essa capacidade não resolve a necessidade de percorrer chaves em ordem."
+   }
+  ],
+  "guarde": "Consultas frequentes por intervalo favorecem índices ordenados e podem justificar o agrupamento físico dos registros.",
+  "base": [
+   "Elmasri e Navathe — Sistemas de Banco de Dados, 7ª edição",
+   "Silberschatz, Korth e Sudarshan — Database System Concepts, 7ª edição"
+  ]
+ },
+ {
+  "h": "a61e925a62d0e221",
+  "materia": "Banco de Dados",
+  "gabarito": "D",
+  "cobra": "Limitação do teorema CAP quando uma falha de comunicação divide os nós de um sistema distribuído.",
+  "caminho": [
+   "Uma partição impede a comunicação entre grupos de nós.",
+   "Para preservar a consistência forte, pode ser necessário recusar ou adiar operações.",
+   "Para manter a disponibilidade, pode ser necessário aceitar resultados divergentes.",
+   "Durante a partição, não há garantia simultânea das duas propriedades."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "O teorema se aplica a sistemas distribuídos independentemente do modelo de dados. A combinação de disponibilidade e tolerância a partições não é exclusiva do NoSQL."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "O CAP não determina o abandono simultâneo de consistência e disponibilidade. Diante de uma partição, o sistema pode preservar uma dessas garantias."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "Durante uma partição, é impossível assegurar simultaneamente consistência forte e disponibilidade para todas as operações nas condições do teorema."
+   },
+   {
+    "letra": "D",
+    "certa": true,
+    "porque": "Quando os nós ficam incomunicáveis, garantir respostas em todos os nós operantes pode comprometer a consistência forte. Preservá-la pode exigir indisponibilidade parcial."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "A expressão falhas de rede é ampla demais. Uma falha que mantém caminhos de comunicação entre os nós não necessariamente impede as duas garantias. A restrição decisiva é a partição."
+   }
+  ],
+  "guarde": "No CAP, a escolha entre consistência forte e disponibilidade torna-se inevitável quando ocorre uma partição.",
+  "base": [
+   "Gilbert e Lynch — Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services, 2002",
+   "Eric Brewer — CAP Twelve Years Later: How the Rules Have Changed, 2012"
+  ]
+ },
+ {
+  "h": "1beccf7acdfad0ab",
+  "materia": "Banco de Dados",
+  "gabarito": "B",
+  "cobra": "Uso de GROUP BY com COUNT(*) para calcular a quantidade de registros de cada categoria.",
+  "caminho": [
+   "FROM identifica Processo como a tabela consultada.",
+   "GROUP BY separa as linhas conforme o valor de Tipo_Processo.",
+   "COUNT(*) contabiliza todas as linhas de cada grupo.",
+   "O resultado apresenta uma linha por tipo, acompanhada da respectiva contagem."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "Quantidade é o apelido da coluna calculada. A tabela consultada chama-se Processo."
+   },
+   {
+    "letra": "B",
+    "certa": true,
+    "porque": "Cada valor de Tipo_Processo forma um grupo, e COUNT(*) informa quantos registros pertencem a ele."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "A consulta acessa os registros de Processo. Não existe referência a uma tabela separada que cadastre os tipos."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "O agrupamento utiliza o tipo como critério. A contagem é uma operação aplicada a cada grupo, sem selecionar processos que executem alguma atividade de contagem."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "Não existe coluna de valores nem condição relacionada a ela. COUNT(*) considera todas as linhas pertencentes a cada tipo."
+   }
+  ],
+  "guarde": "GROUP BY define os grupos e COUNT(*) conta todas as linhas de cada grupo, inclusive aquelas com campos nulos.",
+  "base": [
+   "ISO/IEC 9075-2:2023 — SQL/Foundation",
+   "Microsoft Learn — COUNT (Transact-SQL)",
+   "Microsoft Learn — SELECT - GROUP BY (Transact-SQL)"
+  ]
+ },
+ {
+  "h": "735bdbcd5a0a5422",
+  "materia": "Banco de Dados",
+  "gabarito": "D",
+  "cobra": "Fenômenos de concorrência permitidos em cada nível de isolamento do PostgreSQL 15.",
+  "caminho": [
+   "No PostgreSQL 15, Read Uncommitted funciona como Read Committed e admite fantasmas. A primeira é verdadeira.",
+   "Read Committed permite fantasmas e anomalias de serialização. A segunda é falsa.",
+   "Serializable impede os quatro fenômenos mencionados nas transações concluídas com sucesso. A terceira é verdadeira.",
+   "A sequência é V → F → V."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "Inverte as três avaliações. Os dois níveis iniciais admitem fantasmas, e Serializable impede os quatro fenômenos considerados."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "Acerta as duas últimas avaliações, mas erra a primeira. Read Uncommitted admite fantasmas mesmo funcionando como Read Committed no PostgreSQL."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "Acerta apenas a primeira. Read Committed permite anomalias de serialização, enquanto Serializable impede os quatro fenômenos."
+   },
+   {
+    "letra": "D",
+    "certa": true,
+    "porque": "A sequência V → F → V corresponde à implementação do PostgreSQL 15. Os dois níveis iniciais permitem fantasmas, e Serializable fornece a garantia mais rigorosa."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "Acerta apenas a terceira. A primeira é verdadeira porque fantasmas são possíveis, e a segunda é falsa porque Read Committed não impede os dois fenômenos citados."
+   }
+  ],
+  "guarde": "No PostgreSQL 15, Read Uncommitted equivale a Read Committed, e Repeatable Read já impede fantasmas.",
+  "base": [
+   "PostgreSQL 15, documentação oficial, seção 13.2 — Transaction Isolation, tabela 13.1"
+  ]
+ },
+ {
+  "h": "e10cee19515d575f",
+  "materia": "Banco de Dados",
+  "gabarito": "C",
+  "cobra": "Identificação de uma função de janela pela presença da cláusula OVER no SQLite.",
+  "caminho": [
+   "AVG calcula a média dos valores numéricos considerados.",
+   "A cláusula OVER transforma a agregação em uma operação de janela.",
+   "PARTITION BY separa os registros por grau para calcular a média correspondente.",
+   "Cada linha preserva sua individualidade e recebe a média da sua partição."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "As funções básicas dessa categoria incluem operações como length e upper. O uso de AVG com OVER caracteriza uma função de janela."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "Calcular uma média envolve matemática, mas isso não coloca AVG na categoria de funções matemáticas escalares do SQLite, como sqrt e sin."
+   },
+   {
+    "letra": "C",
+    "certa": true,
+    "porque": "OVER indica uma função de janela. A média é calculada dentro de cada partição e apresentada junto de cada registro correspondente."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "Uma função escalar comum calcula seu resultado a partir dos argumentos da chamada individual. A média apresentada depende de várias linhas da partição."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "AVG pode atuar como agregação comum quando usada sem OVER. Nesta consulta, a cláusula de janela preserva as linhas individuais."
+   }
+  ],
+  "guarde": "No SQLite, uma função agregadora acompanhada de OVER atua como função de janela.",
+  "base": [
+   "SQLite — Window Functions, disponível desde a versão 3.25.0",
+   "SQLite — Built-in Aggregate Functions"
+  ]
+ },
+ {
+  "h": "fd5656aa45764f63",
+  "materia": "Infraestrutura de TI",
+  "gabarito": "D",
+  "cobra": "Fundamentos de paginação, processos, threads, drivers e sistemas de arquivos.",
+  "caminho": [
+   "Na paginação, a memória virtual é dividida em páginas de tamanho fixo.",
+   "A memória física é dividida em molduras do mesmo tamanho.",
+   "A tabela de páginas associa páginas virtuais às respectivas molduras físicas."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "A alternância da CPU entre processos envolve troca de contexto. Multithreading é a utilização de múltiplas threads de execução."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "Driver é um software que permite ao sistema operacional controlar um dispositivo. A placa controladora é um componente físico."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "Uma thread é uma unidade de execução dentro de um processo. Um processo pode possuir várias threads concorrentes."
+   },
+   {
+    "letra": "D",
+    "certa": true,
+    "porque": "A paginação permite mapear páginas do espaço virtual em molduras da memória física, sem exigir armazenamento físico contíguo."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "FAT16 e FAT32 pertencem historicamente ao ecossistema DOS e Windows. Sistemas UNIX utilizam tradicionalmente outros formatos, e FAT32 ainda possui aplicações atuais."
+   }
+  ],
+  "guarde": "Página pertence ao espaço virtual, enquanto moldura pertence à memória física.",
+  "base": [
+   "Silberschatz, Galvin e Gagne, Operating System Concepts, 10ª edição",
+   "Tanenbaum e Bos, Modern Operating Systems, 4ª edição"
+  ]
+ },
+ {
+  "h": "dac29826b258e3da",
+  "materia": "Infraestrutura de TI",
+  "gabarito": "D",
+  "cobra": "Divisão das responsabilidades de segurança entre cliente e provedor no modelo SaaS.",
+  "caminho": [
+   "No SaaS, o fornecedor administra a infraestrutura e o software oferecido.",
+   "A organização cliente continua responsável pelas identidades e permissões de seus funcionários.",
+   "O controle de quem pode acessar os dados corresponde à alternativa D."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "O provedor administra e atualiza o sistema operacional que sustenta o serviço SaaS."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "A proteção dos datacenters, equipamentos e instalações que hospedam o serviço cabe ao provedor."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "O fornecedor protege a rede que sustenta o SaaS. O cliente continua administrando sua rede local e seus dispositivos."
+   },
+   {
+    "letra": "D",
+    "certa": true,
+    "porque": "O cliente define usuários autorizados, atribui permissões, revoga acessos e configura os mecanismos de autenticação disponíveis."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "O cliente pode ajustar parâmetros funcionais disponíveis, mas a manutenção técnica e as atualizações da aplicação ficam com o provedor."
+   }
+  ],
+  "guarde": "Mesmo no SaaS, o cliente continua responsável por seus dados, suas identidades e suas permissões de acesso.",
+  "base": [
+   "Microsoft Learn, Responsabilidade compartilhada na nuvem",
+   "NIST SP 800-145, The NIST Definition of Cloud Computing"
+  ]
+ },
+ {
+  "h": "347629328d782f78",
+  "materia": "Infraestrutura de TI",
+  "gabarito": "D",
+  "cobra": "Gestão de atualizações com validação prévia para reduzir riscos de indisponibilidade.",
+  "caminho": [
+   "Atualizações podem introduzir incompatibilidades ou causar falhas.",
+   "Um ambiente representativo permite identificar problemas antes de atingir usuários reais.",
+   "A validação em homologação reduz o risco da implantação em produção."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "A automação facilita a instalação, mas exige monitoramento, validação dos resultados e tratamento de possíveis falhas."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "Uma atualização simultânea pode comprometer todos os servidores diante de um defeito comum. A implantação gradual limita o impacto."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "Os registros são essenciais para detectar erros, investigar incidentes e verificar o resultado da manutenção."
+   },
+   {
+    "letra": "D",
+    "certa": true,
+    "porque": "A homologação possibilita verificar compatibilidade, estabilidade e funcionamento dos serviços antes da implantação definitiva."
+   }
+  ],
+  "guarde": "Teste em homologação, implante gradualmente, monitore os resultados e mantenha um plano de reversão.",
+  "base": [
+   "NIST SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning",
+   "ITIL 4, práticas de habilitação de mudança e gerenciamento de implantação"
+  ]
+ },
+ {
+  "h": "85524e98143ea498",
+  "materia": "Infraestrutura de TI",
+  "gabarito": "D",
+  "cobra": "Identificação do cmdlet nativo do PowerShell responsável pela criação de arquivos ZIP.",
+  "caminho": [
+   "O módulo Microsoft.PowerShell.Archive oferece comandos para compactação e extração.",
+   "Compress-Archive recebe a origem em -Path e o destino em -DestinationPath.",
+   "O resultado é um arquivo no formato ZIP."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "Pack-Files não integra o módulo nativo de compactação do PowerShell. O comando disponível é Compress-Archive."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "New-ZipFile não é o nome do cmdlet padrão para gerar arquivos ZIP no PowerShell."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "Zip-Directory não é um cmdlet nativo do módulo Microsoft.PowerShell.Archive."
+   },
+   {
+    "letra": "D",
+    "certa": true,
+    "porque": "Compress-Archive cria arquivos ZIP a partir de arquivos ou diretórios especificados como origem."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "Set-Compression não é o cmdlet nativo para criar arquivos ZIP. O nível de compactação pode ser definido pelo parâmetro -CompressionLevel de Compress-Archive."
+   }
+  ],
+  "guarde": "Compress-Archive cria o ZIP e Expand-Archive extrai seu conteúdo.",
+  "base": [
+   "Microsoft Learn, Compress-Archive, módulo Microsoft.PowerShell.Archive",
+   "Microsoft Learn, Expand-Archive, módulo Microsoft.PowerShell.Archive"
+  ]
+ },
+ {
+  "h": "f81ca76bdd4c7ab6",
+  "materia": "Infraestrutura de TI",
+  "gabarito": "D",
+  "cobra": "Função dos conectores físicos da placa-mãe destinados à instalação de placas adicionais.",
+  "caminho": [
+   "A questão procura um encaixe físico para adicionar componentes internos.",
+   "Placas de vídeo, rede e som podem utilizar conectores PCI Express.",
+   "Esses conectores são chamados de slots de expansão."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "O chipset reúne circuitos que administram funções e comunicações da placa-mãe. Ele não é o encaixe utilizado para instalar placas."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "A memória de massa armazena dados de forma persistente, como ocorre em SSDs e discos rígidos."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "Um dispositivo de entrada permite fornecer dados ao computador, como fazem o teclado e o mouse."
+   },
+   {
+    "letra": "D",
+    "certa": true,
+    "porque": "O slot oferece a conexão física e elétrica necessária à instalação de uma placa adicional, como uma placa gráfica PCI Express."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "Porta de comunicação é uma interface para troca de dados, como USB. O encaixe específico para placas adicionais recebe o nome de slot de expansão."
+   }
+  ],
+  "guarde": "Placas adicionais são instaladas em slots de expansão, como os PCI Express.",
+  "base": [
+   "Scott Mueller, Upgrading and Repairing PCs, 22ª edição",
+   "PCI-SIG, PCI Express Card Electromechanical Specification"
+  ]
+ },
+ {
+  "h": "9a241c93109725a0",
+  "materia": "Infraestrutura de TI",
+  "gabarito": "B",
+  "cobra": "Identificação da tecnologia que permite trocar componentes com o equipamento ligado.",
+  "caminho": [
+   "A operação exige suporte à remoção e à instalação de componentes sem desligamento.",
+   "Essa capacidade recebe o nome de hot swap.",
+   "A continuidade do acesso aos dados também depende da configuração de armazenamento."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "O failover de singleton transfere a execução de um serviço de instância única para outro nó em caso de falha."
+   },
+   {
+    "letra": "B",
+    "certa": true,
+    "porque": "Hot swap permite substituir componentes compatíveis, como discos, mantendo o servidor ligado."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "Uma fonte de alimentação redundante mantém o fornecimento de energia caso outra fonte falhe. Essa característica não define a troca de discos."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "Microsserviços constituem uma arquitetura de software baseada em serviços independentes, sem relação direta com a substituição física de discos."
+   }
+  ],
+  "guarde": "Hot swap permite trocar hardware com o equipamento ligado, enquanto failover transfere a operação para um recurso alternativo.",
+  "base": [
+   "Scott Mueller, Upgrading and Repairing PCs, 22ª edição",
+   "Dell, artigo de suporte 000143539, PowerEdge: How To Install or Hot Swap a Replacement Hard Drive"
+  ]
+ },
+ {
+  "h": "a48728690e8e0474",
+  "materia": "Infraestrutura de TI",
+  "gabarito": "A",
+  "cobra": "A função dos agentes cliente e servidor na arquitetura de diretórios LDAP.",
+  "caminho": [
+   "Identifique qual componente atende às solicitações de acesso ao diretório.",
+   "Na arquitetura LDAP, o servidor recebe a denominação DSA.",
+   "O DUA representa o lado cliente da comunicação."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": true,
+    "porque": "O DSA é o componente servidor que mantém informações do diretório e atende às operações solicitadas pelos clientes LDAP."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "O DUA representa o cliente que acessa o diretório e encaminha solicitações ao servidor."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "Uma API fornece interfaces para a comunicação entre programas. Ela não designa o servidor de diretório."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "O DN identifica de maneira única uma entrada na árvore do diretório, indicando sua posição hierárquica."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "O RDN identifica uma entrada em relação à sua entrada superior imediata na árvore do diretório."
+   }
+  ],
+  "guarde": "No LDAP, DSA é o servidor, DUA é o cliente, DN é o nome completo e RDN é o nome relativo.",
+  "base": [
+   "RFC 4512 — Lightweight Directory Access Protocol (LDAP): Directory Information Models, seções 1 e 2.3."
+  ]
+ },
+ {
+  "h": "083206fab363f93e",
+  "materia": "Infraestrutura de TI",
+  "gabarito": "D",
+  "cobra": "A distinção entre SaaS, PaaS e IaaS conforme o recurso entregue ao consumidor.",
+  "caminho": [
+   "Identifique o que o consumidor utiliza diretamente.",
+   "Editores de texto e planilhas disponíveis pelo navegador são aplicações prontas.",
+   "O fornecimento dessas aplicações caracteriza SaaS."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "PaaS fornece uma plataforma para desenvolver, implantar e executar aplicações próprias, com a infraestrutura administrada pelo provedor."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "IoT envolve dispositivos físicos conectados que coletam ou trocam dados. Não é um dos três modelos clássicos de serviço em nuvem."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "Uma máquina virtual é um ambiente computacional virtualizado. Pode integrar uma oferta de IaaS, mas não identifica o fornecimento de aplicações prontas."
+   },
+   {
+    "letra": "D",
+    "certa": true,
+    "porque": "SaaS permite utilizar aplicações mantidas pelo provedor, como editores de documentos e planilhas acessíveis pelo navegador."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "IaaS disponibiliza recursos fundamentais de computação, como máquinas virtuais, redes e armazenamento. O cliente administra o sistema operacional e as aplicações."
+   }
+  ],
+  "guarde": "SaaS entrega aplicações prontas, PaaS entrega uma plataforma de desenvolvimento e IaaS entrega infraestrutura.",
+  "base": [
+   "NIST SP 800-145 — The NIST Definition of Cloud Computing, 2011, seção 2."
+  ]
+ },
+ {
+  "h": "4d0f34354264120d",
+  "materia": "Infraestrutura de TI",
+  "gabarito": "B",
+  "cobra": "A diferença entre a duração observada da indisponibilidade e as metas de recuperação de sistemas.",
+  "caminho": [
+   "A questão procura uma medida da duração efetiva das interrupções.",
+   "O downtime corresponde ao período de indisponibilidade.",
+   "A média desses períodos é o downtime médio.",
+   "O RTO estabelece uma meta de recuperação, enquanto o RPO trata da perda tolerável de dados."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "O MTBF indica o tempo médio de funcionamento entre falhas sucessivas de um sistema reparável. Ele mede confiabilidade."
+   },
+   {
+    "letra": "B",
+    "certa": true,
+    "porque": "O downtime médio indica quanto tempo, em média, o serviço permanece indisponível por interrupção até voltar a funcionar."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "O RPO define até qual ponto temporal os dados precisam ser recuperados, expressando a perda de dados tolerável em unidades de tempo."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "O RTO estabelece o prazo desejado para restabelecer o serviço após uma interrupção. A duração efetivamente observada pode ultrapassar essa meta."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "O gerenciamento proativo busca antecipar e prevenir problemas de desempenho. Trata-se de uma prática de gestão, sem representar uma medida de duração."
+   }
+  ],
+  "guarde": "Downtime mede a indisponibilidade observada, RTO define o prazo de recuperação e RPO limita a perda de dados.",
+  "base": [
+   "IEC 60050-192:2015 — International Electrotechnical Vocabulary, Part 192: Dependability.",
+   "NIST SP 800-34 Rev. 1 — Contingency Planning Guide for Federal Information Systems, 2010."
+  ]
+ },
+ {
+  "h": "59a732c05f7bc773",
+  "materia": "Infraestrutura de TI",
+  "gabarito": "B",
+  "cobra": "As capacidades oferecidas pela IaaS e a divisão de responsabilidades entre provedor e consumidor.",
+  "caminho": [
+   "IaaS significa infraestrutura como serviço.",
+   "O consumidor pode contratar processamento, armazenamento e redes conforme a necessidade.",
+   "O provedor mantém a infraestrutura física, enquanto o cliente administra os recursos sob seu controle.",
+   "A alternativa B descreve o provisionamento característico desse modelo."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "A segurança segue um modelo de responsabilidade compartilhada. O cliente continua responsável pela proteção dos dados, pelas permissões e pelas configurações sob seu controle."
+   },
+   {
+    "letra": "B",
+    "certa": true,
+    "porque": "A IaaS possibilita criar e ajustar recursos computacionais virtualizados conforme a demanda, incluindo servidores, discos e interfaces de rede."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "A infraestrutura contratada pode hospedar aplicações dinâmicas, inclusive sistemas Web que processam requisições e consultam bancos de dados."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "A oferta de IaaS abrange processamento, armazenamento e comunicação em rede. Restringi-la ao armazenamento elimina capacidades fundamentais do modelo."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "Bibliotecas, ferramentas de desenvolvimento e ambientes gerenciados de execução são características típicas de PaaS."
+   }
+  ],
+  "guarde": "Na IaaS, o provedor cuida da infraestrutura física e o cliente mantém o controle sobre o sistema operacional, as aplicações e os dados.",
+  "base": [
+   "NIST SP 800-145 — The NIST Definition of Cloud Computing, 2011, seção 2.",
+   "NIST SP 800-144 — Guidelines on Security and Privacy in Public Cloud Computing, 2011."
+  ]
+ },
+ {
+  "h": "6c5ed231ab364d83",
+  "materia": "Infraestrutura de TI",
+  "gabarito": "E",
+  "cobra": "A abrangência dos testes funcionais de hardware, software e comunicação na manutenção preventiva.",
+  "caminho": [
+   "Os itens I e II verificam o funcionamento do software básico e a comunicação com os dispositivos.",
+   "Os itens III, IV e V avaliam memória, armazenamento e processamento.",
+   "O item VI confirma a capacidade de comunicação em rede.",
+   "Os seis testes contribuem para a validação completa do computador."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "Os três testes são pertinentes, mas faltam verificações do armazenamento, do processador e da comunicação em rede."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "A seleção deixa de avaliar o sistema operacional, os drivers e a memória RAM, que também podem apresentar falhas."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "Faltam os testes dos drivers e da conexão de rede. Um computador pode inicializar normalmente e ainda apresentar problemas nesses componentes."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "A seleção exclui o sistema operacional. Verificar sua inicialização, estabilidade e funcionamento é necessário para uma avaliação completa."
+   },
+   {
+    "letra": "E",
+    "certa": true,
+    "porque": "Os seis itens são pertinentes. Em conjunto, permitem detectar problemas de software, integração com dispositivos, memória, armazenamento, processamento e rede."
+   }
+  ],
+  "guarde": "Uma validação completa após a manutenção abrange hardware, sistema operacional, drivers e conectividade.",
+  "base": [
+   "CompTIA A+ Certification Exam Core 1 (220-1101) — Exam Objectives.",
+   "CompTIA A+ Certification Exam Core 2 (220-1102) — Exam Objectives."
+  ]
+ },
+ {
+  "h": "06deb650834856cb",
+  "materia": "Infraestrutura de TI",
+  "gabarito": "C",
+  "cobra": "A correlação de eventos distribuídos por meio de um identificador comum propagado entre serviços.",
+  "caminho": [
+   "Observe que todos os registros apresentam o mesmo valor abc123 no campo request_id.",
+   "Esse valor permite reunir os eventos pertencentes à mesma solicitação, mesmo com outras requisições simultâneas.",
+   "Os horários permitem ordenar os eventos correlacionados e localizar o erro no serviço C e a nova tentativa no B.",
+   "A propagação do identificador é o mecanismo decisivo para relacionar os registros."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "O JSON facilita a leitura automatizada e a pesquisa por campos. Dois registros no mesmo formato podem pertencer a solicitações completamente diferentes."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "Os níveis INFO, WARN e ERROR indicam a gravidade dos acontecimentos. Eles não identificam a qual requisição cada evento pertence."
+   },
+   {
+    "letra": "C",
+    "certa": true,
+    "porque": "O identificador abc123 acompanha a solicitação nos diferentes serviços. Com ele, a equipe consegue selecionar os registros relacionados à mesma operação."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "Os horários ajudam a ordenar acontecimentos, mas requisições distintas podem gerar eventos no mesmo instante. A coincidência temporal não garante vínculo entre eles."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "Organizar os registros por componente facilita o diagnóstico local. Para acompanhar uma operação que atravessa vários serviços, é necessária uma chave comum de correlação."
+   }
+  ],
+  "guarde": "O identificador correlaciona os eventos, o timestamp ajuda a ordená-los e o nível de severidade indica sua gravidade.",
+  "base": [
+   "W3C — Trace Context, Recommendation de 23 de novembro de 2021, seções 2 e 3.",
+   "OpenTelemetry — Logs Data Model, campos TraceId e SpanId."
+  ]
+ },
+ {
+  "h": "33ce8b065f0d5509",
+  "materia": "Infraestrutura de TI",
+  "gabarito": "B",
+  "cobra": "A diferença entre backup completo, incremental e diferencial quanto aos dados incluídos em cada execução.",
+  "caminho": [
+   "O backup completo considera todo o conjunto definido para proteção.",
+   "A existência de alterações desde uma cópia anterior não interfere na seleção.",
+   "Tanto os arquivos alterados quanto os inalterados integram a nova cópia completa."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "Selecionar mudanças desde a cópia anterior é característica do backup incremental. O completo inclui também os arquivos que permaneceram iguais."
+   },
+   {
+    "letra": "B",
+    "certa": true,
+    "porque": "Cada execução produz uma cópia integral do conjunto escolhido para proteção, incluindo os dados que não sofreram alterações."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "O backup completo independe da última execução diferencial. Já o diferencial reúne as alterações acumuladas desde o último backup completo."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "Considerar somente as mudanças posteriores à última cópia completa caracteriza o backup diferencial. O completo abrange todo o conjunto selecionado."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "A idade dos arquivos não determina sua inclusão em um backup completo. Todos os arquivos pertencentes ao conjunto selecionado são contemplados."
+   }
+  ],
+  "guarde": "Completo copia tudo o que foi selecionado, diferencial acumula mudanças desde o completo e incremental copia mudanças desde o backup anterior da cadeia.",
+  "base": [
+   "NIST SP 800-34 Rev. 1 — Contingency Planning Guide for Federal Information Systems, 2010, seção 5.1.2."
+  ]
+ },
+ {
+  "h": "642f7da566b1ab20",
+  "materia": "Redes de Computadores",
+  "gabarito": "A",
+  "cobra": "Identificar as cinco áreas funcionais do gerenciamento de redes pelo modelo FCAPS.",
+  "caminho": [
+   "O modelo FCAPS organiza o gerenciamento de redes em cinco áreas.",
+   "A definição de permissões determina quem pode utilizar cada recurso.",
+   "O controle dessas permissões pertence à área de segurança."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": true,
+    "porque": "A segurança administra permissões, mecanismos de autenticação e restrições de acesso conforme as políticas da organização."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "A configuração administra parâmetros, inventário e alterações nos equipamentos da rede."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "A contabilização registra o consumo de recursos por usuários ou departamentos, permitindo distribuir custos."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "O desempenho acompanha indicadores como latência, vazão e utilização dos enlaces."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "O gerenciamento de falhas identifica, localiza e corrige problemas que prejudicam o funcionamento da rede."
+   }
+  ],
+  "guarde": "FCAPS reúne falhas, configuração, contabilização, desempenho e segurança. Permissões de acesso pertencem à segurança.",
+  "base": [
+   "ISO/IEC 7498-4:1989 — Management framework",
+   "ITU-T X.700 (1992) — Management framework for Open Systems Interconnection"
+  ]
+ },
+ {
+  "h": "7cc3b87b4fb67991",
+  "materia": "Redes de Computadores",
+  "gabarito": "C",
+  "cobra": "Comparar a organização em camadas dos modelos OSI e TCP/IP e reconhecer as funções de cada camada.",
+  "caminho": [
+   "I é verdadeira. Ambos organizam a comunicação em camadas com responsabilidades próprias.",
+   "II é falsa. O UDP integra a camada de transporte do TCP/IP.",
+   "III é falsa. O enlace cuida principalmente da comunicação local entre nós adjacentes.",
+   "A sequência é V – F – F."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "Erra a segunda afirmação. O UDP faz parte da arquitetura TCP/IP e oferece transporte sem conexão."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "Erra a terceira afirmação. O controle de congestionamento é tratado principalmente nas camadas de rede e transporte."
+   },
+   {
+    "letra": "C",
+    "certa": true,
+    "porque": "Reconhece a organização em camadas dos dois modelos, a presença do UDP e a distinção entre controle de fluxo no enlace e controle de congestionamento."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "Erra a primeira e a terceira afirmações. Os dois modelos possuem camadas, e o congestionamento não é uma atribuição principal do enlace."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "Inverte os três julgamentos. Ambos os modelos usam camadas, o TCP/IP inclui UDP e o enlace não tem como função principal controlar congestionamentos."
+   }
+  ],
+  "guarde": "Controle de fluxo protege o receptor de sobrecarga. Controle de congestionamento procura evitar a sobrecarga da rede.",
+  "base": [
+   "ISO/IEC 7498-1:1994 — Basic Reference Model",
+   "RFC 1122 — Requirements for Internet Hosts — Communication Layers",
+   "RFC 768 — User Datagram Protocol",
+   "RFC 5681 — TCP Congestion Control"
+  ]
+ },
+ {
+  "h": "262c23a6e602f556",
+  "materia": "Redes de Computadores",
+  "gabarito": "B",
+  "cobra": "Compreender como a multiplexação OFDM aproveita o espectro de frequências nas redes Wi-Fi.",
+  "caminho": [
+   "O OFDM distribui o fluxo de dados entre várias subportadoras.",
+   "A ortogonalidade permite sobrepor seus espectros preservando a separação dos sinais na recepção ideal.",
+   "A transmissão simultânea aproveita melhor a largura de banda disponível."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "O OFDM também funciona em ambientes com obstáculos. Uma de suas vantagens é a resistência aos efeitos da propagação por múltiplos caminhos."
+   },
+   {
+    "letra": "B",
+    "certa": true,
+    "porque": "Cada subportadora transporta parte dos dados simultaneamente. A ortogonalidade favorece o aproveitamento eficiente do espectro."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "O OFDM continua sujeito a erros. Os padrões mencionados empregam codificação para correção de erros em conjunto com a modulação."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "O OFDM utiliza diversas subportadoras. O aumento da potência de uma única portadora não explica seu funcionamento."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "O ruído continua presente no canal. A técnica melhora a resistência a determinados efeitos de propagação, sem eliminar todas as interferências."
+   }
+  ],
+  "guarde": "OFDM combina subportadoras ortogonais, transmissão paralela e eficiência espectral.",
+  "base": [
+   "IEEE Std 802.11a-1999 — High-speed Physical Layer in the 5 GHz Band",
+   "IEEE Std 802.11g-2003 — Further Higher Data Rate Extension in the 2.4 GHz Band"
+  ]
+ },
+ {
+  "h": "03cf19777e474029",
+  "materia": "Redes de Computadores",
+  "gabarito": "C",
+  "cobra": "Distinguir o modelo de referência OSI da arquitetura TCP/IP e identificar suas respectivas camadas.",
+  "caminho": [
+   "I é falsa pela generalização. Uma rede pode utilizar outras pilhas de protocolos além do TCP/IP.",
+   "II é falsa. O modelo OSI possui sete camadas.",
+   "III é verdadeira. A família TCP/IP fundamenta a comunicação pela internet.",
+   "IV é falsa. A descrição omite o enlace e confunde camadas com protocolos. Resta apenas III."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "O item III é verdadeiro. A internet utiliza a família TCP/IP como base para a comunicação entre sistemas."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "O item I generaliza o uso de TCP/IP para qualquer rede. Além disso, o item III também descreve corretamente a comunicação pela internet."
+   },
+   {
+    "letra": "C",
+    "certa": true,
+    "porque": "Somente III é defensável sem ressalvas. A família TCP/IP sustenta a comunicação na internet. O item I tem redação ambígua por generalizar seu uso."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "II atribui seis camadas ao OSI, que possui sete. IV omite o enlace e apresenta a camada física isoladamente na arquitetura de quatro camadas."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "Há erros na quantidade de camadas do OSI e na composição da pilha TCP/IP. Portanto, os quatro itens não podem ser verdadeiros."
+   }
+  ],
+  "guarde": "O OSI possui sete camadas. O TCP/IP clássico possui quatro, e a representação didática de cinco separa enlace e física.",
+  "base": [
+   "ISO/IEC 7498-1:1994 — Basic Reference Model",
+   "RFC 1122 — Requirements for Internet Hosts — Communication Layers",
+   "Tanenbaum e Wetherall, Redes de Computadores, 5ª edição"
+  ]
+ },
+ {
+  "h": "cec00152f22f36ab",
+  "materia": "Redes de Computadores",
+  "gabarito": "E",
+  "cobra": "Calcular o tempo de transmissão serial considerando os bits por caractere e os intervalos de silêncio.",
+  "caminho": [
+   "Some os campos do quadro. 1 + 1 + 2 + 2 + 2 = 8 bytes. Em 8N1, cada caractere ocupa 1 + 8 + 1 = 10 bits.",
+   "Inclua os silêncios estipulados. 8 + 3,5 + 3,5 = 15 tempos de caractere, equivalentes a 150 bits.",
+   "Calcule a duração. 150 ÷ 19.200 × 1.000 = 7,8125 ms ≈ 7,8 ms.",
+   "Confira separadamente. Quadro = 80 ÷ 19.200 × 1.000 = 4,1667 ms. Silêncios = 70 ÷ 19.200 × 1.000 = 3,6458 ms. Soma = 7,8125 ms."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "Os dois intervalos de silêncio sozinhos já consomem aproximadamente 3,65 ms. Ainda é necessário incluir a transmissão dos oito bytes."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "Os 4,2 ms correspondem aproximadamente aos 80 bits do quadro. Faltam os dois intervalos de silêncio determinados na questão."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "Esse tempo é insuficiente para os 150 tempos de bit necessários. A 19.200 bps, 5,7 ms equivalem a apenas 109,44 tempos de bit."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "Esse resultado corresponde aproximadamente ao quadro com apenas um intervalo de silêncio. (80 + 35) ÷ 19.200 × 1.000 ≈ 5,99 ms."
+   },
+   {
+    "letra": "E",
+    "certa": true,
+    "porque": "Com o formato 8N1 e os dois silêncios definidos na questão, são 150 tempos de bit. A duração total é 7,8125 ms, arredondada para 7,8 ms."
+   }
+  ],
+  "guarde": "Use os parâmetros fornecidos na conta. O guia Modbus RTU prevê dois bits de parada quando não há paridade, diferentemente do 8N1 adotado aqui.",
+  "base": [
+   "MODBUS over Serial Line Specification and Implementation Guide V1.02, seção 2.5.1",
+   "MODBUS Application Protocol Specification V1.1b3, seção 6.3"
+  ]
+ },
+ {
+  "h": "80ff7b06931cdb38",
+  "materia": "Redes de Computadores",
+  "gabarito": "C",
+  "cobra": "Diferenciar a comutação de pacotes por circuitos virtuais da comutação por datagramas.",
+  "caminho": [
+   "Identifique a existência de uma etapa anterior ao envio dos dados.",
+   "Nessa etapa, a rede estabelece um caminho lógico entre os participantes.",
+   "Esse mecanismo caracteriza a comutação por circuito virtual."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "A sinalização por canal comum utiliza um canal compartilhado para transportar mensagens de controle de várias conexões."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "Na comutação por datagramas, cada pacote pode ser encaminhado individualmente, sem estabelecimento prévio de uma rota para a conexão."
+   },
+   {
+    "letra": "C",
+    "certa": true,
+    "porque": "O circuito virtual estabelece previamente um caminho lógico. Os pacotes da conexão seguem esse caminho enquanto ele permanecer ativo."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "A sinalização de controle reúne procedimentos para estabelecer, administrar ou encerrar comunicações. Ela pode participar da criação de um circuito virtual."
+   }
+  ],
+  "guarde": "Circuito virtual estabelece o caminho antes do envio. Datagramas admitem decisões de encaminhamento independentes para cada pacote.",
+  "base": [
+   "Tanenbaum e Wetherall, Redes de Computadores, 5ª edição, capítulo 5"
+  ]
+ },
+ {
+  "h": "bc062f034a710e09",
+  "materia": "Redes de Computadores",
+  "gabarito": "E",
+  "cobra": "Distinguir as funções do IP e dos protocolos de transporte TCP, UDP e SCTP.",
+  "caminho": [
+   "O IP realiza o endereçamento lógico e permite o encaminhamento entre redes.",
+   "O TCP oferece transporte confiável e ordenado. O UDP oferece transporte sem conexão.",
+   "O SCTP também pertence à camada de transporte.",
+   "A alternativa E é defensável como enumeração de três exemplos, embora existam outros protocolos de transporte."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "O endereçamento lógico por IP pertence à camada de internet. A camada de transporte utiliza portas para identificar os serviços nas extremidades."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "O IP oferece entrega por melhor esforço, sem garantir recebimento ou ordem. O TCP implementa mecanismos como confirmações, sequenciamento e retransmissões."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "O encaminhamento entre redes utiliza endereços IP e tabelas de roteamento. O TCP atua no transporte de dados entre as extremidades."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "A divisão em sete camadas caracteriza o OSI. A arquitetura TCP/IP clássica reúne aplicação, transporte, internet e acesso à rede."
+   },
+   {
+    "letra": "E",
+    "certa": true,
+    "porque": "TCP, UDP e SCTP são protocolos de transporte. A redação é imprecisa se indicar exclusividade, pois também existem outros, como o DCCP. É a melhor alternativa disponível."
+   }
+  ],
+  "guarde": "IP fornece endereçamento e encaminhamento. TCP, UDP, SCTP e DCCP são exemplos de protocolos de transporte.",
+  "base": [
+   "RFC 1122 — Requirements for Internet Hosts — Communication Layers",
+   "RFC 9293 — Transmission Control Protocol",
+   "RFC 768 — User Datagram Protocol",
+   "RFC 9260 — Stream Control Transmission Protocol",
+   "RFC 4340 — Datagram Congestion Control Protocol"
+  ]
+ },
+ {
+  "h": "c101089c1ad46870",
+  "materia": "Redes de Computadores",
+  "gabarito": "D",
+  "cobra": "Identificação do equipamento responsável pelo roteamento IP e sua posição no modelo OSI.",
+  "caminho": [
+   "Endereços IP pertencem à camada de rede, a terceira do modelo OSI.",
+   "OSPF e BGP permitem a troca de informações de roteamento.",
+   "O equipamento que encaminha pacotes entre redes com base nessas informações é o roteador."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "O switch convencional trabalha na camada 2 e encaminha quadros conforme endereços MAC. Switches multicamadas também podem rotear, mas essa função pertence à camada 3."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "O repetidor atua na camada física, regenerando sinais. Ele não interpreta endereços IP nem seleciona rotas."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "Um gateway de aplicação pode traduzir protocolos entre sistemas. O gateway padrão de uma rede IP exerce a função de roteador na camada 3."
+   },
+   {
+    "letra": "D",
+    "certa": true,
+    "porque": "O roteador consulta sua tabela de encaminhamento para decidir o próximo salto dos pacotes IP. Essa atividade pertence à terceira camada do modelo OSI."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "O hub é um repetidor de múltiplas portas. Atua na camada física e replica sinais sem examinar endereços ou escolher caminhos."
+   }
+  ],
+  "guarde": "Hub trabalha com sinais, switch convencional com endereços MAC e roteador com endereços IP.",
+  "base": [
+   "ITU-T X.200 (1994), seção 7.5",
+   "RFC 1812 — Requirements for IP Version 4 Routers",
+   "RFC 2328 — OSPF Version 2",
+   "RFC 4271 — A Border Gateway Protocol 4 (BGP-4)"
+  ]
+ },
+ {
+  "h": "e443f6f9c8581363",
+  "materia": "Redes de Computadores",
+  "gabarito": "B",
+  "cobra": "Divisão de responsabilidades entre os protocolos da arquitetura SSH-2.",
+  "caminho": [
+   "O transporte SSH estabelece a comunicação protegida.",
+   "A autenticação SSH verifica a identidade do usuário.",
+   "O protocolo de conexão SSH organiza vários canais independentes dentro da conexão protegida."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "Esse protocolo autentica o usuário perante o servidor, por métodos como senha ou chave pública. A administração dos canais cabe ao protocolo de conexão."
+   },
+   {
+    "letra": "B",
+    "certa": true,
+    "porque": "O SSH Connection Protocol permite abrir, controlar e encerrar canais lógicos que compartilham uma única conexão criptografada."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "O transporte SSH negocia algoritmos, estabelece chaves, autentica o servidor e protege os dados. A multiplexação pertence ao protocolo de conexão."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "O TCP fornece um fluxo confiável e ordenado de bytes. A criação dos canais internos de uma sessão SSH ocorre acima dele."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "O IP cuida do endereçamento lógico e da entrega de pacotes entre redes. Ele desconhece os canais internos do SSH."
+   }
+  ],
+  "guarde": "No SSH, transporte protege, autenticação identifica o usuário e conexão multiplexa canais.",
+  "base": [
+   "RFC 4251 — The Secure Shell (SSH) Protocol Architecture",
+   "RFC 4252 — The Secure Shell (SSH) Authentication Protocol",
+   "RFC 4253 — The Secure Shell (SSH) Transport Layer Protocol",
+   "RFC 4254 — The Secure Shell (SSH) Connection Protocol, seção 5"
+  ]
+ },
+ {
+  "h": "1f10c13f49da74e7",
+  "materia": "Redes de Computadores",
+  "gabarito": "D",
+  "cobra": "Frequências, desempenho e conectores das categorias de cabeamento de par trançado.",
+  "caminho": [
+   "I é verdadeira. A categoria 5e mantém 100 MHz e melhora requisitos de desempenho em relação à categoria 5.",
+   "II é aceitável. A categoria 6 alcança 250 MHz e possui requisitos mais rigorosos de controle de diafonia.",
+   "III é falsa. A categoria 6A alcança 500 MHz, o dobro da categoria 6.",
+   "IV é verdadeira considerando a ISO/IEC, que prevê interfaces como GG45 e TERA. A questão mistura essa classificação com a TIA."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "I e II são aceitáveis, mas falta IV. Nas classes F e FA da ISO/IEC, há conectores específicos para atender ao desempenho das categorias 7 e 7A."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "II é aceitável, mas III iguala indevidamente as frequências das categorias 6 e 6A. Os limites são 250 MHz e 500 MHz, respectivamente."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "IV é defensável pela ISO/IEC, mas III erra a frequência. Além disso, um separador interno é uma solução construtiva possível, sem definir sozinho a categoria."
+   },
+   {
+    "letra": "D",
+    "certa": true,
+    "porque": "I, II e IV formam a combinação mais defensável. Há duas ressalvas: a TIA não reconhece as categorias 7 e 7A, e a resistência a interferências externas também depende da blindagem e da instalação."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "A combinação inclui III, que é falsa, e exclui II. A categoria 6 tem especificação de 250 MHz e requisitos de diafonia mais rigorosos que os da 5e."
+   }
+  ],
+  "guarde": "Memorize Cat5e = 100 MHz, Cat6 = 250 MHz e Cat6A = 500 MHz. Cat7 e Cat7A pertencem à classificação ISO/IEC.",
+  "base": [
+   "ANSI/TIA-568.2-D (2018) — Balanced Twisted-Pair Telecommunications Cabling and Components Standard",
+   "ISO/IEC 11801-1:2017 — Generic cabling for customer premises — General requirements",
+   "IEC 61076-3-104 — Conectores de oito vias para transmissão de dados",
+   "IEC 60603-7-7 — Conectores blindados de oito vias para frequências de até 600 MHz"
+  ]
+ },
+ {
+  "h": "654211637d0ed5cb",
+  "materia": "Redes de Computadores",
+  "gabarito": "E",
+  "cobra": "Distinção entre agente, gerente, MIB e SMI na arquitetura de gerenciamento SNMP.",
+  "caminho": [
+   "A SMI estabelece regras para descrever os objetos gerenciados.",
+   "A MIB organiza esses objetos em uma estrutura lógica.",
+   "O gerente envia solicitações e o agente processa as operações autorizadas de leitura ou escrita."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "A definição dos tipos, formatos e identificadores dos objetos gerenciados cabe à SMI. O agente utiliza essas definições para processar solicitações."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "A MIB representa a coleção lógica de objetos gerenciados. O agente é o componente de software que permite consultar ou alterar seus valores."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "A escolha dos caminhos dos pacotes é uma função de roteamento da camada de rede. O agente SNMP utiliza a infraestrutura de comunicação disponível."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "A interface utilizada pelo administrador normalmente pertence à estação ou aplicação de gerência. O agente atua no lado do recurso monitorado."
+   },
+   {
+    "letra": "E",
+    "certa": true,
+    "porque": "O agente processa operações como GET, para consultar valores, e SET, para alterar objetos graváveis quando as permissões autorizam."
+   }
+  ],
+  "guarde": "O gerente solicita, o agente responde, a MIB organiza os objetos e a SMI define como descrevê-los.",
+  "base": [
+   "RFC 2578 — Structure of Management Information Version 2 (SMIv2)",
+   "RFC 3411 — An Architecture for Describing Simple Network Management Protocol Management Frameworks",
+   "RFC 3413 — Simple Network Management Protocol (SNMP) Applications",
+   "RFC 3416 — Version 2 of the Protocol Operations for the Simple Network Management Protocol (SNMP)"
+  ]
+ },
+ {
+  "h": "0a49133c274a5598",
+  "materia": "Redes de Computadores",
+  "gabarito": "C",
+  "cobra": "Flexibilidade da SD-WAN para combinar diferentes meios de transporte e reduzir custos de conectividade.",
+  "caminho": [
+   "A SD-WAN cria uma rede lógica sobre serviços de conectividade disponíveis.",
+   "Ela pode combinar MPLS, internet de banda larga e redes móveis.",
+   "Políticas permitem selecionar caminhos conforme as necessidades das aplicações, possibilitando economia."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "A SD-WAN permite integrar conexões fornecidas por diferentes operadoras. A rede lógica pode utilizar serviços de transporte heterogêneos."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "A arquitetura típica utiliza controle logicamente centralizado e encaminhamento distribuído. Os equipamentos das filiais podem tomar decisões locais seguindo políticas comuns."
+   },
+   {
+    "letra": "C",
+    "certa": true,
+    "porque": "A possibilidade de aproveitar conexões comerciais de banda larga, isoladamente ou junto de circuitos privados, pode diminuir as despesas com a WAN."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "Segmentação e priorização são recursos possíveis. A função central da SD-WAN é administrar a conectividade e selecionar caminhos conforme políticas e condições da rede."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "Não existe uma exigência arquitetural de convergência lenta. O monitoramento dos enlaces pode permitir a transferência rápida do tráfego para outro caminho disponível."
+   }
+  ],
+  "guarde": "A SD-WAN permite combinar operadoras e tecnologias de acesso sob políticas comuns de encaminhamento.",
+  "base": [
+   "MEF 70.1 — SD-WAN Service Attributes and Service Framework"
+  ]
+ },
+ {
+  "h": "b7968b2d00d95ef7",
+  "materia": "Redes de Computadores",
+  "gabarito": "D",
+  "cobra": "Funcionamento do traceroute e do tracert por TTL crescente e respostas ICMP dos saltos intermediários.",
+  "caminho": [
+   "A ferramenta envia sondas com TTL inicialmente igual a 1 e aumenta esse valor gradualmente.",
+   "Cada roteador reduz o TTL e, quando ele se esgota, normalmente devolve uma mensagem ICMP Time Exceeded.",
+   "A ferramenta calcula o tempo de ida e volta até cada equipamento que responde.",
+   "Os resultados ajudam a localizar possíveis problemas, embora uma resposta ausente não comprove falha."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "O destino é informado por nome ou endereço IP. O diagnóstico explora o TTL do protocolo IP, pertencente à camada de rede."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "Essas ferramentas investigam o percurso dos pacotes. Para verificar o funcionamento de HTTP ou HTTPS, é necessário testar o serviço correspondente."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "O traceroute pode utilizar UDP, ICMP ou TCP, conforme a implementação e as opções. O tracert do Windows normalmente utiliza ICMP. Nenhum deles garante resposta abaixo de 1 ms."
+   },
+   {
+    "letra": "D",
+    "certa": true,
+    "porque": "As medições mostram o tempo de ida e volta desde a origem até cada salto que responde. Isso ajuda a investigar falhas, mas filtros e limitações de ICMP também podem causar respostas ausentes."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "O diagnóstico observa os caminhos percorridos pelas sondas, sem enumerar todas as rotas possíveis. Os saltos intermediários normalmente respondem com ICMP Time Exceeded, independentemente de BGP ou EIGRP."
+   }
+  ],
+  "guarde": "Traceroute aumenta o TTL para revelar os saltos. Um asterisco indica ausência de resposta, sem comprovar defeito no roteador.",
+  "base": [
+   "RFC 792 — Internet Control Message Protocol",
+   "RFC 1812 — Requirements for IP Version 4 Routers, seção 5.3.1",
+   "Microsoft Learn — Comando tracert",
+   "Manual Linux traceroute(8)"
+  ]
+ },
+ {
+  "h": "27670b571d32174b",
+  "materia": "Ciência de Dados",
+  "gabarito": "E",
+  "cobra": "Arquitetura dos transformers e suas aplicações no processamento de linguagem natural.",
+  "caminho": [
+   "Identifique a atenção como mecanismo central dos transformers.",
+   "Reconheça que a arquitetura original possui codificador e decodificador.",
+   "Associe a transformação de uma sequência em outra a tarefas como tradução automática."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "Transformers como o BERT podem identificar entidades em textos, classificando palavras como nomes de pessoas, organizações e lugares."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "Transformers conseguem responder a perguntas, tanto extraindo informações de textos quanto gerando respostas."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "O transformer utiliza conexões residuais entre suas subcamadas. Essa característica, isoladamente, não define sua arquitetura, cujo mecanismo central é a atenção."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "A atenção é justamente o mecanismo fundamental do transformer. Ela permite estabelecer relações entre elementos de uma sequência."
+   },
+   {
+    "letra": "E",
+    "certa": true,
+    "porque": "Transformers podem receber uma sequência de entrada e produzir outra de saída. A tradução automática é uma aplicação clássica dessa arquitetura."
+   }
+  ],
+  "guarde": "O transformer combina mecanismos de atenção e conexões residuais e pode executar tarefas seq2seq.",
+  "base": [
+   "Vaswani et al. Attention Is All You Need, 2017.",
+   "Devlin et al. BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding, 2019."
+  ]
+ },
+ {
+  "h": "b6380999f4904bdc",
+  "materia": "Ciência de Dados",
+  "gabarito": "D",
+  "cobra": "Conceito de BI e diferenças entre suas aplicações estratégicas, táticas e operacionais.",
+  "caminho": [
+   "O item I descreve corretamente o conjunto de recursos que transforma dados em apoio à decisão.",
+   "O item II apresenta a ampliação do BI tradicional para o nível operacional.",
+   "O item III associa o BI operacional ao acompanhamento cotidiano de processos por indicadores específicos.",
+   "Os três itens estão corretos."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "Exclui indevidamente o item III. O BI operacional emprega indicadores adaptados às necessidades de cada processo e de seus responsáveis."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "Exclui o item II. Na distinção clássica, o BI moderno ampliou o alcance das análises para incluir também as decisões operacionais."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "Exclui o item I. O BI reúne tecnologias e métodos para organizar informações e apoiar decisões empresariais."
+   },
+   {
+    "letra": "D",
+    "certa": true,
+    "porque": "Os três itens descrevem corretamente a finalidade do BI, a evolução de seu alcance organizacional e as características de sua aplicação operacional."
+   }
+  ],
+  "guarde": "O BI estratégico acompanha objetivos de longo prazo, o tático orienta áreas e o operacional monitora a rotina.",
+  "base": [
+   "Eckerson, Wayne W. Performance Dashboards: Measuring, Monitoring, and Managing Your Business, 2ª edição, 2010.",
+   "Sharda, Delen e Turban. Business Intelligence, Analytics, and Data Science: A Managerial Perspective, 4ª edição, 2018."
+  ]
+ },
+ {
+  "h": "4eef33d24c1c483f",
+  "materia": "Ciência de Dados",
+  "gabarito": "E",
+  "cobra": "Diferença entre enriquecimento, limpeza, integração e amostragem no pré-processamento de dados.",
+  "caminho": [
+   "Identifique que enriquecer significa aumentar o conteúdo informacional disponível.",
+   "Diferencie a finalidade do enriquecimento das demais operações de preparação.",
+   "Procure a opção que acrescenta informações aos dados disponíveis."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "A eliminação de registros repetidos pertence à limpeza de dados e busca reduzir redundâncias."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "A integração reúne dados de fontes distintas. Ela pode viabilizar o enriquecimento, mas sua finalidade imediata é consolidar as fontes."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "O tratamento de dados ausentes é uma atividade de limpeza, que pode envolver imputação ou exclusão de registros."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "A amostragem seleciona uma parcela dos registros para análise, geralmente com o objetivo de reduzir o volume processado."
+   },
+   {
+    "letra": "E",
+    "certa": true,
+    "porque": "O enriquecimento incorpora informações adicionais que aumentam o potencial analítico da base, como acrescentar dados socioeconômicos aos cadastros de clientes."
+   }
+  ],
+  "guarde": "Limpar corrige problemas, integrar reúne fontes e enriquecer acrescenta informação.",
+  "base": [
+   "Han, Kamber e Pei. Data Mining: Concepts and Techniques, 3ª edição, 2011.",
+   "Pyle, Dorian. Data Preparation for Data Mining, 1999."
+  ]
+ },
+ {
+  "h": "0e88eadc418a3aff",
+  "materia": "Ciência de Dados",
+  "gabarito": "E",
+  "cobra": "Caráter iterativo do CRISP-DM e interdependência entre preparação dos dados e modelagem.",
+  "caminho": [
+   "Recorde que o CRISP-DM admite retornos entre suas seis fases.",
+   "Elimine as opções que impõem uma sequência rígida ou encerramento definitivo.",
+   "Observe que diferentes algoritmos exigem tratamentos específicos dos dados.",
+   "Reconheça a preparação como uma fase frequentemente trabalhosa e repetida durante a modelagem."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "No fluxo de referência, primeiro se compreendem o negócio e os dados disponíveis. A escolha das técnicas de modelagem ocorre posteriormente, embora possa haver revisões."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "A avaliação verifica também se os resultados atendem aos objetivos do negócio. Ela permite revisar etapas anteriores e decidir sobre a implantação."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "O CRISP-DM admite diversas iterações. Problemas de qualidade exigem tratamento apropriado e não são automaticamente resolvidos na implantação."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "A exploração pode revelar limitações ou oportunidades que justifiquem revisar os objetivos e requisitos do negócio."
+   },
+   {
+    "letra": "E",
+    "certa": true,
+    "porque": "Preparar os dados costuma exigir bastante tempo. A escolha ou o teste de um algoritmo pode exigir novas codificações, transformações e seleções de variáveis."
+   }
+  ],
+  "guarde": "As fases do CRISP-DM orientam o projeto, e os resultados de uma fase podem exigir a revisão de outras.",
+  "base": [
+   "Chapman et al. CRISP-DM 1.0: Step-by-step Data Mining Guide, 2000."
+  ]
+ },
+ {
+  "h": "b3b36ded261d76e3",
+  "materia": "Ciência de Dados",
+  "gabarito": "E",
+  "cobra": "Definição de dados abertos segundo as permissões de acesso, uso, modificação e compartilhamento.",
+  "caminho": [
+   "Observe que a questão trata das permissões concedidas aos usuários.",
+   "Identifique a liberdade de reaproveitar e compartilhar os dados.",
+   "Associe essas permissões ao conceito de dados abertos."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "Dados móveis estão associados à comunicação por redes móveis. Essa classificação não estabelece liberdade de reutilização."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "Inteligência envolve interpretar informações para orientar decisões. O conceito não determina permissões de acesso ou distribuição."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "Conhecimento decorre da compreensão e contextualização de informações. Sua definição não depende de uma licença aberta."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "Dados estruturados seguem uma organização previamente definida, como tabelas com campos determinados. Eles podem ter acesso aberto ou restrito."
+   },
+   {
+    "letra": "E",
+    "certa": true,
+    "porque": "Dados abertos permitem que qualquer pessoa os utilize, modifique e compartilhe, admitindo condições compatíveis com a abertura, como atribuição de autoria."
+   }
+  ],
+  "guarde": "A abertura dos dados depende das permissões de utilização e compartilhamento, enquanto a estrutura depende de sua organização.",
+  "base": [
+   "Open Knowledge Foundation. Open Definition 2.1."
+  ]
+ },
+ {
+  "h": "6a0aa6b23dfb6930",
+  "materia": "Ciência de Dados",
+  "gabarito": "E",
+  "cobra": "Aprendizado não supervisionado com k-means e preparação de atributos categóricos para agrupamento.",
+  "caminho": [
+   "A ausência de classes conhecidas indica aprendizado não supervisionado.",
+   "O objetivo de descobrir perfis semelhantes caracteriza agrupamento.",
+   "O k-means utiliza distâncias e médias, exigindo representações numéricas adequadas.",
+   "Codifique as categorias e ajuste as escalas para evitar distorções nas distâncias."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "A correlação mede a associação entre variáveis. Por si só, ela não segmenta os contribuintes em grupos de comportamento semelhante."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "Árvores de decisão convencionais são métodos supervisionados de classificação ou regressão. Sua estrutura em ramos não equivale ao agrupamento hierárquico."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "A análise discriminante clássica utiliza classes conhecidas para encontrar combinações de atributos que favoreçam a separação entre elas."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "A regressão logística aprende com exemplos rotulados e estima probabilidades para classes definidas previamente. Ela não descobre grupos por conta própria."
+   },
+   {
+    "letra": "E",
+    "certa": true,
+    "porque": "O k-means forma grupos por proximidade aos centroides sem exigir rótulos. A codificação das categorias deve preservar uma noção adequada de distância, evitando impor uma ordem artificial."
+   }
+  ],
+  "guarde": "Para descobrir grupos sem rótulos, use agrupamento e verifique se a medida de distância é adequada aos atributos.",
+  "base": [
+   "Hastie, Tibshirani e Friedman. The Elements of Statistical Learning, 2ª edição, 2009.",
+   "James et al. An Introduction to Statistical Learning: with Applications in R, 2ª edição, 2021."
+  ]
+ },
+ {
+  "h": "80db6ac60f6fecd9",
+  "materia": "Ciência de Dados",
+  "gabarito": "A",
+  "cobra": "Dimensões da qualidade de dados e operações de validação e limpeza no Pandas.",
+  "caminho": [
+   "Identifique a regra que restringe os valores permitidos para a idade.",
+   "Verifique a conformidade dos registros com essa regra usando df['idade'] < 0.",
+   "Associe duplicatas à unicidade e valores ausentes à completude."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": true,
+    "porque": "Restringir a idade a valores não negativos verifica a conformidade com uma regra de domínio. O Pandas permite identificar violações com expressões booleanas."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "Chaves repetidas comprometem a unicidade. Use duplicated() para identificá-las e drop_duplicates() para removê-las após avaliação. O método dropna() trata ausências."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "Uniformizar representações de uma categoria melhora a consistência. Preencher ou investigar informações ausentes está relacionado à completude."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "Zero pode representar um valor real diferente de uma informação desconhecida. A escolha da imputação depende do significado da variável e do padrão de ausência."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "O sistema pode interpretar grafias diferentes como categorias distintas, fragmentando contagens e prejudicando o modelo mesmo quando todos os campos estão preenchidos."
+   }
+  ],
+  "guarde": "Valor fora do domínio indica problema de validade, repetição afeta a unicidade e ausência afeta a completude.",
+  "base": [
+   "DAMA-DMBOK, 2ª edição, capítulo Data Quality.",
+   "Documentação oficial do pandas, Boolean indexing, DataFrame.duplicated, DataFrame.drop_duplicates e DataFrame.dropna."
+  ]
+ },
+ {
+  "h": "b15665bc2b986d1d",
+  "materia": "Ciência de Dados",
+  "gabarito": "D",
+  "cobra": "Uso da distância ao centroide do k-means como indicador de possíveis anomalias.",
+  "caminho": [
+   "O k-means forma grupos sem exigir classificações prévias.",
+   "Cada observação é associada ao centroide mais próximo.",
+   "Compare sua distância ao centroide com as distâncias habituais do grupo.",
+   "Distâncias excepcionalmente grandes sinalizam casos que merecem investigação."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "O sistema operacional fornece recursos de execução. A identificação de possíveis anomalias decorre das relações matemáticas entre os dados e os centros dos grupos."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "Funções hash podem auxiliar na pseudonimização, mas não fornecem a medida de proximidade usada pelo k-means."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "O algoritmo aprende os agrupamentos a partir das características observadas. A quantidade de grupos é definida previamente, mas suas categorias não precisam de regras de negócio."
+   },
+   {
+    "letra": "D",
+    "certa": true,
+    "porque": "Uma observação muito distante do centro de seu grupo pode apresentar comportamento incomum. A distância funciona como indicador de suspeita, sem comprovar irregularidade."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "O k-means é não supervisionado. Ele forma grupos sem depender de exemplos anteriormente classificados por especialistas."
+   }
+  ],
+  "guarde": "No k-means, distância elevada ao centroide pode indicar anomalia, mas a confirmação exige investigação.",
+  "base": [
+   "Documentação oficial do scikit-learn, Clustering, K-means.",
+   "Aggarwal, Outlier Analysis, 2ª edição, 2017."
+  ]
+ },
+ {
+  "h": "08ea5a322faf976c",
+  "materia": "Ciência de Dados",
+  "gabarito": "D",
+  "cobra": "Seleção de indicadores de desempenho alinhados aos objetivos estratégicos e às decisões gerenciais.",
+  "caminho": [
+   "Identifique quais decisões o gestor precisa tomar.",
+   "Selecione indicadores que revelem o progresso em relação aos objetivos.",
+   "Elimine métricas que desviem a atenção das informações essenciais."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "O desempenho também envolve clientes, processos, qualidade e pessoas. Indicadores não financeiros podem antecipar problemas e orientar decisões estratégicas."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "O excesso de métricas aumenta a carga cognitiva e dificulta a identificação de prioridades. A seleção deve considerar a relevância para a gestão."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "Os indicadores determinam quais aspectos do desempenho ficam visíveis. Uma seleção inadequada pode esconder problemas importantes e induzir decisões equivocadas."
+   },
+   {
+    "letra": "D",
+    "certa": true,
+    "porque": "Indicadores alinhados às metas permitem reconhecer desvios, acompanhar resultados e decidir quais ações gerenciais devem ser tomadas."
+   }
+  ],
+  "guarde": "Um bom KPI ajuda o gestor a avaliar uma meta e decidir como agir.",
+  "base": [
+   "Stephen Few, Information Dashboard Design, 2ª edição, 2013.",
+   "Kaplan e Norton, The Balanced Scorecard: Translating Strategy into Action, 1996."
+  ]
+ },
+ {
+  "h": "63370e150272e7b4",
+  "materia": "Ciência de Dados",
+  "gabarito": "A",
+  "cobra": "Distinção entre algoritmos de agrupamento não supervisionado e métodos supervisionados de previsão.",
+  "caminho": [
+   "Procure métodos que descubram estruturas sem receber uma variável-alvo rotulada.",
+   "O DBSCAN identifica regiões de alta densidade.",
+   "O k-means organiza observações pela proximidade aos centroides.",
+   "Ambos realizam agrupamento não supervisionado."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": true,
+    "porque": "O DBSCAN agrupa pontos pela densidade local e o k-means utiliza centroides. Ambos descobrem grupos sem precisar de rótulos prévios."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "A regressão linear convencional aprende com valores conhecidos da variável-alvo. Além disso, o ChatGPT envolve diferentes etapas de treinamento, inclusive supervisionadas."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "O Naive Bayes convencional é um classificador supervisionado que estima probabilidades a partir de exemplos com classes conhecidas. Isso já elimina a opção."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "A regressão logística e a floresta aleatória, nas formas convencionais, aprendem com uma variável-alvo conhecida. Ambas são técnicas supervisionadas."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "A máquina de vetores de suporte convencional utiliza exemplos rotulados para classificação ou regressão. Existem variantes não supervisionadas, como One-Class SVM, mas a opção não as especifica."
+   }
+  ],
+  "guarde": "DBSCAN e k-means descobrem grupos, enquanto classificadores supervisionados aprendem classes conhecidas.",
+  "base": [
+   "Documentação oficial do scikit-learn, Supervised Learning e Unsupervised Learning.",
+   "James, Witten, Hastie e Tibshirani, An Introduction to Statistical Learning, 2ª edição, 2021."
+  ]
+ },
+ {
+  "h": "ca654b3cb79b0531",
+  "materia": "Ciência de Dados",
+  "gabarito": "B",
+  "cobra": "Classificação de cubos OLAP pela proporção de células que contêm dados.",
+  "caminho": [
+   "Cada combinação de membros das dimensões representa uma célula possível.",
+   "Compare a quantidade de células preenchidas com o total de combinações possíveis.",
+   "Poucas células ocupadas caracterizam esparsidade. Uma ocupação elevada caracteriza densidade."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "Fatos registram eventos e medidas, enquanto dimensões fornecem perspectivas de análise. Esses elementos compõem o modelo multidimensional."
+   },
+   {
+    "letra": "B",
+    "certa": true,
+    "porque": "Um cubo esparso apresenta muitas combinações sem dados. Em um cubo denso, uma proporção elevada das células possíveis contém valores."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "A aditividade classifica medidas conforme a possibilidade de somá-las ao longo das dimensões. Um saldo bancário, por exemplo, costuma ser semiaditivo no tempo."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "A indexação é uma estratégia de implementação para acelerar consultas. Ela não define a classificação dos hipercubos quanto à ocupação das células."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "O balanceamento pode caracterizar hierarquias dimensionais conforme a profundidade de seus ramos. A classificação dos cubos em questão considera a densidade dos dados."
+   }
+  ],
+  "guarde": "Cubos têm densidade, medidas têm aditividade e hierarquias podem ter diferentes níveis de balanceamento.",
+  "base": [
+   "Han, Kamber e Pei, Data Mining: Concepts and Techniques, 3ª edição, 2012.",
+   "Kimball e Ross, The Data Warehouse Toolkit, 3ª edição, 2013."
+  ]
+ },
+ {
+  "h": "48d897644e796e31",
+  "materia": "Ciência de Dados",
+  "gabarito": "C",
+  "cobra": "Governança responsável da IA pública, com supervisão, transparência, prevenção de vieses e proteção de dados.",
+  "caminho": [
+   "Identifique os objetivos simultâneos de eficiência, transparência e responsabilização.",
+   "Verifique se existem controles preventivos e acompanhamento contínuo dos riscos.",
+   "Exija fundamento jurídico e finalidade pública para o tratamento de dados pessoais.",
+   "Escolha a abordagem que reúne supervisão humana, rastreabilidade e avaliação periódica."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "Testes e documentação são úteis, mas insuficientes para justificar, por si sós, medidas corretivas. A governança deve prever supervisão proporcional ao risco e mecanismos de revisão."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "Restringir acessos e registrar operações melhora a segurança. A legitimidade do tratamento também exige hipótese legal aplicável, finalidade pública e respeito aos princípios da LGPD."
+   },
+   {
+    "letra": "C",
+    "certa": true,
+    "porque": "A combinação de supervisão humana, avaliação de discriminação, registros auditáveis e proteção dos dados permite aproveitar a automação e atribuir responsabilidades pelas decisões."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "Transparência e avaliação de impacto são pertinentes, mas esperar efeitos negativos para reforçar controles enfraquece a prevenção. Os riscos devem ser tratados desde a concepção."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "A seleção por risco pode tornar a auditoria mais eficiente, mas os limites de seleção podem deixar irregularidades de fora. A estratégia isolada não assegura governança e proteção de dados."
+   }
+  ],
+  "guarde": "IA responsável no setor público exige prevenção de riscos, supervisão adequada, rastreabilidade e tratamento legítimo dos dados.",
+  "base": [
+   "OCDE, Governing with Artificial Intelligence: The State of Play and Way Forward in Core Government Functions, 2025, capítulo Enablers, guardrails and engagement for unlocking trustworthy AI.",
+   "Princípios da OCDE sobre Inteligência Artificial, atualização de 2024.",
+   "Lei nº 13.709/2018 (LGPD), arts. 6º, 7º, 20, 23 e 46."
+  ]
+ },
+ {
+  "h": "393ecf08180da3ff",
+  "materia": "Ciência de Dados",
+  "gabarito": "B",
+  "cobra": "Dropout como técnica de regularização para reduzir o sobreajuste em redes neurais.",
+  "caminho": [
+   "O sobreajuste ocorre quando a rede aprende particularidades excessivas dos dados de treino.",
+   "O dropout zera aleatoriamente parte das ativações durante o treinamento.",
+   "Isso reduz a dependência entre unidades e favorece a generalização."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "Limitar a magnitude dos gradientes é a técnica de gradient clipping, empregada para controlar gradientes excessivamente grandes."
+   },
+   {
+    "letra": "B",
+    "certa": true,
+    "porque": "Ao zerar temporariamente ativações escolhidas ao acaso, o dropout dificulta a coadaptação excessiva dos neurônios e ajuda a reduzir o sobreajuste."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "Ocultar regiões da imagem corresponde a técnicas de aumento de dados, como Cutout e Random Erasing. O dropout convencional atua nas ativações da rede."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "O dropout mantém as funções de ativação escolhidas para a arquitetura. Sua finalidade principal é regularizar o modelo, sem garantir treinamento mais rápido."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "A busca automática de hiperparâmetros é outro procedimento. No dropout convencional, a probabilidade de desativação é um hiperparâmetro definido para o treinamento."
+   }
+  ],
+  "guarde": "Dropout combate o sobreajuste, gradient clipping controla gradientes e Cutout oculta regiões das imagens.",
+  "base": [
+   "Srivastava et al., Dropout: A Simple Way to Prevent Neural Networks from Overfitting, Journal of Machine Learning Research, 2014.",
+   "Goodfellow, Bengio e Courville, Deep Learning, 2016, seção 7.12."
+  ]
+ },
+ {
+  "h": "1c85458e0d5f016a",
+  "materia": "Governança de TI",
+  "gabarito": "C",
+  "cobra": "A distinção entre incidente, problema e erro conhecido no gerenciamento de serviços de TI.",
+  "caminho": [
+   "Identifique se houve indisponibilidade inesperada ou perda de qualidade.",
+   "A ITIL classifica essa ocorrência como incidente.",
+   "A investigação da causa pertence ao gerenciamento de problemas."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "Erro conhecido é um problema que já foi analisado, mas ainda não foi resolvido."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "Um ataque pode provocar um incidente, mas a indisponibilidade também pode decorrer de defeitos técnicos ou erros humanos."
+   },
+   {
+    "letra": "C",
+    "certa": true,
+    "porque": "Incidente é a ocorrência que interrompe inesperadamente um serviço ou prejudica sua qualidade, mesmo que ele continue funcionando."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "Problema é a causa real ou potencial de um ou mais incidentes."
+   }
+  ],
+  "guarde": "O incidente é a ocorrência que afeta o serviço, enquanto o problema é sua causa real ou potencial.",
+  "base": [
+   "ITIL Foundation: ITIL 4 Edition (2019)"
+  ]
+ },
+ {
+  "h": "37e56ba152f0a690",
+  "materia": "Governança de TI",
+  "gabarito": "C",
+  "cobra": "A definição de incidente segundo o glossário da ITIL 4.",
+  "caminho": [
+   "Observe que a ocorrência afeta a prestação do serviço.",
+   "Reconheça que basta haver perda de qualidade, mesmo sem paralisação completa.",
+   "Associe essa definição ao conceito de incidente."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "Erro, na ITIL 4, é uma falha latente ou vulnerabilidade que pode causar incidentes. Ele pode existir sem afetar o serviço, enquanto a questão descreve um impacto já ocorrido."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "Falha ocorre quando algo perde a capacidade de funcionar conforme especificado. Uma falha de componente pode ocorrer sem afetar o serviço."
+   },
+   {
+    "letra": "C",
+    "certa": true,
+    "porque": "A ITIL 4 classifica como incidente tanto a indisponibilidade inesperada quanto a degradação da qualidade do serviço."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "Obstrução pode descrever um impedimento operacional, mas não é o termo definido pela ITIL 4 para essa ocorrência."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "Descontinuidade pode indicar o encerramento de um serviço. A ITIL 4 emprega o conceito de incidente para a ocorrência descrita."
+   }
+  ],
+  "guarde": "Um serviço lento pode caracterizar incidente mesmo que permaneça disponível.",
+  "base": [
+   "ITIL Foundation: ITIL 4 Edition (2019)"
+  ]
+ },
+ {
+  "h": "24a3a2aa3b65aff5",
+  "materia": "Governança de TI",
+  "gabarito": "A",
+  "cobra": "A aplicação dos princípios orientadores da ITIL 4 às atividades de gerenciamento de serviços.",
+  "caminho": [
+   "Conhecer os usuários permite identificar o que gera valor para eles.",
+   "Medir resultados fornece informações para corrigir as próximas etapas.",
+   "Escolha a alternativa que reúne essas duas associações diretas."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": true,
+    "porque": "Entender as necessidades dos usuários orienta a geração de valor. A avaliação dos resultados fornece feedback para ajustar os ciclos seguintes."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "Começar de onde se está exige avaliar a situação atual e aproveitar recursos existentes. Formular uma estratégia, por si só, não demonstra essa avaliação."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "A capacitação desenvolve competências humanas. Otimizar e automatizar prioriza o melhor uso dos recursos e a automação de atividades adequadas."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "Melhorar processos pode envolver colaboração, mas esse princípio exige participação das partes interessadas e transparência sobre o trabalho."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "Manter a simplicidade significa eliminar complexidade desnecessária. A medição dos resultados fornece evidências para avaliar e ajustar as melhorias."
+   }
+  ],
+  "guarde": "Conhecer o usuário orienta o valor, enquanto medir resultados permite aprender e ajustar as próximas etapas.",
+  "base": [
+   "ITIL Foundation: ITIL 4 Edition (2019), princípios orientadores."
+  ]
+ },
+ {
+  "h": "cf2c7345f0017f4e",
+  "materia": "Governança de TI",
+  "gabarito": "E",
+  "cobra": "As quatro dimensões do gerenciamento de serviços da ITIL 4 e sua distinção dos fatores externos.",
+  "caminho": [
+   "Identifique as dimensões que abrangem pessoas, recursos tecnológicos, relações externas e execução do trabalho.",
+   "Elimine as opções que apresentam fatores ambientais do modelo PESTLE.",
+   "Confira se a alternativa preserva os quatro agrupamentos oficiais."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "Valor, produtos e serviços são conceitos centrais da ITIL. Fluxos de valor e processos integram uma única dimensão."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "Os elementos apresentados são fatores externos que influenciam o gerenciamento de serviços e fazem parte da análise PESTLE."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "A opção mistura fatores externos da análise PESTLE com produtos e serviços, deixando de representar as quatro dimensões oficiais."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "A ITIL reúne organizações e pessoas em uma dimensão. A opção também omite informações, parceiros, fornecedores e fluxos de valor."
+   },
+   {
+    "letra": "E",
+    "certa": true,
+    "porque": "Reúne corretamente os quatro eixos da ITIL 4, abrangendo estrutura humana, recursos informacionais e tecnológicos, relações com terceiros e organização do trabalho."
+   }
+  ],
+  "guarde": "Memorize os quatro pares da ITIL 4 e lembre que os fatores PESTLE influenciam todas as dimensões.",
+  "base": [
+   "ITIL Foundation: ITIL 4 Edition (2019), capítulo 3, quatro dimensões do gerenciamento de serviços."
+  ]
+ },
+ {
+  "h": "912dfb73e050571a",
+  "materia": "Governança de TI",
+  "gabarito": "E",
+  "cobra": "A divisão de atribuições entre preposto, fiscais e gestor nos contratos administrativos de TIC.",
+  "caminho": [
+   "O preposto representa a contratada e mantém a interlocução com a Administração.",
+   "O item I descreve o fiscal requisitante.",
+   "O item II descreve o fiscal administrativo.",
+   "O item III descreve o gestor do contrato. Portanto, os três itens são falsos."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "O item I é falso. A verificação dos requisitos funcionais e das necessidades de negócio compete ao fiscal requisitante."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "O item III é falso. A coordenação da gestão e da fiscalização contratual compete ao gestor designado pela Administração."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "Os itens I e II são falsos. As atribuições pertencem, respectivamente, ao fiscal requisitante e ao fiscal administrativo."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "Os itens II e III são falsos. A fiscalização administrativa cabe ao fiscal administrativo e a coordenação geral cabe ao gestor."
+   },
+   {
+    "letra": "E",
+    "certa": true,
+    "porque": "Nenhuma atribuição apresentada pertence ao preposto. Ele representa a empresa, acompanha a execução e encaminha as questões contratuais entre as partes."
+   }
+  ],
+  "guarde": "O preposto representa a contratada, os fiscais verificam a execução e o gestor coordena a gestão contratual.",
+  "base": [
+   "Instrução Normativa SGD/ME nº 1/2019, art. 2º, V e VI, aplicável à época da prova.",
+   "Instrução Normativa SGD/ME nº 94/2022, art. 2º, V e VI, que preserva essa distinção de atribuições."
+  ]
+ },
+ {
+  "h": "b8c7bde742785d08",
+  "materia": "Governança de TI",
+  "gabarito": "E",
+  "cobra": "As atribuições da central de serviços segundo o ITIL 2011.",
+  "caminho": [
+   "Identifique a central de serviços como ponto único de contato com os usuários.",
+   "Ela acompanha incidentes e atende solicitações de serviços.",
+   "Também mantém os usuários informados sobre o andamento dos atendimentos.",
+   "Os três itens estão corretos."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "O item I está correto, mas a central também acompanha solicitações de serviços e mantém contato com os usuários."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "O item II está correto, mas o atendimento de incidentes e a comunicação também integram as atribuições da central."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "Os itens I e III estão corretos. O item II também está, porque a central recebe e acompanha pedidos de serviços."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "Os itens II e III estão corretos. O item I também está, porque a central registra e acompanha incidentes até sua resolução."
+   },
+   {
+    "letra": "E",
+    "certa": true,
+    "porque": "O ITIL 2011 atribui à central o gerenciamento de incidentes e solicitações de serviços, além da comunicação com os usuários."
+   }
+  ],
+  "guarde": "A central de serviços concentra o contato com os usuários e acompanha incidentes e solicitações.",
+  "base": [
+   "ITIL 2011, Glossary and Abbreviations, verbete Service Desk.",
+   "ITIL Service Operation, edição de 2011"
+  ]
+ },
+ {
+  "h": "450eb82fb094be09",
+  "materia": "Governança de TI",
+  "gabarito": "E",
+  "cobra": "A diferença entre objetivos e resultados-chave (OKRs) e indicadores-chave de desempenho (KPIs).",
+  "caminho": [
+   "Os KPIs mostram o desempenho de atividades ou processos relevantes.",
+   "Os OKRs estabelecem objetivos e resultados mensuráveis para um período.",
+   "A divulgação dos OKRs ajuda as equipes a coordenar prioridades e esforços.",
+   "As duas ferramentas podem ser utilizadas em conjunto."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "O acompanhamento contínuo do desempenho é uma aplicação típica dos KPIs. Um OKR pode utilizar esses indicadores para estabelecer uma melhoria específica."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "As ferramentas são complementares. Os KPIs podem fornecer as medidas utilizadas nos resultados-chave de um OKR."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "KPIs podem ser estratégicos ou operacionais e permanecer em uso por vários períodos. A definição de ciclos trimestrais é mais característica dos OKRs."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "A alternativa inverte as aplicações típicas. OKRs orientam mudanças prioritárias, enquanto KPIs permitem acompanhar a evolução do desempenho operacional."
+   },
+   {
+    "letra": "E",
+    "certa": true,
+    "porque": "Os OKRs tornam as prioridades visíveis, conectam o trabalho das equipes à estratégia e permitem avaliar o progresso por resultados mensuráveis."
+   }
+  ],
+  "guarde": "O KPI mostra como está o desempenho, e o OKR explicita o que se pretende alcançar e como medir o avanço.",
+  "base": [
+   "John Doerr, Measure What Matters, 2018.",
+   "David Parmenter, Key Performance Indicators: Developing, Implementing, and Using Winning KPIs, 4ª edição, 2020."
+  ]
+ },
+ {
+  "h": "a900f863b9f13894",
+  "materia": "Governança de TI",
+  "gabarito": "D",
+  "cobra": "A identificação da estratégia de resposta que diminui a probabilidade ou as consequências de uma ameaça.",
+  "caminho": [
+   "Observe que a organização pretende diminuir os prejuízos de um possível evento.",
+   "Um plano de contingência prepara a organização para reagir e limitar os danos.",
+   "A estratégia específica de redução do risco é a mitigação."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "A transferência desloca parte das consequências ou da responsabilidade pelo risco para terceiros, como ocorre na contratação de um seguro."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "A aceitação consiste em assumir o risco. Embora possa incluir preparação para contingências, a finalidade destacada na questão é diminuir diretamente o impacto."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "Tratamento é o conceito abrangente que reúne diferentes formas de lidar com riscos. A questão procura a modalidade específica destinada à redução dos danos."
+   },
+   {
+    "letra": "D",
+    "certa": true,
+    "porque": "Mitigar uma ameaça significa diminuir sua probabilidade ou seu impacto. Preparar uma resposta capaz de limitar prejuízos atende a essa finalidade."
+   }
+  ],
+  "guarde": "Mitigar é reduzir a probabilidade ou o impacto, enquanto transferir é deslocar parte do risco para terceiros.",
+  "base": [
+   "ABNT NBR ISO 31000:2018, seção 6.5.2, seleção de opções de tratamento de riscos.",
+   "PMI, Guia PMBOK, 6ª edição, seção 11.5.2.4, estratégias para ameaças."
+  ]
+ },
+ {
+  "h": "87594acc7db7f0e3",
+  "materia": "Governança de TI",
+  "gabarito": "C",
+  "cobra": "A sequência da cascata de objetivos do COBIT 2019 e sua conexão com as necessidades organizacionais.",
+  "caminho": [
+   "Comece pelos fatores que motivam as partes interessadas e pelas necessidades que eles geram.",
+   "Converta essas necessidades em objetivos corporativos.",
+   "Identifique os objetivos de alinhamento que expressam a contribuição da informação e da tecnologia.",
+   "Determine os objetivos de governança e gestão que sustentam esse alinhamento."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "Os fatores de desenho ajudam a personalizar o sistema de governança. Os níveis de capacidade avaliam processos. Esses elementos não constituem a sequência da cascata."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "Os objetivos corporativos abrangem várias perspectivas, além da financeira. Áreas de foco não são uma etapa da cascata, e objetivos dos habilitadores pertencem à terminologia do COBIT 5."
+   },
+   {
+    "letra": "C",
+    "certa": true,
+    "porque": "A sequência conecta as demandas dos interessados às metas da organização, depois ao alinhamento da tecnologia e, finalmente, aos objetivos de governança e gestão."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "Perspectivas financeiras e sociais não formam etapas sucessivas da cascata. A passagem dos objetivos corporativos para os de governança e gestão ocorre pelos objetivos de alinhamento."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "Áreas de foco e fatores ambientais ajudam a contextualizar a governança. A gestão de riscos é um tema específico e não constitui uma etapa obrigatória da cascata."
+   }
+  ],
+  "guarde": "No COBIT 2019, memorize a ordem: necessidades → objetivos corporativos → alinhamento → governança e gestão.",
+  "base": [
+   "ISACA, COBIT 2019 Framework: Introduction and Methodology, Goals Cascade.",
+   "ISACA, COBIT 2019 Framework: Governance and Management Objectives."
+  ]
+ },
+ {
+  "h": "b56a63c9e12f40f5",
+  "materia": "Governança de TI",
+  "gabarito": "A",
+  "cobra": "A função dos princípios, políticas e procedimentos entre os componentes do sistema de governança do COBIT 2019.",
+  "caminho": [
+   "Identifique a função procurada: transformar expectativas de conduta em instruções aplicáveis.",
+   "Os princípios estabelecem diretrizes gerais, e as políticas formalizam regras.",
+   "Os procedimentos detalham como essas regras devem ser executadas no trabalho cotidiano."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": true,
+    "porque": "Esse componente formaliza as diretrizes da organização e estabelece regras e instruções que orientam as decisões e atividades diárias."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "As estruturas organizacionais identificam as instâncias responsáveis pelas decisões e distribuem autoridade e responsabilidades."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "Cultura, ética e comportamento influenciam valores, atitudes e condutas. A formalização dessas expectativas em instruções práticas cabe aos princípios, políticas e procedimentos."
+   },
+   {
+    "letra": "D",
+    "certa": false,
+    "porque": "A informação reúne conteúdos produzidos e utilizados pela organização para realizar atividades e tomar decisões. Sua função específica não é estabelecer regras de conduta."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "Esse componente reúne os conhecimentos e as capacidades necessários para que as pessoas desempenhem suas funções e tomem decisões adequadas."
+   }
+  ],
+  "guarde": "No COBIT, políticas e procedimentos formalizam a conduta esperada, enquanto a cultura influencia a conduta praticada.",
+  "base": [
+   "ISACA, COBIT 2019 Framework: Introduction and Methodology, Components of the Governance System."
+  ]
+ },
+ {
+  "h": "ea6f126f51b8f721",
+  "materia": "Governança de TI",
+  "gabarito": "D",
+  "cobra": "O escalonamento de incidentes quando a solução depende de um fornecedor externo.",
+  "caminho": [
+   "O diagnóstico aponta para um componente administrado por outra empresa.",
+   "O suporte interno deve respeitar as responsabilidades e os canais de atendimento contratados.",
+   "Encaminhe o incidente ao responsável pelo relacionamento contratual com os registros técnicos disponíveis.",
+   "Mantenha o acompanhamento interno até a recuperação do serviço."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "A infraestrutura está sob administração do fornecedor. Uma intervenção direta exigiria acesso autorizado, competência atribuída e diagnóstico compatível."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "A equipe de atendimento deve coordenar o acionamento do fornecedor pelo canal previsto e manter o usuário informado, evitando repassar a ele essa responsabilidade."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "Não há indício de falha na resolução de nomes. Alterar o DNS sem diagnóstico e autorização pode ampliar a indisponibilidade."
+   },
+   {
+    "letra": "D",
+    "certa": true,
+    "porque": "O encaminhamento ao responsável contratual permite acionar o fornecedor pelo fluxo adequado. As evidências técnicas ajudam na investigação e no acompanhamento dos prazos acordados."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "A suspeita recai sobre a infraestrutura remota. Reinstalar programas locais não trata a causa provável e pode gerar trabalho desnecessário."
+   }
+  ],
+  "guarde": "Quando a solução depende de um fornecedor, siga o fluxo contratado, encaminhe evidências e acompanhe o incidente.",
+  "base": [
+   "ITIL Foundation: ITIL 4 Edition, 2019, práticas Incident Management, Service Desk e Supplier Management."
+  ]
+ },
+ {
+  "h": "9778b1a298abca9c",
+  "materia": "Governança de TI",
+  "gabarito": "D",
+  "cobra": "A distinção entre o modelo de execução e o modelo de gestão nas contratações públicas de TIC.",
+  "caminho": [
+   "Identifique se a questão trata da entrega da solução ou do controle dessa entrega.",
+   "As instruções sobre como realizar o fornecimento pertencem ao modelo de execução.",
+   "O modelo de gestão estabelece como a Administração acompanhará e fiscalizará o cumprimento contratual."
+  ],
+  "alternativas": [
+   {
+    "letra": "A",
+    "certa": false,
+    "porque": "O histórico reúne registros das ocorrências relevantes durante a vigência contratual. Sua finalidade é documentar o que aconteceu ao longo da execução."
+   },
+   {
+    "letra": "B",
+    "certa": false,
+    "porque": "O modelo de gestão estabelece os mecanismos de acompanhamento, fiscalização e avaliação do cumprimento das obrigações pela contratada."
+   },
+   {
+    "letra": "C",
+    "certa": false,
+    "porque": "O plano de inserção organiza as providências iniciais para que a contratada conheça o ambiente e tenha condições de começar a trabalhar."
+   },
+   {
+    "letra": "D",
+    "certa": true,
+    "porque": "O modelo de execução estabelece como a contratada realizará as entregas, incluindo rotinas de trabalho, prazos e mecanismos de encaminhamento das demandas."
+   },
+   {
+    "letra": "E",
+    "certa": false,
+    "porque": "O plano de fiscalização organiza a atuação dos fiscais e os procedimentos de verificação das entregas. Seu foco está no controle do cumprimento contratual."
+   }
+  ],
+  "guarde": "O modelo de execução explica como entregar, e o modelo de gestão explica como acompanhar e fiscalizar a entrega.",
+  "base": [
+   "Instrução Normativa SGD/ME nº 1/2019, arts. 18 e 19.",
+   "Instrução Normativa SGD/ME nº 94/2022, arts. 18 e 19."
+  ]
  }
 ]
