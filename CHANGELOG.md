@@ -1,11 +1,13 @@
 # Histórico de versões
 
-## Próxima versão (em preparação)
-- Exemplo resolvido, quadro comparativo e erros comuns em mais 33 matérias: agora são 74 (686 assuntos), com mais 1.308 cartões de memória. Faltam 28 matérias.
-- Segurança do paciente: citada a política nacional criada em 2026.
-- Filtro de matéria com o grupo Tecnologia da Informação, que marca as oito matérias de TI de uma vez.
-- Em janela estreita, a caixa do filtro não sai mais da tela.
-- Acervo de questões: 32.656 questões que estavam sem matéria agora têm, 4.259 delas de TI.
+## 0.15.0 (28/12/2026)
+- Exemplo resolvido, quadro comparativo e erros comuns concluídos em todas as 102 matérias (870 assuntos, 5.064 cartões de memória ao todo — mais 61 matérias completas desde a 0.14.0).
+- Mais 87 resoluções comentadas em sete matérias de Tecnologia da Informação (agora 204 questões com resolução comentada).
+- Fichas atualizadas com legislação recente verificada em fontes oficiais: Emenda Constitucional 142/2026 em Segurança Pública (extinção da Polícia Ferroviária Federal e ampliação da PRF) e ADC 80/STF em Direito Processual do Trabalho (novo critério da justiça gratuita), além da Política Nacional de Segurança do Paciente de 2026 e ajustes factuais em Geologia e Mercado Financeiro.
+- Mais 6 obras oficiais gratuitas (Senado Federal BDSF e EV.G/ENAP) em Materiais (347 livros e cursos gratuitos cobrindo todas as 102 matérias).
+- Filtro de matéria com o grupo Tecnologia da Informação, que marca as oito matérias de TI de uma vez, e correção do encaixe do filtro em janelas estreitas.
+- Coletor da FGV corrigido para separar corretamente cargos, turnos e formatos tabulares (PBH e CGE-SP), com conferência dos gabaritos já presentes no acervo.
+- Acervo de questões ampliado para 242.596 questões válidas de 5.430 provas (+292 provas e +9.421 questões válidas da FGV) e reclassificado com o classificador v2: 50.087 questões sem matéria foram classificadas, deixando apenas 179 (0,07%) sem matéria; questões de TI passaram de 14.252 para 19.064.
 
 ## 0.14.0 (27/12/2026)
 - Resolução comentada em 117 questões de dez matérias, com o motivo de cada alternativa e filtro na lista. Aparece só depois da resposta.

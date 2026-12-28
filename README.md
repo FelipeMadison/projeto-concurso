@@ -5,8 +5,8 @@ Aplicativo gratuito e de código aberto para estudar para concursos públicos, E
 **[Baixar a versão mais recente](https://github.com/FelipeMadison/projeto-concurso/releases/latest)** · [Contribuir](CONTRIBUTING.md) · [Avisar um erro](https://github.com/FelipeMadison/projeto-concurso/issues/new/choose)
 
 ## O que ele faz
-- **Materiais:** 102 matérias em 870 assuntos, com resumo, pontos-chave, pegadinhas, teste rápido e cartões de memória. Em 41 matérias (418 assuntos), há também exemplo resolvido, quadro comparativo e erros comuns. Traz 94 leis e súmulas com busca.
-- **Questões:** lê provas em PDF que você já tenha, separa as questões e mostra em lista, com filtros por matéria, banca, ano, órgão e situação. Resolve pelo teclado.
+- **Materiais:** 102 matérias em 870 assuntos, todas com resumo, pontos-chave, pegadinhas, teste rápido, exemplo resolvido, quadro comparativo, erros comuns e cartões de memória (5.064 ao todo). Traz 94 leis e súmulas com busca e 347 livros e cursos gratuitos.
+- **Questões:** lê provas em PDF que você já tenha, separa as questões e mostra em lista, com filtros por matéria, banca, ano, órgão e situação (incluindo o grupo Tecnologia da Informação e 204 questões com resolução comentada). Resolve pelo teclado.
 - **Redação:** guias por prova, redações bem avaliadas analisadas, estruturas adaptáveis, regras de editais, editor com tempo e comparação entre versões.
 - **Plano de hoje:** tarefas no tempo disponível, revisão espaçada dos erros e edital verticalizado com cobertura por matéria.
 - **Desempenho:** acertos por matéria, banca, formato e ano, separando a primeira tentativa das repetições.
@@ -17,7 +17,7 @@ Aplicativo gratuito e de código aberto para estudar para concursos públicos, E
 3. O aplicativo procura versão nova uma vez por dia e só atualiza com o seu clique. A busca pode ser desligada em Ajustes.
 
 ## Contribuir
-Toda ajuda conta, inclusive sem programar: corrigir uma ficha, avisar que uma lei mudou, sugerir uma função ou completar as 77 matérias que ainda não têm exemplo resolvido. O caminho está em [CONTRIBUTING.md](CONTRIBUTING.md).
+Toda ajuda conta, inclusive sem programar: corrigir uma ficha, avisar que uma lei mudou, sugerir uma função ou escrever novas resoluções comentadas de questões. O caminho está em [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## O que fica fora deste repositório
 Provas das bancas, textos de candidatos e livros de terceiros não estão aqui e não podem ser enviados. Os direitos são dos seus titulares. O aplicativo abre sem eles e recebe um arquivo de questões em **Ajustes > Versão e acervo**.

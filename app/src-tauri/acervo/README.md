@@ -6,7 +6,7 @@
 
 | Tipo | Provas | Questões na lista | Anos |
 |---|---|---|---|
-| Concursos (Cebraspe, FGV e POSCOMP) | 3.986 | 190.448 | 2006 a 2026 |
+| Concursos (Cebraspe, FGV e POSCOMP) | 4.278 | 199.869 | 2006 a 2026 |
 | Enade | 489 | 13.293 | 2004 a 2026 |
 | Vestibulares | 249 | 10.188 | 1978 a 2026 |
 | Residências em saúde | 69 | 5.187 | 2011 a 2026 |
@@ -31,7 +31,7 @@ O acervo serve para estudo pessoal. Vender ou publicar o aplicativo com estas qu
 
 ## Limites
 
-- A matéria é estimada quando a fonte não informa: cerca de 90% de acerto numa conferência rigorosa de 634 questões, e 96% numa amostra de 246 conferida à parte. Quando a certeza é baixa, fica em branco (cerca de 18% da lista).
+- A matéria é estimada quando a fonte não informa: cerca de 84,6% de acerto no conjunto de validação intocado (90,6% acima de 0,80 de confiança) no classificador v2. Apenas 179 questões válidas (0,07%) permanecem sem matéria por texto insuficiente ou ambíguo.
 - Questões com figura, tabela ou fórmula mostram o recorte da prova. Em algumas o recorte é a página inteira.
 - 1.927 questões citam um texto que não veio junto. Ficam na prova completa e não aparecem na lista nem nos simulados.
 - Questões anuladas também ficam só na prova completa.
@@ -47,6 +47,7 @@ O identificador e a numeração de uma prova já publicada são fixos. As respos
 - 26/12/2026, 0.10.0: entraram 487 provas do Inep no fim, com a coleção "Enade" no fim da lista de coleções. As 3.985 provas anteriores mantêm identificador, numeração, gabarito e posição. Em 21 itens voltaram aspas que faltavam nas alternativas. Novas tabelas de material, artigos de lei e busca nas leis, feitas por `ferramentas/conteudo.py`.
 - 26/12/2026, 0.11.0: atualização incremental via `ferramentas/incremental.py` preservando 100% dos identificadores, numeração e IDs das 4.472 provas e 208.098 questões válidas anteriores. Entraram 161 provas novas (+6.044 questões válidas na lista, +329 figuras WebP): 133 FGV oficiais, 8 Inep recuperadas (6 Enade 2005, Enade 2007 FG e ENEM 2026 2º dia), 15 BLUEX, 3 ENEM e 2 POSCOMP. Leis ampliadas de 64 para 74 (13.338 artigos/súmulas) e discursivas de 2.000 para 2.407 (1.997 com padrão).
 - 26/12/2026, 0.12.0: entraram no fim 505 provas oficiais da FGV (19.033 questões novas na lista). As 4.633 provas e os 237.278 itens anteriores mantêm identificador, numeração, gabarito e posição. Os nomes de provas da FGV foram reescritos; o identificador não mudou. A matéria de 14 mil questões novas foi estimada, com 91% de acerto em 60 provas separadas para conferência. Leis de 74 para 94. Novas chaves de material: `editais`, `materiais`, `analises`, `analise:<id>`, `coringas` e `sinteses`.
+- 28/12/2026, 0.15.0: atualização incremental preservando 100% dos identificadores e posições das 5.138 provas anteriores. Entraram 292 novas provas oficiais da FGV (+9.421 questões válidas na lista, totalizando 5.430 provas e 242.596 questões válidas), após correção do coletor para cargos, turnos e formatos tabulares (PBH e CGE-SP) e auditoria dos 680 exames FGV já publicados (0 conflitos). Classificador de matérias v2 atribuiu matéria a 50.087 questões anteriores sem matéria (deixando apenas 179 sem matéria) e elevou TI para 19.064 questões válidas. Todas as 102 matérias (870 assuntos, 5.064 cartões) completas com exemplo resolvido, quadro comparativo e erros comuns; 204 resoluções comentadas (+87 de TI); 347 materiais gratuitos; acervo-completo.db gerado com `--ordem 3`.
 
 ## Como o acervo é distribuído
 - `material.db` vai dentro do instalador comum: `python ferramentas/pacotes.py material src-tauri/acervo/acervo.db src-tauri/acervo/material.db`. Não vai para o git, e sem ele o projeto nem compila.

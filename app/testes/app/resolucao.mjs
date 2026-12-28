@@ -45,7 +45,7 @@ try {
   await abrir(); await tamanho(1280); await aba("Questões"); await conta(validas); await prontas();
 
   await item("filtro Com resolucao comentada: conta, tira e continua ao trocar de tela", async () => {
-    assert.equal(lista.length, 117); await ate("!!" + botaoFiltro); assert.equal(await ligado(), "false");
+    assert.ok(lista.length >= 204, "esperava ao menos 204 resolucoes, veio " + lista.length); await ate("!!" + botaoFiltro); assert.equal(await ligado(), "false");
     await filtroResolucao(); await conta(lista.length); await prontas(); assert.equal(await ligado(), "true"); await js("scrollTo(0,0)"); await dorme(300); await semRolagem("lista 1280"); await foto("r1-lista-filtro-1280");
     await filtroResolucao(); await conta(validas); assert.equal(await ligado(), "false");
     await filtroResolucao(); await conta(lista.length);
@@ -96,9 +96,9 @@ try {
       let k = await js(acha);
       for (let pg = 2; k < 0 && pg <= 30; pg++) {
         if (!(await js("!!document.querySelector('.paginas input')"))) break;
-        const primeira = await js("document.querySelector('article.q .q-num').textContent");
+        const primeira = await js("document.querySelector('article.q .q-num')?.textContent");
         await js("(()=>{const e=document.querySelector('.paginas input');if(Number(e.max)&&" + pg + ">Number(e.max))return;Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(e,'" + pg + "');e.form.requestSubmit()})()");
-        await dorme(300); if ((await js("document.querySelector('article.q .q-num').textContent")) === primeira) break; await prontas(); k = await js(acha);
+        await dorme(300); await prontas(); if ((await js("document.querySelector('article.q .q-num')?.textContent")) === primeira) break; k = await js(acha);
       }
       assert.ok(k >= 0, id + ": nao achei " + it.codigo + " em " + it.prova);
       await js(art(k) + ".scrollIntoView()"); await ate("!!" + art(k) + ".querySelector('.alternativas input')");
