@@ -1,18 +1,18 @@
 # Guia do aplicativo
 
-Versão 0.15.0, de 28/12/2026. Funciona sem internet e guarda tudo neste computador.
+Versão 0.16.0, de 28/12/2026. Funciona sem internet e guarda tudo neste computador.
 
 ## O que faz
 
-- Já vem com 242.596 questões diferentes de 5.430 provas: concursos do Cebraspe, FGV e POSCOMP, OAB, Enade, ENEM, Encceja, vestibulares, carreiras militares, residências em saúde, escolas técnicas e olimpíadas. Origem, direitos e limites em [app/src-tauri/acervo](../app/src-tauri/acervo/README.md).
+- Já vem com 243.986 questões diferentes de 5.448 provas no acervo completo local: concursos do Cebraspe, FGV e POSCOMP, OAB, Enade, ENEM, Encceja, vestibulares, carreiras militares, residências em saúde, escolas técnicas e olimpíadas. Origem, direitos e limites em [app/src-tauri/acervo](../app/src-tauri/acervo/README.md).
 - Lê um ou vários PDFs de provas, separa as questões completas (enunciado, texto de apoio e alternativas) e mostra todas em lista, uma abaixo da outra.
-- Aba "Materiais": 102 matérias com resumo, o que saber, pegadinhas, teste rápido, exemplo resolvido passo a passo, quadro comparativo e erros comuns, em 870 assuntos ligados às questões, 5.064 cartões de memória, 94 leis e súmulas com 15.612 artigos e enunciados e busca por palavra ou artigo, e 347 livros e cursos gratuitos com endereço para copiar.
+- Aba "Materiais": 102 matérias com resumo, o que saber, pegadinhas, teste rápido, exemplo resolvido passo a passo, quadro comparativo e erros comuns, em 890 assuntos ligados às questões, 5.184 cartões de memória, 94 leis e súmulas com 15.612 artigos e enunciados e busca por palavra ou artigo, e 387 livros e cursos gratuitos com endereço para copiar.
 - Aba "Redação": 22 guias por prova, 288 redações reais bem avaliadas analisadas parte por parte, o que as melhores de cada prova têm em comum, 16 estruturas coringas, regras de 154 provas e editais, 20 exemplos comentados, repertório, temas do Enem, 2.407 propostas discursivas (1.997 com padrão), editor com tempo e linhas, avaliação por critério e calculadora de nota. O padrão da banca só aparece depois de "Terminei" ou a pedido.
 - Cartões de memória por assunto, até 20 por vez, que voltam em 1, 3, 7, 21 e 60 dias conforme você lembra.
 - Compara duas versões da mesma redação: o que saiu, o que entrou e a avaliação de cada critério. O texto em andamento fica guardado por redação.
 - Edital verticalizado em "Plano de hoje": cadastra o edital, marca teoria, questões e revisão por tópico e mostra os próximos tópicos.
 - Procura versão nova uma vez por dia (dá para desligar) e atualiza com o seu clique. Troca o arquivo de questões em "Ajustes > Versão e acervo".
-- Em 204 questões (incluindo 87 de Tecnologia da Informação), mostra depois da resposta a resolução comentada: o que é cobrado, o caminho e o motivo de cada alternativa. O filtro "Com resolução comentada" reúne todas.
+- Em 284 questões (incluindo 167 de Tecnologia da Informação), mostra depois da resposta a resolução comentada: o que é cobrado, o caminho e o motivo de cada alternativa. O filtro "Com resolução comentada" reúne todas.
 - Depois da resposta, leva ao material da matéria e a até 40 questões parecidas.
 - Filtra por várias matérias, bancas, anos, tipos de prova, órgãos e provas ao mesmo tempo (o grupo "Tecnologia da Informação" marca as oito matérias de TI de uma vez), e por não resolvidas, erradas, erradas na primeira vez, certas e favoritas. Em "Mais filtros": formato, erradas mais de uma vez, erradas com certeza, acertos em dúvida, com anotação e escondidas. Busca por palavra, prova ou código. Guarda listas de filtros e mostra quanto de cada uma você já resolveu.
 - Ordena por ano ou embaralha. Clicar no ano, na banca, no órgão, na matéria ou na prova de uma questão filtra por aquilo.
@@ -75,7 +75,7 @@ Arquivo `.json` com este formato. Só `enunciado` e `alternativas` são sempre n
 
 ## Limites conhecidos
 
-- Cópias de versões anteriores abrem na 0.15.0. Cópia feita a partir da 0.13.0 não abre na 0.12.0 nem nas anteriores.
+- Cópias de versões anteriores abrem na 0.16.0. Cópia feita a partir da 0.13.0 não abre na 0.12.0 nem nas anteriores.
 - As fichas são um resumo de estudo e podem conter erros. Lei muda: confira o texto atual antes da prova.
 - As análises e as sínteses de redação partem de textos que as bancas publicaram e podem conter erros. O texto do candidato não vem no aplicativo: aparece o endereço oficial.
 - O texto das leis é o da data da coleta, 25/12/2026 (com atualizações pontuais verificadas até 28/12/2026, como a EC 142/2026 e a ADC 80/STF nas fichas).

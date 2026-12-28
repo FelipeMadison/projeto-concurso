@@ -5,8 +5,8 @@ Aplicativo gratuito e de código aberto para estudar para concursos públicos, E
 **[Baixar a versão mais recente](https://github.com/FelipeMadison/projeto-concurso/releases/latest)** · [Contribuir](CONTRIBUTING.md) · [Avisar um erro](https://github.com/FelipeMadison/projeto-concurso/issues/new/choose)
 
 ## O que ele faz
-- **Materiais:** 102 matérias em 870 assuntos, todas com resumo, pontos-chave, pegadinhas, teste rápido, exemplo resolvido, quadro comparativo, erros comuns e cartões de memória (5.064 ao todo). Traz 94 leis e súmulas com busca e 347 livros e cursos gratuitos.
-- **Questões:** lê provas em PDF que você já tenha, separa as questões e mostra em lista, com filtros por matéria, banca, ano, órgão e situação (incluindo o grupo Tecnologia da Informação e 204 questões com resolução comentada). Resolve pelo teclado.
+- **Materiais:** 102 matérias em 890 assuntos, todas com resumo, pontos-chave, pegadinhas, teste rápido, exemplo resolvido, quadro comparativo, erros comuns e cartões de memória (5.184 ao todo). Traz 94 leis e súmulas com busca e 387 livros e cursos gratuitos.
+- **Questões:** lê provas em PDF que você já tenha, separa as questões e mostra em lista, com filtros por matéria, banca, ano, órgão e situação (incluindo o grupo Tecnologia da Informação e 284 questões com resolução comentada). Resolve pelo teclado.
 - **Redação:** guias por prova, redações bem avaliadas analisadas, estruturas adaptáveis, regras de editais, editor com tempo e comparação entre versões.
 - **Plano de hoje:** tarefas no tempo disponível, revisão espaçada dos erros e edital verticalizado com cobertura por matéria.
 - **Desempenho:** acertos por matéria, banca, formato e ano, separando a primeira tentativa das repetições.
