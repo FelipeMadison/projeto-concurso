@@ -5,6 +5,7 @@
 - Segurança do paciente: citada a política nacional criada em 2026.
 - Filtro de matéria com o grupo Tecnologia da Informação, que marca as oito matérias de TI de uma vez.
 - Em janela estreita, a caixa do filtro não sai mais da tela.
+- Acervo de questões: 32.656 questões que estavam sem matéria agora têm, 4.259 delas de TI.
 
 ## 0.14.0 (27/12/2026)
 - Resolução comentada em 117 questões de dez matérias, com o motivo de cada alternativa e filtro na lista. Aparece só depois da resposta.

@@ -29,6 +29,7 @@ Estas etapas usam o acervo de questões, que não é distribuído.
 
 - `python ferramentas/montagem/acervo.py <pasta de trabalho> <acervo.db>` refaz o acervo.
 - `python -X utf8 ferramentas/montagem/incremental.py <acervo.db> <novas.jsonl> [--imgs <imgs.db>]` acrescenta provas sem mudar os números já publicados.
+- `python -X utf8 ferramentas/montagem/reclassificar.py <cópia do acervo.db> <materias.json>` dá matéria às questões que estão sem, sem trocar as que já têm.
 - `python -X utf8 -I ferramentas/montagem/conteudo.py conteudo <acervo.db>` refaz os materiais sem mexer nas questões.
 - `python ferramentas/montagem/pacotes.py` separa materiais e questões.
 
