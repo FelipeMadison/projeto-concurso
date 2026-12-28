@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## Próxima versão (em preparação)
+- Exemplo resolvido, quadro comparativo e erros comuns em mais 33 matérias: agora são 74 (686 assuntos), com mais 1.308 cartões de memória. Faltam 28 matérias.
+- Segurança do paciente: citada a política nacional criada em 2026.
+
 ## 0.14.0 (27/12/2026)
 - Resolução comentada em 117 questões de dez matérias, com o motivo de cada alternativa e filtro na lista. Aparece só depois da resposta.
 - Exemplo resolvido, quadro comparativo e erros comuns em mais 16 matérias: agora são 41 (418 assuntos), com mais 835 cartões de memória.
