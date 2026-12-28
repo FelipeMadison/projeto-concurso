@@ -10,7 +10,7 @@ import { useSoltos } from "../apoio/textos.ts";
 import { relatos } from "../nucleo/diagnostico.ts";
 import { jaVistas, modoDe, resultados, temChave } from "../nucleo/estado.ts";
 import { confereNaHora, historico, situacoes } from "../nucleo/lista.ts";
-import { igual } from "../nucleo/materias.ts";
+import { gruposDe, igual, inteiro } from "../nucleo/materias.ts";
 import { achar, CAMPOS, dividir, filtrar, lerFiltros, linhaDe, opcoes, ordenar, padrao, POR_PAGINA, REFAZ, resumir, SEM_FILTRO, semFiltro, situar, sortear, virtual, type Campo, type Filtros, type Onde, type Ordem, type Ref, type Tabela } from "../nucleo/tabela.ts";
 import type { Evento, Geral, Lida, Texto } from "../nucleo/tipos.ts";
 
@@ -52,19 +52,21 @@ export function Questoes({ t, provas, gerais, filtros: f, mudar, pagina, irPagin
   const novos = useRef(f); novos.current = f; // a busca atrasada nunca desfaz um filtro escolhido depois
   useEffect(() => { if (busca === novos.current.busca) return; const x = setTimeout(() => mudar({ ...novos.current, busca }), 350); return () => clearTimeout(x); }, [busca]);
   useEffect(() => { setBusca(f.busca); }, [f.busca]);
-  const ir = (n: number) => { irPagina(n); topo.current?.focus({ preventScroll: true }); scrollTo(0, 0); }, semFiltros = { ...SEM_FILTRO, ordem: f.ordem, semente: f.semente }, limpo = semFiltro(f), chips = CAMPOS.flatMap((c) => f[c].map((v) => [c, v] as const));
+  const ir = (n: number) => { irPagina(n); topo.current?.focus({ preventScroll: true }); scrollTo(0, 0); }, semFiltros = { ...SEM_FILTRO, ordem: f.ordem, semente: f.semente }, limpo = semFiltro(f), grupos = useMemo(() => gruposDe(t.col.materia.nomes), [t]), cheios = grupos.filter((g) => inteiro(f.materia, g)), emGrupo = new Set(cheios.flatMap((g) => g.itens.map(igual)));
+  /** Grupo todo marcado aparece como uma etiqueta so. */
+  const chips = CAMPOS.flatMap((c) => [...(c === "materia" ? cheios.map((g) => [c, g.nome, g.itens] as const) : []), ...f[c].filter((v) => c !== "materia" || !emGrupo.has(igual(v))).map((v) => [c, v, [v]] as const)]);
   if (!t.total) return <div className="papel vazio"><h1>Coloque as provas e resolva aqui</h1><p>Escolha um ou vários PDFs de provas. O aplicativo separa as questões, com enunciado e alternativas, e monta a lista com filtros. Tudo fica neste computador.</p><button className="principal" disabled={ocupado} onClick={adicionar}>{ocupado ? "Abrindo…" : "Adicionar provas"}</button></div>;
   /** Clicar na materia, na banca ou na prova de uma questao mostra as outras do mesmo valor. */
   const filtrarPor: Filtra = (c, v) => { const x = novos.current; mudar({ ...x, [c]: x[c].some((y) => igual(y) === igual(v)) ? x[c] : [...x[c], v] }); topo.current?.focus({ preventScroll: true }); scrollTo(0, 0); };
   const estados = mais ? [...ESTADOS, ...MAIS_ESTADOS] : [...ESTADOS, ...MAIS_ESTADOS.filter(([v]) => v === f.estado)];
-  const campo = (c: Campo) => (t.col[c].nomes.length ? <Escolha key={c} nome={NOMES[c]} marcados={f[c]} opcoes={() => opcoes(t, r, f, c)} mudar={(v) => mudar({ ...novos.current, [c]: v })} /> : null);
+  const campo = (c: Campo) => (t.col[c].nomes.length ? <Escolha key={c} nome={NOMES[c]} grupos={c === "materia" ? grupos : undefined} marcados={f[c]} opcoes={() => opcoes(t, r, f, c)} mudar={(v) => mudar({ ...novos.current, [c]: v })} /> : null);
   return (
     <div className="papel">
       <div ref={topo} tabIndex={-1} className="filtros" role="search" aria-label="Filtrar questões">
         <div className="busca"><input type="search" value={busca} placeholder="Buscar por palavra, prova ou código" aria-label="Buscar por palavra, prova ou código" onChange={(e) => setBusca(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") mudar({ ...novos.current, busca }); }} /><button className="somar" disabled={ocupado} onClick={adicionar}>{ocupado ? "Abrindo…" : "Adicionar provas"}</button></div>
         <div className="campos">{PRIMEIROS.map(campo)}{mais && OUTROS.map(campo)}{comentadas.size > 0 && <button type="button" className="so-resolucao" aria-pressed={f.resolucao} onClick={() => mudar({ ...novos.current, resolucao: !f.resolucao })}>Com resolução comentada</button>}<button className="discreto" aria-expanded={mais} onClick={() => setMais(!mais)}>{mais ? "Menos filtros" : "Mais filtros"}</button></div>
         <div className="estados" role="group" aria-label="Situação">{estados.map(([v, n]) => <button key={v} aria-pressed={f.estado === v} onClick={() => mudar({ ...novos.current, estado: v })}>{n}</button>)}</div>
-        {!limpo && <div className="chips">{chips.map(([c, v]) => <button key={c + v} aria-label={`Tirar o filtro ${NOMES[c]}: ${v}`} onClick={() => mudar({ ...novos.current, [c]: f[c].filter((x) => x !== v) })}><span>{v}</span> ×</button>)}{f.resolucao && <button aria-label="Tirar o filtro Com resolução comentada" onClick={() => mudar({ ...novos.current, resolucao: false })}><span>Com resolução comentada</span> ×</button>}<button className="discreto" onClick={() => { setBusca(""); mudar(semFiltros); }}>Limpar filtros</button><SalvarLista parada={digitando || procurando} nomes={salvas.map((x) => x.nome)} salvar={(nome) => gravarGeral("lista", { nome, filtros: JSON.stringify(f), sim: true })} /></div>}
+        {!limpo && <div className="chips">{chips.map(([c, v, itens]) => <button key={c + v + itens.length} aria-label={`Tirar o filtro ${NOMES[c]}: ${v}`} onClick={() => mudar({ ...novos.current, [c]: f[c].filter((x) => !itens.some((y) => igual(y) === igual(x))) })}><span>{v}</span> ×</button>)}{f.resolucao && <button aria-label="Tirar o filtro Com resolução comentada" onClick={() => mudar({ ...novos.current, resolucao: false })}><span>Com resolução comentada</span> ×</button>}<button className="discreto" onClick={() => { setBusca(""); mudar(semFiltros); }}>Limpar filtros</button><SalvarLista parada={digitando || procurando} nomes={salvas.map((x) => x.nome)} salvar={(nome) => gravarGeral("lista", { nome, filtros: JSON.stringify(f), sim: true })} /></div>}
         {salvas.length > 0 && <details className="menor"><summary>Listas salvas ({salvas.length})</summary><ul className="salvas">{salvas.map((x) => <li key={x.nome}><button onClick={() => { let v: unknown = null; try { v = JSON.parse(x.filtros); } catch { /* lista ilegivel abre sem filtros */ } const y = lerFiltros(v); setBusca(y.busca); mudar(y); }}>{x.nome}<Andamento t={t} quadro={quadro} filtros={x.filtros} extra={{ favoritas, ocultas, escondidas, comentadas }} /></button><button className="discreto" aria-label={`Apagar a lista ${x.nome}`} onClick={() => void gravarGeral("lista", { ...x, sim: false }).catch((e) => setErro(String(e)))}>Apagar</button></li>)}</ul></details>}
       </div>
       {erro && <p role="alert" className="erro">{erro}</p>}

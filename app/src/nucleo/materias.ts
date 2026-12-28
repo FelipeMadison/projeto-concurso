@@ -4,6 +4,18 @@ import type { Config, Evento, Faixa } from "./tipos.ts";
 export const SEM = "Sem matéria", MINIMO = 8;
 /** Mesmo nome com outra caixa, acento ou espaco e a mesma materia. */
 export const igual = (n: string) => n.normalize("NFD").replace(/\p{M}/gu, "").replace(/\s+/g, " ").trim().toLowerCase();
+/** Materias que a pessoa costuma procurar juntas. So muda o filtro: cada questao continua na materia dela. */
+export type Grupo = { nome: string; itens: string[] };
+const GRUPOS: Grupo[] = [{ nome: "Tecnologia da Informação", itens: ["Banco de Dados", "Ciência de Dados", "Desenvolvimento de Software", "Governança de TI", "Informática", "Infraestrutura de TI", "Redes de Computadores", "Segurança da Informação"] }];
+/** Os grupos com duas ou mais materias entre as que existem, com o nome escrito como na lista. */
+export function gruposDe(existem: string[]): Grupo[] {
+  return GRUPOS.map((g) => { const s = new Set(g.itens.map(igual)); return { nome: g.nome, itens: existem.filter((n) => s.has(igual(n))) }; }).filter((g) => g.itens.length > 1);
+}
+/** Marca ou desmarca o grupo inteiro, sem mexer no resto. */
+export function mudarGrupo(marcados: string[], g: Grupo, sim: boolean): string[] {
+  const s = new Set(g.itens.map(igual)), resto = marcados.filter((x) => !s.has(igual(x))); return sim ? [...resto, ...g.itens] : resto;
+}
+export const inteiro = (marcados: string[], g: Grupo) => { const m = new Set(marcados.map(igual)); return g.itens.every((x) => m.has(igual(x))); };
 export const limpo = (n: string) => n.normalize("NFC").replace(/\s+/g, " ").trim();
 
 export function faixas(eventos: Evento[]): Faixa[] {

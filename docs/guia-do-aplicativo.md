@@ -15,7 +15,7 @@ Versão 0.14.0, de 27/12/2026. Funciona sem internet e guarda tudo neste computa
 - Procura versão nova uma vez por dia (dá para desligar) e atualiza com o seu clique. Troca o arquivo de questões em "Ajustes > Versão e acervo".
 - Em 117 questões, mostra depois da resposta a resolução comentada: o que é cobrado, o caminho e o motivo de cada alternativa. O filtro "Com resolução comentada" reúne todas.
 - Depois da resposta, leva ao material da matéria e a até 40 questões parecidas.
-- Filtra por várias matérias, bancas, anos, tipos de prova, órgãos e provas ao mesmo tempo, e por não resolvidas, erradas, erradas na primeira vez, certas e favoritas. Em "Mais filtros": formato, erradas mais de uma vez, erradas com certeza, acertos em dúvida, com anotação e escondidas. Busca por palavra, prova ou código. Guarda listas de filtros e mostra quanto de cada uma você já resolveu.
+- Filtra por várias matérias, bancas, anos, tipos de prova, órgãos e provas ao mesmo tempo (o grupo "Tecnologia da Informação" marca as oito matérias de TI de uma vez), e por não resolvidas, erradas, erradas na primeira vez, certas e favoritas. Em "Mais filtros": formato, erradas mais de uma vez, erradas com certeza, acertos em dúvida, com anotação e escondidas. Busca por palavra, prova ou código. Guarda listas de filtros e mostra quanto de cada uma você já resolveu.
 - Ordena por ano ou embaralha. Clicar no ano, na banca, no órgão, na matéria ou na prova de uma questão filtra por aquilo.
 - Esconde uma questão da lista, com desfazer, e traz de volta em "Escondidas". Mostra o histórico de cada questão depois da resposta.
 - Sorteia um simulado com os filtros escolhidos, com ou sem tempo, com divisão por matéria e desconto por erro. As questões somem da lista até você finalizar.

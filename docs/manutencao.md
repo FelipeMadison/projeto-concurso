@@ -16,6 +16,7 @@ Rodam numa área de trabalho separada do Windows e não aparecem na tela.
 | `node testes/app/percurso.mjs <exe> <pdf> <pasta>` | Prova em PDF, do começo ao fim |
 | `node testes/app/lista.mjs <exe> <provas> <telas>` | Lista de questões |
 | `node testes/app/acervo.mjs <exe> <telas> <acervo.db>` | Acervo de questões |
+| `node testes/app/grupo.mjs <exe> <telas> <acervo.db>` | Grupo de matérias no filtro |
 | `node testes/app/melhorias.mjs <exe> <telas> <acervo.db>` | Plano de hoje, erros e desempenho |
 | `node testes/app/materiais.mjs` | Materiais e leis |
 | `node testes/app/estudo.mjs <exe> <telas> <material.db> <acervo.db>` | Edital, cartões, revisão e versões da redação |

@@ -3,6 +3,8 @@
 ## Próxima versão (em preparação)
 - Exemplo resolvido, quadro comparativo e erros comuns em mais 33 matérias: agora são 74 (686 assuntos), com mais 1.308 cartões de memória. Faltam 28 matérias.
 - Segurança do paciente: citada a política nacional criada em 2026.
+- Filtro de matéria com o grupo Tecnologia da Informação, que marca as oito matérias de TI de uma vez.
+- Em janela estreita, a caixa do filtro não sai mais da tela.
 
 ## 0.14.0 (27/12/2026)
 - Resolução comentada em 117 questões de dez matérias, com o motivo de cada alternativa e filtro na lista. Aparece só depois da resposta.

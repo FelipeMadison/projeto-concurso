@@ -1,20 +1,22 @@
 import { useEffect, useRef, useState } from "react";
-import { igual } from "../nucleo/materias.ts";
+import { igual, inteiro, mudarGrupo, type Grupo } from "../nucleo/materias.ts";
 
 const MOSTRA = 200;
-/** Filtro com varias escolhas e busca. Fecha com Esc, clicando fora ou saindo com Tab. */
-export function Escolha({ nome, opcoes, marcados, mudar }: { nome: string; opcoes: () => [string, number][]; marcados: string[]; mudar: (l: string[]) => void }) {
+/** Filtro com varias escolhas e busca. Fecha com Esc, clicando fora ou saindo com Tab. Um grupo marca todas as opcoes dele de uma vez. */
+export function Escolha({ nome, opcoes, marcados, mudar, grupos = [] }: { nome: string; grupos?: Grupo[]; opcoes: () => [string, number][]; marcados: string[]; mudar: (l: string[]) => void }) {
   const [aberto, setAberto] = useState(false), [busca, setBusca] = useState(""), caixa = useRef<HTMLDivElement>(null), botao = useRef<HTMLButtonElement>(null);
-  const [direita, setDireita] = useState(false); // perto da borda, a caixa abre para o outro lado
+  const [recuo, setRecuo] = useState(0); // perto da borda, a caixa anda para a esquerda ate caber
   useEffect(() => { if (!aberto) return; const f = (e: PointerEvent) => { if (!caixa.current?.contains(e.target as Node)) setAberto(false); }; addEventListener("pointerdown", f); return () => removeEventListener("pointerdown", f); }, [aberto]);
-  const m = new Set(marcados.map(igual)), todas = aberto ? opcoes() : [], alvo = igual(busca).split(" "), l = todas.filter(([v]) => { const k = igual(v); return alvo.every((x) => k.includes(x)); }).sort((a, b) => Number(m.has(igual(b[0]))) - Number(m.has(igual(a[0]))));
+  const m = new Set(marcados.map(igual)), todas = aberto ? opcoes() : [], alvo = igual(busca).split(" "), serve = (v: string) => { const k = igual(v); return alvo.every((x) => k.includes(x)); }, gs = aberto ? grupos.filter((g) => serve(g.nome) || g.itens.some(serve)) : [];
+  const doGrupo = new Set(gs.filter((g) => serve(g.nome)).flatMap((g) => g.itens.map(igual))), soma = (g: Grupo) => { const s = new Set(g.itens.map(igual)); return todas.reduce((n, [v, q]) => n + (s.has(igual(v)) ? q : 0), 0); };
+  const l = todas.filter(([v]) => serve(v) || doGrupo.has(igual(v))).sort((a, b) => Number(m.has(igual(b[0]))) - Number(m.has(igual(a[0]))));
   return (
     <div className="filtro" ref={caixa} onKeyDown={(e) => { if (e.key === "Escape" && aberto) { e.stopPropagation(); setAberto(false); botao.current?.focus(); } }} onBlur={(e) => { if (e.relatedTarget && !caixa.current?.contains(e.relatedTarget as Node)) setAberto(false); }}>
-      <button ref={botao} type="button" className={marcados.length ? "com" : ""} aria-expanded={aberto} onClick={() => { setBusca(""); setDireita((caixa.current?.getBoundingClientRect().left ?? 0) + 400 > innerWidth); setAberto(!aberto); }}><span>{nome}</span>{marcados.length > 0 && <b aria-label={`${marcados.length} escolhidos`}>{marcados.length}</b>}</button>
-      {aberto && <div className={direita ? "caixa direita" : "caixa"} role="group" aria-label={nome}>
+      <button ref={botao} type="button" className={marcados.length ? "com" : ""} aria-expanded={aberto} onClick={() => { setBusca(""); const tela = document.documentElement.clientWidth, x = caixa.current?.getBoundingClientRect().left ?? 0; setRecuo(Math.min(0, Math.max(16 - x, tela - 16 - Math.min(380, innerWidth - 64) - x))); setAberto(!aberto); }}><span>{nome}</span>{marcados.length > 0 && <b aria-label={`${marcados.length} escolhidos`}>{marcados.length}</b>}</button>
+      {aberto && <div className="caixa" style={{ left: recuo }} role="group" aria-label={nome}>
         {todas.length > 8 && <input type="search" autoFocus value={busca} placeholder={`Procurar em ${nome.toLowerCase()}`} aria-label={`Procurar em ${nome.toLowerCase()}`} onChange={(e) => setBusca(e.target.value)} />}
-        <ul>{l.slice(0, MOSTRA).map(([v, n]) => <li key={v}><label><input type="checkbox" checked={m.has(igual(v))} onChange={(e) => mudar(e.target.checked ? [...marcados, v] : marcados.filter((x) => igual(x) !== igual(v)))} /><span>{v}</span><small>{n.toLocaleString("pt-BR")}</small></label></li>)}</ul>
-        {!l.length && <p className="suave menor">Nada com esse nome.</p>}{l.length > MOSTRA && <p className="suave menor">Escreva para achar as outras {(l.length - MOSTRA).toLocaleString("pt-BR")}.</p>}
+        <ul>{gs.map((g) => { const tudo = inteiro(marcados, g), parte = !tudo && g.itens.some((x) => m.has(igual(x))); return <li key={`g ${g.nome}`} className="grupo"><label><input type="checkbox" checked={tudo} ref={(e) => { if (e) e.indeterminate = parte; }} onChange={() => mudar(mudarGrupo(marcados, g, !tudo))} /><span>{g.nome}<em>{g.itens.length} matérias</em></span><small>{soma(g).toLocaleString("pt-BR")}</small></label></li>; })}{l.slice(0, MOSTRA).map(([v, n]) => <li key={v}><label><input type="checkbox" checked={m.has(igual(v))} onChange={(e) => mudar(e.target.checked ? [...marcados, v] : marcados.filter((x) => igual(x) !== igual(v)))} /><span>{v}</span><small>{n.toLocaleString("pt-BR")}</small></label></li>)}</ul>
+        {!l.length && !gs.length && <p className="suave menor">Nada com esse nome.</p>}{l.length > MOSTRA && <p className="suave menor">Escreva para achar as outras {(l.length - MOSTRA).toLocaleString("pt-BR")}.</p>}
       </div>}
     </div>
   );
