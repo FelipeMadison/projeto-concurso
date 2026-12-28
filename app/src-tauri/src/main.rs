@@ -35,7 +35,11 @@ fn importar(app: AppHandle, b: State<Biblioteca>) -> Res<Option<Importados>> {
 #[tauri::command(async)] fn protecao(b: State<Biblioteca>) -> Protecao { b.proteger() }
 #[tauri::command(async)] fn indice(b: State<Biblioteca>) -> Res<Vec<Value>> { b.indice() }
 #[tauri::command(async)] fn textos(b: State<Biblioteca>, caderno: String) -> Res<Vec<Value>> { b.textos(&caderno) }
-#[tauri::command(async)] fn procurar(b: State<Biblioteca>, busca: String) -> Res<(Vec<(String, i64)>, Vec<i64>)> { b.procurar(&busca) }
+#[tauri::command(async)] fn procurar(b: State<Biblioteca>, busca: String, topico: Option<String>) -> Res<ResultadoBusca> { b.procurar_topico(&busca, topico.as_deref()) }
+#[tauri::command(async)] fn renomear_caderno(b: State<Biblioteca>, id: String, novo_nome: String) -> Res<Evento> { b.renomear_caderno(&id, &novo_nome) }
+#[tauri::command(async)] fn arquivar_caderno(b: State<Biblioteca>, id: String, arquivado: bool) -> Res<Evento> { b.arquivar_caderno(&id, arquivado) }
+#[tauri::command(async)] fn acervo_raio_x(b: State<Biblioteca>, banca: Option<String>, materia: Option<String>, ano_min: Option<i64>) -> Res<Value> { b.acervo_raio_x(banca.as_deref(), materia.as_deref(), ano_min) }
+#[tauri::command(async)] fn acervo_ineditas_topico(b: State<Biblioteca>, topico: String, materia: Option<String>, excluir_ids: Vec<i64>, limite: i64) -> Res<Vec<i64>> { b.acervo_ineditas_topico(&topico, materia.as_deref(), &excluir_ids, limite) }
 #[tauri::command(async)] fn ler_pdf(b: State<Biblioteca>, sha: String) -> Res<Response> { b.ler(&sha).map(Response::new) }
 #[tauri::command(async)] fn listar(b: State<Biblioteca>) -> Res<Vec<Caderno>> { b.listar() }
 #[tauri::command(async)] fn criar(b: State<Biblioteca>, id: String, sha: String, config: Config) -> Res<()> { b.criar(&id, &sha, &config) }
@@ -90,6 +94,18 @@ fn escolher_acervo(app: AppHandle, b: State<Biblioteca>, e: State<AcervoEscolhid
 fn usar_acervo(app: AppHandle, b: State<Biblioteca>, e: State<AcervoEscolhido>, aceitar_menor: bool) -> Res<AcervoEstado> {
     let p = e.0.lock().unwrap_or_else(|x| x.into_inner()).clone().ok_or("Escolha o arquivo de questões.")?;
     b.trocar_acervo(&p, aceitar_menor, |feito, total| { let _ = app.emit("acervo_progresso", Andamento { feito, total }); })
+}
+#[tauri::command(async)]
+fn aplicar_pacote_acervo(app: AppHandle, b: State<Biblioteca>, origem: Option<PathBuf>) -> Res<AcervoEstado> {
+    let caminho = match origem {
+        Some(p) => p,
+        None => app.dialog().file().add_filter("Atualização de acervo", &["pcq"])
+            .blocking_pick_file().ok_or("Seleção cancelada.")?.into_path().map_err(|e| e.to_string())?,
+    };
+    if !caminho.extension().is_some_and(|ext| ext.eq_ignore_ascii_case("pcq")) || !caminho.is_file() {
+        return Err("Escolha um arquivo .pcq.".into());
+    }
+    b.aplicar_pacote_acervo(&caminho)
 }
 #[tauri::command(async)] fn voltar_acervo(b: State<Biblioteca>) -> Res<()> { b.voltar_acervo() }
 struct AcervoEscolhido(Mutex<Option<PathBuf>>);
@@ -164,6 +180,6 @@ fn main() {
             }
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![importar, acervo_indice, adotar, itens, montar, textos_de, comentario, imagem, material, procurar_lei, descartar, todos_eventos, guardar, indice, textos, procurar, ler_pdf, listar, criar, eventos, registrar, concluir, posicao, registrar_geral, gerais, protecao, ultima_copia, copiar, escolher_copia, restaurar, acervo_estado, escolher_acervo, usar_acervo, voltar_acervo, procurar_versao, baixar_versao, instalar_versao])
+        .invoke_handler(tauri::generate_handler![renomear_caderno, arquivar_caderno, acervo_raio_x, acervo_ineditas_topico, importar, acervo_indice, adotar, itens, montar, textos_de, comentario, imagem, material, procurar_lei, descartar, todos_eventos, guardar, indice, textos, procurar, ler_pdf, listar, criar, eventos, registrar, concluir, posicao, registrar_geral, gerais, protecao, ultima_copia, copiar, escolher_copia, restaurar, acervo_estado, escolher_acervo, usar_acervo, aplicar_pacote_acervo, voltar_acervo, procurar_versao, baixar_versao, instalar_versao])
         .run(tauri::generate_context!()).expect("falha ao iniciar");
 }

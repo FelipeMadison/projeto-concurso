@@ -4,7 +4,7 @@ import type { Cartao } from "../nucleo/cartoes.ts";
 export type Topico = { nome: string; busca: string; questoes: number; resumo: string; pontos: string[]; pegadinhas: string[]; exemplo: { pergunta: string; resposta: string } | null; lembrar: string | null; base: string[]; id?: string; resolvido?: { problema: string; passos: string[]; resultado: string; confira: string }; quadro?: { titulo: string; colunas: string[]; linhas: string[][] } | null; erros?: { errado: string; certo: string; porque: string }[]; cartoes?: Cartao[] };
 export type Ficha = { materia: string; visao: string; dicas: string[]; topicos: Topico[] };
 export type ResumoLei = { sigla: string; nome: string; materia: string; versao: string; fonte: string; artigos: number; baixada?: string; ate?: string };
-export type Lei = Omit<ResumoLei, "artigos"> & { artigos: [string, string][] };
+export type Lei = Omit<ResumoLei, "artigos"> & { artigos: [string, string][]; /** questoes que citam cada artigo, quando o material trouxer */ incidencia?: (number | null)[] };
 export type MateriaDe = { nome: string; area: string; topicos: string[]; questoes: number; leis: string[] };
 export type Livro = { titulo: string; orgao: string; materias: string[]; url: string; licenca: string; paginas: number | null };
 export type Indice = { materias: MateriaDe[]; leis: ResumoLei[] };

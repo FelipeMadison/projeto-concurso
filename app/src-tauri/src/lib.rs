@@ -12,6 +12,8 @@ pub use acervo::{Acervo, Material};
 pub use guardado::{AcervoEstado, Comparacao};
 use acervo::{fixo, sem_arquivo, SHA_ACERVO, SHA_OAB};
 
+type Selecao = Vec<(String, i64)>;
+pub type ResultadoBusca = (Selecao, Vec<i64>);
 pub type Res<T> = Result<T, String>;
 fn txt<E: std::fmt::Display>(e: E) -> String { e.to_string() }
 const MAX_PDF: u64 = 200 * 1024 * 1024;
@@ -40,7 +42,7 @@ pub struct Nova { pub id: String, pub sha: String, pub config: Config, pub event
 pub struct Documento { pub sha: String, pub nome: String }
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Caderno { pub id: String, pub sha: String, pub config: Config, pub criado_em: String, pub respondidas: i64, pub concluido: bool, pub pagina: i64, pub questao: i64, pub tem_pdf: bool }
+pub struct Caderno { pub id: String, pub sha: String, pub config: Config, pub criado_em: String, pub respondidas: i64, pub concluido: bool, pub pagina: i64, pub questao: i64, pub tem_pdf: bool, pub arquivado: bool }
 
 fn dpapi(dados: &[u8], proteger: bool) -> Res<Vec<u8>> {
     let ent = CRYPT_INTEGER_BLOB { cbData: dados.len() as u32, pbData: dados.as_ptr() as *mut u8 };
@@ -266,7 +268,7 @@ impl Biblioteca {
         self.importar_dados(&nome, &fs::read(origem).map_err(|_| "Não foi possível ler o arquivo.")?)
     }
     pub fn importar_dados(&self, nome: &str, dados: &[u8]) -> Res<Documento> {
-        if !dados[..dados.len().min(1024)].windows(5).any(|w| w == b"%PDF-") { if dados.iter().find(|b| !b.is_ascii_whitespace() && ![0xEF, 0xBB, 0xBF].contains(*b)) != Some(&b'{') { return Err("Este arquivo não é um PDF nem um pacote de questões.".into()); } }
+        if !dados[..dados.len().min(1024)].windows(5).any(|w| w == b"%PDF-") && dados.iter().find(|b| !b.is_ascii_whitespace() && ![0xEF, 0xBB, 0xBF].contains(*b)) != Some(&b'{') { return Err("Este arquivo não é um PDF nem um pacote de questões.".into()); }
         let sha = sha_de(dados);
         let destino = self.caminho(&sha)?;
         if !fs::read(&destino).is_ok_and(|x| x == dados) { gravar(&destino, dados)?; }
@@ -344,30 +346,64 @@ impl Biblioteca {
         }
         tx.commit().map_err(txt)
     }
+    pub fn renomear_caderno(&self, id: &str, nome: &str) -> Res<Evento> {
+        self.registrar(&uuid::Uuid::new_v4().to_string(), id, "nome", &json!({"nome":nome.trim()}))
+    }
+    pub fn arquivar_caderno(&self, id: &str, arquivado: bool) -> Res<Evento> {
+        self.registrar(&uuid::Uuid::new_v4().to_string(), id, "arquivo", &json!({"arquivado":arquivado}))
+    }
     pub fn listar(&self) -> Res<Vec<Caderno>> {
         let db = self.db();
         let mut q = db.prepare("SELECT c.id,c.sha,c.config,c.criado_em,p.pagina,p.questao,
             (SELECT count(*) FROM (SELECT json_extract(corpo,'$.letra') l, max(seq) FROM evento WHERE caderno=c.id AND tipo='resposta' GROUP BY json_extract(corpo,'$.questao')) WHERE l IS NOT NULL),
-            EXISTS(SELECT 1 FROM evento WHERE caderno=c.id AND tipo='conclusao')
+            EXISTS(SELECT 1 FROM evento WHERE caderno=c.id AND tipo='conclusao'),
+            (SELECT json_extract(corpo,'$.nome') FROM evento WHERE caderno=c.id AND tipo='nome' ORDER BY seq DESC LIMIT 1),
+            coalesce((SELECT json_extract(corpo,'$.arquivado') FROM evento WHERE caderno=c.id AND tipo='arquivo' ORDER BY seq DESC LIMIT 1),0)
             FROM caderno c JOIN posicao p ON p.caderno=c.id ORDER BY coalesce((SELECT max(criado_em) FROM evento WHERE caderno=c.id),c.criado_em) DESC, c.rowid DESC").map_err(txt)?;
-        let linhas = q.query_map([], |r| Ok((r.get::<_, String>(2)?, Caderno { id: r.get(0)?, sha: r.get(1)?, config: Config { nome: String::new(), primeira: 1, quantidade: 1, alternativas: String::new(), desconto_erro: 0.0, anulada_pontua: true }, criado_em: r.get(3)?, pagina: r.get(4)?, questao: r.get(5)?, respondidas: r.get(6)?, concluido: r.get(7)?, tem_pdf: false }))).map_err(txt)?;
-        linhas.map(|l| { let (c, mut k) = l.map_err(txt)?; k.config = serde_json::from_str(&c).map_err(txt)?; k.tem_pdf = sem_arquivo(&k.sha) || self.caminho(&k.sha)?.is_file(); Ok(k) }).collect()
+        let linhas = q.query_map([], |r| Ok((r.get::<_, String>(2)?, r.get::<_, Option<String>>(8)?, Caderno { arquivado: r.get(9)?, id: r.get(0)?, sha: r.get(1)?, config: Config { nome: String::new(), primeira: 1, quantidade: 1, alternativas: String::new(), desconto_erro: 0.0, anulada_pontua: true }, criado_em: r.get(3)?, pagina: r.get(4)?, questao: r.get(5)?, respondidas: r.get(6)?, concluido: r.get(7)?, tem_pdf: false }))).map_err(txt)?;
+        linhas.map(|l| { let (c, nome, mut k) = l.map_err(txt)?; k.config = serde_json::from_str(&c).map_err(txt)?; if let Some(n) = nome { k.config.nome = n; } k.tem_pdf = sem_arquivo(&k.sha) || self.caminho(&k.sha)?.is_file(); Ok(k) }).collect()
     }
     /// Antes da conclusao, o gabarito guardado so mostra as questoes ja conferidas: o resto nem chega a tela.
     pub fn eventos(&self, caderno: &str) -> Res<Vec<Evento>> { let db = self.db(); self.eventos_com(&db, caderno) }
     /// Todos os cadernos de uma vez, para abrir o aplicativo.
     pub fn todos_eventos(&self) -> Res<HashMap<String, Vec<Evento>>> {
-        let db = self.db(); let ids: Vec<String> = db.prepare("SELECT id FROM caderno").map_err(txt)?.query_map([], |r| r.get(0)).map_err(txt)?.collect::<Result<_, _>>().map_err(txt)?;
-        ids.into_iter().map(|i| self.eventos_com(&db, &i).map(|e| (i, e))).collect()
+        self.historico(&self.db(), None)
+    }
+    fn historico(&self, db: &Connection, filtro: Option<&str>) -> Res<HashMap<String, Vec<Evento>>> {
+        let mut sql = String::from("SELECT c.id,e.seq,e.id,e.tipo,
+            CASE WHEN e.tipo='chave' AND NOT EXISTS(
+                SELECT 1 FROM evento x WHERE x.caderno=c.id AND x.tipo IN ('conclusao','conferida'))
+                THEN json_object('total',json_array_length(e.corpo,'$.itens'),'itens',json_array()) ELSE e.corpo END,
+            e.criado_em FROM caderno c LEFT JOIN evento e ON e.caderno=c.id AND e.tipo<>'questoes'");
+        sql.push_str(if filtro.is_some() { " WHERE c.id=?1 ORDER BY e.seq" } else { " ORDER BY c.id,e.seq" });
+        let mut q = db.prepare_cached(&sql).map_err(txt)?;
+        let mut linhas = q.query(rusqlite::params_from_iter(filtro)).map_err(txt)?;
+        let mut mapa: HashMap<String,Vec<Evento>> = HashMap::new();
+        while let Some(r) = linhas.next().map_err(txt)? {
+            let eventos = mapa.entry(r.get(0).map_err(txt)?).or_default();
+            if let Some(seq) = r.get(1).map_err(txt)? {
+                eventos.push(Evento { seq, id:r.get(2).map_err(txt)?, tipo:r.get(3).map_err(txt)?,
+                    corpo:serde_json::from_str(&r.get::<_,String>(4).map_err(txt)?).map_err(txt)?, criado_em:r.get(5).map_err(txt)? });
+            }
+        }
+        for eventos in mapa.values_mut() {
+            let mut st = Estado::default();
+            for e in eventos.iter().filter(|e| matches!(e.tipo.as_str(), "conclusao" | "conferida")) { st.anotar(&e.tipo,&e.corpo); }
+            if !st.fim {
+                for e in eventos.iter_mut().filter(|e| e.tipo=="chave") {
+                    let total = e.corpo["total"].as_u64();
+                    let mut itens = e.corpo["itens"].take();
+                    let lista = itens.as_array_mut().ok_or("Gabarito inválido.")?;
+                    let n = total.unwrap_or(lista.len() as u64);
+                    lista.retain(|x| x["questao"].as_i64().is_some_and(|q| st.conferidas.contains(&q)));
+                    e.corpo = json!({"total":n,"itens":lista});
+                }
+            }
+        }
+        Ok(mapa)
     }
     fn eventos_com(&self, db: &Connection, caderno: &str) -> Res<Vec<Evento>> {
-        let st = Estado::ler(db, caderno)?;
-        let mut q = db.prepare_cached("SELECT seq,id,tipo,corpo,criado_em FROM evento WHERE caderno=? AND tipo<>'questoes' ORDER BY seq").map_err(txt)?; // os enunciados vem por `textos`
-        let l = q.query_map([caderno], |r| Ok((r.get::<_, String>(3)?, Evento { seq: r.get(0)?, id: r.get(1)?, tipo: r.get(2)?, corpo: Value::Null, criado_em: r.get(4)? }))).map_err(txt)?;
-        let mut v: Vec<Evento> = l.map(|x| { let (c, mut e) = x.map_err(txt)?; e.corpo = serde_json::from_str(&c).map_err(txt)?;
-            if e.tipo == "chave" && !st.fim { let i = e.corpo["itens"].as_array().cloned().unwrap_or_default(); let livre = |x: &&Value| x["questao"].as_i64().is_some_and(|q| st.conferidas.contains(&q));
-                e.corpo = json!({ "total": i.len(), "itens": i.iter().filter(livre).collect::<Vec<_>>() }); }
-            Ok(e) }).collect::<Res<_>>()?;
+        let mut v = self.historico(db,Some(caderno))?.remove(caderno).unwrap_or_default();
         // materia do acervo vale enquanto a pessoa nao mudar; nao fica gravada, para poder melhorar em outra versao
         if !v.iter().any(|e| e.tipo == "materias") { if let Some(a) = &self.acervo {
             let f = match Self::montada(db, caderno)? { Some(l) => { let mut m = vec![]; for (i, t) in a.textos_de(&l)?.iter().enumerate() { m.push((i as i64 + 1, t["materia"].as_str().map(String::from))); } acervo::faixas(m) }, None => a.faixas(caderno)? };
@@ -385,7 +421,7 @@ impl Biblioteca {
     /// O que os filtros precisam das questoes que a pessoa trouxe, sem os textos. `h` e igual quando a mesma questao aparece em duas provas; `k` e a mesma questao no acervo.
     /// Provas do acervo vem resumidas: `{c, ks}`, com o numero de cada questao.
     pub fn indice(&self) -> Res<Vec<Value>> {
-        let mut l = vec![]; let ids: Vec<(String, Option<Vec<(String, i64)>>)> = { let db = self.db(); let i: Vec<String> = db.prepare("SELECT id FROM caderno").map_err(txt)?.query_map([], |r| r.get(0)).map_err(txt)?.collect::<Result<_, _>>().map_err(txt)?; i.into_iter().map(|i| Self::montada(&db, &i).map(|m| (i, m))).collect::<Res<_>>()? };
+        let mut l = vec![]; let ids: Vec<(String, Option<Selecao>)> = { let db = self.db(); let i: Vec<String> = db.prepare("SELECT id FROM caderno").map_err(txt)?.query_map([], |r| r.get(0)).map_err(txt)?.collect::<Result<_, _>>().map_err(txt)?; i.into_iter().map(|i| Self::montada(&db, &i).map(|m| (i, m))).collect::<Res<_>>()? };
         let mut prontas = BTreeSet::new();
         if let Some(a) = &self.acervo { for (c, m) in &ids {
             let ks: Vec<(i64, i64)> = match m { Some(m) => { let mut v = vec![]; for (i, (u, n)) in m.iter().enumerate() { if let Some(k) = a.item(u, *n)? { v.push((i as i64 + 1, k)); } } v }, None => a.itens(c)? };
@@ -407,7 +443,19 @@ impl Biblioteca {
         let mut l = vec![]; self.cada_questao(Some(caderno), |_, i| l.push(i.clone()))?; Ok(l)
     }
     /// Questoes que tem todas as palavras, sem diferenciar acento nem maiuscula: as da pessoa e as do acervo.
-    pub fn procurar(&self, busca: &str) -> Res<(Vec<(String, i64)>, Vec<i64>)> {
+    pub fn acervo_raio_x(&self, banca: Option<&str>, materia: Option<&str>, ano_min: Option<i64>) -> Res<Value> {
+        self.acervo()?.raio_x(banca, materia, ano_min)
+    }
+    pub fn acervo_ineditas_topico(&self, topico: &str, materia: Option<&str>, excluir: &[i64], limite: i64) -> Res<Vec<i64>> {
+        self.acervo()?.ineditas_topico(topico, materia, excluir, limite)
+    }
+    pub fn procurar_topico(&self, busca: &str, topico: Option<&str>) -> Res<ResultadoBusca> {
+        let Some(t) = topico.filter(|s| !s.is_empty()) else { return self.procurar(busca) };
+        let a = self.acervo()?;
+        let ids = if busca.trim().is_empty() { None } else { Some(a.procurar(busca)?) };
+        Ok((vec![], a.filtrar_topico(t, ids)?))
+    }
+    pub fn procurar(&self, busca: &str) -> Res<ResultadoBusca> {
         let b = simples(busca); let p: Vec<&str> = b.split(|c: char| !c.is_alphanumeric()).filter(|x| !x.is_empty()).take(60).collect(); let mut l = vec![]; if p.is_empty() { return Ok((l, vec![])); }
         self.cada_questao(None, |c, i| {
             let mut t = String::new(); for k in ["codigo", "materia", "assunto", "banca", "orgao", "prova", "apoio", "enunciado"] { t.push_str(i[k].as_str().unwrap_or_default()); t.push(' '); }
@@ -449,6 +497,8 @@ impl Biblioteca {
     fn validar_evento(c: &Config, st: &Estado, tipo: &str, corpo: &Value) -> Res<()> {
         let fim = st.fim; let aberto = !fim && st.conferidas.is_empty();
         match tipo {
+            "nome" if campos(corpo,1) && texto(&corpo["nome"],120) && corpo["nome"].as_str().is_some_and(|n| !n.trim().is_empty()) => {}
+            "arquivo" if campos(corpo,1) && corpo["arquivado"].is_boolean() => {}
             "resposta" | "tempo" if fim => return Err("Este caderno já foi concluído.".into()),
             "resposta" => { if st.conferidas.contains(&c.questao(corpo)?) { return Err("Esta questão já foi conferida.".into()); }
                 if !(corpo["letra"].is_null() || c.letra(&corpo["letra"])) || !(corpo["confianca"].is_null() || corpo["confianca"].as_i64().is_some_and(|x| (1..=3).contains(&x))) || !corpo["pagina"].as_i64().is_some_and(|p| p >= 1) { return Err("Resposta inválida.".into()); } }

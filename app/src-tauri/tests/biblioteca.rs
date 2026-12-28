@@ -51,7 +51,7 @@ fn gab(l: [&str; 3]) -> Value { json!({ "itens": l.iter().enumerate().map(|(i, x
 }
 /// Banco danificado ou sumido volta da copia automatica, com aviso, e o arquivo ruim fica guardado.
 #[test] fn copia_automatica_recupera_banco_danificado() {
-    let p = std::env::temp_dir().join(format!("concurso-{}", uuid::Uuid::new_v4())); std::fs::create_dir_all(&p).unwrap(); let id = || uuid::Uuid::new_v4().to_string(); let lista = |n: &str| serde_json::json!({ "nome": n, "filtros": "{}", "sim": true });
+    let p = std::env::temp_dir().join(format!("concurso-{}", uuid::Uuid::new_v4())); std::fs::create_dir_all(&p).unwrap(); let lista = |n: &str| serde_json::json!({ "nome": n, "filtros": "{}", "sim": true });
     let abrir = || Biblioteca::abrir(&p); let guarda = p.join("seguranca");
     { let b = abrir().unwrap(); assert_eq!(b.protecao(), Protecao::default()); b.registrar_geral(&uuid::Uuid::new_v4().to_string(), "lista", &lista("um")).unwrap(); }
     { let b = abrir().unwrap(); let x = b.protecao(); assert!(x.automatica.is_some() && x.recuperada.is_none() && !x.falhou); b.registrar_geral(&uuid::Uuid::new_v4().to_string(), "lista", &lista("dois")).unwrap(); }
@@ -82,4 +82,32 @@ fn gab(l: [&str; 3]) -> Value { json!({ "itens": l.iter().enumerate().map(|(i, x
     let l = b.gerais().unwrap(); assert_eq!(l.len(), 2); assert_eq!(l[1].corpo["pronta"], true);
     for (k, v) in [("redacao", serde_json::json!("x")), ("proposta", serde_json::json!(0)), ("texto", serde_json::json!("a".repeat(30_001))), ("linhas", serde_json::json!(0)), ("segundos", serde_json::json!(-1)), ("notas", serde_json::json!([["a", 1]])), ("notas", serde_json::json!([["a", -1, 2]])), ("sim", serde_json::json!(null))] { let mut x = base.clone(); x[k] = v; assert!(b.registrar_geral(&uuid::Uuid::new_v4().to_string(), "redacao", &x).is_err(), "{k}"); }
     b.registrar_geral(&uuid::Uuid::new_v4().to_string(), "topico", &serde_json::json!({ "materia": "Física", "topico": "Ondas", "sim": true })).unwrap(); assert!(b.registrar_geral(&uuid::Uuid::new_v4().to_string(), "topico", &serde_json::json!({ "materia": "", "topico": "Ondas", "sim": true })).is_err());
+}
+
+#[test]
+fn abertura_em_lote_preserva_sigilo() {
+    let pasta = pasta();
+    let b = Biblioteca::abrir(&pasta).unwrap();
+    let doc = b.importar(&pdf(&pasta)).unwrap();
+    let chave = json!({"itens": (1..=100).map(|n| json!({"questao":n, "gabarito":"A", "anulada":false})).collect::<Vec<_>>()});
+    let provas: Vec<_> = (0..500).map(|_| Nova {
+        id: uid(), sha: doc.sha.clone(), config: Config { primeira:1, quantidade:100, ..cfg() },
+        eventos: vec![(uid(), "modo".into(), json!({"modo":"aprendizagem","minutos":null,"vista":false})),
+            (uid(), "chave".into(), chave.clone()), (uid(), "resposta".into(), resp(1,json!("A")))],
+    }).collect();
+    b.guardar(&provas).unwrap();
+    b.registrar(&uid(), &provas[0].id, "conferida", &json!({"questoes":[1]})).unwrap();
+    let inicio = std::time::Instant::now();
+    let todos = b.todos_eventos().unwrap();
+    let lista = b.listar().unwrap();
+    println!("Histórico e lista de 500 cadernos: {:?}", inicio.elapsed());
+    assert_eq!(lista.len(), 500);
+    assert_eq!(todos.len(), 500);
+    for (i, prova) in provas.iter().enumerate() {
+        let corpo = &todos[&prova.id][1].corpo;
+        assert_eq!(corpo["total"], 100);
+        assert_eq!(corpo["itens"].as_array().unwrap().len(), usize::from(i == 0));
+    }
+    drop(b);
+    fs::remove_dir_all(pasta).unwrap();
 }

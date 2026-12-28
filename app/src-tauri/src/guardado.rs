@@ -130,21 +130,29 @@ impl Biblioteca {
         let mut l = q.query([SHA_ACERVO, SHA_OAB]).map_err(txt)?;
         while let Some(r) = l.next().map_err(txt)? {
             let (id, config, chave): (String, String, Option<String>) = (r.get(0).map_err(txt)?, r.get(1).map_err(txt)?, r.get(2).map_err(txt)?);
-            let itens = match Self::montada(&db, &id)? {
+            let montagem = Self::montada(&db, &id)?;
+            let itens = match &montagem {
                 Some(m) => { let mut v = vec![]; for (i, (u, n)) in m.iter().enumerate() { if let Some(k) = novo.item(u, *n)? { v.push((i as i64 + 1, k)); } } if v.len() == m.len() { v } else { vec![] } }
                 None => { if base.is_some_and(|a| !a.tem(&id)) { continue; } novo.itens(&id)? }
             };
             // em cada numero usado, a questao e a mesma da base: o gabarito sozinho nao distingue duas trocadas de lugar
-            let mesmas = match (base, Self::montada(&db, &id)?) {
+            let mesmas = match (base, montagem) {
                 (None, _) => true,
-                (Some(b), Some(m)) => { let mut ok = true; for (u, n) in &m { if let Some(k) = b.item(u, *n)? { ok &= novo.item(u, *n)? == Some(k); } } ok }
-                (Some(b), None) => b.itens(&id)?.iter().all(|x| itens.contains(x)),
+                (Some(b), Some(m)) => { let mut ok = true; for (u, n) in &m { if let Some(k) = b.item(u, *n)? { ok &= novo.conteudo(novo.item(u, *n)?.ok_or("Questão ausente.")?)? == b.conteudo(k)?; } } ok }
+                (Some(b), None) => {
+                    let antigos = b.itens(&id)?;
+                    let mut iguais = antigos.len() == itens.len();
+                    for ((n, k), (numero, atual)) in antigos.iter().zip(&itens) {
+                        if n != numero || b.conteudo(*k)? != novo.conteudo(*atual)? { iguais = false; break; }
+                    }
+                    iguais
+                },
             };
             let chave: Option<Value> = chave.map(|c| serde_json::from_str(&c).map_err(txt)).transpose()?;
             let igual = mesmas && !itens.is_empty() && match chave { Some(c) => novo.chave(&itens)? == c, None => true };
             if !igual { faltam.push(serde_json::from_str::<Config>(&config).map_err(txt)?.nome); }
         }
-        match faltam.first() { None => Ok(()), Some(n) => Err(format!("Este arquivo não serve: {} prova(s) que você já usou não estão nele ou mudaram de número ou gabarito (por exemplo, “{n}”). Nada foi trocado.", faltam.len())) }
+        match faltam.first() { None => Ok(()), Some(n) => Err(format!("Este arquivo não serve: {} prova(s) que você já usou não estão nele ou mudaram de número, conteúdo ou gabarito (por exemplo, “{n}”). Nada foi trocado.", faltam.len())) }
     }
     pub fn acervo_estado(&self) -> Res<AcervoEstado> {
         let mut e = match &self.acervo { Some(a) => { let (versao, questoes) = a.resumo()?; AcervoEstado { tem: true, versao, questoes, bytes: self.em_uso.as_ref().and_then(|p| fs::metadata(p).ok()).map_or(0, |m| m.len()), ..Default::default() } } None => AcervoEstado::default() };
@@ -178,17 +186,72 @@ impl Biblioteca {
         let c = self.comparar_acervo(origem)?; // recusa cedo o que nao e acervo
         if c.menor && !aceitar_menor { return Err(format!("O arquivo tem menos questões ({}) que o de agora ({}). Confirme a troca.", c.arquivo.questoes, c.agora)); }
         let total = fs::metadata(origem).map_err(|_| "Não foi possível ler o arquivo.")?.len();
+        self.preparar_acervo(total, aceitar_menor, |tmp| {
+            let mut de = fs::File::open(origem).map_err(|_| "Não foi possível ler o arquivo.")?;
+            let mut para = fs::File::create_new(tmp).map_err(txt)?;
+            let (mut bloco, mut feito) = (vec![0u8; 4 << 20], 0u64);
+            loop { let n = de.read(&mut bloco).map_err(|_| "Não foi possível ler o arquivo.")?; if n == 0 { break; } para.write_all(&bloco[..n]).map_err(|e| format!("Não foi possível gravar o acervo: {e}"))?; feito += n as u64; progresso(feito, total); }
+            para.sync_all().map_err(txt)?; drop(para);
+            Ok(())
+        })
+    }
+
+    pub fn aplicar_pacote_acervo(&self, origem: &Path) -> Res<AcervoEstado> {
+        use std::io::{BufReader, BufWriter, Read};
+        let _vez = self.troca.try_lock().map_err(|_| "Já há uma troca de acervo em andamento.")?;
+        let base = self.em_uso.as_ref().ok_or("Escolha o acervo base antes de aplicar o pacote.")?;
+        let mut arquivo = BufReader::new(fs::File::open(origem).map_err(txt)?);
+        let mut cab = [0u8; 76];
+        arquivo.read_exact(&mut cab).map_err(txt)?;
+        let tamanho = u64::from_le_bytes(cab[68..].try_into().map_err(txt)?);
+        if &cab[..4] != b"PCQ1" || !(1..=16u64 << 30).contains(&tamanho) {
+            return Err("Pacote desconhecido ou tamanho inválido.".into());
+        }
+        self.preparar_acervo(tamanho, false, |tmp| {
+            let mut anterior = BufReader::new(fs::File::open(base).map_err(txt)?);
+            let mut destino = BufWriter::new(fs::File::create_new(tmp).map_err(txt)?);
+            let mut delta = flate2::bufread::GzDecoder::new(arquivo);
+            let (mut antes, mut depois) = (Sha256::new(), Sha256::new());
+            let mut bloco = [0u8; 8192];
+            let mut restantes = tamanho;
+            let mut disponivel = anterior.get_ref().metadata().map_err(txt)?.len();
+            while restantes > 0 {
+                let n = restantes.min(bloco.len() as u64) as usize;
+                let lidos = disponivel.min(n as u64) as usize;
+                anterior.read_exact(&mut bloco[..lidos]).map_err(txt)?;
+                antes.update(&bloco[..lidos]);
+                disponivel -= lidos as u64;
+                let mut marca = [0u8];
+                delta.read_exact(&mut marca).map_err(txt)?;
+                match marca[0] {
+                    0 if lidos == n => {}
+                    1 => delta.read_exact(&mut bloco[..n]).map_err(txt)?,
+                    _ => return Err("Bloco de atualização inválido.".into()),
+                }
+                depois.update(&bloco[..n]);
+                destino.write_all(&bloco[..n]).map_err(txt)?;
+                restantes -= n as u64;
+            }
+            std::io::copy(&mut anterior, &mut antes).map_err(txt)?;
+            if delta.read(&mut [0]).map_err(txt)? != 0 || delta.into_inner().read(&mut [0]).map_err(txt)? != 0
+                || antes.finalize()[..] != cab[4..36] || depois.finalize()[..] != cab[36..68] {
+                return Err("Pacote corrompido ou destinado a outro acervo.".into());
+            }
+            destino.flush().map_err(txt)?;
+            destino.get_ref().sync_all().map_err(txt)
+        })
+    }
+
+    fn preparar_acervo(&self, total: u64, aceitar_menor: bool, escrever: impl FnOnce(&Path) -> Res<()>) -> Res<AcervoEstado> {
+        let agora = self.acervo_estado()?.questoes;
         let dir = self.pasta.join("acervo"); fs::create_dir_all(&dir).map_err(txt)?;
         if livre(&dir).is_some_and(|l| l < total.saturating_add(200 * 1024 * 1024)) { return Err(format!("Falta espaço no disco: o acervo precisa de {} MB livres.", total / 1_048_576 + 200)); }
         let nome = novo_nome(); let (tmp, destino) = (dir.join(format!("{nome}.parcial")), dir.join(&nome));
         let r = (|| {
-            let mut de = fs::File::open(origem).map_err(|_| "Não foi possível ler o arquivo.")?;
-            let mut para = fs::File::create_new(&tmp).map_err(txt)?;
-            let (mut bloco, mut feito) = (vec![0u8; 4 << 20], 0u64);
-            loop { let n = de.read(&mut bloco).map_err(|_| "Não foi possível ler o arquivo.")?; if n == 0 { break; } para.write_all(&bloco[..n]).map_err(|e| format!("Não foi possível gravar o acervo: {e}"))?; feito += n as u64; progresso(feito, total); }
-            para.sync_all().map_err(txt)?; drop(para);
+            escrever(&tmp)?;
             let novo = Acervo::abrir(&tmp)?; novo.utilizavel()?; novo.inteiro()?; self.conferir_acervo(&novo, self.acervo.as_ref())?;
             let (estado, ordem) = (resumo(&novo, &tmp)?, novo.ordem()); drop(novo);
+            if !aceitar_menor && estado.questoes < agora { return Err("O acervo atualizado tem menos questões.".into()); }
             fs::rename(&tmp, &destino).map_err(txt)?;
             let antes = ler_atual(&dir);
             let em_uso = self.em_uso.as_deref().filter(|p| p.parent() == Some(dir.as_path())).and_then(nome_de);
@@ -196,7 +259,7 @@ impl Biblioteca {
             let recusada = antes.as_ref().map_or(0, |a| a.recusada).max(if ordem < deixada { deixada } else { 0 });
             gravar_atual(&dir, &Atual { arquivo: nome.clone(), anterior: em_uso.clone(), novo: true, recusada })?;
             // uma escolha que ainda nao chegou a ser aberta sai, se nao tinha mais questoes que a de agora
-            let teto = c.agora.min(estado.questoes);
+            let teto = agora.min(estado.questoes);
             if let Some(a) = antes.filter(|a| a.novo && Some(&a.arquivo) != em_uso.as_ref()) { if quantas(&dir.join(&a.arquivo)).is_some_and(|n| n <= teto) { let _ = fs::remove_file(dir.join(a.arquivo)); } }
             Ok(estado)
         })();

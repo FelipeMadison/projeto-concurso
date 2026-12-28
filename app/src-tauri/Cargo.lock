@@ -2398,8 +2398,9 @@ dependencies = [
 
 [[package]]
 name = "projeto-concurso"
-version = "0.16.0"
+version = "0.17.0"
 dependencies = [
+ "flate2",
  "getrandom 0.3.4",
  "rusqlite",
  "serde",

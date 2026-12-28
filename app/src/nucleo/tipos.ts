@@ -20,7 +20,7 @@ export type Evento = { seq: number; id: string; criadoEm: string } & (
   | { tipo: "montada"; corpo: { itens: [string, number][] } }
   | { tipo: "relato"; corpo: Relato }
   | { tipo: "conclusao"; corpo: { limiteSeq: number; regra: number } });
-export type Caderno = { id: string; sha: string; config: Config; criadoEm: string; respondidas: number; concluido: boolean; temPdf: boolean; pagina: number; questao: number };
+export type Caderno = { id: string; sha: string; config: Config; criadoEm: string; respondidas: number; concluido: boolean; temPdf: boolean; arquivado?: boolean; pagina: number; questao: number };
 
 export type Rotina = { objetivo: "descobrir" | "base" | "edital"; nome: string; dias: number[]; minutos: number };
 export type Ajustado = { dia: string; minutos: number; etapas: { id: string; minutos: number }[]; puladas: string[] };
@@ -31,6 +31,6 @@ export type Geral = { seq: number; id: string; criadoEm: string } & ({ tipo: "ro
 export type Lida = { caderno: Caderno; eventos: Evento[]; iguais?: Map<number, string> };
 export type Area = [number, number, number, number, number];
 /** Questao completa, como veio da prova. `areas`: pagina, x, y, largura e altura no PDF, em pontos. */
-export type Texto = { questao: number; materia: string | null; assunto: string | null; codigo: string | null; banca: string | null; orgao: string | null; prova: string | null; ano: number | null; apoio: string | null; enunciado: string; alternativas: string[]; areas: Area[]; figuras: Area[]; figura: boolean; ce: boolean; k?: number; caderno?: string; imagens?: number[]; soImagem?: boolean; comentada?: boolean; /** marca da questao do acervo; liga a resolucao comentada */ h?: string | null };
+export type Texto = { questao: number; materia: string | null; assunto: string | null; topico?: string | null; codigo: string | null; banca: string | null; orgao: string | null; prova: string | null; ano: number | null; apoio: string | null; enunciado: string; alternativas: string[]; areas: Area[]; figuras: Area[]; figura: boolean; ce: boolean; k?: number; caderno?: string; imagens?: number[]; soImagem?: boolean; comentada?: boolean; /** marca da questao do acervo; liga a resolucao comentada */ h?: string | null };
 /** O que os filtros usam: c caderno, q questao, m materia, a assunto, b banca, o orgao, p prova, h igual em questoes repetidas, k a mesma questao no acervo. */
 export type Indice = { c: string; q: number; m: string | null; a: string | null; b: string | null; o: string | null; p: string | null; ano: number | null; ce?: boolean | null; h: string | null; k: number | null };

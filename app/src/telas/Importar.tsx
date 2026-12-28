@@ -27,14 +27,15 @@ const doPacote = (p: Pacote, sha: string, ids: (k: number) => string[], simulado
 /** Le os arquivos escolhidos e mostra o que encontrou antes de guardar. */
 export function Importar({ docs, falhas, provas, sair, semLeitura }: { docs: Doc[]; falhas: string[]; provas: Lida[]; sair: (mudou: boolean) => void; semLeitura: (d: Doc) => void }) {
   const [l, setL] = useState<Linha[]>(() => docs.map((doc) => ({ doc, estado: "lendo", aviso: "", nome: doc.nome, banca: "", ano: "", orgao: "", itens: null, ruim: false, simulado: false, leva: true }))), [passo, setPasso] = useState(""), [gravando, setGravando] = useState(""), [erro, setErro] = useState("");
-  const muda = (i: number, x: Partial<Linha>) => setL((a) => a.map((y, k) => (k === i ? { ...y, ...x } : y))), ids = useRef(new Map<string, string[]>());
+  const muda = (i: number, x: Partial<Linha>) => setL((a) => a.map((y, k) => (k === i ? { ...y, ...x } : y))), ids = useRef(new Map<string, string[]>()), corte = useRef(new AbortController());
   useEffect(() => {
     let vivo = true;
     (async () => {
       for (const [i, doc] of docs.entries()) {
-        if (!vivo) return; if (provas.some((p) => p.caderno.sha === doc.sha)) { muda(i, { estado: "ja", leva: false }); continue; }
+        if (!vivo) return; if (corte.current.signal.aborted) { muda(i, { estado: "erro", leva: false, aviso: "Leitura cancelada." }); continue; }
+        if (provas.some((p) => p.caderno.sha === doc.sha)) { muda(i, { estado: "ja", leva: false }); continue; }
         try {
-          setPasso(`Lendo ${doc.nome}`); const r = await lerArquivo(doc.sha, doc.nome, (a, b) => { if (vivo) setPasso(`Lendo ${doc.nome}: página ${a} de ${b}`); }); if (!vivo) return;
+          setPasso(`Lendo ${doc.nome}`); const r = await lerArquivo(doc.sha, doc.nome, (a, b) => { if (vivo) setPasso(`Lendo ${doc.nome}: página ${a} de ${b}`); }, corte.current.signal); if (!vivo) return;
           if ("pacote" in r) { muda(i, { estado: "pronta", pacote: lerPacote(r.pacote) }); continue; }
           const x = r.pdf; if (!x.questoes.length) { muda(i, { estado: "nada", leva: false, aviso: x.semTexto ? "Este PDF é uma imagem digitalizada, sem texto para ler." : "Não reconheci as questões deste arquivo." }); continue; }
           const g = x.gabarito ? acharGabarito(ce(x.gabarito, x), parte(x)) : null;
@@ -69,6 +70,7 @@ export function Importar({ docs, falhas, provas, sair, semLeitura }: { docs: Doc
     <main className="inicio largo">
       <h1>Adicionar provas</h1>
       <p role="status" className="suave">{gravando || passo || (total ? `${plural(total)} para guardar. Confira os dados de cada prova.` : "Nada novo para guardar.")}</p>
+      {passo && !gravando && <button onClick={() => corte.current.abort()}>Cancelar leitura</button>}
       {falhas.map((f) => <p key={f} role="alert" className="erro">{f}</p>)}
       {l.map((x, i) => {
         if (x.estado === "lendo") return <section key={x.doc.sha} className="cartao"><h2>{x.doc.nome}</h2><p className="suave">Na fila…</p></section>;

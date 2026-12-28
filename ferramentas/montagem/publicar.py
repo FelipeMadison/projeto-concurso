@@ -39,14 +39,22 @@ def conferir_material(arq):
     d = sqlite3.connect(f'file:{arq.as_posix()}?mode=ro', uri=True); f = [json.loads(x) for x, in d.execute("SELECT valor FROM material WHERE chave LIKE 'ficha:%'")]; d.close()
     if len(f) < 102 or any(not t.get('cartoes') for x in f for t in x['topicos']): raise SystemExit('material.db esta desatualizado: rode conteudo.py e depois pacotes.py material.')
 
-def montar(notas):
+def senha_assinatura(permitir_vazia=False):
+    senha = os.environ.get("TAURI_SIGNING_PRIVATE_KEY_PASSWORD", "")
+    if not senha.strip() and not permitir_vazia:
+        raise SystemExit("Defina TAURI_SIGNING_PRIVATE_KEY_PASSWORD ou use --permitir-senha-vazia explicitamente.")
+    return senha
+
+
+def montar(notas, permitir_vazia=False):
+    senha = senha_assinatura(permitir_vazia)
     v = versao()
     if json.loads(ler(TAURI / 'tauri.conf.json'))['plugins']['updater']['pubkey'] == MARCADOR: raise SystemExit('Falta a chave publica em src-tauri/tauri.conf.json. Veja docs/manutencao.md, "Lancar uma versao".')
     if not CHAVE.is_file(): raise SystemExit(f'Falta a chave de assinatura em {CHAVE}.')
     conferir_material(TAURI / 'acervo/material.db')
     rodar('npm', 'run', 'teste'); rodar('cargo', 'test', pasta=TAURI)
     shutil.rmtree(APP / 'instalador' / v, ignore_errors=True)  # nada de uma montagem anterior interrompida
-    rodar('npm', 'run', 'tauri', 'build', env=os.environ | {'TAURI_SIGNING_PRIVATE_KEY': str(CHAVE), 'TAURI_SIGNING_PRIVATE_KEY_PASSWORD': os.environ.get('TAURI_SIGNING_PRIVATE_KEY_PASSWORD', '')})
+    rodar('npm', 'run', 'tauri', 'build', env=os.environ | {'TAURI_SIGNING_PRIVATE_KEY': str(CHAVE), 'TAURI_SIGNING_PRIVATE_KEY_PASSWORD': senha})
     feito = TAURI / f'target/release/bundle/nsis/Projeto Concurso_{v}_x64-setup.exe'; saida = APP / 'instalador' / v; saida.mkdir(parents=True, exist_ok=True); nome = f'Projeto-Concurso-{v}.exe'
     shutil.copy2(feito, saida / nome); sig = ler(feito.with_name(feito.name + '.sig'))
     (saida / 'latest.json').write_text(json.dumps(manifesto(v, notas, sig, nome), ensure_ascii=False, indent=2), encoding='utf8')
@@ -67,6 +75,6 @@ def publicar():
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['versao'] and len(a) == 2: trocar(a[1])
-    elif a[:1] == ['montar'] and len(a) == 2: montar(a[1])
+    elif a[:1] == ['montar'] and len(a) >= 2 and a[2:] in ([], ['--permitir-senha-vazia']): montar(a[1], len(a) == 3)
     elif a == ['publicar']: publicar()
     else: raise SystemExit(__doc__)

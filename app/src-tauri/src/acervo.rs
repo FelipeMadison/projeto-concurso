@@ -10,7 +10,7 @@ pub const SHA_ACERVO: &str = "acacacacacacacacacacacacacacacacacacacacacacacacac
 pub const SHA_OAB: &str = "0d490f5cf8a94c120b9b4c192d87780c64f96b6370ab7d1e30c85560fd259c66";
 pub fn sem_arquivo(sha: &str) -> bool { sha == SHA_ACERVO || sha == SHA_OAB }
 
-pub struct Acervo(Mutex<Connection>);
+pub struct Acervo(Mutex<Connection>, bool);
 /// Banco pequeno que vem no instalador: so o material e as leis.
 pub struct Material(Mutex<Connection>);
 /// Formato do acervo que este programa le. Arquivo sem a marca e de antes dela, no mesmo formato.
@@ -23,14 +23,18 @@ const TEXTO: &str = "SELECT q.id,q.enunciado,a.texto,q.alternativas,q.ce,q.figur
 impl Acervo {
     pub fn abrir(arq: &Path) -> Res<Self> {
         let c = Connection::open_with_flags(arq, OpenFlags::SQLITE_OPEN_READ_ONLY).map_err(txt)?;
-        c.execute_batch("PRAGMA query_only=ON; PRAGMA mmap_size=1073741824; PRAGMA cache_size=-8000").map_err(txt)?;
+        c.execute_batch("PRAGMA trusted_schema=OFF; PRAGMA query_only=ON; PRAGMA mmap_size=1073741824; PRAGMA cache_size=-8000").map_err(txt)?;
         let ruim = || "O acervo de questões está danificado ou não é um acervo. Suas respostas continuam guardadas.".to_string();
+        if c.query_row("SELECT EXISTS(SELECT 1 FROM sqlite_schema WHERE type IN ('view','trigger'))", [], |r| r.get::<_, bool>(0)).map_err(|_| ruim())? {
+            return Err(ruim());
+        }
         c.query_row("SELECT count(*) FROM meta WHERE nome='indice'", [], |r| r.get::<_, i64>(0)).ok().filter(|n| *n == 1).ok_or_else(ruim)?;
         // as tabelas e colunas que o programa consulta precisam existir
         for p in ["SELECT uid,config,legado FROM prova", "SELECT gabarito,materia,h FROM questao", "SELECT b FROM imagem", "SELECT questao,ordem,imagem FROM figura", "SELECT rowid FROM busca", &format!("{TEXTO} JOIN item i ON i.questao=q.id JOIN prova p ON p.id=i.prova")] { c.prepare(p).map_err(|_| ruim())?; }
         let f: Option<String> = c.query_row("SELECT valor FROM meta WHERE nome='acervo_formato'", [], |r| r.get(0)).optional().map_err(|_| ruim())?;
         if f.is_some_and(|f| f != FORMATO) { return Err("Este acervo é de um formato que esta versão não conhece. Atualize o aplicativo.".into()); }
-        Ok(Self(Mutex::new(c)))
+        let topico = c.prepare("SELECT q.topico FROM questao q").is_ok();
+        Ok(Self(Mutex::new(c), topico))
     }
     /// Le o arquivo inteiro atras de defeito. Demora: so na troca de acervo.
     pub fn inteiro(&self) -> Res<()> {
@@ -91,20 +95,22 @@ impl Acervo {
         for (_, k) in itens { let (c, x): (bool, bool) = q.query_row([k], |r| Ok((r.get(0)?, r.get(1)?))).map_err(txt)?; t &= c; e |= x; } Ok((t, e))
     }
     fn figuras(db: &Connection, k: i64) -> Res<Vec<i64>> { let mut q = db.prepare_cached("SELECT imagem FROM figura WHERE questao=? ORDER BY ordem").map_err(txt)?; let l = q.query_map([k], |r| r.get(0)).map_err(txt)?.collect::<Result<_, _>>().map_err(txt); l }
-    fn ler(db: &Connection, fim: &str, p: impl rusqlite::Params) -> Res<Vec<Value>> {
-        let mut q = db.prepare_cached(&format!("{TEXTO} {fim}")).map_err(txt)?; let mut l = q.query(p).map_err(txt)?; let mut v = vec![];
+    fn ler(&self, db: &Connection, fim: &str, p: impl rusqlite::Params) -> Res<Vec<Value>> {
+        let coluna = if self.1 { "q.topico" } else { "NULL" };
+        let sql = TEXTO.replace("q.h FROM", &format!("q.h,{coluna} FROM"));
+        let mut q = db.prepare_cached(&format!("{sql} {fim}")).map_err(txt)?; let mut l = q.query(p).map_err(txt)?; let mut v = vec![];
         while let Some(r) = l.next().map_err(txt)? {
             let k: i64 = r.get(0).map_err(txt)?; let s = |i: usize| r.get::<_, Option<String>>(i).map_err(txt); let alt: Value = serde_json::from_str(&s(3)?.unwrap_or_default()).map_err(txt)?; let fig: i64 = r.get(5).map_err(txt)?;
             v.push(json!({ "k": k, "questao": r.get::<_, i64>(13).map_err(txt)?, "caderno": s(14)?, "enunciado": s(1)?, "apoio": s(2)?, "alternativas": alt, "ce": r.get::<_, bool>(4).map_err(txt)?, "figura": fig > 0, "soImagem": fig == 2, "imagens": if fig > 0 { Self::figuras(db, k)? } else { vec![] },
-                "comentada": r.get::<_, bool>(6).map_err(txt)?, "materia": s(7)?, "assunto": null, "prova": s(8)?, "banca": s(9)?, "orgao": s(10)?, "ano": r.get::<_, Option<i64>>(11).map_err(txt)?, "codigo": s(12)?, "areas": [], "figuras": [], "h": s(15)? }));
+                "comentada": r.get::<_, bool>(6).map_err(txt)?, "materia": s(7)?, "assunto": s(16)?, "topico": s(16)?, "prova": s(8)?, "banca": s(9)?, "orgao": s(10)?, "ano": r.get::<_, Option<i64>>(11).map_err(txt)?, "codigo": s(12)?, "areas": [], "figuras": [], "h": s(15)? }));
         }
         Ok(v)
     }
-    pub fn textos(&self, uid: &str) -> Res<Vec<Value>> { Self::ler(&self.db(), "JOIN item i ON i.questao=q.id JOIN prova p ON p.id=i.prova WHERE p.uid=? ORDER BY i.numero", [uid]) }
+    pub fn textos(&self, uid: &str) -> Res<Vec<Value>> { self.ler(&self.db(), "JOIN item i ON i.questao=q.id JOIN prova p ON p.id=i.prova WHERE p.uid=? ORDER BY i.numero", [uid]) }
     /// Texto de questoes soltas, na ordem pedida, cada uma vista pela prova informada.
     pub fn textos_de(&self, itens: &[(String, i64)]) -> Res<Vec<Value>> {
         let db = self.db(); let mut v = vec![];
-        for (uid, n) in itens { v.push(Self::ler(&db, "JOIN item i ON i.questao=q.id JOIN prova p ON p.id=i.prova WHERE p.uid=?1 AND i.numero=?2", (uid, n))?.pop().unwrap_or(Value::Null)); }
+        for (uid, n) in itens { v.push(self.ler(&db, "JOIN item i ON i.questao=q.id JOIN prova p ON p.id=i.prova WHERE p.uid=?1 AND i.numero=?2", (uid, n))?.pop().unwrap_or(Value::Null)); }
         Ok(v)
     }
     pub fn comentario(&self, k: i64) -> Res<Option<String>> { self.db().query_row("SELECT comentario FROM questao WHERE id=?", [k], |r| r.get(0)).optional().map(Option::flatten).map_err(txt) }
@@ -117,6 +123,61 @@ impl Acervo {
         let mut q = db.prepare_cached("SELECT b.rowid FROM busca b JOIN questao q ON q.id=b.rowid WHERE busca MATCH ?1 AND q.id<>?2 AND q.materia IS ?3 ORDER BY bm25(busca) LIMIT 40").map_err(txt)?;
         let l = q.query_map(rusqlite::params![p.iter().map(|x| format!("\"{x}\"")).collect::<Vec<_>>().join(" OR "), id, m], |r| r.get(0)).map_err(txt)?.collect::<Result<_, _>>().map_err(txt); l
     }
+    pub(crate) fn conteudo(&self, id: i64) -> Res<Value> {
+        let db = self.db();
+        let mut stmt = db.prepare_cached("SELECT q.enunciado,q.alternativas,q.gabarito,a.texto,q.ce
+            FROM questao q LEFT JOIN apoio a ON a.id=q.apoio WHERE q.id=?").map_err(txt)?;
+        let mut conteudo = stmt.query_row([id], |r| Ok(json!([r.get::<_,String>(0)?, r.get::<_,String>(1)?,
+            r.get::<_,String>(2)?, r.get::<_,Option<String>>(3)?, r.get::<_,bool>(4)?]))).map_err(txt)?;
+        conteudo[1] = serde_json::from_str(conteudo[1].as_str().ok_or("Alternativas inválidas.")?).map_err(txt)?;
+        Ok(conteudo)
+    }
+
+    pub fn raio_x(&self, banca: Option<&str>, materia: Option<&str>, ano_min: Option<i64>) -> Res<Value> {
+        if !self.1 { return Ok(json!({"total":0,"topicos":[]})); }
+        let db = self.db();
+        let mut stmt = db.prepare_cached("WITH amostra AS (
+            SELECT DISTINCT q.id, nullif(trim(q.topico),'') AS assunto FROM prova p
+            JOIN item i ON i.prova=p.id JOIN questao q ON q.id=i.questao
+            LEFT JOIN materia m ON m.id=q.materia
+            WHERE q.gabarito<>'X' AND q.id <= coalesce((SELECT json_array_length(valor,'$.p') FROM meta WHERE nome='indice'),9999999)
+            AND (?1 IS NULL OR p.banca=?1)
+            AND (?2 IS NULL OR m.nome=?2) AND (?3 IS NULL OR p.ano>=?3))
+            SELECT assunto,count(*) FROM amostra GROUP BY assunto ORDER BY count(*) DESC,assunto").map_err(txt)?;
+        let linhas = stmt.query_map(rusqlite::params![banca,materia,ano_min], |r|
+            Ok((r.get::<_,Option<String>>(0)?, r.get::<_,i64>(1)?))).map_err(txt)?
+            .collect::<Result<Vec<_>,_>>().map_err(txt)?;
+        let total: i64 = linhas.iter().map(|x| x.1).sum();
+        let topicos: Vec<_> = linhas.into_iter().map(|(topico,quantidade)|
+            json!({"topico":topico,"quantidade":quantidade,"percentual":quantidade as f64 * 100.0 / total as f64})).collect();
+        Ok(json!({"total":total,"topicos":topicos}))
+    }
+
+    pub fn ineditas_topico(&self, topico: &str, materia: Option<&str>, excluir: &[i64], limite: i64) -> Res<Vec<i64>> {
+        if !self.1 { return Ok(vec![]); }
+        let db = self.db();
+        let mut stmt = db.prepare_cached("SELECT q.id FROM questao q LEFT JOIN materia m ON m.id=q.materia
+            WHERE q.topico=?1 AND (?2 IS NULL OR m.nome=?2) AND q.gabarito<>'X'
+            AND q.id <= coalesce((SELECT json_array_length(valor,'$.p') FROM meta WHERE nome='indice'),9999999)
+            AND q.id NOT IN (SELECT value FROM json_each(?3)) ORDER BY random() LIMIT ?4").map_err(txt)?;
+        let ids = stmt.query_map(rusqlite::params![topico,materia,json!(excluir).to_string(),limite.clamp(1,5)], |r| r.get(0))
+            .map_err(txt)?.collect::<Result<_,_>>().map_err(txt)?;
+        Ok(ids)
+    }
+
+    pub fn filtrar_topico(&self, topico: &str, candidatos: Option<Vec<i64>>) -> Res<Vec<i64>> {
+        if !self.1 { return Ok(vec![]); }
+        let db = self.db();
+        let mut stmt = db.prepare_cached("SELECT id FROM questao WHERE topico=? AND gabarito<>'X'
+            AND id <= coalesce((SELECT json_array_length(valor,'$.p') FROM meta WHERE nome='indice'),9999999)").map_err(txt)?;
+        let ids = stmt.query_map([topico], |r| r.get(0)).map_err(txt)?
+            .collect::<Result<std::collections::BTreeSet<i64>,_>>().map_err(txt)?;
+        Ok(match candidatos {
+            Some(mut v) => { v.retain(|k| ids.contains(k)); v }
+            None => ids.into_iter().collect()
+        })
+    }
+
     pub fn procurar(&self, busca: &str) -> Res<Vec<i64>> {
         let s = simples(busca); if let Some(id) = s.strip_prefix("parecidas com a questao ").and_then(|x| x.trim().parse().ok()) { return self.parecidas(id); }
         let p: Vec<String> = s.split(|c: char| !c.is_alphanumeric()).filter(|x| !x.is_empty()).take(60).map(|x| format!("\"{x}\"*")).collect(); if p.is_empty() { return Ok(vec![]); }

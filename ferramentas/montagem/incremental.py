@@ -6,7 +6,7 @@ Uso CLI:
 Regras inviolaveis:
   - Nunca altera prova.id, prova.uid, item.prova, item.numero ou questao.id das questoes validas antigas (1..old_p_len).
   - Questoes validas (gabarito != 'X' e nao soltas) ocupam sempre 1..len(meta.indice.p).
-  - Questoes anuladas ('X') ou soltas (antigas e novas) ficam sempre apos len(meta.indice.p), fora da lista/simulados.
+  - Questoes anuladas ('X') ou soltas (antigas e novas) ficam a partir de 10_000_000, fora da lista/simulados.
   - Materias novas passam por normalizacao canonica contra AREAS + materia existente (nunca polui o filtro com lixo de PDF).
 """
 import collections
@@ -153,6 +153,7 @@ def _normalizar_registro(reg: dict) -> dict | None:
                     arq_pdf=None,
                     comentario=limpo(x.get("comentario"), 8000) or None,
                     materia=x.get("materia"),
+                    topico=limpo(x.get("topico"), 250) or None,
                     codigo=x.get("codigo"),
                 )
             )
@@ -465,23 +466,22 @@ def aplicar(db_path: str | Path, jsonl_paths: list[str | Path], imgs_paths: list
         new_p_len = old_p_len + n_new_valid
 
         with con:
-            # 1. Desloca questoes antigas fora da lista (id > old_p_len) para depois das novas validas
-            old_fora_ids = [r[0] for r in con.execute("SELECT id FROM questao WHERE id>? ORDER BY id", (old_p_len,))]
-            if old_fora_ids and n_new_valid > 0:
-                offset_tmp = 10_000_000
-                # Move para faixa temporaria para evitar colisao de PRIMARY KEY
-                con.execute("UPDATE questao SET id = id + ? WHERE id > ?", (offset_tmp, old_p_len))
-                con.execute("UPDATE item SET questao = questao + ? WHERE questao > ?", (offset_tmp, old_p_len))
-                con.execute("UPDATE figura SET questao = questao + ? WHERE questao > ?", (offset_tmp, old_p_len))
-                # Move para faixa definitiva (new_p_len + 1 ..)
-                delta = n_new_valid - offset_tmp
-                con.execute("UPDATE questao SET id = id + ? WHERE id > ?", (delta, offset_tmp))
-                con.execute("UPDATE item SET questao = questao + ? WHERE questao > ?", (delta, offset_tmp))
-                con.execute("UPDATE figura SET questao = questao + ? WHERE questao > ?", (delta, offset_tmp))
-                # Atualiza mapa de hashes antigos deslocados
-                for h_k, old_id in list(existing_h.items()):
-                    if old_id > old_p_len:
-                        existing_h[h_k] = old_id + n_new_valid
+            if any(q.get("topico") for q in novas_validas + novas_fora):
+                if not any(r[1] == "topico" for r in con.execute("PRAGMA table_info(questao)")):
+                    con.execute("ALTER TABLE questao ADD COLUMN topico TEXT")
+            # Migra somente os IDs antigos baixos, uma vez. Nunca reutiliza lacunas.
+            piso = 10_000_000
+            if new_p_len >= piso:
+                raise ValueError("Faixa de questões válidas esgotada")
+            ultimo = max(piso - 1, con.execute("SELECT coalesce(max(id),0) FROM questao").fetchone()[0])
+            antigos = con.execute("SELECT id FROM questao WHERE id>? AND id<? ORDER BY id", (old_p_len, piso))
+            migrados = {qid: ultimo + j for j, (qid,) in enumerate(antigos, 1)}
+            if migrados:
+                con.create_function("id_novo", 1, migrados.get)
+                for tabela, campo in (("questao", "id"), ("item", "questao"), ("figura", "questao")):
+                    con.execute(f"UPDATE {tabela} SET {campo}=id_novo({campo}) WHERE {campo}>? AND {campo}<?",
+                                (old_p_len, piso))
+                existing_h = {h: migrados.get(k, k) for h, k in existing_h.items()}
 
             next_mid = (max(existing_mat.values()) + 1) if existing_mat else 1
             next_aid = (max(existing_apoio.values()) + 1) if existing_apoio else 1
@@ -516,7 +516,7 @@ def aplicar(db_path: str | Path, jsonl_paths: list[str | Path], imgs_paths: list
                 if h_store:
                     existing_h[h_store] = qid
                 con.execute(
-                    "INSERT INTO questao VALUES(?,?,?,?,?,?,?,?,?,?)",
+                    "INSERT INTO questao(id,materia,apoio,enunciado,alternativas,gabarito,ce,figura,comentario,h) VALUES(?,?,?,?,?,?,?,?,?,?)",
                     (
                         qid,
                         mid,
@@ -530,6 +530,8 @@ def aplicar(db_path: str | Path, jsonl_paths: list[str | Path], imgs_paths: list
                         h_store,
                     ),
                 )
+                if q.get("topico"):
+                    con.execute("UPDATE questao SET topico=? WHERE id=?", (q["topico"], qid))
                 for ordem, blob in enumerate(q.get("img_blobs") or []):
                     sha = hashlib.sha256(blob).digest()
                     if sha not in existing_img_sha:
@@ -550,7 +552,7 @@ def aplicar(db_path: str | Path, jsonl_paths: list[str | Path], imgs_paths: list
                 stats["questoes_validas_inseridas"] += 1
 
             # 3. Insere novas questoes anuladas/soltas apos todas as antigas fora da lista
-            base_novas_fora = new_p_len + len(old_fora_ids)
+            base_novas_fora = ultimo + len(migrados)
             qid_fora = {}
             for idx, q in enumerate(novas_fora):
                 qid = base_novas_fora + 1 + idx
@@ -581,7 +583,7 @@ def aplicar(db_path: str | Path, jsonl_paths: list[str | Path], imgs_paths: list
                     codigo = q.get("codigo") or f"{p['abr']} nº {q['n']}"
                     tag, ref = q["dest"]
                     if tag == "old":
-                        qid = ref + n_new_valid if (old_fora_ids and ref > old_p_len) else ref
+                        qid = migrados.get(ref, ref)
                     elif tag == "v":
                         qid = qid_valid[ref]
                     else:
@@ -589,7 +591,7 @@ def aplicar(db_path: str | Path, jsonl_paths: list[str | Path], imgs_paths: list
                     con.execute("INSERT INTO item VALUES(?,?,?,?)", (pid, num, qid, codigo))
 
             # 5. Reconstroi FTS5 busca se houve deslocamento de IDs antigos fora da lista, senao apenas insere novos
-            if old_fora_ids and n_new_valid > 0:
+            if migrados:
                 con.execute("DROP TABLE IF EXISTS busca")
                 con.execute('CREATE VIRTUAL TABLE busca USING fts5(texto, content="", tokenize="unicode61 remove_diacritics 2")')
                 # Reindexa de forma eficiente em uma passada
@@ -629,7 +631,7 @@ def aplicar(db_path: str | Path, jsonl_paths: list[str | Path], imgs_paths: list
             )
             con.execute("INSERT INTO busca(busca) VALUES('optimize')")
 
-        inv = validar_invariantes(con, ids_antigos_prova, itens_validos_antigos, contagem_itens_antigos)
+            inv = validar_invariantes(con, ids_antigos_prova, itens_validos_antigos, contagem_itens_antigos)
         return dict(stats) | inv
     finally:
         con.close()

@@ -5,10 +5,14 @@ type Pg = { getViewport(o: { scale: number }): { width: number; height: number; 
 export type Doc = { numPages: number; getPage(n: number): Promise<unknown> };
 const vezes = (a: number[], b: number[]): M => [a[0] * b[0] + a[2] * b[1], a[1] * b[0] + a[3] * b[1], a[0] * b[2] + a[2] * b[3], a[1] * b[2] + a[3] * b[3], a[0] * b[4] + a[2] * b[5] + a[4], a[1] * b[4] + a[3] * b[5] + a[5]];
 
+/** Uma prova nao chega perto disso: acima, a leitura so travaria o aplicativo. */
+export const MAX_PAGINAS = 600;
 /** Texto com posicao e lugar das imagens. Imagem que se repete em varias paginas e logotipo, nao figura de questao. */
-export async function paginasDe(doc: Doc, OPS: Record<string, number>, andou: (feitas: number, total: number) => void = () => {}): Promise<Pagina[]> {
+export async function paginasDe(doc: Doc, OPS: Record<string, number>, andou: (feitas: number, total: number) => void = () => {}, sinal?: AbortSignal): Promise<Pagina[]> {
+  if (doc.numPages > MAX_PAGINAS) throw Object.assign(new Error(`Este PDF tem ${doc.numPages} páginas. O limite é ${MAX_PAGINAS}: divida o arquivo e tente de novo.`), { name: "LimitePdf" });
   const saida: Pagina[] = [], imagem = new Set([OPS.paintImageXObject, OPS.paintInlineImageXObject, OPS.paintImageMaskXObject, OPS.paintImageXObjectRepeat].filter((x) => x !== undefined));
   for (let n = 1; n <= doc.numPages; n++) {
+    sinal?.throwIfAborted();
     const p = (await doc.getPage(n)) as Pg, v = p.getViewport({ scale: 1 }), base = v.transform, itens: Pedaco[] = [], imagens: Pagina["imagens"] = [];
     for (const i of (await p.getTextContent()).items as Item[]) {
       if (!i.str?.trim() || !i.transform) continue; const m = vezes(base, i.transform), h = Math.hypot(m[2], m[3]); if (Math.abs(m[1]) > Math.abs(m[0]) * 0.1 || m[0] <= 0) continue; // texto virado: margem ou marca-d'agua

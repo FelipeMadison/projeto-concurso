@@ -470,14 +470,14 @@ def test_incremental_separa_anuladas_normaliza_materia_e_importa_imagens(tmp_pat
 
     con = sqlite3.connect(db_path)
     ix = json.loads(con.execute("SELECT valor FROM meta WHERE nome='indice'").fetchone()[0])
-    # 2 antigas validas + 3 novas validas = 5 na lista; anuladas (antiga + nova) ficam em 6 e 7!
+    # 2 antigas validas + 3 novas validas = 5 na lista; anuladas (antiga + nova) ficam na faixa reservada.
     assert len(ix["p"]) == 5
     assert "Twinkle, Twinkle, Little Star" not in ix["materias"]
     assert "Direito Administrativo" in ix["materias"]
     assert con.execute("SELECT count(*) FROM questao WHERE id<=5 AND gabarito='X'").fetchone()[0] == 0
-    assert con.execute("SELECT gabarito FROM questao WHERE id=6").fetchone()[0] == "X"
-    assert con.execute("SELECT gabarito FROM questao WHERE id=7").fetchone()[0] == "X"
-    # Item 3 da prova base ainda aponta para a questao anulada antiga (agora id 6)
+    assert con.execute("SELECT gabarito FROM questao WHERE id=10000000").fetchone()[0] == "X"
+    assert con.execute("SELECT gabarito FROM questao WHERE id=10000001").fetchone()[0] == "X"
+    # Item 3 da prova base ainda aponta para a questao anulada antiga (agora id 10000000)
     assert con.execute("SELECT q.enunciado FROM item i JOIN questao q ON q.id=i.questao WHERE i.prova=1 AND i.numero=3").fetchone()[0] == "Questao antiga anulada"
     # Imagem WebP vinculada a questao 5 (Inep)
     assert con.execute("SELECT im.b FROM figura f JOIN imagem im ON im.id=f.imagem WHERE f.questao=5").fetchone()[0] == b"WEBP_FAKE_BYTES"

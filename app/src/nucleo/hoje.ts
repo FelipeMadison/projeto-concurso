@@ -1,11 +1,13 @@
 import { relatos, semRelato } from "./diagnostico.ts";
+import { agenda as agendaCartoes } from "./cartoes.ts";
+import type { Agendamento } from "./preferencias.ts";
 import { conferidas, modoDe, respostas, resultados } from "./estado.ts";
 import { faixas, geral, igual, materiaDe, SEM } from "./materias.ts";
-import { dia, insegurosDe, levantar, POR_VEZ } from "./revisao.ts";
+import { dia, insegurosDe, levantar, POR_VEZ, revistasNoDia } from "./revisao.ts";
 import type { Adiada, Ajustado, Feita, Geral, Lida, Rotina } from "./tipos.ts";
 
 export const PADRAO: Rotina = { objetivo: "base", nome: "", dias: [], minutos: 45 };
-export type Etapa = { id: string; tipo: "revisao" | "erros" | "prova" | "simulado" | "teoria" | "adicionar" | "lista" | "passada"; titulo: string; motivo: string; minutos: number; caderno?: string; questao?: number; materia?: string; feita: boolean };
+export type Etapa = { id: string; tipo: "revisao" | "cartoes" | "erros" | "prova" | "simulado" | "teoria" | "adicionar" | "lista" | "passada"; titulo: string; motivo: string; minutos: number; caderno?: string; questao?: number; materia?: string; feita: boolean };
 export type Plano = { dia: string; minutos: number; etapas: Etapa[]; puladas: Etapa[]; ajustado: boolean };
 
 const novos = <T extends Geral["tipo"]>(g: Geral[], tipo: T) => g.filter((e): e is Extract<Geral, { tipo: T }> => e.tipo === tipo);
@@ -16,13 +18,16 @@ const redondo = (m: number) => Math.max(5, Math.round(m / 5) * 5);
 /** O que existe para resolver fora das provas da pessoa. `minhas`: as que ela abriu ou trouxe; `materias`: as que tem questoes na lista. */
 export type Lista = { minhas: Set<string>; materias: Set<string>; questoes: number };
 /** A sugestao do dia, sem os ajustes da pessoa. Cada etapa diz o porque. */
-function sugerir(provas: Lida[], g: Geral[], hoje: string, total: number, cheio = total, prontas: string[] = [], lista?: Lista): Etapa[] {
+function sugerir(provas: Lida[], g: Geral[], hoje: string, total: number, cheio = total, prontas: string[] = [], lista?: Lista, ajustes: Agendamento = {}): Etapa[] {
   const l: Etapa[] = [], por = (id: string, tipo: Etapa["tipo"], titulo: string, motivo: string, minutos: number, x: Partial<Etapa> = {}) => l.push({ id, tipo, titulo, motivo, minutos, feita: false, ...x });
   const minhas = lista ? provas.filter((p) => lista.minhas.has(p.caderno.id)) : provas, fechadas = minhas.filter((p) => p.caderno.concluido && resultados(p.caderno.config, p.eventos).length), abertas = minhas.filter((p) => !p.caderno.concluido && p.caderno.temPdf);
-  const vencidas = levantar(provas, g, hoje).hoje.length;
+  const fila = levantar(provas, g, hoje, ajustes), vencidas = fila.hoje.length;
+  // uma fila so: cartoes vencidos vem logo depois das questoes, dentro do mesmo limite do dia
+  const cabem = ajustes.teto ? Math.max(0, ajustes.teto - revistasNoDia(provas, g, hoje) - vencidas) : Infinity, cartoes = Math.min(cabem, [...agendaCartoes(g, ajustes.retencao).values()].filter((x) => x.vence <= hoje).length + (ajustes.novos ?? 0));
   let sobra = total;
   if (vencidas) { const n = Math.min(vencidas, POR_VEZ), m = Math.min(redondo(n * 2), redondo(total * 0.4)); por("revisao", "revisao", `Rever ${n} ${n === 1 ? "questão" : "questões"}`, insegurosDe(g) ? "Você errou, deixou em branco ou acertou por chute ou dúvida, e o prazo para tentar de novo chegou." : "Você errou ou deixou em branco, e o prazo para tentar de novo chegou.", m); sobra -= m; }
-  if (total <= 10 && vencidas) return l;
+  if (cartoes && (sobra >= 5 || !vencidas)) { const m = Math.min(redondo(cartoes), redondo(total * 0.2)); por("cartoes", "cartoes", `Rever ${cartoes} ${cartoes === 1 ? "cartão" : "cartões"}`, "Chegou o dia de lembrar estes cartões.", m); sobra -= m; }
+  if (total <= 10 && (vencidas || cartoes)) return l;
 
   const materias = geral(provas.map((p) => ({ sha: p.caderno.sha, config: p.caderno.config, eventos: p.eventos, iguais: p.iguais }))), fraca = materias.find((m) => m.margem && m.nome !== SEM) ?? null; // so com questoes suficientes
   const ultima = fechadas.map((p) => ({ p, em: p.eventos.find((e) => e.tipo === "conclusao")!.criadoEm })).sort((a, b) => (a.em < b.em ? 1 : -1))[0];
@@ -54,11 +59,11 @@ function sugerir(provas: Lida[], g: Geral[], hoje: string, total: number, cheio 
 }
 
 /** Sugestao mais os ajustes de hoje. O que ja foi feito continua na lista, mesmo que a sugestao mude. */
-export function planejar(provas: Lida[], g: Geral[], agora: Date, lista?: Lista): Plano {
+export function planejar(provas: Lida[], g: Geral[], agora: Date, lista?: Lista, ajustes: Agendamento = {}): Plano {
   const hoje = dia(agora), rotina = rotinaDe(g) ?? PADRAO, a: Ajustado | null = novos(g, "plano").filter((e) => e.corpo.dia === hoje).at(-1)?.corpo ?? null, minutos = a?.minutos ?? rotina.minutos;
   const feitas = new Map<string, Feita>(); for (const e of novos(g, "feita")) if (e.corpo.dia === hoje) feitas.set(e.corpo.etapa, e.corpo);
   const prontas = [...feitas.values()].filter((f) => f.feita), gasto = prontas.reduce((n, f) => n + f.minutos, 0);
-  const vivas = sugerir(provas, g, hoje, Math.max(5, minutos - gasto), minutos, prontas.map((f) => f.etapa), lista).filter((e) => !prontas.some((f) => f.etapa === e.id));
+  const vivas = sugerir(provas, g, hoje, Math.max(5, minutos - gasto), minutos, prontas.map((f) => f.etapa), lista, ajustes).filter((e) => !prontas.some((f) => f.etapa === e.id));
   const etapas: Etapa[] = prontas.map((f) => ({ id: f.etapa, tipo: "passada", titulo: f.titulo, motivo: "", minutos: f.minutos, feita: true }));
   if (minutos > gasto || !prontas.length) etapas.push(...vivas);
   const ordem = new Map(a?.etapas.map((x, i) => [x.id, i])), dura = new Map(a?.etapas.map((x) => [x.id, x.minutos])), fora = new Set(a?.puladas);
@@ -74,6 +79,7 @@ export function constancia(provas: Lida[], g: Geral[], agora: Date): { cumpridos
   const rotinas = novos(g, "rotina"); if (!rotinas.length) return null;
   const marcas = new Map(novos(g, "feita").map((e) => [`${e.corpo.dia} ${e.corpo.etapa}`, e.corpo as Feita])), com = new Set<string>([...marcas.values()].filter((f) => f.feita).map((f) => f.dia)); // vale a ultima marca: desfazer desfaz
   for (const p of provas) for (const e of p.eventos) if (e.tipo === "resposta" || e.tipo === "revisao") com.add(dia(e.criadoEm));
+  for (const e of novos(g, "cartao")) com.add(dia(e.criadoEm));
   const hoje = dia(agora), inicio = dia(rotinas[0].criadoEm); let cumpridos = 0, planejados = 0;
   for (let n = 27; n >= 0; n--) {
     const d = dia(agora, -n); if (d < inicio) continue;

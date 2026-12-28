@@ -25,10 +25,18 @@ import { iguaisDe, lerFiltros, propria, SEM_FILTRO, situar, tabela, type Base, t
 import type { Caderno, Config, Evento, Geral, Indice, Lida, Modo } from "./nucleo/tipos.ts";
 import { Estudar } from "./telas/Estudar.tsx";
 import { Redacao } from "./telas/Redacao.tsx";
+import { Ciclo } from "./telas/Ciclo.tsx";
+import { RaioX, type Escolha } from "./telas/RaioX.tsx";
+import { SessaoCartoes } from "./telas/Cartoes.tsx";
+import { CadernoErros } from "./telas/CadernoErros.tsx";
+import { RevisoesAjustes } from "./telas/Ajustes.tsx";
+import { ajustesDoDia } from "./apoio/guarda.ts";
+import { agenda as agendaCartoes } from "./nucleo/cartoes.ts";
+import { dia } from "./nucleo/revisao.ts";
 import "./estilos/estilo.css";
 
-type Aba = "questoes" | "materiais" | "redacao" | "hoje" | "provas" | "progresso" | "ajustes";
-const ABAS: [Aba, string][] = [["questoes", "Questões"], ["materiais", "Materiais"], ["redacao", "Redação"], ["provas", "Provas"], ["hoje", "Plano de hoje"], ["progresso", "Desempenho"], ["ajustes", "Ajustes"]];
+type Aba = "questoes" | "materiais" | "redacao" | "hoje" | "ciclo" | "raiox" | "provas" | "progresso" | "ajustes";
+const ABAS: [Aba, string][] = [["questoes", "Questões"], ["materiais", "Materiais"], ["redacao", "Redação"], ["provas", "Provas"], ["hoje", "Plano de hoje"], ["ciclo", "Ciclo"], ["raiox", "Raio-X"], ["progresso", "Desempenho"], ["ajustes", "Ajustes"]];
 
 let acervo: ReturnType<typeof api.acervo> | null = null; // nao muda enquanto o aplicativo esta aberto
 /** Filtros da ultima vez. O texto da busca nao fica guardado. */
@@ -36,7 +44,7 @@ function guardados(): { filtros: Filtros; pagina: number } { try { const x = JSO
 
 function Inicio() {
   const [dados, setDados] = useState<{ provas: Lida[]; gerais: Geral[]; base: Base } | null>(null), [aba, setAba] = useState<Aba>("questoes"), [material, setMaterial] = useState<string | undefined>(), [novo, setNovo] = useState<Doc | null>(null), [aberto, setAberto] = useState<{ caderno: Caderno; questao?: number } | null>(null), [erro, setErro] = useState(""), [ocupado, setOcupado] = useState(false);
-  const [tela, setTela] = useState<"" | "copia" | "restaurar" | "rever">(""), [arquivo, setArquivo] = useState(""), [ultima, setUltima] = useState<string | null | undefined>(undefined), [hora, setHora] = useState(0), [protecao, setProtecao] = useState<Protecao | null>(null), [ciente, setCiente] = useState(false);
+  const [tela, setTela] = useState<"" | "copia" | "restaurar" | "rever" | "cartoes">(""), [topico, setTopico] = useState<string | null>(null), [arquivo, setArquivo] = useState(""), [ultima, setUltima] = useState<string | null | undefined>(undefined), [hora, setHora] = useState(0), [protecao, setProtecao] = useState<Protecao | null>(null), [ciente, setCiente] = useState(false);
   const [lendo, setLendo] = useState<{ documentos: Doc[]; falhas: string[] } | null>(null), [filtros, setFiltros] = useState<Filtros>(() => guardados().filtros), [pagina, setPagina] = useState(() => guardados().pagina);
   useEffect(() => { try { localStorage.setItem("lista", JSON.stringify({ filtros: { ...filtros, busca: "" }, pagina: filtros.busca ? 1 : pagina })); } catch { /* sem espaco: so nao lembra os filtros */ } }, [filtros, pagina]);
   // a tela some ate a leitura nova ficar pronta: a antiga ofereceria de novo o que acabou de ser feito
@@ -65,8 +73,10 @@ function Inicio() {
   /** O registro recem gravado volta sem numero de ordem: aqui ele e sempre o ultimo. */
   const gravado = (e: Geral) => setDados((d) => d && { ...d, gerais: [...d.gerais.filter((x) => x.id !== e.id), { ...e, seq: Math.max(0, ...d.gerais.map((x) => x.seq)) + 1 }] });
   const gravarGeral = async (tipo: Geral["tipo"], corpo: unknown) => gravado(await api.registrarGeral(crypto.randomUUID(), tipo, corpo));
-  const rever = dados && levantar(dados.provas, dados.gerais);
+  const ativas = (dados?.provas ?? []).filter((p) => !p.caderno.arquivado), ajustes = ajustesDoDia(agendaCartoes(dados?.gerais ?? []));
+  const rever = dados && levantar(ativas, dados.gerais, dia(new Date()), ajustes);
   if (tela === "rever" && rever) return <Rever itens={rever.hoje} sair={voltar} gerais={dados!.gerais} gravarGeral={gravarGeral} />;
+  if (tela === "cartoes" && dados) return <main className="inicio largo"><SessaoCartoes gerais={dados.gerais} gravarGeral={gravarGeral} voltar={voltar} para="Voltar ao plano de hoje" /></main>;
   if (lendo && !novo) return <Importar docs={lendo.documentos} falhas={lendo.falhas} provas={dados?.provas ?? []} sair={(mudou) => { if (mudou) { setAba("questoes"); setFiltros(SEM_FILTRO); setPagina(1); voltar(); } else setLendo(null); }} semLeitura={setNovo} />;
   if (novo) return <Novo doc={novo} anterior={dados?.provas.find((p) => p.caderno.sha === novo.sha)?.caderno} cancelar={voltar} criado={async (id, abrir) => { if (!abrir) { setAba("provas"); voltar(); return; } const c = (await api.listar()).find((x) => x.id === id); setNovo(null); if (c) setAberto({ caderno: c }); else voltar(); }} />;
   const tentar = async (f: () => Promise<void>) => { setErro(""); setOcupado(true); try { await f(); } catch (e) { setErro(String(e)); } setOcupado(false); };
@@ -78,10 +88,11 @@ function Inicio() {
     const x: Lida = { caderno: { ...caderno, respondidas: [...respostas(eventos).values()].filter((r) => r.letra).length }, eventos, iguais }; setDados((d) => d && { ...d, provas: d.provas.some((y) => y.caderno.id === id) ? d.provas.map((y) => (y.caderno.id === id ? x : y)) : [x, ...d.provas] });
   };
   const abrirCaderno = (id: string, questao?: number) => void tentar(async () => { const c = (await api.listar().catch((e) => { void carregar(); throw e; })).find((x) => x.id === id); if (c) setAberto({ caderno: c, questao }); });
-  const resolverPor = (c: Campo, v: string) => { setFiltros({ ...SEM_FILTRO, [c]: [v] }); setPagina(1); setAba("questoes"); }, resolver = (materia: string) => resolverPor("materia", materia), resolverAssunto = (materia: string, busca = "") => { setFiltros({ ...SEM_FILTRO, materia: [materia], busca }); setPagina(1); setAba("questoes"); };
+  const resolverPor = (c: Campo, v: string) => { setTopico(null); setFiltros({ ...SEM_FILTRO, [c]: [v] }); setPagina(1); setAba("questoes"); }, resolver = (materia: string) => resolverPor("materia", materia), resolverAssunto = (materia: string, busca = "") => { setTopico(null); setFiltros({ ...SEM_FILTRO, materia: [materia], busca }); setPagina(1); setAba("questoes"); };
+  const resolverRaioX = (e: Escolha) => { setTopico(e.topico); setFiltros({ ...SEM_FILTRO, materia: e.materia ? [e.materia] : [], banca: e.banca ? [e.banca] : [] }); setPagina(1); setAba("questoes"); scrollTo(0, 0); };
   const verMaterial = (m: string) => { setMaterial(m); setAba("materiais"); scrollTo(0, 0); };
   const fazer = (e: Etapa) => {
-    if (e.tipo === "revisao") { setTela("rever"); return; } if (e.tipo === "adicionar") { void adicionar(); return; } if (e.tipo === "lista") { if (e.materia) resolver(e.materia); else setAba("questoes"); return; }
+    if (e.tipo === "revisao") { setTela("rever"); return; } if (e.tipo === "cartoes") { setTela("cartoes"); return; } if (e.tipo === "adicionar") { void adicionar(); return; } if (e.tipo === "lista") { if (e.materia) resolver(e.materia); else setAba("questoes"); return; }
     const p = dados?.provas.find((x) => x.caderno.id === e.caderno); if (!p) return;
     void tentar(async () => { const m = modoDe(p.eventos); if (e.tipo === "simulado" && m.modo !== "simulado") await api.registrar(crypto.randomUUID(), p.caderno.id, "modo", { ...m, modo: "simulado" }); setAberto({ caderno: p.caderno, questao: e.questao }); });
   };
@@ -93,11 +104,11 @@ function Inicio() {
         {erro && <p role="alert" className="erro">{erro} {!dados && <button onClick={() => void carregar()}>Tentar de novo</button>}</p>}
         {protecao?.recuperada && !ciente && <div role="alert" className="aviso-linha forte"><p>O arquivo dos seus dados estava com problema. O aplicativo voltou para a cópia automática de {new Date(protecao.recuperada + "T12:00").toLocaleDateString("pt-BR", { day: "numeric", month: "long" })}. O que você respondeu depois dela pode faltar. O arquivo antigo foi guardado.</p><button onClick={() => setCiente(true)}>Entendi</button></div>}
         {dados && !dados.base.acervo && aba === "questoes" && <p role="status" className="aviso-linha">O arquivo de questões não está neste computador. Escolha o arquivo em Ajustes, ou adicione suas provas em PDF. Materiais e Redação já funcionam.</p>}
-        {!dados || !rever || !t ? !erro && <p>Abrindo…</p> : aba === "questoes" ? <Questoes t={t} provas={dados.provas} gerais={dados.gerais} filtros={filtros} mudar={(f) => { setFiltros(f); setPagina(1); }} pagina={pagina} irPagina={setPagina} mudou={mudou} gravarGeral={gravarGeral} hoje={geralDe.hoje} ocupado={ocupado} adicionar={() => void adicionar()} abrirProva={abrirCaderno} verMaterial={verMaterial} /> : aba === "hoje" ? <>
-            <Hoje provas={dados.provas} gerais={dados.gerais} fazer={fazer} gravado={gravado} lista={{ minhas: new Set(dados.provas.filter((p) => propria(p, dados.base)).map((p) => p.caderno.id)), materias: new Set(t.col.materia.nomes.map(igual)), questoes: t.total }} />
+        {!dados || !rever || !t ? !erro && <p>Abrindo…</p> : aba === "questoes" ? <Questoes topico={topico} mudarTopico={(x) => { setTopico(x); setPagina(1); }} t={t} provas={dados.provas} gerais={dados.gerais} filtros={filtros} mudar={(f) => { if (f === SEM_FILTRO) setTopico(null); setFiltros(f); setPagina(1); }} pagina={pagina} irPagina={setPagina} mudou={mudou} gravarGeral={gravarGeral} hoje={geralDe.hoje} ocupado={ocupado} adicionar={() => void adicionar()} abrirProva={abrirCaderno} verMaterial={verMaterial} /> : aba === "hoje" ? <>
+            <Hoje provas={ativas} gerais={dados.gerais} fazer={fazer} gravado={gravado} lista={{ minhas: new Set(ativas.filter((p) => propria(p, dados.base)).map((p) => p.caderno.id)), materias: new Set(t.col.materia.nomes.map(igual)), questoes: t.total }} />
             <AvisoRevisao s={rever} gerais={dados.gerais} gravarGeral={gravarGeral} />
             <Edital gerais={dados.gerais} gravarGeral={gravarGeral} resolver={resolverAssunto} estudar={verMaterial} />
-          </> : aba === "materiais" ? <Estudar gerais={dados.gerais} gravarGeral={gravarGeral} resolver={resolverAssunto} inicio={material} /> : aba === "redacao" ? <Redacao gerais={dados.gerais} gravarGeral={gravarGeral} /> : aba === "provas" ? <Provas t={t} provas={dados.provas} ocupado={ocupado} adicionar={() => void adicionar()} abrir={(caderno) => setAberto({ caderno })} /> : aba === "progresso" ? <><h1>Desempenho</h1>{praticado.length > 0 && <Evolucao p={geralDe} />}<Constancia provas={dados.provas} gerais={dados.gerais} /><PorMateria provas={dados.provas} resolver={resolver} />{quadro && <PorGrupo t={t} quadro={quadro} resolver={resolverPor} />}<Motivos provas={dados.provas} /></> : <>
+          </> : aba === "ciclo" ? <Ciclo gerais={dados.gerais} materias={t.col.materia.nomes} /> : aba === "raiox" ? <RaioX t={t} resolver={resolverRaioX} /> : aba === "materiais" ? <Estudar gerais={dados.gerais} gravarGeral={gravarGeral} resolver={resolverAssunto} inicio={material} /> : aba === "redacao" ? <Redacao gerais={dados.gerais} gravarGeral={gravarGeral} /> : aba === "provas" ? <Provas t={t} provas={dados.provas} ocupado={ocupado} adicionar={() => void adicionar()} abrir={(caderno) => setAberto({ caderno })} mudou={() => void carregar()} /> : aba === "progresso" ? <><h1>Desempenho</h1>{praticado.length > 0 && <Evolucao p={geralDe} />}<Constancia provas={dados.provas} gerais={dados.gerais} /><PorMateria provas={dados.provas} resolver={resolver} />{quadro && <PorGrupo t={t} quadro={quadro} resolver={resolverPor} />}<Motivos provas={dados.provas} /><CadernoErros provas={dados.provas} /></> : <>
             <h1>Ajustes</h1>
             <section className="cartao" aria-labelledby="t-copia"><h2 id="t-copia">Cópia de segurança</h2>
               <p className="suave">{ultima ? `Última cópia: ${new Date(ultima).toLocaleString("pt-BR", { dateStyle: "long", timeStyle: "short" })}.` : ultima === undefined ? "Não foi possível ver a data da última cópia." : "Você ainda não fez nenhuma. Se este computador falhar, suas respostas se perdem."}</p>
@@ -106,6 +117,7 @@ function Inicio() {
             </section>
             {dados.base.acervo && <Colecoes nomes={dados.base.acervo.colecoes} gerais={dados.gerais} gravar={gravarGeral} />}
             <Aparencia />
+            <RevisoesAjustes />
             <Atualizar gerais={dados.gerais} gravar={gravarGeral} />
             {dados.base.acervo && <Origem />}
             <section className="cartao"><h2>Se estiver difícil</h2><p className="suave">Se você precisar conversar, o CVV atende de graça, 24 horas por dia, pelo telefone 188.</p></section>

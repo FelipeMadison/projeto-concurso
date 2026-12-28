@@ -1,3 +1,4 @@
+import { limitar } from "../nucleo/tela.ts";
 import { useEffect, useRef, useState } from "react";
 import type * as pdfjs from "pdfjs-dist";
 import { abrirPdf, motivo } from "../apoio/ler.ts";
@@ -29,7 +30,7 @@ export function Pdf({ sha, pagina, mudar, esconder }: { sha: string; pagina: num
         const pg = await doc.getPage(p); if (!vivo) return;
         if (esconder) { const t = (await pg.getTextContent()).items.map((i) => ("str" in i ? i.str : "")).join(" "); if (!vivo) return; if (temGabarito(t)) { setFechada(true); setErro(""); if (tela.current) { tela.current.width = tela.current.height = 0; tela.current.dataset.pagina = String(p); } return; } }
         setFechada(false);
-        const css = (largura / pg.getViewport({ scale: 1 }).width) * zoom, vista = pg.getViewport({ scale: css * Math.min(devicePixelRatio, 2) });
+        const css = (largura / pg.getViewport({ scale: 1 }).width) * zoom, inteira = pg.getViewport({ scale: 1 }), vista = pg.getViewport({ scale: limitar(css * Math.min(devicePixelRatio, 2), inteira.width, inteira.height) });
         // desenha fora da tela e so entao troca, para nao piscar nem misturar paginas
         const c = document.createElement("canvas"); c.width = Math.floor(vista.width); c.height = Math.floor(vista.height);
         desenho = pg.render({ canvas: c, viewport: vista }); await desenho.promise; if (!vivo || !tela.current) return;

@@ -1,3 +1,5 @@
+import { lerGuardado, useGuardado } from "../apoio/guarda.ts";
+import { chaveArtigo, comNota, CORES, lerNotas, partes, SUMULA, type NotaArtigo } from "../nucleo/lei.ts";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { api } from "../apoio/api.ts";
 import { Cartoes, SessaoCartoes } from "./Cartoes.tsx";
@@ -57,13 +59,40 @@ function Materias({ l, busca, ja, abrir }: { l: MateriaDe[]; busca: string; ja: 
   </>;
 }
 
+/** Um artigo com grifos e anotacao. A selecao com o mouse ou o teclado oferece as cores. */
+function Artigo({ chave, texto, alvo, incidencia }: { chave: string; texto: string; alvo: boolean; incidencia?: number | null }) {
+  const [notas, gravar] = useGuardado("lei-notas", lerNotas), atual = notas[chave] ?? { grifos: [], nota: "" };
+  const [trecho, setTrecho] = useState(""), [aberta, setAberta] = useState(false), [erro, setErro] = useState("");
+  const salvar = (v: NotaArtigo) => { try { gravar(comNota(lerNotas(lerGuardado("lei-notas")), chave, v)); setErro(""); } catch { setErro("Não foi possível guardar neste computador."); } };
+  const marcar = () => { const s = getSelection()?.toString() ?? ""; setTrecho(s.trim() && texto.includes(s.trim()) ? s.trim() : ""); };
+  const cabeca = texto.match(/^(Art\.?\s*[\d.]+\s*[º°o]?(?:-[A-Z]{1,2})?\.?)/)?.[1].length ?? 0;
+  // o numero do artigo em negrito, mesmo quando um grifo passa por ele
+  let pos = 0;
+  const pedacos = partes(texto, atual.grifos).map((p, i) => { const de = pos; pos += p.t.length; const n = Math.max(0, Math.min(p.t.length, cabeca - de)), corpo = <>{n > 0 && <strong>{p.t.slice(0, n)}</strong>}{p.t.slice(n)}</>; return p.c ? <mark key={i} className={`grifo ${p.c}`}>{corpo}</mark> : <span key={i}>{corpo}</span>; });
+  return (
+    <div className="artigo">
+      <p className={alvo ? "alvo" : undefined} onMouseUp={marcar} onKeyUp={marcar}>{pedacos}</p>
+      {!!incidencia && <p className="selo">{incidencia === 1 ? "Citado em 1 questão" : `Citado em ${incidencia.toLocaleString("pt-BR")} questões`}</p>}
+      <div className="ferramentas">
+        {trecho && <span role="group" aria-label="Cor do grifo">{CORES.map((c) => <button key={c} className={`grifo ${c}`} onClick={() => { salvar({ ...atual, grifos: [...atual.grifos.filter((g) => g.t !== trecho), { t: trecho, c }] }); setTrecho(""); getSelection()?.removeAllRanges(); }}>Grifar em {c}</button>)}</span>}
+        {!trecho && <button className="discreto" onClick={() => { const c = CORES[0]; salvar({ ...atual, grifos: atual.grifos.some((g) => g.t === texto) ? [] : [{ t: texto, c }] }); }}>{atual.grifos.some((g) => g.t === texto) ? "Tirar o grifo" : "Grifar artigo inteiro"}</button>}
+        {atual.grifos.length > 0 && !atual.grifos.some((g) => g.t === texto) && <button className="discreto" onClick={() => salvar({ ...atual, grifos: [] })}>Tirar grifos</button>}
+        <button className="discreto" aria-expanded={aberta} onClick={() => setAberta(!aberta)}>{atual.nota ? "Editar anotação" : "Anotar"}</button>
+      </div>
+      {aberta ? <label className="anotacao">Sua anotação<textarea autoFocus rows={3} maxLength={2000} value={atual.nota} onChange={(e) => salvar({ ...atual, nota: e.target.value })} /></label> : atual.nota && <p className="anotacao">{atual.nota}</p>}
+      {erro && <p role="alert" className="erro">{erro}</p>}
+    </div>);
+}
+
 function Leis({ l, busca, abrir }: { l: ResumoLei[]; busca: string; abrir: (x: Lugar) => void }) {
-  const [achados, setAchados] = useState<{ de: string; l: [string, number, string][] } | null>(null), [erro, setErro] = useState(""), b = busca.trim(), w = igual(b).split(" ").filter(Boolean), nomes = new Map(l.map((x) => [x.sigla, x.nome]));
+  const [achados, setAchados] = useState<{ de: string; l: [string, number, string][] } | null>(null), [tipo, setTipo] = useState<"" | "leis" | "sumulas">(""), [erro, setErro] = useState(""), b = busca.trim(), w = igual(b).split(" ").filter(Boolean), nomes = new Map(l.map((x) => [x.sigla, x.nome]));
   useEffect(() => { if (b.length < 3) return; let vale = true; const r = setTimeout(() => api.procurarLei(b).then((x) => { if (vale) { setErro(""); setAchados({ de: b, l: x }); } }, (e) => { if (vale) setErro(String(e)); }), 250); return () => { vale = false; clearTimeout(r); }; }, [b]);
-  const leis = l.filter((x) => { const t = igual(`${x.nome} ${x.sigla} ${x.materia}`); return w.every((y) => t.includes(y)); }), artigos = b.length >= 3 && achados?.de === b ? achados.l : [];
+  const doTipo = (sigla: string) => !tipo || SUMULA.test(sigla) === (tipo === "sumulas");
+  const leis = l.filter((x) => { if (!doTipo(x.sigla)) return false; const t = igual(`${x.nome} ${x.sigla} ${x.materia}`); return w.every((y) => t.includes(y)); }), artigos = b.length >= 3 && achados?.de === b ? achados.l.filter(([s]) => doTipo(s)) : [];
   return <>
+    {l.some((x) => SUMULA.test(x.sigla)) && <label>Mostrar<select value={tipo} onChange={(e) => setTipo(e.target.value as typeof tipo)}><option value="">Leis, súmulas e jurisprudência</option><option value="leis">Só leis</option><option value="sumulas">Súmulas e jurisprudência (TCU, STJ, STF)</option></select></label>}
     {erro && <p role="alert" className="erro">{erro}</p>}
-    {leis.length > 0 && <ul className="cadernos catalogo">{leis.map((x) => <li key={x.sigla}><button onClick={() => abrir({ t: "lei", sigla: x.sigla })}><strong>{x.nome}<small>{x.materia} · {versaoDe(x)}</small></strong><span>{x.artigos.toLocaleString("pt-BR")} {/^S(UM|V)/.test(x.sigla) ? "súmulas" : "artigos"}</span></button></li>)}</ul>}
+    {leis.length > 0 && <ul className="cadernos catalogo">{leis.map((x) => <li key={x.sigla}><button onClick={() => abrir({ t: "lei", sigla: x.sigla })}><strong>{x.nome}<small>{x.materia} · {versaoDe(x)}</small></strong><span>{x.artigos.toLocaleString("pt-BR")} {SUMULA.test(x.sigla) ? "súmulas" : "artigos"}</span></button></li>)}</ul>}
     {artigos.length > 0 && <section className="secao"><h2>Artigos com essas palavras</h2><ul className="cadernos catalogo">{artigos.map(([s, i, t]) => <li key={s + i}><button onClick={() => abrir({ t: "lei", sigla: s, artigo: i })}><strong className="trecho">{nomes.get(s) ?? s}<small>{t.length > 220 ? `${t.slice(0, 220)}…` : t}</small></strong></button></li>)}</ul></section>}
     {!leis.length && !artigos.length && (b.length < 3 || achados?.de === b) && <p className="nada">Nenhuma lei nem artigo com essas palavras.</p>}
   </>;
@@ -128,12 +157,13 @@ function VerLei({ sigla, artigo, voltar, para }: { sigla: string; artigo?: numbe
   return (
     <>
       <Volta titulo={l.nome} voltar={voltar} para={para} />
-      <p className="suave">{versaoDe(l)}. {l.artigos.length.toLocaleString("pt-BR")} {l.sigla.startsWith("SUM") || l.sigla.startsWith("SV") ? "súmulas" : "artigos"}.</p>
+      <p className="suave">{versaoDe(l)}. {l.artigos.length.toLocaleString("pt-BR")} {SUMULA.test(l.sigla) ? "súmulas" : "artigos"}.</p>
       {l.fonte && <Fonte t="Fonte" url={l.fonte} />}
       <div className="busca so"><input type="search" value={busca} aria-label="Procurar nesta lei" placeholder="Número do artigo ou palavras" onChange={(e) => { setBusca(e.target.value); setAte(POR_VEZ); }} /></div>
       {busca.trim() && <p role="status" className="suave">{achados.length === 1 ? "1 artigo" : `${achados.length.toLocaleString("pt-BR")} artigos`}.</p>}
       {inicio > 0 && <button className="mais" onClick={() => { setDe(Math.max(0, de - POR_VEZ)); setAte(ate + Math.min(POR_VEZ, de)); }}>Mostrar artigos anteriores</button>}
-      <div className="lei">{vista.map((i) => { const [t, x] = l.artigos[i], novo = t !== grupo; grupo = t; const m = x.match(/^(Art\.?\s*[\d.]+\s*[º°o]?(?:-[A-Z]{1,2})?\.?)([\s\S]*)$/); return <div key={i}>{novo && t && <h2>{t}</h2>}<p className={i === artigo && !busca.trim() ? "alvo" : undefined}>{m ? <><strong>{m[1]}</strong>{m[2]}</> : x}</p></div>; })}</div>
+      <p className="suave menor">Selecione um trecho de um artigo para grifar. Grifos e anotações ficam só neste computador.</p>
+      <div className="lei">{vista.map((i) => { const [t, x] = l.artigos[i], novo = t !== grupo; grupo = t; return <div key={i}>{novo && t && <h2>{t}</h2>}<Artigo chave={chaveArtigo(l.sigla, x)} texto={x} alvo={i === artigo && !busca.trim()} incidencia={l.incidencia?.[i]} /></div>; })}</div>
       {achados.length > inicio + ate && <button className="mais" onClick={() => setAte(ate + POR_VEZ)}>Mostrar mais artigos</button>}
       {!achados.length && <p className="nada">Nenhum artigo com isso nesta lei.</p>}
     </>);

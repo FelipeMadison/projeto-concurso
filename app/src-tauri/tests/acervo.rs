@@ -86,3 +86,88 @@ fn app(p: &Path) -> Biblioteca { let a = p.join("acervo"); fs::create_dir_all(&a
     let e = novo.eventos(P1).unwrap(); let fim = e.iter().find(|e| e.tipo == "conclusao").unwrap(); let chave = e.iter().find(|e| e.tipo == "chave").unwrap(); assert_eq!(fim.corpo["limiteSeq"], json!(chave.seq));
     assert_eq!(novo.restaurar(&arq, SENHA).unwrap().iguais, 2);
 }
+
+#[test]
+fn troca_aceita_anulada_renumerada_mas_nao_mudancas() {
+    let p = pasta(); let b = app(&p);
+    b.adotar(P1).unwrap();
+    b.registrar(&uid(), P1, "resposta", &resp(1, "E")).unwrap();
+    let arq = p.join("acervo.db");
+    drop(acervo(&p));
+    let d = Connection::open(&arq).unwrap();
+    d.execute_batch("UPDATE questao SET id=10000000 WHERE id=4; UPDATE item SET questao=10000000 WHERE questao=4").unwrap();
+    b.trocar_acervo(&arq, false, |_,_| {}).unwrap();
+    assert_eq!(b.listar().unwrap()[0].respondidas, 1);
+    for sql in ["UPDATE questao SET enunciado='mudou' WHERE id=10000000", "UPDATE apoio SET texto='novo'", "UPDATE questao SET alternativas='[1]' WHERE id=1", "UPDATE questao SET gabarito='E' WHERE id=1"] {
+        d.execute_batch(sql).unwrap();
+        assert!(b.trocar_acervo(&arq, false, |_,_| {}).is_err());
+        d.execute_batch("UPDATE questao SET enunciado='Item anulado pela banca.' WHERE id=10000000; UPDATE apoio SET texto='Texto de apoio.'; UPDATE questao SET alternativas='[]',gabarito='C' WHERE id=1").unwrap();
+    }
+}
+
+#[test]
+fn topicos_gestao_e_esquema() {
+    let p = pasta(); let b = app(&p); b.adotar(P1).unwrap();
+    assert!(b.textos(P1).unwrap()[0]["topico"].is_null());
+    assert!(b.renomear_caderno(P1, " ").is_err());
+    b.renomear_caderno(P1, " Revisão ").unwrap();
+    b.arquivar_caderno(P1, true).unwrap();
+    let c = b.listar().unwrap().pop().unwrap();
+    assert!(c.arquivado); assert_eq!(c.config.nome, "Revisão");
+    b.arquivar_caderno(P1, false).unwrap();
+    assert!(!b.listar().unwrap()[0].arquivado);
+    assert_eq!(b.todos_eventos().unwrap()[P1].iter().filter(|e| e.tipo=="arquivo").count(), 2);
+    drop(b);
+    let arq = p.join("acervo/acervo.db");
+    let d = Connection::open(&arq).unwrap();
+    d.execute_batch("ALTER TABLE questao ADD COLUMN topico TEXT; UPDATE questao SET topico='Atos' WHERE id IN(1,2)").unwrap();
+    let a = Acervo::abrir(&arq).unwrap();
+    assert_eq!(a.textos(P1).unwrap()[0]["topico"], "Atos");
+    let x = a.raio_x(Some("Cebraspe"), None, Some(2024)).unwrap();
+    assert_eq!(x["total"], 2); assert_eq!(x["topicos"][0]["percentual"], 100.0);
+    assert_eq!(a.ineditas_topico("Atos", None, &[1], 5).unwrap(), vec![2]);
+    assert_eq!(a.filtrar_topico("Atos", Some(vec![1,3])).unwrap(), vec![1]);
+    drop(a);
+    d.execute_batch("CREATE VIEW armadilha AS SELECT 1").unwrap();
+    assert!(Acervo::abrir(&arq).is_err());
+    d.execute_batch("DROP VIEW armadilha; CREATE TRIGGER suspeito AFTER DELETE ON apoio BEGIN SELECT 1; END").unwrap();
+    assert!(Acervo::abrir(&arq).is_err());
+}
+
+#[test]
+fn pacote_verifica_hash_e_preserva_fts() {
+    use std::io::Write;
+    use sha2::{Digest, Sha256};
+    let p = pasta();
+    drop(acervo(&p));
+    let base = p.join("acervo.db");
+    let atual = fs::read(&base).unwrap();
+    let nova = p.join("nova.db");
+    fs::copy(&base, &nova).unwrap();
+    Connection::open(&nova).unwrap().execute("INSERT INTO meta VALUES('acervo_versao','nova')", []).unwrap();
+    let alvo = fs::read(nova).unwrap();
+    let mut dados = b"PCQ1".to_vec();
+    dados.extend(Sha256::digest(&atual));
+    dados.extend(Sha256::digest(&alvo));
+    dados.extend((alvo.len() as u64).to_le_bytes());
+    let mut z = flate2::write::GzEncoder::new(dados, flate2::Compression::default());
+    for (i, bloco) in alvo.chunks(8192).enumerate() {
+        if atual.get(i*8192..i*8192+bloco.len()) == Some(bloco) { z.write_all(&[0]).unwrap(); }
+        else { z.write_all(&[1]).unwrap(); z.write_all(bloco).unwrap(); }
+    }
+    let pcq = p.join("teste.pcq");
+    let mut bytes = z.finish().unwrap();
+    let dir = p.join("app");
+    let b = Biblioteca::abrir_instalado(&dir, Some(&base), None, false).unwrap();
+    for pos in [4,36,bytes.len()-1] {
+        bytes[pos] ^= 1; fs::write(&pcq,&bytes).unwrap();
+        assert!(b.aplicar_pacote_acervo(&pcq).is_err());
+        bytes[pos] ^= 1;
+    }
+    fs::write(&pcq,bytes).unwrap();
+    b.aplicar_pacote_acervo(&pcq).unwrap();
+    drop(b);
+    let b = Biblioteca::abrir_instalado(&dir, Some(&base), None, false).unwrap();
+    assert_eq!(b.acervo_estado().unwrap().versao.as_deref(),Some("nova"));
+    assert_eq!(b.procurar("julgue").unwrap().1,vec![1]);
+}

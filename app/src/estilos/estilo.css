@@ -112,3 +112,42 @@ label.linha { max-width: 100%; min-width: 0; } label.linha select { min-width: 0
 @media (max-width: 520px) { .etapas > li { grid-template-columns: minmax(0, 1fr); } }
 .resolucao > summary { padding-inline: 6px; margin-inline: -6px; } .resolucao ~ .porque, .q ~ .porque { padding-left: 0; }
 @media (max-width: 560px) { nav { flex-wrap: wrap; overflow-x: visible; } nav button { min-height: 40px; } }
+
+/* ciclo, raio-x, simulado, gestao de provas, lei seca e caderno de erros */
+.cima div { flex-wrap: wrap; row-gap: 0; } nav { flex-wrap: wrap; }
+.linha-form { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin: 0; } .linha-form > label { display: grid; gap: 4px; flex: 1 1 150px; min-width: 0; } .linha-form select, .linha-form input { width: 100%; min-width: 0; }
+fieldset.linha-form { border: 1px solid var(--fina); border-radius: 10px; padding: 8px 12px 12px; } legend { font-weight: 600; padding: 0 4px; }
+.fila-ciclo { margin: 0; padding-left: 22px; display: grid; gap: 4px; } .pesos { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .pesos li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.lancamentos { list-style: none; margin: 0; padding: 0; display: grid; } .inicio .lancamentos li { display: flex; justify-content: space-between; align-items: start; gap: 12px; padding: 10px 0; border-top: 1px solid var(--fina); overflow-wrap: anywhere; }
+.sessao { display: grid; gap: 12px; justify-items: start; } .cronometro { font-size: 2.6rem; font-weight: 700; font-variant-numeric: tabular-nums; margin: 0; }
+.assuntos { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .assuntos select { max-width: 100%; }
+.cartao:has(> .tabela) { overflow-x: auto; } .tabela td .andamento { min-width: 80px; }
+.cadernos li.com-gestao { display: grid; gap: 4px; } .gestao { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; } .arquivadas { list-style: none; padding: 0; display: grid; gap: 8px; } .arquivadas li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.artigo { display: grid; gap: 6px; } .artigo p { white-space: pre-line; } .ferramentas { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: .875rem; } .ferramentas [role=group] { display: flex; flex-wrap: wrap; gap: 8px; }
+.selo { justify-self: start; font-size: .8125rem; background: var(--chip); border-radius: 999px; padding: 2px 10px; }
+.grifo { color: inherit; border-radius: 3px; } mark.grifo.amarelo, button.grifo.amarelo { background: #ffe58a; } mark.grifo.verde, button.grifo.verde { background: #bfe8b0; } mark.grifo.azul, button.grifo.azul { background: #bcdcff; }
+button.grifo { color: #182438; }
+[data-tema=escuro] mark.grifo.amarelo, [data-tema=escuro] button.grifo.amarelo { background: #5c4a00; } [data-tema=escuro] mark.grifo.verde, [data-tema=escuro] button.grifo.verde { background: #1f4d2b; } [data-tema=escuro] mark.grifo.azul, [data-tema=escuro] button.grifo.azul { background: #1c3f66; }
+[data-tema=escuro] button.grifo { color: var(--texto); }
+.anotacao { display: grid; gap: 4px; white-space: pre-line; border-left: 3px solid var(--acao); padding-left: 12px; } .anotacao textarea { width: 100%; }
+.erros-lista { padding-left: 22px; display: grid; gap: 16px; overflow-wrap: anywhere; } .apoio-erro { white-space: pre-line; color: var(--suave); } .so-papel { display: none; }
+
+/* so o caderno de erros vai para o papel, sempre claro, com o gabarito no fim */
+@media print {
+  body.imprimindo-erros { background: #fff; color: #000; --texto: #000; --suave: #333; --fina: #ccc; }
+  body.imprimindo-erros .cima, body.imprimindo-erros .so-tela { display: none !important; }
+  body.imprimindo-erros main > :not(.caderno-erros) { display: none !important; }
+  body.imprimindo-erros main { display: block; max-width: none; padding: 0; }
+  body.imprimindo-erros .caderno-erros { border: 0; box-shadow: none; padding: 0; background: #fff; }
+  body.imprimindo-erros .so-papel { display: block; }
+  body.imprimindo-erros .erros-lista > li { break-inside: avoid; }
+  body.imprimindo-erros .gabarito-erros { break-before: page; }
+}
+/* Raio-X no celular: cada assunto vira um bloco, sem espremer o nome */
+@media (max-width: 560px) {
+  .tabela.raiox, .raiox tbody, .raiox tbody th { display: block; }
+  .raiox thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .raiox tbody tr { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; padding: 10px 0; border-bottom: 1px solid var(--fina); }
+  .raiox tbody th { grid-column: 1 / -1; text-align: left; }
+  .raiox tbody th, .raiox tbody td { border: 0; padding: 0; }
+}

@@ -12,6 +12,7 @@ export type AcervoEstado = { tem: boolean; versao: string | null; questoes: numb
 export type Comparacao = { agora: number; arquivo: AcervoEstado; menor: boolean };
 export type VersaoNova = { versao: string; notas: string | null; data: string | null };
 export type Andamento = { feito: number; total: number };
+export type RaioX = { total: number; topicos: { topico: string | null; quantidade: number; percentual: number }[] };
 const portao = gravacoes();
 /** Gravacao em curso: fechar a janela espera por ela. */
 const grava = <T,>(fazer: () => Promise<T>, chave: string | null = null) => portao.grava(chave, fazer);
@@ -51,7 +52,12 @@ export const api = {
   guardar: (novas: Nova[]) => grava(() => invoke<void>("guardar", { novas })), // todas ou nenhuma
   indice: () => invoke<(Indice | { c: string; ks: [number, number][] })[]>("indice"),
   textos: (caderno: string) => invoke<Texto[]>("textos", { caderno }).then((l) => l.map(arrumarEnem)),
-  procurar: (busca: string) => invoke<[[string, number][], number[]]>("procurar", { busca }),
+  procurar: (busca: string, topico: string | null = null) => invoke<[[string, number][], number[]]>("procurar", { busca, topico }),
+  raioX: (banca: string | null, materia: string | null, anoMin: number | null) => invoke<RaioX>("acervo_raio_x", { banca, materia, anoMin }),
+  /** Ate 5 questoes do acervo sobre o assunto, fora as ja conhecidas. */
+  ineditasTopico: (topico: string, materia: string | null, excluirIds: number[], limite = 5) => invoke<number[]>("acervo_ineditas_topico", { topico, materia, excluirIds, limite }),
+  renomearCaderno: (id: string, novoNome: string) => grava(() => invoke<Evento>("renomear_caderno", { id, novoNome })),
+  arquivarCaderno: (id: string, arquivado: boolean) => grava(() => invoke<Evento>("arquivar_caderno", { id, arquivado })),
   pdf: (sha: string) => invoke<ArrayBuffer>("ler_pdf", { sha }),
   listar: () => invoke<Caderno[]>("listar"),
   criar: (id: string, sha: string, config: Config) => grava(() => invoke<void>("criar", { id, sha, config })),

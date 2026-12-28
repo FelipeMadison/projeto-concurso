@@ -91,11 +91,11 @@ export function Prova({ caderno, sair, inicio }: { caderno: Caderno; sair: () =>
     void acompanhar(async () => { await assentar(); await fila.por(() => api.registrar(idsConferir.current.get(k)!, caderno.id, "conferida", { questoes }), true); setSemLer(questoes); await carregar(); setSemLer(null); }).catch((e) => setAviso(`Não foi conferido: ${e}`)).finally(() => setConferindo(false));
   };
   // com as questoes lidas, a prova aparece inteira na tela; sem elas, fica o PDF com as letras ao lado
-  const leitura = useTextos([caderno.id]), textos = textosDe(caderno.id), emLista = !!textos?.size, [lendo, setLendo] = useState("");
+  const leitura = useTextos([caderno.id]), textos = textosDe(caderno.id), emLista = !!textos?.size, [lendo, setLendo] = useState(""), corte = useRef<AbortController | null>(null);
   const lerQuestoes = async () => {
-    setLendo("Lendo…"); setAviso("");
+    setLendo("Lendo…"); setAviso(""); corte.current = new AbortController();
     try {
-      await assentar(); const r = await lerArquivo(caderno.sha, c.nome, (a, b) => setLendo(`Página ${a} de ${b}`)); if ("pacote" in r) return; const q = r.pdf.questoes.filter((x) => x.questao >= c.primeira && x.questao < c.primeira + c.quantidade);
+      await assentar(); const r = await lerArquivo(caderno.sha, c.nome, (a, b) => setLendo(`Página ${a} de ${b}`), corte.current.signal); if ("pacote" in r) return; const q = r.pdf.questoes.filter((x) => x.questao >= c.primeira && x.questao < c.primeira + c.quantidade);
       if (!q.length) { setAviso("Não reconheci as questões deste PDF. Continue com ele aberto."); return; }
       await fila.por(() => api.registrar(crypto.randomUUID(), caderno.id, "questoes", { itens: q.map((x) => ({ ...x, banca: x.banca ?? r.pdf.banca, ano: x.ano ?? r.pdf.ano, orgao: x.orgao ?? r.pdf.orgao, prova: x.prova ?? c.nome })) }), true);
       const f = faixasDe(q); if (f.length && !faixas(eventos ?? []).length) await fila.por(() => api.registrar(crypto.randomUUID(), caderno.id, "materias", { faixas: f }), true);
@@ -140,7 +140,7 @@ export function Prova({ caderno, sair, inicio }: { caderno: Caderno; sair: () =>
             {semLer && !conferindo && <div className="aviso"><p>A conferência foi gravada, mas o resultado não abriu.</p><button onClick={() => conferir(semLer)}>Abrir resultado</button></div>}
             {emLista ? <ListaProva c={c} sha={caderno.sha} textos={textos!} modo={modo.modo} pronta={guardada} marcas={marcas} vistas={vistas} inicio={questao0} parada={conferindo || !!semLer} ativar={setQuestao} marcar={marcar} conferir={conferir} /> : <Folha c={c} modo={modo.modo} pronta={guardada} marcas={marcas} vistas={vistas} questao={questao} parada={conferindo || !!semLer} ativar={setQuestao} marcar={marcar} conferir={conferir} />}
             <div className="rodape"><button className={feitas === c.quantidade ? "principal" : ""} onClick={() => setCorrigindo(true)}>Finalizar prova</button>
-              <details><summary>Opções da prova</summary><div className="acoes"><button onClick={() => setEditando(true)}>Matérias</button>{vistas.size === 0 && <button onClick={() => setMudandoModo(true)}>Mudar modalidade</button>}{!emLista && caderno.temPdf && <button disabled={!!lendo} onClick={() => void lerQuestoes()}>{lendo || "Mostrar as questões em lista"}</button>}</div></details></div>
+              <details><summary>Opções da prova</summary><div className="acoes"><button onClick={() => setEditando(true)}>Matérias</button>{vistas.size === 0 && <button onClick={() => setMudandoModo(true)}>Mudar modalidade</button>}{!emLista && caderno.temPdf && <button disabled={!!lendo} onClick={() => void lerQuestoes()}>{lendo || "Mostrar as questões em lista"}</button>}{!!lendo && <button onClick={() => corte.current?.abort()}>Cancelar leitura</button>}</div></details></div>
           </div>}
       </aside>
     </main>

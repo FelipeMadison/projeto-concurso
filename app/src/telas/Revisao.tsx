@@ -4,6 +4,8 @@ import { Pdf } from "../componentes/Pdf.tsx";
 import { Corpo, letrasDe, Opcoes } from "../componentes/Completa.tsx";
 import { useTextos } from "../apoio/textos.ts";
 import { letras } from "./Prova.tsx";
+import { VirarCartao } from "../componentes/VirarCartao.tsx";
+import { agendamento } from "../apoio/guarda.ts";
 import { agenda, grupo, insegurosDe, POR_VEZ, type ParaRever, type Situacao } from "../nucleo/revisao.ts";
 import type { Geral, Revisao, Texto } from "../nucleo/tipos.ts";
 
@@ -83,7 +85,7 @@ function Questao({ t, item, pagina, gravando, ultima, feita, seguir }: { t: Text
   const mostrar = async () => {
     const acertou = envio.current!.corpo.letra === gabarito;
     // a data vem do historico gravado; se a leitura falhar, a resposta ja esta guardada
-    const volta = await api.eventos(caderno.id).then((l) => agenda(c, l, item.inseguro).find((x) => x.questao === questao)?.vence, () => undefined);
+    const volta = await api.eventos(caderno.id).then((l) => agenda(c, l, item.inseguro, agendamento().retencao).find((x) => x.questao === questao)?.vence, () => undefined);
     feita(acertou); setFim({ acertou, volta: volta === undefined ? "" : volta }); setOcupado(false);
   };
   return (
@@ -96,7 +98,8 @@ function Questao({ t, item, pagina, gravando, ultima, feita, seguir }: { t: Text
       </fieldset>}
       <div role="status">{fim && <div className={`retorno ${fim.acertou ? "bom" : "ruim"}`}><strong>{fim.acertou ? "Você acertou" : escolha === null ? "Ainda não" : "Você errou"}</strong>
         <p>Resposta certa: {nome(gabarito)}. {marcada ? `Na primeira vez, você marcou ${nome(marcada)}.` : "Na primeira vez, você deixou em branco."}</p>
-        {fim.volta !== "" && <p>{fim.volta ? `Ela volta em ${porExtenso(fim.volta)}.` : "Três acertos seguidos: ela saiu da revisão."}</p>}</div>}</div>
+        {fim.volta !== "" && <p>{fim.volta ? `Ela volta em ${porExtenso(fim.volta)}.` : "Três acertos seguidos: ela saiu da revisão."}</p>}
+        {!fim.acertou && <p><VirarCartao t={t} caderno={caderno.id} questao={questao} gabarito={gabarito} /></p>}</div>}</div>
       {erro && <p role="alert" className="erro">Não foi possível confirmar a gravação: {erro}</p>}
       <div className="acoes">{fim ? <button ref={proxima} type="button" className="principal" onClick={seguir}>{ultima ? "Terminar" : "Próxima questão"}</button>
         : <><button type="button" disabled={ocupado} onClick={() => void pular()}>Deixar para depois</button><button className="principal" disabled={escolha === undefined || ocupado}>{erro ? "Tentar de novo" : "Conferir"}</button></>}</div>

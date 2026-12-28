@@ -1,0 +1,60 @@
+import { useState } from "react";
+import { guardar, lerGuardado } from "../apoio/guarda.ts";
+import { resultados } from "../nucleo/estado.ts";
+import { corrigirSimulado, modelo, problema, type Modelo, type Nota, type Regra } from "../nucleo/simulado.ts";
+import type { Lida } from "../nucleo/tipos.ts";
+
+const num = (n: number) => n.toLocaleString("pt-BR", { maximumFractionDigits: 2 });
+const CHAVE = "simulado-regras";
+function regras(): Record<string, Regra> { try { const x = JSON.parse(lerGuardado(CHAVE) ?? "{}"); return x && typeof x === "object" ? x : {}; } catch { return {}; } }
+const valida = (r: Regra | undefined) => (r && Array.isArray(r.blocos) && !problema(r) ? r : null);
+
+/** Aprovacao por blocos, com os pesos e minimos do edital, sobre uma prova ja corrigida. */
+export function SimuladoBlocos({ provas }: { provas: Lida[] }) {
+  const corrigidas = provas.filter((p) => resultados(p.caderno.config, p.eventos).length), [id, setId] = useState("");
+  const p = corrigidas.find((x) => x.caderno.id === id);
+  if (!corrigidas.length) return <section className="secao"><h2>Aprovação por blocos</h2><p className="suave">Corrija uma prova para conferir pesos e nota mínima de cada bloco, como no edital.</p></section>;
+  return (
+    <section className="secao"><h2>Aprovação por blocos</h2>
+      <p className="suave">Informe os pesos e mínimos do seu edital. A conta usa as respostas da prova corrigida e não muda a nota original.</p>
+      <label>Prova corrigida<select value={id} onChange={(e) => setId(e.target.value)}><option value="">Escolha uma prova</option>{corrigidas.map((x) => <option key={x.caderno.id} value={x.caderno.id}>{x.caderno.config.nome}</option>)}</select></label>
+      {p && <Regras key={p.caderno.id} p={p} />}
+    </section>);
+}
+
+function Regras({ p }: { p: Lida }) {
+  const { config: c, id } = p.caderno, itens = resultados(c, p.eventos).at(-1)!.itens;
+  // os blocos sao digitados com o numero que aparece na prova
+  const novo = (m: Modelo) => { const r = modelo(m, c.quantidade), d = c.primeira - 1; return { ...r, blocos: r.blocos.map((b) => ({ ...b, de: b.de + d, ate: b.ate + d })) }; };
+  const [r, setR] = useState<Regra>(() => valida(regras()[id]) ?? novo(c.alternativas === "CE" ? "certoErrado" : "basicos")), [falha, setFalha] = useState("");
+  const mudar = (x: Regra) => { setR(x); if (!problema(x)) try { guardar(CHAVE, { ...regras(), [id]: x }); setFalha(""); } catch { setFalha("Não foi possível guardar estas regras neste computador."); } };
+  const bloco = (i: number, campo: "nome" | "de" | "ate" | "peso" | "minimo", v: string) => mudar({ ...r, blocos: r.blocos.map((b, j) => (j === i ? { ...b, [campo]: campo === "nome" ? v : Number(v) } : b)) });
+  const erro = problema(r), res = erro ? null : corrigirSimulado(r, itens);
+  const linha = (n: Nota) => <tr key={n.nome}><th scope="row">{n.nome}</th><td>{n.certas}</td><td>{n.erradas}</td><td>{n.brancos}</td><td>{num(n.pontos)} de {num(n.maximo)}</td><td>{num(n.percentual)}% {n.minimo > 0 && <small className="suave">(mínimo {num(n.minimo)}%)</small>}</td><td className={n.aprovado ? "visto bom" : "visto ruim"}>{n.aprovado ? "Passou" : "Não passou"}</td></tr>;
+  const campo = (rotulo: string, valor: number, aoMudar: (v: number) => void, passo = "0.5") => <label>{rotulo}<input type="number" min={0} step={passo} value={valor} onChange={(e) => aoMudar(Number(e.target.value))} /></label>;
+  return (
+    <div className="cartao">
+      <div className="linha-form">
+        <label>Modelo<select value="" onChange={(e) => { if (e.target.value) mudar(novo(e.target.value as Modelo)); }}><option value="">{r.nome}</option><option value="basicos">Básicos e específicos</option><option value="certoErrado">Certo ou errado com desconto</option><option value="unico">Bloco único</option></select></label>
+        {campo("Pontos por acerto", r.certo, (v) => mudar({ ...r, certo: v }), "0.25")}
+        {campo("Desconto por erro", r.erro, (v) => mudar({ ...r, erro: v }), "0.25")}
+        {campo("Mínimo no total (%)", r.minimoGeral, (v) => mudar({ ...r, minimoGeral: v }), "1")}
+        <label>Anuladas<select value={r.anulada} onChange={(e) => mudar({ ...r, anulada: e.target.value as Regra["anulada"] })}><option value="ponto">Valem ponto</option><option value="fora">Não contam</option></select></label>
+      </div>
+      {r.blocos.map((b, i) => <fieldset key={i} className="linha-form"><legend>Bloco {i + 1}</legend>
+        <label>Nome<input value={b.nome} maxLength={60} onChange={(e) => bloco(i, "nome", e.target.value)} /></label>
+        {campo("Da questão", b.de, (v) => bloco(i, "de", String(v)), "1")}
+        {campo("Até a questão", b.ate, (v) => bloco(i, "ate", String(v)), "1")}
+        {campo("Peso", b.peso, (v) => bloco(i, "peso", String(v)))}
+        {campo("Mínimo (%)", b.minimo, (v) => bloco(i, "minimo", String(v)), "1")}
+        {r.blocos.length > 1 && <button className="discreto" onClick={() => mudar({ ...r, blocos: r.blocos.filter((_, j) => j !== i) })}>Tirar bloco</button>}
+      </fieldset>)}
+      {r.blocos.length < 8 && <button onClick={() => { const de = Math.max(c.primeira - 1, ...r.blocos.map((b) => b.ate)) + 1; mudar({ ...r, blocos: [...r.blocos, { nome: `Bloco ${r.blocos.length + 1}`, de, ate: Math.max(de, c.primeira + c.quantidade - 1), peso: 1, minimo: 0 }] }); }}>Acrescentar bloco</button>}
+      {falha && <p role="alert" className="erro">{falha}</p>}
+      {erro ? <p role="alert" className="erro">{erro}</p> : res && <>
+        <p role="status" className={res.aprovado ? "visto bom" : "visto ruim"}><strong>{res.aprovado ? "Aprovado nestas regras." : "Não passou nestas regras."}</strong> {res.motivos.join(". ")}</p>
+        <table className="tabela esquerda"><thead><tr><th scope="col">Bloco</th><th scope="col">Certas</th><th scope="col">Erradas</th><th scope="col">Em branco</th><th scope="col">Pontos</th><th scope="col">Aproveitamento</th><th scope="col">Situação</th></tr></thead><tbody>{res.blocos.map(linha)}{linha(res.geral)}</tbody></table>
+        {res.fora > 0 && <p className="suave">{res.fora === 1 ? "1 questão ficou" : `${res.fora} questões ficaram`} fora dos blocos e não {res.fora === 1 ? "entrou" : "entraram"} na conta.</p>}
+      </>}
+    </div>);
+}

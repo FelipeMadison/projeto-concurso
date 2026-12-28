@@ -1,3 +1,4 @@
+import { limitar } from "../nucleo/tela.ts";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { api } from "../apoio/api.ts";
 import { documento, motivo } from "../apoio/ler.ts";
@@ -15,7 +16,7 @@ function Recorte({ sha, area, nome }: { sha: string; area: Area; nome: string })
     (async () => {
       try {
         const pg = await (await documento(sha)).getPage(p); if (!vivo || !tela.current) return;
-        const css = Math.min(caixa.current!.clientWidth, w * 1.9), e = (css / w) * Math.max(1.5, Math.min(devicePixelRatio, 2)), c = tela.current; c.width = Math.ceil(w * e); c.height = Math.ceil(h * e); c.style.width = `${css}px`;
+        const css = Math.min(caixa.current!.clientWidth, w * 1.9), e = limitar((css / w) * Math.max(1.5, Math.min(devicePixelRatio, 2)), w, h), c = tela.current; c.width = Math.ceil(w * e); c.height = Math.ceil(h * e); c.style.width = `${css}px`;
         const t = pg.render({ canvas: c, viewport: pg.getViewport({ scale: e, offsetX: -x * e, offsetY: -y * e }) }); desenho = t; await t.promise; if (vivo) c.dataset.pronto = "sim";
       } catch (e) { if (vivo && (e as Error)?.name !== "RenderingCancelledException") setErro(motivo(e)); }
     })();

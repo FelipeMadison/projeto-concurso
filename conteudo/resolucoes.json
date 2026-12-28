@@ -11994,5 +11994,3351 @@
     "base": [
       "AXELOS — ITIL Foundation: ITIL 4 Edition (Service Value Chain e Value Streams)"
     ]
+  },
+  {
+    "h": "f7074bc6b7229b93",
+    "materia": "Direito Tributário",
+    "gabarito": "A",
+    "cobra": "Imunidade recíproca de sociedade de economia mista prestadora de serviço público.",
+    "caminho": [
+      "Veja se a estatal presta serviço público essencial em regime sem concorrência.",
+      "Confira que não há distribuição de lucros a acionistas privados.",
+      "Presentes os requisitos, a imunidade alcança o IPTU, mesmo havendo tarifa."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "Correta: serviço exclusivo de gás canalizado, sem lucro a particulares, atrai a imunidade recíproca."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "A cobrança de tarifa, por si só, não afasta a imunidade."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Ser sociedade de economia mista não impede a imunidade quando os requisitos estão presentes."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "A imunidade recíproca vale entre todos os entes, inclusive contra impostos municipais."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "O enunciado não indica imóvel desviado da atividade, então não cabe criar essa restrição como única hipótese."
+      }
+    ],
+    "guarde": "Estatal de serviço público essencial, sem concorrência e sem lucro a privados, goza de imunidade recíproca.",
+    "base": [
+      "Constituição Federal de 1988, art. 150, VI, a, e parágrafos",
+      "STF, Tema 1140 de repercussão geral"
+    ]
+  },
+  {
+    "h": "1b1b3501e4da83ef",
+    "materia": "Direito Tributário",
+    "gabarito": "E",
+    "cobra": "Exceções à anterioridade no IPTU: alíquota e base de cálculo.",
+    "caminho": [
+      "Separe as duas mudanças: alíquota e base de cálculo.",
+      "Lei publicada em 15 de dezembro não completa 90 dias em 1º de janeiro.",
+      "A base de cálculo do IPTU é exceção só à noventena; a alíquota não é exceção."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "A base de cálculo do IPTU não precisa observar a noventena."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "A alíquota exige noventena, mas a base de cálculo continua sujeita à anterioridade anual."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "A majoração do IPTU exige lei ordinária, não lei complementar."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "O IPTU não está excepcionado das duas anterioridades."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: a base de cálculo do IPTU escapa da noventena, mas respeita o exercício financeiro."
+      }
+    ],
+    "guarde": "IPTU: base de cálculo foge da noventena; alíquota obedece às duas anterioridades.",
+    "base": [
+      "Constituição Federal de 1988, art. 150, III, b e c, e § 1º"
+    ]
+  },
+  {
+    "h": "7114daea1be70b17",
+    "materia": "Direito Tributário",
+    "gabarito": "D",
+    "cobra": "Regras comuns de não cumulatividade do IBS e da CBS.",
+    "caminho": [
+      "A reforma criou IBS e CBS como tributos gêmeos.",
+      "A Constituição manda que observem as mesmas regras de não cumulatividade e creditamento."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Imunidade e isenção não geram os mesmos efeitos de crédito que a alíquota zero."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Crédito de IBS não compensa débito de CBS, pois são tributos distintos."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Bens de uso e consumo pessoal são justamente a exceção ao creditamento."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "Correta: IBS e CBS seguem as mesmas regras de não cumulatividade e creditamento."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "A lei complementar garante o crédito integral e imediato dos bens de capital."
+      }
+    ],
+    "guarde": "IBS e CBS têm regras iguais, mas créditos separados.",
+    "base": [
+      "Constituição Federal de 1988, arts. 149-B, 156-A, § 1º, VIII, e 195, § 16",
+      "Lei Complementar 214/2025"
+    ]
+  },
+  {
+    "h": "8066774108560b3e",
+    "materia": "Direito Tributário",
+    "gabarito": "E",
+    "cobra": "Capacidade contributiva aplicada a impostos e a taxas.",
+    "caminho": [
+      "A regra de graduação pela capacidade econômica cita expressamente os impostos.",
+      "Taxas se vinculam ao custo da atuação estatal."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O item estende às taxas um dever que o texto constitucional dirige aos impostos."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: a taxa remunera atividade estatal e não precisa ser graduada como os impostos."
+      }
+    ],
+    "guarde": "A Constituição manda graduar impostos, sempre que possível, pela capacidade econômica.",
+    "base": [
+      "Constituição Federal de 1988, art. 145, § 1º e § 2º"
+    ]
+  },
+  {
+    "h": "66504747a8defcc2",
+    "materia": "Direito Tributário",
+    "gabarito": "A",
+    "cobra": "Jurisprudência do STF sobre o alcance das imunidades.",
+    "caminho": [
+      "Teste cada alternativa contra o entendimento do STF.",
+      "A imunidade recíproca protege o ente, mas não apaga dívida anterior de quem ele sucedeu."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "Correta: o ente sucessor responde pelos tributos de fatos geradores anteriores à sucessão."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "A imunidade dos partidos alcança o IOF sobre aplicações financeiras."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "As exportações indiretas por trading também são imunes às contribuições sobre a receita."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Imóvel público cedido a empresa que explora atividade econômica paga IPTU."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "A imunidade do livro alcança o livro eletrônico."
+      }
+    ],
+    "guarde": "Sucessor imune paga a dívida tributária que já existia antes da sucessão.",
+    "base": [
+      "Constituição Federal de 1988, art. 150, VI",
+      "STF, Temas 224, 385, 593 e 674 de repercussão geral"
+    ]
+  },
+  {
+    "h": "28279cdad368825c",
+    "materia": "Direito Tributário",
+    "gabarito": "A",
+    "cobra": "Fato gerador como critério da natureza específica do tributo no CTN.",
+    "caminho": [
+      "O CTN de 1966 usa o fato gerador para identificar a espécie.",
+      "As espécies previstas no Código são três: impostos, taxas e contribuições de melhoria."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "Correta: o critério separa impostos das taxas e das contribuições de melhoria."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Contribuições sociais não entram na classificação tripartida do CTN."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Contribuições sociais e empréstimos compulsórios se distinguem pela destinação ou restituição."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Esses tributos não são diferenciados apenas pelo fato gerador."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "O empréstimo compulsório é identificado pela promessa de restituição e pelos motivos."
+      }
+    ],
+    "guarde": "No CTN, o fato gerador distingue impostos, taxas e contribuições de melhoria.",
+    "base": [
+      "Lei 5.172/1966 (CTN), arts. 4º e 5º"
+    ]
+  },
+  {
+    "h": "49a74495a1850359",
+    "materia": "Direito Tributário",
+    "gabarito": "C",
+    "cobra": "Imposto incidente no transporte interestadual de cargas.",
+    "caminho": [
+      "Identifique o serviço: transporte entre dois estados.",
+      "Transporte interestadual e intermunicipal é campo do ICMS."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "O ISS não alcança o transporte interestadual."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Há incidência tributária sobre a prestação."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "Correta: o ICMS estadual incide sobre transporte interestadual."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "O IPVA recai sobre a propriedade do veículo, não sobre o serviço prestado."
+      }
+    ],
+    "guarde": "Transporte dentro do município é ISS; entre municípios ou estados é ICMS.",
+    "base": [
+      "Constituição Federal de 1988, art. 155, II",
+      "Lei Complementar 87/1996, art. 2º, II"
+    ]
+  },
+  {
+    "h": "254df7bd4a6f37ae",
+    "materia": "Direito Tributário",
+    "gabarito": "B",
+    "cobra": "Incidência de ISS e ICMS em locação, planos de saúde e franquia.",
+    "caminho": [
+      "Locação pura de móveis não é prestação de serviço.",
+      "Planos de saúde e franquia são tributados pelo ISS segundo o STF."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "O item I é falso: locação de móveis não sofre ISS."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "Correta: só o item II está certo."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O item I é falso."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "O item III é falso, pois a franquia sofre ISS e não ICMS."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Há dois itens falsos."
+      }
+    ],
+    "guarde": "Locação de móveis não paga ISS; plano de saúde e franquia pagam.",
+    "base": [
+      "STF, Súmula Vinculante 31",
+      "STF, Temas 300 e 581 de repercussão geral",
+      "Lei Complementar 116/2003"
+    ]
+  },
+  {
+    "h": "c7de568d8f7a22a5",
+    "materia": "Direito Tributário",
+    "gabarito": "D",
+    "cobra": "Competência e alteração dos impostos sobre comércio exterior.",
+    "caminho": [
+      "Impostos de importação e exportação têm função extrafiscal.",
+      "Por isso o Executivo pode alterar alíquotas nos limites da lei."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "A instituição é por lei, mas a alíquota pode ser alterada pelo Executivo."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Receitas de exportação são imunes às contribuições sociais."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O imposto de exportação alcança produto nacional ou nacionalizado."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "Correta: a Constituição permite ao Executivo alterar as alíquotas do imposto de exportação."
+      }
+    ],
+    "guarde": "Alíquotas de II, IE, IPI e IOF podem ser alteradas pelo Executivo, nos limites legais.",
+    "base": [
+      "Constituição Federal de 1988, arts. 149, § 2º, I, e 153, II e § 1º"
+    ]
+  },
+  {
+    "h": "0143e193f4c25617",
+    "materia": "Direito Tributário",
+    "gabarito": "C",
+    "cobra": "Conceito legal de tributo e sua diferença para a sanção.",
+    "caminho": [
+      "Releia a definição de tributo do CTN.",
+      "Ela exclui o que constitua sanção de ato ilícito."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "Correta: o tributo não é punição; a punição pecuniária é a multa."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "O item reproduz a definição legal, portanto não está errado."
+      }
+    ],
+    "guarde": "Tributo não é sanção de ato ilícito; multa não é tributo.",
+    "base": [
+      "Lei 5.172/1966 (CTN), art. 3º"
+    ]
+  },
+  {
+    "h": "64a7b55b065e907d",
+    "materia": "Direito Tributário",
+    "gabarito": "C",
+    "cobra": "Momento da compensação de tributo discutido em juízo.",
+    "caminho": [
+      "Compensação extingue o crédito tributário.",
+      "Se o tributo está em discussão judicial, é preciso esperar o trânsito em julgado."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "Correta: a compensação só ocorre após a decisão definitiva favorável ao contribuinte."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "A lei veda compensar antes do trânsito em julgado, logo o item não está errado."
+      }
+    ],
+    "guarde": "Tributo contestado em juízo só se compensa depois do trânsito em julgado.",
+    "base": [
+      "Lei 5.172/1966 (CTN), arts. 156, II, e 170-A"
+    ]
+  },
+  {
+    "h": "94c156bc9507fdfa",
+    "materia": "Direito Tributário",
+    "gabarito": "C",
+    "cobra": "Divisa entre ICMS e ISS na colocação de carpetes com material do prestador.",
+    "caminho": [
+      "Veja quem fornece o material.",
+      "A lista do ISS abrange a colocação de carpetes com material fornecido pelo tomador.",
+      "Se o prestador fornece o carpete, a mercadoria fica no campo do ICMS."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "Correta: o fornecimento da mercadoria pelo prestador, fora da competência municipal, é fato gerador do ICMS."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Negar a incidência ignora que há circulação de mercadoria fora da lista municipal."
+      }
+    ],
+    "guarde": "Na colocação de carpete, o material fornecido pelo prestador atrai o ICMS.",
+    "base": [
+      "Lei Complementar 116/2003, lista anexa, item 7.06",
+      "Lei Complementar 87/1996, art. 2º"
+    ]
+  },
+  {
+    "h": "56f0f220ace917e8",
+    "materia": "Auditoria",
+    "gabarito": "C",
+    "cobra": "Responsabilidade da alta administração no gerenciamento de riscos de fraude.",
+    "caminho": [
+      "Risco de fraude pede controle específico.",
+      "A gestão é quem responde pelo gerenciamento, apoiada por comitês."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "Correta: cabe à alta administração gerenciar a probabilidade de fraude e corrupção."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "O item não transfere a responsabilidade para a auditoria, por isso não está errado."
+      }
+    ],
+    "guarde": "Quem gerencia o risco de fraude é a gestão; a auditoria avalia.",
+    "base": [
+      "Decreto 9.203/2017, art. 17",
+      "IIA, Modelo das Três Linhas (2020)"
+    ]
+  },
+  {
+    "h": "df3d111075643a7f",
+    "materia": "Auditoria",
+    "gabarito": "C",
+    "cobra": "Programa de avaliação da qualidade da auditoria interna.",
+    "caminho": [
+      "O comando pede o programa que avalia a própria unidade de auditoria.",
+      "Qualidade e melhoria contínua formam o PGMQ."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Governança colaborativa não é o programa de qualidade da auditoria interna."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Auditoria contínua é técnica de monitoramento de dados e processos."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "O nome está incompleto e não corresponde ao programa previsto nas normas."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Correta: o Programa de Gestão e Melhoria da Qualidade avalia e melhora a atividade de auditoria."
+      }
+    ],
+    "guarde": "PGMQ avalia a qualidade da auditoria interna; PAINT planeja e RAINT relata.",
+    "base": [
+      "IN SFC/CGU 3/2017",
+      "IIA, Normas Globais de Auditoria Interna (2024)"
+    ]
+  },
+  {
+    "h": "1e838ff8c7f0939a",
+    "materia": "Auditoria",
+    "gabarito": "A",
+    "cobra": "Avaliações independentes no componente de monitoramento do COSO.",
+    "caminho": [
+      "Monitoramento reúne avaliações contínuas e independentes.",
+      "As independentes são periódicas e variam conforme o risco."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "Correta: escopo e frequência variam com a avaliação de riscos."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Critérios de órgãos normatizadores não definem essas avaliações."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Identificar riscos é papel do componente de avaliação de riscos."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Estar inserida nos processos é característica das avaliações contínuas."
+      }
+    ],
+    "guarde": "COSO: avaliação contínua vive no processo; a independente é periódica e baseada em risco.",
+    "base": [
+      "COSO, Controle Interno: Estrutura Integrada (2013), princípio 16"
+    ]
+  },
+  {
+    "h": "33b6538d35e03bce",
+    "materia": "Auditoria",
+    "gabarito": "C",
+    "cobra": "Exemplos de atividades de controle.",
+    "caminho": [
+      "Atividades de controle são as ações que reduzem riscos.",
+      "Segregação, alçadas e conciliações são os exemplos clássicos."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "Correta: os três são atividades de controle."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Nenhum dos exemplos pertence exclusivamente a outro componente."
+      }
+    ],
+    "guarde": "Segregar, autorizar e conciliar são atividades de controle.",
+    "base": [
+      "COSO, Controle Interno: Estrutura Integrada (2013), componente atividades de controle"
+    ]
+  },
+  {
+    "h": "db306e3518398093",
+    "materia": "Auditoria",
+    "gabarito": "E",
+    "cobra": "Diferença entre testes de observância e testes substantivos.",
+    "caminho": [
+      "Observância testa controles.",
+      "Substantivos testam os dados e saldos."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O item troca as definições: descreveu o teste substantivo."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: validar dados do sistema é objetivo dos testes substantivos."
+      }
+    ],
+    "guarde": "Observância verifica controles; substantivo verifica números.",
+    "base": [
+      "NBC TA 330 (R1)",
+      "IN SFC 1/2001, testes de auditoria"
+    ]
+  },
+  {
+    "h": "4de00050468aab1e",
+    "materia": "Auditoria",
+    "gabarito": "E",
+    "cobra": "Tratamento de recomendações de auditoria não implementadas.",
+    "caminho": [
+      "O gestor pode assumir o risco, mas precisa justificar.",
+      "Sem registro formal não há prestação de contas."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O item dispensa a justificativa, o que contraria o dever de motivar e prestar contas."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: a recusa de recomendação exige justificativa formal."
+      }
+    ],
+    "guarde": "Recomendação pode ser recusada com risco assumido e justificado, nunca em silêncio.",
+    "base": [
+      "IN SFC/CGU 3/2017",
+      "IIA, Normas Globais de Auditoria Interna (2024), monitoramento e aceitação de riscos"
+    ]
+  },
+  {
+    "h": "857d39b6a224931c",
+    "materia": "Auditoria",
+    "gabarito": "E",
+    "cobra": "Objetivo dos testes substantivos.",
+    "caminho": [
+      "Pergunte o que o teste examina.",
+      "Adequação de controles internos é objeto do teste de controle."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O item descreve o teste de controle, não o substantivo."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: o substantivo busca distorções relevantes em saldos, transações e divulgações."
+      }
+    ],
+    "guarde": "Teste substantivo procura distorção; teste de controle avalia o controle.",
+    "base": [
+      "NBC TA 330 (R1), item 4"
+    ]
+  },
+  {
+    "h": "a83084c46a817a98",
+    "materia": "Auditoria",
+    "gabarito": "E",
+    "cobra": "Diferença entre documentação de auditoria e arquivo de auditoria.",
+    "caminho": [
+      "A NBC TA 230 define os dois termos.",
+      "O registro dos procedimentos, evidências e conclusões é a documentação."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O item usa o nome arquivo para a definição de documentação."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: arquivo de auditoria são as pastas ou mídias que guardam a documentação."
+      }
+    ],
+    "guarde": "Documentação é o registro; arquivo é onde o registro fica.",
+    "base": [
+      "NBC TA 230 (R1), item 6"
+    ]
+  },
+  {
+    "h": "b0151018d31e5126",
+    "materia": "Auditoria",
+    "gabarito": "C",
+    "cobra": "Seção de responsabilidades do auditor no relatório.",
+    "caminho": [
+      "O relatório tem seção própria sobre o que o auditor responde.",
+      "Nela se explica o limite da segurança razoável."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "Correta: segurança razoável é alta, mas não garante detectar toda distorção relevante."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "O item está de acordo com a norma do relatório."
+      }
+    ],
+    "guarde": "Segurança razoável é alta, não absoluta.",
+    "base": [
+      "NBC TA 700, responsabilidades do auditor"
+    ]
+  },
+  {
+    "h": "0b5df32c9e6e0e3e",
+    "materia": "Auditoria",
+    "gabarito": "C",
+    "cobra": "Inconsistência entre evidências de fontes diferentes.",
+    "caminho": [
+      "Evidências que se contradizem não podem ser ignoradas.",
+      "O auditor ajusta os procedimentos para resolver o conflito."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "Correta: é preciso modificar ou acrescentar procedimentos."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "A norma exige exatamente essa providência, logo o item não está errado."
+      }
+    ],
+    "guarde": "Evidência inconsistente pede mais procedimento.",
+    "base": [
+      "NBC TA 500 (R1), item 11"
+    ]
+  },
+  {
+    "h": "a4c1c08c24aefbe5",
+    "materia": "Auditoria",
+    "gabarito": "C",
+    "cobra": "Os cinco componentes do controle interno do COSO.",
+    "caminho": [
+      "Memorize: ambiente, riscos, atividades, informação e monitoramento.",
+      "Elimine as opções com organograma, auditoria ou compliance."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Ambiente de experiência e organograma de controle não são componentes."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Organograma e auditoria não são componentes."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "Correta: traz os cinco componentes."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Organograma de controle e auditoria não fazem parte do modelo."
+      }
+    ],
+    "guarde": "COSO: ambiente, avaliação de riscos, atividades de controle, informação e comunicação, monitoramento.",
+    "base": [
+      "COSO, Controle Interno: Estrutura Integrada (2013)"
+    ]
+  },
+  {
+    "h": "ccacbcd83e0195e8",
+    "materia": "Auditoria",
+    "gabarito": "E",
+    "cobra": "Fatores que alteram o tamanho da amostra em testes de controle.",
+    "caminho": [
+      "Procure o fator que permite testar menos itens.",
+      "Tolerar mais desvio reduz a amostra necessária."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Levar mais em conta os controles aumenta a amostra."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Maior taxa esperada de desvio aumenta a amostra."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Maior segurança desejada aumenta a amostra."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Em população grande, a quantidade de unidades quase não interfere e não reduz a amostra."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: aumentar a taxa tolerável de desvio reduz a amostra."
+      }
+    ],
+    "guarde": "Mais tolerância, menor amostra; mais desvio esperado ou mais segurança, maior amostra.",
+    "base": [
+      "NBC TA 530, apêndice 2"
+    ]
+  },
+  {
+    "h": "0b5e7af57e169cf2",
+    "materia": "Língua Portuguesa",
+    "gabarito": "D",
+    "cobra": "Correlação de tempos verbais: futuro, pretérito perfeito e presente.",
+    "caminho": [
+      "Na frase, seremos é futuro, fomos é pretérito perfeito e somos é presente.",
+      "Ache a sequência que repete os três, sem formas erradas."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Viremos, vimos e viemos não repetem a ordem pedida."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Compomos e compusemos estão com os tempos invertidos."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Fazeremos não existe; o futuro de fazer é faremos."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "Correta: futuro, pretérito perfeito e presente."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Havemos e hemos não formam pretérito perfeito e presente nessa ordem."
+      }
+    ],
+    "guarde": "Verbos derivados seguem o primitivo: entreter conjuga como ter.",
+    "base": [
+      "Gramática normativa: conjugação dos verbos ter, vir, pôr, fazer e haver"
+    ]
+  },
+  {
+    "h": "f99ac62079cd4221",
+    "materia": "Língua Portuguesa",
+    "gabarito": "A",
+    "cobra": "Uso de ao encontro de e de encontro a.",
+    "caminho": [
+      "Ao encontro de indica concordância ou aproximação favorável.",
+      "De encontro a indica choque ou oposição."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "Correta: o caminhão colidiu com o poste, então o certo é foi de encontro ao poste."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Notícias favoráveis às expectativas vão ao encontro delas."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Atender aos desejos é ir ao encontro deles."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Dificuldades contrárias a notícias agradáveis vão de encontro a elas."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Resultados que contrariam sonhos vão de encontro a eles."
+      }
+    ],
+    "guarde": "Ao encontro é a favor; de encontro é contra.",
+    "base": [
+      "Gramática normativa: locuções prepositivas"
+    ]
+  },
+  {
+    "h": "7826f619c4f17638",
+    "materia": "Língua Portuguesa",
+    "gabarito": "B",
+    "cobra": "Casos de crase facultativa.",
+    "caminho": [
+      "Crase é facultativa antes de possessivo feminino, de nome próprio feminino e após até.",
+      "Procure um desses contextos."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Em favorável às inovações a preposição e o artigo plural são exigidos."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "Correta: antes de sua, o artigo é opcional, logo a crase também."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "A expressão pedimos à felicidade exige preposição e artigo."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Em às mãos cheias trata-se de locução adverbial com crase obrigatória."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Essenciais à humanidade exige preposição e artigo."
+      }
+    ],
+    "guarde": "Antes de pronome possessivo feminino no singular, a crase é facultativa.",
+    "base": [
+      "Gramática normativa: emprego do acento grave"
+    ]
+  },
+  {
+    "h": "972584393be5c896",
+    "materia": "Língua Portuguesa",
+    "gabarito": "C",
+    "cobra": "Formação de palavras com prefixo e sufixo.",
+    "caminho": [
+      "Embranquecimento traz prefixo em, radical branc e sufixos.",
+      "Procure outra palavra com prefixo e sufixo juntos."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Folhagem tem apenas sufixo."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Dança é derivação regressiva do verbo dançar."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "Correta: impaciente reúne o prefixo im e o sufixo ente."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Desfazer tem apenas prefixo."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Camponês tem apenas sufixo."
+      }
+    ],
+    "guarde": "Identifique o radical e conte o que vem antes e depois.",
+    "base": [
+      "Gramática normativa: derivação prefixal e sufixal"
+    ]
+  },
+  {
+    "h": "49257ce8ab5aa419",
+    "materia": "Língua Portuguesa",
+    "gabarito": "D",
+    "cobra": "Reconhecimento de tipologias textuais.",
+    "caminho": [
+      "O trecho caracteriza Dandara com qualidades.",
+      "Também relata ações dela ao longo da história."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Há descrição, mas não há defesa de tese."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Não há argumentação em favor de um ponto de vista."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Não há instrução ou ordem ao leitor."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "Correta: conta ações e detalha características."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "O texto não dá instruções."
+      }
+    ],
+    "guarde": "Ações no tempo indicam narração; qualidades indicam descrição.",
+    "base": [
+      "Teoria dos tipos textuais"
+    ]
+  },
+  {
+    "h": "0cfaad91648b8cf2",
+    "materia": "Língua Portuguesa",
+    "gabarito": "A",
+    "cobra": "Adjetivo complementado por grupo prepositivo.",
+    "caminho": [
+      "Localize o adjetivo de cada frase.",
+      "Veja qual vem completado por preposição e nome."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "Correta: satisfeito é completado por com a performance do time."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Nervosos é intensificado pelo advérbio muito."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Verde é especificado pelo substantivo musgo, sem preposição."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Orgulhosa é completado por uma oração iniciada por que."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Desde o ano passado liga-se ao verbo, não ao adjetivo veloz."
+      }
+    ],
+    "guarde": "Grupo prepositivo começa por preposição e completa o adjetivo.",
+    "base": [
+      "Gramática normativa: complemento nominal"
+    ]
+  },
+  {
+    "h": "3ff59d8c7bb6a8f2",
+    "materia": "Língua Portuguesa",
+    "gabarito": "B",
+    "cobra": "Distinção entre adjunto adnominal e adjuntos adverbiais.",
+    "caminho": [
+      "Veja a que palavra cada termo se liga.",
+      "Termos ligados ao verbo morreu indicam circunstância.",
+      "O termo ligado ao nome noite caracteriza o nome."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Indica o horário em que morreu: adjunto adverbial de tempo."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "Correta: especifica o substantivo noite, sendo adjunto adnominal."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Indica a causa da morte: adjunto adverbial."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Indica o lugar em que ia jogar: adjunto adverbial."
+      }
+    ],
+    "guarde": "Ligado a nome é adnominal; ligado a verbo é adverbial.",
+    "base": [
+      "Gramática normativa: termos da oração"
+    ]
+  },
+  {
+    "h": "fbfbf951ad5bd25f",
+    "materia": "Língua Portuguesa",
+    "gabarito": "D",
+    "cobra": "Ortografia das palavras com CH e X.",
+    "caminho": [
+      "Leia cada palavra buscando a grafia do dicionário.",
+      "Apenas uma frase não traz erro."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "O correto é coxo, pessoa que manca."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "O correto é caixote."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O correto é enxugar."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "Correta: cachimbo se escreve com CH."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "O correto é pexote."
+      }
+    ],
+    "guarde": "Coxo manca; cocho é o recipiente de alimentar animais.",
+    "base": [
+      "Vocabulário Ortográfico da Língua Portuguesa (VOLP)"
+    ]
+  },
+  {
+    "h": "7d8424ca5b5eddbd",
+    "materia": "Língua Portuguesa",
+    "gabarito": "A",
+    "cobra": "Mudança de classe gramatical em palavra repetida.",
+    "caminho": [
+      "Observe a função de cada ocorrência.",
+      "Uma palavra pode ser substantivo em um lugar e adjetivo em outro."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "Correta: em um velho é substantivo; em um velho autor é adjetivo."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Homem é substantivo nas duas ocorrências."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Rude é adjetivo nas duas frases."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Lama é substantivo nas duas ocorrências."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Crítica é substantivo nas duas ocorrências."
+      }
+    ],
+    "guarde": "A classe da palavra depende do emprego na frase.",
+    "base": [
+      "Gramática normativa: substantivação e classes de palavras"
+    ]
+  },
+  {
+    "h": "94f0c65dce66a0b5",
+    "materia": "Língua Portuguesa",
+    "gabarito": "C",
+    "cobra": "Relação lógica entre dois períodos.",
+    "caminho": [
+      "Teste um conectivo entre os períodos.",
+      "O advérbio assim introduz consequência ou conclusão."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Não há comparação: o primeiro é uma máxima sobre quem caiu."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "O segundo período é consequência, não causa."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "Correta: Assim apresenta o que decorre do primeiro período."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "A relação é de contraste, não de sucessão no tempo."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Há comparação de preferência, não alternância."
+      }
+    ],
+    "guarde": "Assim, logo e portanto apontam conclusão.",
+    "base": [
+      "Gramática normativa: conectivos conclusivos"
+    ]
+  },
+  {
+    "h": "b43eff8f864549d1",
+    "materia": "Língua Portuguesa",
+    "gabarito": "B",
+    "cobra": "Falha de argumentação por generalização indevida.",
+    "caminho": [
+      "Separe a premissa da conclusão.",
+      "Um recorte sobre alguns clubes vira regra sobre todo investimento."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "O problema central não é a falta de um dado, mas o salto para a regra geral."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "Correta: parte de um caso e generaliza para qualquer investimento."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O trecho usa um exemplo, o dos clubes."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Não há contradição entre as duas partes."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Haver ponto de vista não invalida um argumento."
+      }
+    ],
+    "guarde": "De poucos casos não se tira lei geral.",
+    "base": [
+      "Lógica informal: falácia da generalização apressada"
+    ]
+  },
+  {
+    "h": "9f1436a23a859280",
+    "materia": "Língua Portuguesa",
+    "gabarito": "E",
+    "cobra": "Analogia e manutenção da relação entre pares de palavras.",
+    "caminho": [
+      "Descubra a relação do primeiro par.",
+      "O segundo par precisa repetir a mesma relação."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Bombeiro atua sobre incêndio e médico atua sobre doente: relação mantida."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Prefácio e portaria são a entrada de um livro e de um hotel: relação mantida."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Tato e paladar são sentidos ligados a um órgão: relação mantida."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Verão e inverno, noite e dia são opostos: relação mantida."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: enxame é coletivo de abelhas, mas constelação é coletivo de estrelas, não de céu."
+      }
+    ],
+    "guarde": "Na analogia, a segunda relação tem de ser igual à primeira.",
+    "base": [
+      "Raciocínio verbal: analogias"
+    ]
+  },
+  {
+    "h": "d60c551b6c6105db",
+    "materia": "Direito Civil",
+    "gabarito": "E",
+    "cobra": "Dano moral pedido por condomínio edilício.",
+    "caminho": [
+      "Dano moral de ente coletivo depende de honra objetiva própria.",
+      "O STJ entende que o condomínio não a possui para esse fim."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O item reconhece legitimidade que o STJ nega."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: o condomínio não sofre dano moral próprio; o direito é dos condôminos."
+      }
+    ],
+    "guarde": "Condomínio edilício não pleiteia dano moral em nome próprio.",
+    "base": [
+      "STJ, REsp 1.736.593/SP",
+      "Código Civil, arts. 186 e 1.348, II"
+    ]
+  },
+  {
+    "h": "611e31c6482ee793",
+    "materia": "Direito Civil",
+    "gabarito": "D",
+    "cobra": "Natureza e prazo da anulação por fraude contra credores.",
+    "caminho": [
+      "Fraude contra credores é defeito do negócio jurídico.",
+      "Defeito gera anulabilidade, com prazo decadencial."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "O prazo não é de três anos nem prescricional."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Não é nulidade."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O prazo é decadencial, não prescricional de dez anos."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "Correta: anulável em quatro anos de decadência, contados da celebração."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "O vício gera anulabilidade, não nulidade."
+      }
+    ],
+    "guarde": "Vícios do negócio: anulável, quatro anos de decadência.",
+    "base": [
+      "Código Civil, arts. 158, 171, II, e 178, II"
+    ]
+  },
+  {
+    "h": "bf6558c55cbaae5b",
+    "materia": "Direito Civil",
+    "gabarito": "E",
+    "cobra": "Prazo geral de vigência das leis.",
+    "caminho": [
+      "Sem disposição em contrário há vacatio legis.",
+      "O prazo geral é de 45 dias no país."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O item afirma vigência no dia útil seguinte, o que a lei não prevê."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: a lei começa a vigorar 45 dias depois de publicada."
+      }
+    ],
+    "guarde": "Silêncio da lei: 45 dias no Brasil e três meses no exterior.",
+    "base": [
+      "Decreto-Lei 4.657/1942 (LINDB), art. 1º"
+    ]
+  },
+  {
+    "h": "29bfb86f2d233c9e",
+    "materia": "Direito Civil",
+    "gabarito": "E",
+    "cobra": "Guarda facultativa de registros de acesso a aplicações no Marco Civil.",
+    "caminho": [
+      "A lei trata da opção por não guardar registros.",
+      "Ela diz que isso, sozinho, não gera responsabilidade."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O item contraria a regra expressa do Marco Civil."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: não guardar os registros não implica, por si, responsabilidade pelo ato de terceiro."
+      }
+    ],
+    "guarde": "Não guardar registro facultativo não torna o provedor responsável por terceiros.",
+    "base": [
+      "Lei 12.965/2014, art. 17"
+    ]
+  },
+  {
+    "h": "c9500a35cc154bc3",
+    "materia": "Direito Civil",
+    "gabarito": "A",
+    "cobra": "Relações sujeitas ao Código de Defesa do Consumidor segundo o STJ.",
+    "caminho": [
+      "Procure a relação com fornecedor no mercado de consumo.",
+      "Há súmulas distinguindo previdência aberta e autogestão."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "Correta: o CDC se aplica à entidade aberta de previdência complementar."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "A locação urbana segue a lei própria."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Não há consumo entre condomínio e condôminos."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Planos de autogestão estão fora do CDC."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "A relação do advogado com o cliente segue o Estatuto da Advocacia."
+      }
+    ],
+    "guarde": "Previdência aberta tem CDC; a fechada e a autogestão não.",
+    "base": [
+      "STJ, Súmulas 563 e 608"
+    ]
+  },
+  {
+    "h": "605ad7bfb3ba8fac",
+    "materia": "Direito Civil",
+    "gabarito": "C",
+    "cobra": "Aplicação do CDC às instituições financeiras.",
+    "caminho": [
+      "Serviço bancário é serviço de consumo.",
+      "A matéria está sumulada."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "Correta: o CDC é aplicável às instituições financeiras."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "A súmula confirma o item, portanto ele não está errado."
+      }
+    ],
+    "guarde": "Banco se submete ao CDC.",
+    "base": [
+      "STJ, Súmula 297",
+      "Lei 8.078/1990, art. 3º, § 2º"
+    ]
+  },
+  {
+    "h": "3a14c88a62dc93cc",
+    "materia": "Direito Civil",
+    "gabarito": "D",
+    "cobra": "Transmissão da dívida a terceiro com liberação do devedor.",
+    "caminho": [
+      "Quem muda é o devedor.",
+      "Há consentimento expresso do credor e exoneração do primitivo."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Sub-rogação substitui o credor que foi pago."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Cessão de crédito transfere a posição do credor."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "A novação cria dívida nova, o que o enunciado não menciona."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "Correta: é a assunção de dívida."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Remissão é o perdão da dívida."
+      }
+    ],
+    "guarde": "Assunção de dívida: novo devedor, mesma dívida, credor consente.",
+    "base": [
+      "Código Civil, art. 299"
+    ]
+  },
+  {
+    "h": "26c594f978f9b256",
+    "materia": "Direito Civil",
+    "gabarito": "E",
+    "cobra": "Responsabilidade do banco por fraude de terceiro.",
+    "caminho": [
+      "A fraude em contratação bancária é risco da atividade.",
+      "Trata-se de fortuito interno, que não exclui o dever de indenizar."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "O fato de terceiro ligado à atividade não afasta a responsabilidade."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "A fraude é fortuito interno, e não externo."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "A responsabilidade é objetiva, mas não no modelo de risco integral."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "A inscrição indevida dispensa prova do prejuízo."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: responsabilidade objetiva pelo risco do empreendimento."
+      }
+    ],
+    "guarde": "Fraude bancária é fortuito interno: o banco responde.",
+    "base": [
+      "STJ, Súmula 479",
+      "Lei 8.078/1990, art. 14"
+    ]
+  },
+  {
+    "h": "1ba8ea78b3565a2f",
+    "materia": "Direito Processual Civil",
+    "gabarito": "E",
+    "cobra": "Momento da intervenção anômala de ente público.",
+    "caminho": [
+      "A intervenção anômala está em lei especial.",
+      "Ela não fixa a fase de saneamento como limite."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O item cria um limite temporal que a lei não prevê."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: o ente pode intervir a qualquer tempo, recebendo o processo no estado em que está."
+      }
+    ],
+    "guarde": "Intervenção anômala não se limita à fase de saneamento.",
+    "base": [
+      "Lei 9.469/1997, art. 5º"
+    ]
+  },
+  {
+    "h": "0d5b90d66f1ebc0d",
+    "materia": "Direito Processual Civil",
+    "gabarito": "E",
+    "cobra": "Fonte que rege a cooperação jurídica internacional no CPC.",
+    "caminho": [
+      "Releia a regra de abertura do capítulo.",
+      "A cooperação é regida por tratado de que o Brasil faz parte."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O item afirma que os parâmetros vêm de lei ordinária nacional, mas o Código remete ao tratado."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: a cooperação segue o tratado e, na falta dele, a reciprocidade."
+      }
+    ],
+    "guarde": "Cooperação internacional: tratado primeiro; sem tratado, reciprocidade diplomática.",
+    "base": [
+      "Lei 13.105/2015 (CPC), art. 26, caput e § 1º"
+    ]
+  },
+  {
+    "h": "aa9a18882e801087",
+    "materia": "Direito Processual Civil",
+    "gabarito": "E",
+    "cobra": "Prazo supletivo para atos da parte no processo civil.",
+    "caminho": [
+      "A lei não fixou e o juiz também não.",
+      "Aplica-se o prazo geral do Código."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "A complexidade orienta o juiz ao fixar prazo, não supre o silêncio."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Há coincidência de número com os embargos, mas a regra não remete a eles."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Dez dias não é o prazo supletivo."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "O prazo do juiz para despachar não vincula a parte."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: o prazo geral é de cinco dias."
+      }
+    ],
+    "guarde": "Sem lei e sem juiz: cinco dias.",
+    "base": [
+      "Lei 13.105/2015 (CPC), art. 218, § 3º"
+    ]
+  },
+  {
+    "h": "e1ea0ddf173abd62",
+    "materia": "Direito Processual Civil",
+    "gabarito": "E",
+    "cobra": "Acórdãos que servem de paradigma em embargos de divergência.",
+    "caminho": [
+      "Os embargos comparam julgados de recursos e de competência originária.",
+      "O STJ recusa como paradigma ações de garantia constitucional."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O item admite paradigmas que a jurisprudência do STJ rejeita."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: habeas corpus, mandado de segurança e similares não servem de paradigma."
+      }
+    ],
+    "guarde": "Ação de garantia constitucional não serve de paradigma em embargos de divergência.",
+    "base": [
+      "STJ, jurisprudência sobre embargos de divergência",
+      "Lei 13.105/2015 (CPC), art. 1.043"
+    ]
+  },
+  {
+    "h": "152365f25c46cb38",
+    "materia": "Direito Processual Civil",
+    "gabarito": "E",
+    "cobra": "Alegações novas depois da contestação.",
+    "caminho": [
+      "A regra é concentrar a defesa na contestação.",
+      "Há exceções, como as matérias que o juiz conhece de ofício."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O item ignora as exceções legais."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: matéria cognoscível de ofício pode ser alegada depois da contestação."
+      }
+    ],
+    "guarde": "Após a contestação cabe alegar fato superveniente, matéria de ofício e o que a lei autorize.",
+    "base": [
+      "Lei 13.105/2015 (CPC), art. 342"
+    ]
+  },
+  {
+    "h": "cde9731b7cfb9bb7",
+    "materia": "Direito Processual Civil",
+    "gabarito": "E",
+    "cobra": "Natureza da jurisdição entre os métodos de solução de conflitos.",
+    "caminho": [
+      "Autocomposição: as próprias partes resolvem.",
+      "Heterocomposição: um terceiro imparcial decide."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Descreve autocomposição, não jurisdição."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Heterocomposição sempre exige terceiro."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Terceiro que decide não caracteriza autocomposição."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Jurisdição não é método autocompositivo."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: jurisdição é heterocomposição por terceiro imparcial."
+      }
+    ],
+    "guarde": "Jurisdição: o Estado-juiz decide no lugar das partes.",
+    "base": [
+      "Teoria geral do processo: jurisdição",
+      "Lei 13.105/2015 (CPC), art. 16"
+    ]
+  },
+  {
+    "h": "550a34a85e15e93d",
+    "materia": "Direito Processual Civil",
+    "gabarito": "A",
+    "cobra": "Matérias alegadas em preliminar de contestação.",
+    "caminho": [
+      "O CPC de 2015 eliminou os antigos incidentes autônomos.",
+      "Valor da causa e gratuidade estão na lista de preliminares."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "Correta: os dois temas são preliminares da contestação."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "A lei permite e manda alegar ambos."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Não há incidente separado para a gratuidade."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Não há incidente separado para o valor da causa."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Os incidentes autônomos foram extintos."
+      }
+    ],
+    "guarde": "Na contestação concentram-se as preliminares, inclusive valor da causa e gratuidade.",
+    "base": [
+      "Lei 13.105/2015 (CPC), art. 337, III e XIII"
+    ]
+  },
+  {
+    "h": "4aa5d0e8fd7c85b9",
+    "materia": "Direito Processual Civil",
+    "gabarito": "B",
+    "cobra": "Intervenção de terceiro cabível contra o alienante que garantiu o título.",
+    "caminho": [
+      "O risco é perder a coisa para terceiro: evicção.",
+      "A garantia da evicção se exerce por denunciação da lide."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Chamamento serve para coobrigados em dívida, como fiadores e devedores solidários."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "Correta: cabe denunciação da lide ao alienante imediato."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O Código admite uma única denunciação sucessiva."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Não há chamamento ao processo em caso de evicção."
+      }
+    ],
+    "guarde": "Evicção pede denunciação da lide; solidariedade pede chamamento.",
+    "base": [
+      "Lei 13.105/2015 (CPC), arts. 125, I e § 2º, e 130"
+    ]
+  },
+  {
+    "h": "b920903b1ad0e327",
+    "materia": "Direito Previdenciário",
+    "gabarito": "C",
+    "cobra": "Caráter não contributivo e custeio da assistência social.",
+    "caminho": [
+      "A assistência atende quem dela precisa.",
+      "Não exige contribuição do beneficiário.",
+      "É custeada pelo orçamento da seguridade e por outras fontes."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "Correta: o item reproduz o desenho constitucional da assistência."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Não há exigência de contribuição, portanto o item não está errado."
+      }
+    ],
+    "guarde": "Previdência contribui; assistência atende quem precisa; saúde é de todos.",
+    "base": [
+      "Constituição Federal de 1988, arts. 203 e 204"
+    ]
+  },
+  {
+    "h": "85b05721dba801b9",
+    "materia": "Direito Previdenciário",
+    "gabarito": "E",
+    "cobra": "Requisitos para pedir revisão de benefício indeferido.",
+    "caminho": [
+      "Revisão é reexame da decisão administrativa.",
+      "Ela não se limita a casos com prova nova."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O item condiciona a revisão a elementos novos, o que não é exigido sempre."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: cabe revisão também para reavaliar o que já está no processo."
+      }
+    ],
+    "guarde": "Revisão pode discutir erro na análise, com ou sem documento novo.",
+    "base": [
+      "IN PRES/INSS 128/2022, disposições sobre revisão",
+      "Lei 8.213/1991, art. 103"
+    ]
+  },
+  {
+    "h": "ee0f2b836a8c2209",
+    "materia": "Direito Previdenciário",
+    "gabarito": "B",
+    "cobra": "Acesso à assistência social sem contribuição.",
+    "caminho": [
+      "A LOAS define a assistência como política não contributiva.",
+      "O acesso depende de necessidade e dos requisitos de cada benefício ou serviço."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Tempo de contribuição não é critério da assistência."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "Correta: avaliam-se necessidades e requisitos, sem exigir contribuição."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O acesso aos serviços não depende de pagamento ao INSS."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Emprego formal não é requisito de proteção."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Não contribuir não prova, sozinho, o direito a benefícios."
+      }
+    ],
+    "guarde": "Assistência social é direito sem contribuição, mas com requisitos.",
+    "base": [
+      "Lei 8.742/1993 (LOAS), arts. 1º e 2º"
+    ]
+  },
+  {
+    "h": "053cf20bb1b78e74",
+    "materia": "Direito Previdenciário",
+    "gabarito": "C",
+    "cobra": "Órgão que operacionaliza o benefício de prestação continuada.",
+    "caminho": [
+      "O BPC é benefício da assistência social.",
+      "A concessão e a manutenção ficam a cargo do INSS."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "Correta: o INSS operacionaliza o BPC."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Ser assistencial não retira a operação do INSS."
+      }
+    ],
+    "guarde": "BPC é da assistência, mas quem opera é o INSS.",
+    "base": [
+      "Decreto 6.214/2007, art. 3º"
+    ]
+  },
+  {
+    "h": "9b4592634689a61b",
+    "materia": "Direito Previdenciário",
+    "gabarito": "C",
+    "cobra": "Benefícios do RGPS que exigem carência.",
+    "caminho": [
+      "Liste o que dispensa carência para a segurada empregada.",
+      "O auxílio-reclusão passou a exigir 24 contribuições."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Salário-família dispensa carência."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Auxílio-acidente dispensa carência."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "Correta: o auxílio-reclusão exige carência de 24 contribuições."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Salário-maternidade da empregada dispensa carência."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Benefício decorrente de acidente dispensa carência."
+      }
+    ],
+    "guarde": "Auxílio-reclusão tem carência de 24 meses.",
+    "base": [
+      "Lei 8.213/1991, arts. 25, IV, e 26",
+      "Lei 13.846/2019"
+    ]
+  },
+  {
+    "h": "59ef9d436c712f5b",
+    "materia": "Direito Previdenciário",
+    "gabarito": "C",
+    "cobra": "Regime previdenciário do servidor cedido sem ônus.",
+    "caminho": [
+      "A cessão não rompe o vínculo com o cargo efetivo.",
+      "O servidor continua no regime próprio de origem."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "Correta: o cedido permanece vinculado ao RPPS de origem."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Cessão não muda o regime, logo o item não está errado."
+      }
+    ],
+    "guarde": "Servidor cedido leva consigo o regime de origem.",
+    "base": [
+      "Lei 9.717/1998, art. 1º-A"
+    ]
+  },
+  {
+    "h": "68a8c3ac5006b911",
+    "materia": "Direito Previdenciário",
+    "gabarito": "E",
+    "cobra": "Risco atuarial em plano de contribuição definida.",
+    "caminho": [
+      "Na contribuição definida o benefício depende do saldo acumulado.",
+      "Não há promessa de benefício a cobrir com aportes extras."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O item descreve obrigação própria de plano de benefício definido."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: o patrocinador não cobre desequilíbrio na contribuição definida pura."
+      }
+    ],
+    "guarde": "Contribuição definida: risco do participante; benefício definido: risco do plano e do patrocinador.",
+    "base": [
+      "Lei Complementar 109/2001, art. 7º",
+      "Teoria atuarial: modalidades de plano"
+    ]
+  },
+  {
+    "h": "e19b2082d585884d",
+    "materia": "Direito Previdenciário",
+    "gabarito": "C",
+    "cobra": "Meios de ação do Programa de Educação Previdenciária.",
+    "caminho": [
+      "O programa quer disseminar conhecimento previdenciário.",
+      "Usa canais presenciais e virtuais."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "Correta: palestras, cursos e materiais digitais são formas de educação previdenciária."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "O programa não se limita ao presencial, portanto o item não está errado."
+      }
+    ],
+    "guarde": "Educação previdenciária usa meios presenciais e virtuais.",
+    "base": [
+      "INSS, Programa de Educação Previdenciária"
+    ]
+  },
+  {
+    "h": "03a2e19672cf6ecf",
+    "materia": "Direito do Trabalho",
+    "gabarito": "D",
+    "cobra": "Regras sobre início, desconto e pagamento de férias.",
+    "caminho": [
+      "Teste cada afirmação na CLT.",
+      "A lei protege o empregado quanto ao dia de início."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Na rescisão também há férias proporcionais, além das vencidas."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "É vedado descontar faltas diretamente do período de férias."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "A gratificação semestral não repercute nas férias."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "Correta: das opções, é a que reflete a proteção quanto ao início das férias, que a CLT estende aos dois dias antes do feriado."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "A alteração que causa prejuízo comprovado gera reparação."
+      }
+    ],
+    "guarde": "Férias não começam nos dois dias anteriores a feriado ou repouso semanal.",
+    "base": [
+      "Decreto-Lei 5.452/1943 (CLT), arts. 130, § 1º, 134, § 3º, e 146",
+      "TST, Súmulas 77 e 253"
+    ]
+  },
+  {
+    "h": "09b7f86570aead82",
+    "materia": "Direito do Trabalho",
+    "gabarito": "A",
+    "cobra": "Hipóteses de ausência justificada ao trabalho.",
+    "caminho": [
+      "Confira o número de dias de cada hipótese.",
+      "Nascimento, adoção ou guarda compartilhada: cinco dias."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "Correta: são cinco dias consecutivos."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Exames preventivos de câncer dão até três dias a cada doze meses."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Casamento dá até três dias consecutivos."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Alistamento eleitoral dá até dois dias, consecutivos ou não."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Falecimento dá até dois dias consecutivos."
+      }
+    ],
+    "guarde": "Art. 473: falecimento 2, casamento 3, nascimento 5.",
+    "base": [
+      "Decreto-Lei 5.452/1943 (CLT), art. 473"
+    ]
+  },
+  {
+    "h": "044176775bf935a5",
+    "materia": "Direito do Trabalho",
+    "gabarito": "B",
+    "cobra": "Contrapartida na redução de salário por norma coletiva.",
+    "caminho": [
+      "A norma coletiva pode reduzir salário.",
+      "A CLT exige então proteção contra dispensa imotivada durante a vigência."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "A contrapartida não é de qualquer natureza: a lei define a garantia."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "Correta: garantia de emprego aos atingidos durante a vigência."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "A contrapartida é exigida no caso de redução salarial."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "O acordo coletivo também pode tratar da redução."
+      }
+    ],
+    "guarde": "Reduziu salário por norma coletiva, garanta o emprego no período.",
+    "base": [
+      "Constituição Federal de 1988, art. 7º, VI",
+      "Decreto-Lei 5.452/1943 (CLT), art. 611-A, § 3º"
+    ]
+  },
+  {
+    "h": "7baedba0447ad907",
+    "materia": "Direito do Trabalho",
+    "gabarito": "C",
+    "cobra": "Compensação de jornada por acordo tácito.",
+    "caminho": [
+      "A reforma trabalhista tratou do acordo individual.",
+      "Tácito ou escrito, vale se compensar no mesmo mês."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "Correta: o acordo tácito é lícito para compensação dentro do mês."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "O item repete a regra legal, logo não está errado."
+      }
+    ],
+    "guarde": "Compensação no mesmo mês admite acordo individual tácito.",
+    "base": [
+      "Decreto-Lei 5.452/1943 (CLT), art. 59, § 6º"
+    ]
+  },
+  {
+    "h": "d3104ea78dbabb0f",
+    "materia": "Direito do Trabalho",
+    "gabarito": "A",
+    "cobra": "Idade máxima do aprendiz com deficiência.",
+    "caminho": [
+      "A regra geral vai de 14 a 24 anos.",
+      "A pessoa com deficiência é exceção ao limite máximo."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "Correta: não há idade máxima para o aprendiz com deficiência."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Há exceção legal justamente para a pessoa com deficiência."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Não se exige autorização da Superintendência."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "O limite existe para os demais aprendizes."
+      }
+    ],
+    "guarde": "Aprendiz com deficiência não tem idade máxima.",
+    "base": [
+      "Decreto-Lei 5.452/1943 (CLT), art. 428, § 5º"
+    ]
+  },
+  {
+    "h": "ea2dd6f3344fe995",
+    "materia": "Direito do Trabalho",
+    "gabarito": "E",
+    "cobra": "Efeitos do contrato nulo com a administração por falta de concurso.",
+    "caminho": [
+      "O contrato é nulo.",
+      "Ainda assim são devidos o salário pelas horas e o FGTS."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O item nega o FGTS, contrariando a jurisprudência."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: o trabalhador recebe a contraprestação pactuada e os depósitos do FGTS."
+      }
+    ],
+    "guarde": "Contrato nulo sem concurso: salário e FGTS.",
+    "base": [
+      "TST, Súmula 363",
+      "Lei 8.036/1990, art. 19-A",
+      "STF, Tema 191 de repercussão geral"
+    ]
+  },
+  {
+    "h": "010a07cf9027d4b1",
+    "materia": "Direito do Trabalho",
+    "gabarito": "D",
+    "cobra": "Verbas na extinção do contrato por comum acordo.",
+    "caminho": [
+      "No distrato, aviso indenizado e multa do FGTS são pela metade.",
+      "O saque do FGTS vai até 80% e não há seguro-desemprego."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "O saldo de salário é devido por inteiro."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "O aviso prévio indenizado é pago pela metade."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "A multa é de 20%, metade dos 40%."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "Correta: o saque é limitado a 80% dos depósitos."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Não há direito ao seguro-desemprego."
+      }
+    ],
+    "guarde": "Acordo: metade do aviso e da multa, 80% do FGTS e nada de seguro.",
+    "base": [
+      "Decreto-Lei 5.452/1943 (CLT), art. 484-A"
+    ]
+  },
+  {
+    "h": "c027a0b1b3509352",
+    "materia": "Direito do Trabalho",
+    "gabarito": "D",
+    "cobra": "Afastamentos contados no tempo de serviço para indenização e estabilidade.",
+    "caminho": [
+      "A CLT indica quais afastamentos contam.",
+      "Estão expressos o serviço militar e o acidente do trabalho."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Doença grave não está na regra."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Tratamento de saúde genérico não está previsto."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "A lei não abrange qualquer motivo de saúde."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "Correta: o acidente do trabalho é contado."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Acompanhar filho doente não está previsto."
+      }
+    ],
+    "guarde": "Contam: serviço militar e acidente do trabalho.",
+    "base": [
+      "Decreto-Lei 5.452/1943 (CLT), art. 4º, § 1º"
+    ]
+  },
+  {
+    "h": "6a019043a5a89fa4",
+    "materia": "Administração Pública",
+    "gabarito": "E",
+    "cobra": "Mecanismos necessários à boa governança.",
+    "caminho": [
+      "Governança envolve liderança, estratégia e controle.",
+      "Estrutura formal sozinha não basta."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O item dispensa avaliação, monitoramento e segregação de funções."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: esses mecanismos são indispensáveis à boa governança."
+      }
+    ],
+    "guarde": "Governança se apoia em avaliar, direcionar e monitorar.",
+    "base": [
+      "Decreto 9.203/2017, art. 2º",
+      "TCU, Referencial Básico de Governança Organizacional"
+    ]
+  },
+  {
+    "h": "15241076479f7502",
+    "materia": "Administração Pública",
+    "gabarito": "A",
+    "cobra": "Disfunções do modelo burocrático.",
+    "caminho": [
+      "Disfunção é o excesso de uma característica que vira problema.",
+      "A impessoalidade exagerada despersonaliza as relações."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "Correta: a despersonalização dos relacionamentos é disfunção clássica."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "A burocracia se apoia no mérito, não o inviabiliza."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "A burocracia tende à especialização, não ao generalismo."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "A burocracia busca aumentar a previsibilidade."
+      }
+    ],
+    "guarde": "Disfunções: apego a regras, papelório, resistência à mudança e despersonalização.",
+    "base": [
+      "Robert K. Merton, Estrutura burocrática e personalidade (1940)",
+      "Teoria da burocracia de Max Weber"
+    ]
+  },
+  {
+    "h": "b47d89cd5ee845a7",
+    "materia": "Administração Pública",
+    "gabarito": "D",
+    "cobra": "Pedágio-sombra em concessão administrativa.",
+    "caminho": [
+      "Na concessão administrativa o usuário não paga tarifa.",
+      "No shadow toll o poder público paga pelo parceiro conforme o uso ou a disponibilidade."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Receita exclusiva de pedágio é concessão comum."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Cobrar do usuário contraria a modalidade."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Taxas cobradas do usuário também contrariam a modalidade."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "Correta: a administração paga e o usuário não é cobrado."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Se o usuário paga, não há pedágio-sombra."
+      }
+    ],
+    "guarde": "Pedágio-sombra: quem paga é o governo, não o motorista.",
+    "base": [
+      "Lei 11.079/2004, art. 2º"
+    ]
+  },
+  {
+    "h": "e5fb2d7b6473ac45",
+    "materia": "Administração Pública",
+    "gabarito": "C",
+    "cobra": "Conflito nas políticas distributivas e redistributivas.",
+    "caminho": [
+      "Na tipologia de Lowi, a distributiva dilui os custos.",
+      "A redistributiva deixa claro quem ganha e quem perde."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "Correta: a distributiva gera menos conflito porque os perdedores não são visíveis."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "O item segue a tipologia, portanto não está errado."
+      }
+    ],
+    "guarde": "Distributiva: custo difuso, pouco conflito; redistributiva: soma zero, muito conflito.",
+    "base": [
+      "Theodore J. Lowi, tipologia das políticas públicas (1964 e 1972)"
+    ]
+  },
+  {
+    "h": "7ac5a055f0f1e3df",
+    "materia": "Administração Pública",
+    "gabarito": "D",
+    "cobra": "Como uma atitude muda quando o objeto muda.",
+    "caminho": [
+      "O sistema de avaliação foi reformulado.",
+      "O servidor avaliou algo diferente do que rejeitava."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Não houve comportamento contrário à crença que gerasse dissonância descrita."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "O sistema continuou relevante."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "A atitude mudou, portanto não houve resistência."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "Correta: mudou o objeto, e com ele a avaliação."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "O objeto foi alterado, ao contrário do que a opção afirma."
+      }
+    ],
+    "guarde": "Mudar o objeto é um caminho para mudar a atitude.",
+    "base": [
+      "Psicologia social e organizacional: atitudes"
+    ]
+  },
+  {
+    "h": "fdc5e2c51e0ac659",
+    "materia": "Administração Pública",
+    "gabarito": "C",
+    "cobra": "Marca do modelo patrimonialista.",
+    "caminho": [
+      "No patrimonialismo o governante trata o público como seu.",
+      "Público e privado se confundem."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "Correta: há fusão entre o patrimônio público e o privado."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "O item descreve bem o modelo, logo não está errado."
+      }
+    ],
+    "guarde": "Patrimonialismo: não há separação entre o público e o privado.",
+    "base": [
+      "Plano Diretor da Reforma do Aparelho do Estado (1995)"
+    ]
+  },
+  {
+    "h": "be9cfdc7efe66f2d",
+    "materia": "Administração Pública",
+    "gabarito": "E",
+    "cobra": "Princípios fundamentais do Decreto-lei 200/1967.",
+    "caminho": [
+      "O decreto lista cinco princípios.",
+      "São planejamento, coordenação, descentralização, delegação de competência e controle."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O item troca princípios por funções administrativas como organização e direção."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: a lista apresentada não é a do decreto."
+      }
+    ],
+    "guarde": "DL 200: planejar, coordenar, descentralizar, delegar e controlar.",
+    "base": [
+      "Decreto-Lei 200/1967, art. 6º"
+    ]
+  },
+  {
+    "h": "4910091fbfe360c6",
+    "materia": "Administração Pública",
+    "gabarito": "E",
+    "cobra": "Distribuição de benefícios na política clientelista.",
+    "caminho": [
+      "Na tipologia de Wilson, clientelista concentra benefícios.",
+      "Os custos ficam difusos na sociedade."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O item descreve custos e benefícios difusos, típicos da política majoritária."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: na clientelista os benefícios são concentrados em um grupo."
+      }
+    ],
+    "guarde": "Clientelista: benefício concentrado, custo difuso.",
+    "base": [
+      "James Q. Wilson, tipologia de custos e benefícios das políticas"
+    ]
+  },
+  {
+    "h": "eb44577524d2b3d6",
+    "materia": "Contabilidade Pública",
+    "gabarito": "C",
+    "cobra": "Vedação à compensação de saldos nas demonstrações.",
+    "caminho": [
+      "A norma de apresentação trata da compensação.",
+      "Só se compensa quando uma norma exige ou permite."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "Correta: ativos, passivos, receitas e despesas são informados separadamente."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "O item segue a regra geral, portanto não está errado."
+      }
+    ],
+    "guarde": "Regra: não compensar, salvo exigência ou permissão de norma.",
+    "base": [
+      "NBC TSP 11, compensação de valores"
+    ]
+  },
+  {
+    "h": "e6d2afaff94d67b3",
+    "materia": "Contabilidade Pública",
+    "gabarito": "E",
+    "cobra": "Itens reconhecidos fora do resultado do período.",
+    "caminho": [
+      "A regra é levar receitas e despesas ao resultado.",
+      "Há exceções, como a conversão de operações no exterior."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "A correção de erros segue norma própria e não está entre os ganhos e perdas específicos que a questão busca."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Resultado de coligadas pelo método adotado compõe o resultado."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Mudança de estimativa vai ao resultado."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "A venda de ativos gera ganho ou perda no resultado."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: a diferença de conversão de operação no exterior fica no patrimônio líquido."
+      }
+    ],
+    "guarde": "Variação cambial de operação no exterior vai direto ao patrimônio líquido.",
+    "base": [
+      "NBC TSP 11, resultado do período",
+      "NBC TSP 24"
+    ]
+  },
+  {
+    "h": "131811fb03279eb6",
+    "materia": "Contabilidade Pública",
+    "gabarito": "E",
+    "cobra": "Estrutura do código da conta no PCASP.",
+    "caminho": [
+      "O código do PCASP tem nove dígitos.",
+      "São sete níveis de desdobramento."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O item fala em dez dígitos e oito níveis."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: a estrutura é de sete níveis e nove dígitos."
+      }
+    ],
+    "guarde": "PCASP: 7 níveis, 9 dígitos.",
+    "base": [
+      "STN, Manual de Contabilidade Aplicada ao Setor Público, Parte IV (PCASP)"
+    ]
+  },
+  {
+    "h": "4b6c7febc177d566",
+    "materia": "Contabilidade Pública",
+    "gabarito": "E",
+    "cobra": "Propriedade legal como indicador de controle.",
+    "caminho": [
+      "Ativo depende de controle do recurso.",
+      "A propriedade legal é um indício, não prova definitiva."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O item trata a propriedade como conclusiva."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: pode haver controle sem propriedade e propriedade sem controle."
+      }
+    ],
+    "guarde": "Controle define o ativo; propriedade é só um indicador.",
+    "base": [
+      "NBC TSP Estrutura Conceitual, controle do recurso"
+    ]
+  },
+  {
+    "h": "a8aa61bcdf91b720",
+    "materia": "Contabilidade Pública",
+    "gabarito": "E",
+    "cobra": "Registro de erros de exercícios anteriores.",
+    "caminho": [
+      "Erro de período anterior não pertence ao resultado atual.",
+      "Ajusta-se o patrimônio líquido em resultados acumulados."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O item leva o ajuste ao resultado do exercício."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: o ajuste é feito em ajustes de exercícios anteriores, no patrimônio líquido."
+      }
+    ],
+    "guarde": "Erro passado ajusta o patrimônio líquido, não o resultado de agora.",
+    "base": [
+      "NBC TSP 23",
+      "STN, Manual de Contabilidade Aplicada ao Setor Público"
+    ]
+  },
+  {
+    "h": "c410e913162cd991",
+    "materia": "Contabilidade Pública",
+    "gabarito": "E",
+    "cobra": "Finalidades do Sistema de Contabilidade Federal.",
+    "caminho": [
+      "A lei lista o que o sistema deve evidenciar.",
+      "Padrões internacionais não aparecem nessa lista."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Está na lista: renúncia de receitas."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Está na lista: situação patrimonial e suas variações."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Está na lista: aplicação dos recursos por unidade da Federação."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Está na lista: custos dos programas e unidades."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: é a exceção, pois a lei não fala em variações frente a padrões internacionais."
+      }
+    ],
+    "guarde": "A contabilidade federal mostra custos, patrimônio, renúncias e aplicação de recursos.",
+    "base": [
+      "Lei 10.180/2001, art. 15"
+    ]
+  },
+  {
+    "h": "c8f62777a864e22d",
+    "materia": "Medicina",
+    "gabarito": "C",
+    "cobra": "Utilidade da impedâncio-pHmetria no refluxo.",
+    "caminho": [
+      "A pHmetria convencional enxerga refluxo ácido.",
+      "A impedância detecta a passagem de conteúdo independentemente do pH."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "Correta: o exame identifica refluxo não ácido em pacientes sintomáticos."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "O item descreve a indicação do exame, logo não está errado."
+      }
+    ],
+    "guarde": "Impedância mais pH detecta refluxo ácido e não ácido.",
+    "base": [
+      "Consenso de Lyon para o diagnóstico da DRGE"
+    ]
+  },
+  {
+    "h": "f3b09f2a8fa6aaa3",
+    "materia": "Medicina",
+    "gabarito": "E",
+    "cobra": "Papel da laparoscopia diagnóstica no abdome agudo.",
+    "caminho": [
+      "A laparoscopia é diagnóstica e muitas vezes terapêutica.",
+      "Ela não obriga a converter em laparotomia."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O item impõe laparotomia em todo diagnóstico, o que é falso."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: a laparoscopia pode diagnosticar e tratar sem abrir o abdome."
+      }
+    ],
+    "guarde": "Laparoscopia evita muitas laparotomias.",
+    "base": [
+      "SAGES, diretrizes de laparoscopia diagnóstica"
+    ]
+  },
+  {
+    "h": "450e30a96e018337",
+    "materia": "Medicina",
+    "gabarito": "E",
+    "cobra": "Localização das úlceras gástricas.",
+    "caminho": [
+      "Úlcera gástrica pode surgir em várias regiões.",
+      "O local mais comum é justamente a pequena curvatura."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O item afirma que a pequena curvatura costuma ser poupada."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: a pequena curvatura, perto da incisura angular, é sede frequente."
+      }
+    ],
+    "guarde": "Úlcera gástrica predomina na pequena curvatura.",
+    "base": [
+      "Sabiston, Tratado de Cirurgia, capítulo de estômago"
+    ]
+  },
+  {
+    "h": "56f8a558928cfc25",
+    "materia": "Saúde Pública e SUS",
+    "gabarito": "D",
+    "cobra": "Princípios e diretrizes do SUS na Atenção Básica.",
+    "caminho": [
+      "Lembre os princípios: universalidade, equidade e integralidade.",
+      "A participação da comunidade é diretriz."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Equidade é princípio presente."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Integralidade é princípio presente."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Universalidade é princípio presente."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "Correta: prioridade no atendimento não consta entre eles."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Participação da comunidade é diretriz presente."
+      }
+    ],
+    "guarde": "SUS na Atenção Básica: universalidade, equidade, integralidade e participação.",
+    "base": [
+      "Portaria GM/MS 2.436/2017 (PNAB)",
+      "Constituição Federal de 1988, art. 198"
+    ]
+  },
+  {
+    "h": "9274b8238cfe171b",
+    "materia": "Saúde Pública e SUS",
+    "gabarito": "C",
+    "cobra": "Atividades típicas do agente comunitário de saúde.",
+    "caminho": [
+      "A lei detalha as visitas domiciliares do ACS.",
+      "Sofrimento psíquico e dependência química estão entre os acompanhamentos."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "Correta: essas visitas são atividades típicas do ACS."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "A lei prevê o acompanhamento, portanto o item não está errado."
+      }
+    ],
+    "guarde": "O ACS acompanha em casa também saúde mental e uso de álcool.",
+    "base": [
+      "Lei 11.350/2006, art. 3º, com redação da Lei 13.595/2018"
+    ]
+  },
+  {
+    "h": "9913b20172fbb2c0",
+    "materia": "Saúde Pública e SUS",
+    "gabarito": "E",
+    "cobra": "Função de filtro na atenção primária.",
+    "caminho": [
+      "Primeiro contato atende qualquer pessoa e problema.",
+      "Filtro significa coordenar o acesso aos outros níveis."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O item restringe o cuidado a pessoas saudáveis."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: a equipe cuida de doentes e saudáveis e encaminha quando necessário."
+      }
+    ],
+    "guarde": "Atenção primária é porta de entrada para todos, não só para os saudáveis.",
+    "base": [
+      "Barbara Starfield, Atenção Primária (2002)",
+      "Portaria GM/MS 2.436/2017"
+    ]
+  },
+  {
+    "h": "a57f8e900eca2cf0",
+    "materia": "Pedagogia",
+    "gabarito": "E",
+    "cobra": "Natureza dos critérios de avaliação.",
+    "caminho": [
+      "A avaliação acompanha o processo de aprendizagem.",
+      "Critérios podem ser revistos conforme o percurso."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O item engessa os critérios como permanentes."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: os critérios são flexíveis e revisáveis."
+      }
+    ],
+    "guarde": "Critério de avaliação é claro, mas não imutável.",
+    "base": [
+      "Cipriano Luckesi, Avaliação da Aprendizagem Escolar"
+    ]
+  },
+  {
+    "h": "ff395dfeeddc8824",
+    "materia": "Pedagogia",
+    "gabarito": "A",
+    "cobra": "Contradição na formação para a cidadania.",
+    "caminho": [
+      "Cidadão ativo quer transformar.",
+      "Cidadão dócil aceita a ordem."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "Correta: a tensão é entre transformação social e ordem vigente."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "O enunciado não opõe crenças individuais ao bem coletivo."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Não se discute razão contra afeto."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "A contradição não é entre professor ativo e aluno passivo."
+      }
+    ],
+    "guarde": "Formar cidadão envolve a tensão entre adaptar e transformar.",
+    "base": [
+      "Dermeval Saviani, debates sobre educação e cidadania"
+    ]
+  },
+  {
+    "h": "2bdef175aa753388",
+    "materia": "Pedagogia",
+    "gabarito": "B",
+    "cobra": "Características do projeto político-pedagógico.",
+    "caminho": [
+      "O PPP é construído coletivamente.",
+      "Ele dá unidade ao trabalho por uma intenção comum."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "É revisto continuamente, mas precisa registrar decisões e rumos."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "Correta: participativo e com intencionalidade compartilhada."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "A autonomia da escola não se resume à aprovação superior."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Expressa a identidade da própria escola."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Ele combate a fragmentação do trabalho."
+      }
+    ],
+    "guarde": "PPP: construção coletiva, unidade e intencionalidade.",
+    "base": [
+      "Lei 9.394/1996 (LDB), arts. 12 a 14",
+      "Ilma Passos Veiga, Projeto político-pedagógico da escola"
+    ]
+  },
+  {
+    "h": "c1390290956a9079",
+    "materia": "Pedagogia",
+    "gabarito": "C",
+    "cobra": "Participação na construção do projeto da escola.",
+    "caminho": [
+      "Gestão democrática pede escuta da comunidade.",
+      "O PPP nasce de perspectivas diversas."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "Correta: a gestão deve considerar diferentes opiniões."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Ignorar opiniões contraria a gestão democrática, logo o item está certo."
+      }
+    ],
+    "guarde": "PPP se constrói com a comunidade escolar.",
+    "base": [
+      "Lei 9.394/1996 (LDB), art. 14"
+    ]
+  },
+  {
+    "h": "80211e3a222e5ff0",
+    "materia": "Pedagogia",
+    "gabarito": "C",
+    "cobra": "Avaliação formativa e avaliação somativa.",
+    "caminho": [
+      "Formativa acompanha e orienta.",
+      "Somativa sintetiza o resultado em nota ou conceito."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "A formativa ocorre ao longo do processo, não só no início."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Os instrumentos não definem os tipos dessa forma."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "Correta: uma dá retorno para melhorar; a outra atribui nota ao desempenho."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Conhecimento prévio é foco da avaliação diagnóstica."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "As características foram invertidas."
+      }
+    ],
+    "guarde": "Diagnóstica antes, formativa durante, somativa no fim.",
+    "base": [
+      "Bloom, Hastings e Madaus, Manual de avaliação formativa e somativa (1971)"
+    ]
+  },
+  {
+    "h": "ece68f76ce37b23a",
+    "materia": "Pedagogia",
+    "gabarito": "B",
+    "cobra": "Método de alfabetização baseado em soletração.",
+    "caminho": [
+      "Soletrar parte do nome das letras.",
+      "Esse é o método alfabético."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Sentenciação parte da frase."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "Correta: o método alfabético usa a soletração."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O método fônico parte dos sons."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "O silábico parte das sílabas."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "A palavração parte da palavra."
+      }
+    ],
+    "guarde": "Alfabético soletra; fônico sonoriza; silábico junta sílabas.",
+    "base": [
+      "Métodos de alfabetização: sintéticos e analíticos"
+    ]
+  },
+  {
+    "h": "477f9bf1ec8d9447",
+    "materia": "Mercado Financeiro e Bancário",
+    "gabarito": "E",
+    "cobra": "Eficiência semiforte e análise fundamentalista.",
+    "caminho": [
+      "Na forma semiforte o preço já reflete toda informação pública.",
+      "A análise fundamentalista usa justamente informação pública."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O item promete ganho anormal consistente, incompatível com a hipótese."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: não há retorno anormal consistente com informação pública."
+      }
+    ],
+    "guarde": "Semiforte: nem gráfico nem fundamentos batem o mercado de forma consistente.",
+    "base": [
+      "Eugene Fama, Efficient Capital Markets (1970)"
+    ]
+  },
+  {
+    "h": "b71a23479cbf6ffd",
+    "materia": "Mercado Financeiro e Bancário",
+    "gabarito": "E",
+    "cobra": "Retorno esperado em modelos multifatoriais.",
+    "caminho": [
+      "No CAPM só o beta de mercado importa.",
+      "Nos multifatoriais há outros fatores de risco."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O item aplica a lógica de um único fator."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: ativos com o mesmo beta podem ter retornos esperados diferentes."
+      }
+    ],
+    "guarde": "Mais fatores, mais fontes de diferença no retorno esperado.",
+    "base": [
+      "Stephen Ross, teoria de apreçamento por arbitragem (1976)",
+      "Fama e French (1993)"
+    ]
+  },
+  {
+    "h": "78e5614350812729",
+    "materia": "Mercado Financeiro e Bancário",
+    "gabarito": "E",
+    "cobra": "Efeito da expansão do crédito sobre a economia.",
+    "caminho": [
+      "Crédito financia consumo e investimento.",
+      "O risco vem do excesso e da má qualidade, não de qualquer alta."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O item trata toda elevação do crédito como prejudicial."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Correta: crédito em expansão pode favorecer o crescimento."
+      }
+    ],
+    "guarde": "Mais crédito sobre o PIB não é ruim por si só.",
+    "base": [
+      "Banco Central do Brasil, relatórios sobre crédito e estabilidade financeira"
+    ]
+  },
+  {
+    "h": "2d5e2552e7337249",
+    "materia": "Mercado Financeiro e Bancário",
+    "gabarito": "C",
+    "cobra": "Dispersão dos retornos como medida de risco.",
+    "caminho": [
+      "O valor esperado é igual nos dois.",
+      "A diferença está no quanto os resultados se afastam dele."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "Correta: na leitura da banca, maior amplitude indica maior incerteza e risco."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "A banca considerou a amplitude como sinal de dispersão, logo o item está certo."
+      }
+    ],
+    "guarde": "Mesmo retorno esperado: mais dispersão, mais risco. A medida usual é o desvio padrão.",
+    "base": [
+      "Pindyck e Rubinfeld, Microeconomia, escolha sob incerteza"
+    ]
+  },
+  {
+    "h": "096be789f23ed38c",
+    "materia": "Mercado Financeiro e Bancário",
+    "gabarito": "C",
+    "cobra": "Aversão ao risco e função utilidade logarítmica.",
+    "caminho": [
+      "Aversão ao risco corresponde a utilidade côncava.",
+      "A segunda derivada de ln w é negativa para riqueza positiva."
+    ],
+    "alternativas": [
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "Correta: a função logarítmica é côncava."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "A concavidade caracteriza aversão, portanto o item não está errado."
+      }
+    ],
+    "guarde": "Côncava: avesso; linear: neutro; convexa: propenso.",
+    "base": [
+      "Teoria da utilidade esperada, medida de Arrow-Pratt"
+    ]
+  },
+  {
+    "h": "10dd66a2deb81a59",
+    "materia": "Mercado Financeiro e Bancário",
+    "gabarito": "A",
+    "cobra": "Relação entre risco e retorno.",
+    "caminho": [
+      "O investidor exige prêmio para assumir risco.",
+      "Trata-se de retorno esperado, sem garantia."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "Correta: mais risco tende a exigir maior retorno esperado."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "A relação esperada é direta, não inversa."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Risco e retorno se relacionam."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Ativo sem risco costuma render menos que os arriscados."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Alto risco não garante ganho."
+      }
+    ],
+    "guarde": "Retorno maior é expectativa, não promessa.",
+    "base": [
+      "Harry Markowitz, Portfolio Selection (1952)"
+    ]
   }
 ]

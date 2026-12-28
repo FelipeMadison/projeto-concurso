@@ -24,3 +24,36 @@ jobs:
       - run: pip install -r ferramentas/requirements.txt
       - run: python -X utf8 -m pytest -q
         working-directory: ferramentas
+  rust:
+    runs-on: windows-latest
+    defaults: { run: { working-directory: app/src-tauri } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v4
+        id: sqlite
+        with:
+          path: app/src-tauri/sqlite/sqlite3.lib
+          key: sqlite3mc-x64-2.8.0-fts5-${{ hashFiles('app/src-tauri/sqlite/README.md') }}
+      - name: Compilar SQLite Multiple Ciphers com FTS5
+        if: steps.sqlite.outputs.cache-hit != 'true'
+        working-directory: app/src-tauri/sqlite
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $zip = 'sqlite3mc-2.8.0-sqlite-3.54.1-amalgamation.zip'
+          Invoke-WebRequest "https://github.com/utelle/SQLite3MultipleCiphers/releases/download/v2.8.0/$zip" -OutFile $zip
+          if ((Get-FileHash $zip).Hash -ne '426d5f6c1800f6da21bb2f6b8c1ec8f7cd219b48bc4d54319859e5c345444c0f') { throw 'Hash do SQLite inválido' }
+          Expand-Archive $zip -DestinationPath fonte
+          $src = Get-ChildItem fonte -Recurse -Filter sqlite3mc_amalgamation.c | Select-Object -First 1
+          if (!$src) { throw 'Fonte do SQLite ausente' }
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          Import-Module "$vs\Common7\Tools\Microsoft.VisualStudio.DevShell.dll"
+          Enter-VsDevShell -VsInstallPath $vs -SkipAutomaticLocation -DevCmdArguments '-arch=x64 -host_arch=x64'
+          cl.exe /O2 /MD /c /DSQLITE_ENABLE_FTS5=1 /DSQLITE_THREADSAFE=1 /Fosqlite3.obj $src.FullName
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          lib.exe /OUT:sqlite3.lib sqlite3.obj
+      - name: Preparar recursos de teste
+        run: |
+          if (!(Test-Path acervo/material.db)) { New-Item acervo/material.db -ItemType File }
+          rustup component add clippy
+      - run: cargo test --locked
+      - run: cargo clippy --locked --all-targets -- -D warnings
