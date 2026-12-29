@@ -30,7 +30,7 @@ function Regras({ p }: { p: Lida }) {
   const mudar = (x: Regra) => { setR(x); if (!problema(x)) try { guardar(CHAVE, { ...regras(), [id]: x }); setFalha(""); } catch { setFalha("Não foi possível guardar estas regras neste computador."); } };
   const bloco = (i: number, campo: "nome" | "de" | "ate" | "peso" | "minimo", v: string) => mudar({ ...r, blocos: r.blocos.map((b, j) => (j === i ? { ...b, [campo]: campo === "nome" ? v : Number(v) } : b)) });
   const erro = problema(r), res = erro ? null : corrigirSimulado(r, itens);
-  const linha = (n: Nota) => <tr key={n.nome}><th scope="row">{n.nome}</th><td>{n.certas}</td><td>{n.erradas}</td><td>{n.brancos}</td><td>{num(n.pontos)} de {num(n.maximo)}</td><td>{num(n.percentual)}% {n.minimo > 0 && <small className="suave">(mínimo {num(n.minimo)}%)</small>}</td><td className={n.aprovado ? "visto bom" : "visto ruim"}>{n.aprovado ? "Passou" : "Não passou"}</td></tr>;
+  const linha = (n: Nota) => <tr key={n.nome}><th scope="row">{n.nome}</th><td>{n.certas}</td><td>{n.erradas}</td><td>{n.brancos}</td><td>{n.anuladas}</td><td>{num(n.pontos)} de {num(n.maximo)}</td><td>{num(n.percentual)}% {n.minimo > 0 && <small className="suave">(mínimo {num(n.minimo)}%)</small>}</td><td className={n.aprovado ? "visto bom" : "visto ruim"}>{n.aprovado ? "Passou" : "Não passou"}</td></tr>;
   const campo = (rotulo: string, valor: number, aoMudar: (v: number) => void, passo = "0.5") => <label>{rotulo}<input type="number" min={0} step={passo} value={valor} onChange={(e) => aoMudar(Number(e.target.value))} /></label>;
   return (
     <div className="cartao">
@@ -53,7 +53,7 @@ function Regras({ p }: { p: Lida }) {
       {falha && <p role="alert" className="erro">{falha}</p>}
       {erro ? <p role="alert" className="erro">{erro}</p> : res && <>
         <p role="status" className={res.aprovado ? "visto bom" : "visto ruim"}><strong>{res.aprovado ? "Aprovado nestas regras." : "Não passou nestas regras."}</strong> {res.motivos.join(". ")}</p>
-        <table className="tabela esquerda"><thead><tr><th scope="col">Bloco</th><th scope="col">Certas</th><th scope="col">Erradas</th><th scope="col">Em branco</th><th scope="col">Pontos</th><th scope="col">Aproveitamento</th><th scope="col">Situação</th></tr></thead><tbody>{res.blocos.map(linha)}{linha(res.geral)}</tbody></table>
+        <table className="tabela esquerda"><thead><tr><th scope="col">Bloco</th><th scope="col">Certas</th><th scope="col">Erradas</th><th scope="col">Em branco</th><th scope="col">Anuladas</th><th scope="col">Pontos</th><th scope="col">Aproveitamento</th><th scope="col">Situação</th></tr></thead><tbody>{res.blocos.map(linha)}{linha(res.geral)}</tbody></table>
         {res.fora > 0 && <p className="suave">{res.fora === 1 ? "1 questão ficou" : `${res.fora} questões ficaram`} fora dos blocos e não {res.fora === 1 ? "entrou" : "entraram"} na conta.</p>}
       </>}
     </div>);

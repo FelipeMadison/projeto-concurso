@@ -3,6 +3,8 @@ import { test } from "node:test";
 import { CICLO_VAZIO, decorrido, horas, lerCiclo, pular, proximas, registrar, sequencia, tempo, type Ciclo, type Registro } from "./ciclo.ts";
 import { agenda } from "./cartoes.ts";
 import { errosDe, LIMITE_ERROS } from "./cadernoErros.ts";
+import { estadoLocal, type Armazem, type EstadoLocal } from "./estadoLocal.ts";
+import type { Geral } from "./tipos.ts";
 import { vencimento } from "./fsrs.ts";
 import { chaveArtigo, comNota, lerNotas, partes, SUMULA } from "./lei.ts";
 import { comCartao, daQuestao, importados, lerMeus, normalizar, novoId, paraSessao, rascunho, SEM_MATERIA } from "./meusCartoes.ts";
@@ -80,6 +82,8 @@ test("ciclo: rodizio por peso, bloco, pausa e horas", () => {
   assert.deepEqual([b.posicao, b.feito, proximas(b, 1)[0]], [1, 0, "B"]);
   assert.equal(registrar(b, r("A", 90)).posicao, 1);
   assert.equal(registrar(b, r("B", 0)), b);
+  const longo = registrar(base, r("A", 120));
+  assert.deepEqual([longo.posicao, longo.feito], [2, 20]);
   assert.equal(pular(b).posicao, 2);
   assert.deepEqual(horas(b.registros), { total: 50, porMateria: [["A", 50]] });
   assert.equal(horas(b.registros, "2026-05-04").total, 0);
@@ -127,4 +131,37 @@ test("pdf: area maxima do desenho, limite de paginas e cancelamento", async () =
   await assert.rejects(paginasDe({ numPages: MAX_PAGINAS + 1, getPage: async () => ({}) }, {}), { name: "LimitePdf" });
   const c = new AbortController(); c.abort();
   await assert.rejects(paginasDe({ numPages: 1, getPage: async () => ({}) }, {}, undefined, c.signal), { name: "AbortError" });
+});
+
+const memoria = (inicio: Record<string, string> = {}) => { const m = new Map(Object.entries(inicio)); const a: Armazem = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => { m.set(k, v); }, removeItem: (k) => { m.delete(k); } }; return { m, a }; };
+const evento = (seq: number, chave: string, valor: unknown): Geral => ({ seq, id: `e${seq}`, criadoEm: em(seq), tipo: "estado_local", corpo: { chave, valor } });
+
+test("estado_local: computador novo recebe o ultimo registro de cada chave", async () => {
+  const { m, a } = memoria(), enviados: EstadoLocal[] = [];
+  await estadoLocal(() => a, async (c) => { enviados.push(c); }).hidratar([evento(2, "ciclo", { n: 2 }), evento(1, "ciclo", { n: 1 }), evento(3, "cartoes-meus", [1]), evento(4, "outra", 1)]);
+  assert.equal(m.get("ciclo"), '{"n":2}'); assert.equal(m.get("cartoes-meus"), "[1]"); assert.ok(!m.has("outra"));
+  assert.deepEqual(enviados, []);
+});
+
+test("estado_local: o que so existe aqui vai para o banco, e recusa nao perde o valor", async () => {
+  const { m, a } = memoria({ revisoes: '{"teto":9}' }); let recusa = true; const enviados: EstadoLocal[] = [];
+  const e = estadoLocal(() => a, async (c) => { if (recusa) throw new Error("Registro inválido."); enviados.push(c); });
+  await e.hidratar([]); assert.equal(enviados.length, 0); assert.ok(m.has("pendente:revisoes"));
+  // o registro antigo do banco nao passa por cima do que ainda nao foi gravado
+  recusa = false; await e.hidratar([evento(1, "revisoes", { teto: 1 })]);
+  assert.equal(m.get("revisoes"), '{"teto":9}'); assert.deepEqual(enviados, [{ chave: "revisoes", valor: { teto: 9 } }]); assert.ok(!m.has("pendente:revisoes"));
+});
+
+test("estado_local: gravacoes seguidas mandam o valor mais novo; chave fora da lista nao vai", async () => {
+  const { m, a } = memoria(), enviados: unknown[] = [];
+  const e = estadoLocal(() => a, async (c) => { enviados.push(c.valor); });
+  m.set("ciclo", "1"); const p = e.registrar("ciclo"); m.set("ciclo", "2"); const q = e.registrar("ciclo"); await Promise.all([p, q, e.registrar("outra")]);
+  assert.deepEqual(enviados, [2]); assert.ok(!m.has("pendente:ciclo"));
+});
+
+test("estado_local: tema e letra vao e voltam como texto puro", async () => {
+  const { m, a } = memoria({ tema: "escuro" }), enviados: EstadoLocal[] = [];
+  const e = estadoLocal(() => a, async (c) => { enviados.push(c); });
+  await e.hidratar([evento(1, "letra", "maior")]);
+  assert.equal(m.get("letra"), "maior"); assert.deepEqual(enviados, [{ chave: "tema", valor: "escuro" }]);
 });

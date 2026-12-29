@@ -1,6 +1,6 @@
 # Guia do aplicativo
 
-Versão 0.17.0, de 28/12/2026. Funciona sem internet e guarda tudo neste computador.
+Versão 0.17.1, de 28/12/2026. Funciona sem internet e guarda tudo neste computador.
 
 ## O que faz
 
@@ -41,7 +41,7 @@ Versão 0.17.0, de 28/12/2026. Funciona sem internet e guarda tudo neste computa
 
 ## O que ainda não faz
 
-Cópia automática fora deste computador, inclusão dos novos dados locais (ciclo, grifos e cartões próprios) na cópia `.concurso` e envio pelo celular. As decisões de visual estão em `../DESIGN.md`.
+Cópia automática fora deste computador e envio pelo celular. As decisões de visual estão em `../DESIGN.md`.
 
 ## Como as questões são lidas
 

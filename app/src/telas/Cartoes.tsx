@@ -26,7 +26,7 @@ export function Cartoes({ materias, busca, gerais, abrir }: { materias: MateriaD
   const hoje = dia(new Date()), a = useMemo(() => agenda(gerais, agendamento().retencao), [gerais]), { fichas, erro, tentar } = useFichas(materiasVencidas(a, hoje)), [meus] = useGuardado("cartoes-meus", lerMeus);
   const meusHoje = meus.filter((c) => (a.get(c.id)?.vence ?? hoje) <= hoje).length, deFicha = fichas && sessao(fichas.flatMap((f) => cartoesDe(f)), a, hoje, false, Infinity).filter((c) => !meus.some((m) => m.id === c.id)).length, n = deFicha === null ? null : deFicha + meusHoje, w = igual(busca).split(" ").filter(Boolean), l = materias.filter((m) => { const x = igual(m.nome); return w.every((y) => x.includes(y)); }), areas = [...new Set(l.map((m) => m.area))];
   return <>
-    <section className="cartao"><h2>Para hoje</h2>
+    <section className="cartao"><h2>Para hoje</h2><p className="suave">Cartões de memória são perguntas curtas: tente responder de cabeça, veja a resposta e o app traz de volta o que você esqueceu.</p>
       {erro ? <Falhou texto={erro} tentar={tentar} /> : n === null ? <p>Abrindo…</p> : n ? <><p>{nc(n)} para rever{n > POR_SESSAO ? `, ${POR_SESSAO} por vez` : ""}.</p><button className="principal" onClick={() => abrir({ t: "cartoes" })}>Rever agora</button></> : <p className="suave">Nada para rever agora. Escolha uma matéria para ver cartões novos.</p>}
     </section>
     <MeusCartoes />

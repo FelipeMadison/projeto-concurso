@@ -148,6 +148,42 @@ fn sha_de(dados: &[u8]) -> String { Sha256::digest(dados).iter().map(|b| format!
 /// O que veio com a prova (texto, modo, materias e chave do acervo) e o mesmo registro em qualquer computador, ainda que guardado em outra hora.
 fn mesmo(a: &Linha, b: &Linha) -> bool { a.1 == b.1 && a.2 == b.2 && (a.4 == b.4 || matches!(a.2.as_str(), "questoes" | "modo" | "materias" | "chave" | "montada")) && (a.3 == b.3 || a.2 == "conclusao") }
 type Linha = (i64, String, String, String, String); // seq, id, tipo, corpo, criado_em
+// Só nome e arquivamento podem divergir. O histórico de estudo precisa
+// continuar sendo um prefixo do outro, inclusive após várias restaurações.
+fn eventos_a_importar(local: &[Linha], origem: &[Linha]) -> Option<Vec<bool>> {
+    if local.iter().zip(origem).all(|(a,b)| mesmo(a,b)) {
+        return Some((0..origem.len()).map(|i| i >= local.len()).collect());
+    }
+    let estudo = |e: &&Linha| !matches!(e.2.as_str(), "nome" | "arquivo");
+    let mut aqui = local.iter().filter(estudo);
+    let mut importar = vec![false; origem.len()];
+    for (i, e) in origem.iter().enumerate().filter(|(_, e)| estudo(e)) {
+        match aqui.next() {
+            Some(a) if !mesmo(a, e) => return None,
+            Some(_) => {}
+            None => importar[i] = true,
+        }
+    }
+    for tipo in ["nome", "arquivo"] {
+        let anteriores: HashMap<_, _> = local.iter().filter(|e| e.2 == tipo).map(|e| (&e.1, e)).collect();
+        let atual = local.iter().rev().find(|e| e.2 == tipo);
+        let mut ultimo = None;
+        for (i, e) in origem.iter().enumerate().filter(|(_, e)| e.2 == tipo) {
+            if let Some(a) = anteriores.get(&e.1) {
+                if !mesmo(a, e) { return None; }
+            } else if atual.is_none() {
+                importar[i] = true;
+            }
+            ultimo = Some((i, e));
+        }
+        if let (Some(a), Some((i, e))) = (atual, ultimo) {
+            // Desempate estável entre computadores na mesma fração de segundo.
+            importar[i] = !anteriores.contains_key(&e.1) && (e.4.as_str(), &e.1) > (a.4.as_str(), &a.1);
+        }
+    }
+    Some(importar)
+}
+
 fn linhas(c: &Connection, caderno: &str) -> Res<Vec<Linha>> {
     let mut q = c.prepare("SELECT seq,id,tipo,corpo,criado_em FROM evento WHERE caderno=? ORDER BY seq").map_err(txt)?;
     let l = q.query_map([caderno], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?))).map_err(txt)?.collect::<Result<_, _>>().map_err(txt); l
@@ -190,6 +226,15 @@ fn validar_questoes(c: &Config, v: &Value) -> Res<()> {
     Ok(())
 }
 /// Minusculas e sem acento, para buscar e reconhecer a mesma questao em duas provas.
+// Siglas curtas e frases exigem palavra inteira. Termos maiores aceitam prefixo.
+fn encontra_termo(texto: &str, termo: &str, prefixo: bool) -> bool {
+    let parcial = prefixo && termo.chars().count() >= 4;
+    texto.match_indices(termo).any(|(i, _)| {
+        !texto[..i].ends_with(char::is_alphanumeric)
+            && (parcial || !texto[i + termo.len()..].starts_with(char::is_alphanumeric))
+    })
+}
+
 fn simples(s: &str) -> String {
     s.chars().flat_map(char::to_lowercase).map(|c| match c { 'á' | 'à' | 'â' | 'ã' | 'ä' => 'a', 'é' | 'ê' | 'è' | 'ë' => 'e', 'í' | 'ì' | 'î' | 'ï' => 'i', 'ó' | 'ô' | 'õ' | 'ò' | 'ö' => 'o', 'ú' | 'ù' | 'û' | 'ü' => 'u', 'ç' => 'c', c => c }).collect::<String>().split_whitespace().collect::<Vec<_>>().join(" ")
 }
@@ -198,7 +243,8 @@ fn validar_geral(tipo: &str, c: &Value) -> Res<()> {
     let curto = |v: &Value, max: usize| texto(v, max) && v != "";
     let min = |v: &Value, de: i64| v.as_i64().is_some_and(|m| (de..=720).contains(&m)); let etapa = |v: &Value| texto(v, 200) && v != "";
     // o edital cheio (40 materias de 200 topicos) precisa caber
-    let ok = c.to_string().len() <= match tipo { "redacao" => 80_000, "edital" => 12_000_000, _ => 20_000 } && match tipo {
+    let ok = c.to_string().len() <= match tipo { "redacao" => 80_000, "edital" => 12_000_000, "estado_local" => 4 * 1024 * 1024, _ => 20_000 } && match tipo {
+        "estado_local" => campos(c, 2) && curto(&c["chave"], 64) && c.get("valor").is_some(),
         // cada gravacao guarda o texto inteiro; vale a ultima de cada redacao
         "redacao" => campos(c, 10) && c["redacao"].as_str().is_some_and(|i| id_valido(i).is_ok()) && (c["proposta"].is_null() || c["proposta"].as_i64().is_some_and(|n| n > 0)) && texto(&c["guia"], 60) && texto(&c["tema"], 12_000) && texto(&c["texto"], 30_000)
             && (c["linhas"].is_null() || c["linhas"].as_i64().is_some_and(|n| (1..=300).contains(&n))) && c["segundos"].as_i64().is_some_and(|n| (0..=360_000).contains(&n)) && c["pronta"].is_boolean() && c["sim"].is_boolean()
@@ -456,11 +502,11 @@ impl Biblioteca {
         Ok((vec![], a.filtrar_topico(t, ids)?))
     }
     pub fn procurar(&self, busca: &str) -> Res<ResultadoBusca> {
-        let b = simples(busca); let p: Vec<&str> = b.split(|c: char| !c.is_alphanumeric()).filter(|x| !x.is_empty()).take(60).collect(); let mut l = vec![]; if p.is_empty() { return Ok((l, vec![])); }
+        let b = simples(busca); let p = acervo::termos(&b, 60); let mut l = vec![]; if p.is_empty() { return Ok((l, vec![])); }
         self.cada_questao(None, |c, i| {
             let mut t = String::new(); for k in ["codigo", "materia", "assunto", "banca", "orgao", "prova", "apoio", "enunciado"] { t.push_str(i[k].as_str().unwrap_or_default()); t.push(' '); }
             for a in i["alternativas"].as_array().into_iter().flatten() { t.push_str(a.as_str().unwrap_or_default()); t.push(' '); }
-            let t = simples(&t); if p.iter().all(|x| t.contains(x)) { l.push((c.to_string(), i["questao"].as_i64().unwrap_or_default())); }
+            let t = simples(&t); if p.iter().all(|(x,prefixo)| encontra_termo(&t, x, *prefixo)) { l.push((c.to_string(), i["questao"].as_i64().unwrap_or_default())); }
         })?;
         Ok((l, match &self.acervo { Some(a) => a.procurar(busca)?, None => vec![] }))
     }
@@ -638,29 +684,40 @@ impl Biblioteca {
             }
             let aqui: Option<(String, String)> = tx.query_row("SELECT sha,config FROM caderno WHERE id=?", [&id], |r| Ok((r.get(0)?, r.get(1)?))).optional().map_err(txt)?;
             let mut ja = linhas(&tx, &id)?;
+            let mut ultimo = ja.last().map_or(0, |e| e.0);
             // prova que hoje vem no aplicativo: ate a 0.7.0 o enunciado ficava no caderno, agora fica no acervo
             let tem = |l: &[Linha]| l.iter().any(|x| x.2 == "questoes");
             if !ja.is_empty() && acervo::sem_arquivo(&sha) && tem(&ja) != tem(&de_la) {
                 ja.retain(|x| x.2 != "questoes"); let fica: Vec<bool> = de_la.iter().map(|x| x.2 != "questoes").collect();
                 let mut i = fica.iter(); de_la.retain(|_| *i.next().unwrap()); let mut i = fica.iter(); corpos.retain(|_| *i.next().unwrap());
             }
+            let mut importar = vec![true; de_la.len()];
+            let mut mover_posicao = true;
             if let Some((sh, cf)) = &aqui {
                 let igual = *sh == sha && serde_json::from_str::<Config>(cf).map_err(txt)? == c;
-                if !igual || !ja.iter().zip(&de_la).all(|(a, b)| mesmo(a, b)) { s.divergentes.push(c.nome); continue; }
-                if ja.len() >= de_la.len() { s.iguais += 1; continue; }
+                let Some(plano) = eventos_a_importar(&ja, &de_la).filter(|_| igual) else {
+                    s.divergentes.push(c.nome);
+                    continue;
+                };
+                if !plano.contains(&true) { s.iguais += 1; continue; }
+                mover_posicao = de_la.iter().zip(&plano).any(|(e, incluir)|
+                    *incluir && !matches!(e.2.as_str(), "nome" | "arquivo"));
+                importar = plano;
                 s.atualizadas += 1;
             } else {
                 tx.execute("INSERT INTO caderno(id,sha,config,criado_em) VALUES(?,?,?,?)", params![id, sha, config, em]).map_err(|_| ruim())?;
                 tx.execute("INSERT INTO posicao VALUES(?,1,?)", params![id, c.primeira]).map_err(txt)?; s.novas += 1;
             }
-            // a ordem e preservada, mas os numeros mudam: a conclusao aponta para o novo numero da ultima resposta
-            let mut novo: HashMap<i64, i64> = ja.iter().zip(&de_la).map(|(a, b)| (b.0, a.0)).collect(); novo.insert(0, 0);
-            for (k, (seq, eid, tipo, _, em)) in de_la.iter().enumerate().skip(ja.len()) {
-                let mut v = corpos[k].clone(); // se o registro apontado foi descartado acima, vale o ultimo preservado antes dele, ou 0
-                if tipo == "conclusao" { let x = v["limiteSeq"].as_i64().ok_or_else(ruim)?; v["limiteSeq"] = json!(novo.get(&x).or_else(|| de_la.iter().rev().find(|e| e.0 < x).and_then(|e| novo.get(&e.0))).copied().unwrap_or(0)); }
-                let n: i64 = tx.query_row("INSERT INTO evento(id,caderno,tipo,corpo,criado_em) VALUES(?,?,?,?,?) RETURNING seq", params![eid, id, tipo, v.to_string(), em], |r| r.get(0)).map_err(|_| ruim())?;
-                novo.insert(*seq, n);
+            // A conclusão aponta para o último evento local antes do gabarito.
+            let mut limite = 0;
+            for (k, (_, eid, tipo, _, em)) in de_la.iter().enumerate() {
+                if !importar[k] { continue; }
+                let mut v = corpos[k].clone();
+                if tipo == "gabarito" { limite = ultimo; }
+                if tipo == "conclusao" { v["limiteSeq"] = json!(limite); }
+                ultimo = tx.query_row("INSERT INTO evento(id,caderno,tipo,corpo,criado_em) VALUES(?,?,?,?,?) RETURNING seq", params![eid, id, tipo, v.to_string(), em], |r| r.get(0)).map_err(|_| ruim())?;
             }
+            if !mover_posicao { continue; }
             tx.execute("UPDATE posicao SET pagina=?,questao=? WHERE caderno=?", params![pagina.max(1), questao.clamp(c.primeira, c.primeira + c.quantidade - 1), id]).map_err(txt)?;
         }
         if versao >= 4 { // registros gerais: une pelos identificadores; a data decide qual vale

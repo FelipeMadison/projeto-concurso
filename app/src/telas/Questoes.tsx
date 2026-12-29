@@ -29,7 +29,7 @@ const ultimos = <T,>(l: [string, T][]) => [...new Map(l).values()];
 type Props = { topico: string | null; mudarTopico: (t: string | null) => void; t: Tabela; provas: Lida[]; gerais: Geral[]; filtros: Filtros; mudar: (f: Filtros) => void; pagina: number; irPagina: (n: number) => void; mudou: (prova: Lida, e: Evento[]) => Promise<void> | void; gravarGeral: (tipo: Geral["tipo"], corpo: unknown) => Promise<void>; abrirProva: (caderno: string, questao?: number) => void; adicionar: () => void; ocupado: boolean; hoje: number; verMaterial: (materia: string) => void };
 /** Todas as questoes, uma abaixo da outra. Os filtros so mostram o que existe. */
 export function Questoes({ topico, mudarTopico, t, provas, gerais, filtros: f, mudar, pagina, irPagina, mudou, gravarGeral, abrirProva, adicionar, ocupado, hoje, verMaterial }: Props) {
-  const [achadas, setAchadas] = useState<{ busca: string; l: Uint8Array } | null>(null), [naProva, setNaProva] = useState<{ de: string; l: Set<number> } | null>(null), [busca, setBusca] = useState(f.busca), [erro, setErro] = useState(""), [mais, setMais] = useState(false), [simulado, setSimulado] = useState(false), [ajuda, setAjuda] = useState(false), topo = useRef<HTMLDivElement>(null);
+  const [achadas, setAchadas] = useState<{ busca: string; l: Uint8Array } | null>(null), [naProva, setNaProva] = useState<{ de: string; l: Set<number> } | null>(null), [busca, setBusca] = useState(f.busca), [erro, setErro] = useState(""), [mais, setMais] = useState(false), [simulado, setSimulado] = useState(false), [ajuda, setAjuda] = useState(false), topo = useRef<HTMLDivElement>(null), campoBusca = useRef<HTMLInputElement>(null);
   useTeclado();
   const ocultas = useMemo(() => new Set(gerais.filter((g) => g.tipo === "colecoes").at(-1)?.corpo.ocultas ?? []), [gerais]);
   const favoritas = useMemo(() => new Set(achar(t, ultimos(gerais.flatMap((g): [string, Ref & { sim: boolean }][] => (g.tipo === "favorita" ? [[`${g.corpo.caderno} ${g.corpo.questao}`, { c: g.corpo.caderno, q: g.corpo.questao, sim: g.corpo.sim }]] : []))).filter((x) => x.sim))), [gerais, t]);
@@ -54,7 +54,7 @@ export function Questoes({ topico, mudarTopico, t, provas, gerais, filtros: f, m
     Promise.all(uids.map((u) => api.itens(u))).then((x) => { if (!vivo) return; for (const [, k] of x.flat()) { const i = t.donos.length + k - 1; if (i < t.total) s.add(i); } setNaProva({ de: daProva, l: s }); }, (e) => { if (vivo) { setErro(String(e)); setNaProva({ de: daProva, l: s }); } }); return () => { vivo = false; };
   }, [daProva, t]);
   const novos = useRef(f); novos.current = f; // a busca atrasada nunca desfaz um filtro escolhido depois
-  useEffect(() => { if (busca === novos.current.busca) return; const x = setTimeout(() => mudar({ ...novos.current, busca }), 350); return () => clearTimeout(x); }, [busca]);
+  useEffect(() => { if (busca === novos.current.busca) return; const x = setTimeout(() => mudar({ ...novos.current, busca }), busca ? 350 : 0); return () => clearTimeout(x); }, [busca]); // limpar vale na hora
   useEffect(() => { setBusca(f.busca); }, [f.busca]);
   const ir = (n: number) => { irPagina(n); topo.current?.focus({ preventScroll: true }); scrollTo(0, 0); }, semFiltros = { ...SEM_FILTRO, ordem: f.ordem, semente: f.semente }, limpo = semFiltro(f), grupos = useMemo(() => gruposDe(t.col.materia.nomes), [t]), cheios = grupos.filter((g) => inteiro(f.materia, g)), emGrupo = new Set(cheios.flatMap((g) => g.itens.map(igual)));
   /** Grupo todo marcado aparece como uma etiqueta so. */
@@ -68,7 +68,7 @@ export function Questoes({ topico, mudarTopico, t, provas, gerais, filtros: f, m
   return (
     <div className="papel">
       <div ref={topo} tabIndex={-1} className="filtros" role="search" aria-label="Filtrar questões">
-        <div className="busca"><input type="search" value={busca} placeholder="Buscar por palavra, prova ou código" aria-label="Buscar por palavra, prova ou código" onChange={(e) => setBusca(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") mudar({ ...novos.current, busca }); }} /><button className="somar" disabled={ocupado} onClick={adicionar}>{ocupado ? "Abrindo…" : "Adicionar provas"}</button></div>
+        <div className="busca"><div className="campo-busca"><input ref={campoBusca} type="search" value={busca} placeholder="Buscar por palavra, assunto, banca, prova ou código" aria-label="Buscar por palavra, assunto, banca, prova ou código" onChange={(e) => setBusca(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") mudar({ ...novos.current, busca }); }} />{busca && <button type="button" className="limpar-busca" aria-label="Limpar a busca" onClick={() => { setBusca(""); campoBusca.current?.focus(); }}>×</button>}</div><button className="somar" disabled={ocupado} onClick={adicionar}>{ocupado ? "Abrindo…" : "Adicionar provas"}</button></div>
         <div className="campos">{PRIMEIROS.map(campo)}{mais && OUTROS.map(campo)}{comentadas.size > 0 && <button type="button" className="so-resolucao" aria-pressed={f.resolucao} onClick={() => mudar({ ...novos.current, resolucao: !f.resolucao })}>Com resolução comentada</button>}<button className="discreto" aria-expanded={mais} onClick={() => setMais(!mais)}>{mais ? "Menos filtros" : "Mais filtros"}</button></div>
         <div className="estados" role="group" aria-label="Situação">{estados.map(([v, n]) => <button key={v} aria-pressed={f.estado === v} onClick={() => mudar({ ...novos.current, estado: v })}>{n}</button>)}</div>
         {!limpo && <div className="chips">{chips.map(([c, v, itens]) => <button key={c + v + itens.length} aria-label={`Tirar o filtro ${NOMES[c]}: ${v}`} onClick={() => mudar({ ...novos.current, [c]: f[c].filter((x) => !itens.some((y) => igual(y) === igual(x))) })}><span>{v}</span> ×</button>)}{f.resolucao && <button aria-label="Tirar o filtro Com resolução comentada" onClick={() => mudar({ ...novos.current, resolucao: false })}><span>Com resolução comentada</span> ×</button>}<button className="discreto" onClick={() => { setBusca(""); mudar(semFiltros); }}>Limpar filtros</button><SalvarLista parada={digitando || procurando} nomes={salvas.map((x) => x.nome)} salvar={(nome) => gravarGeral("lista", { nome, filtros: JSON.stringify(f), sim: true })} /></div>}
@@ -93,9 +93,9 @@ export function Questoes({ topico, mudarTopico, t, provas, gerais, filtros: f, m
 
 /** Assuntos da materia escolhida. Sem assuntos no acervo, nada aparece. */
 function Assuntos({ materia, escolher }: { materia: string; escolher: (t: string) => void }) {
-  const [l, setL] = useState<string[]>([]);
-  useEffect(() => { let vivo = true; setL([]); api.raioX(null, materia, null).then((r) => { if (vivo) setL(r.topicos.flatMap((x) => (x.topico ? [x.topico] : []))); }, () => {}); return () => { vivo = false; }; }, [materia]);
-  return l.length ? <label className="assuntos">Assunto de {materia}<select value="" onChange={(e) => escolher(e.target.value)}><option value="">Todos</option>{l.map((x) => <option key={x}>{x}</option>)}</select></label> : null;
+  const [l, setL] = useState<[string, number][]>([]);
+  useEffect(() => { let vivo = true; setL([]); api.raioX(null, materia, null).then((r) => { if (vivo) setL(r.topicos.flatMap((x) => (x.topico ? [[x.topico, x.quantidade] as [string, number]] : []))); }, () => {}); return () => { vivo = false; }; }, [materia]);
+  return l.length ? <label className="assuntos"><strong>Assunto de {materia}</strong><select value="" onChange={(e) => escolher(e.target.value)}><option value="">Todos os assuntos</option>{l.map(([x, n]) => <option key={x} value={x}>{x} ({plural(n)})</option>)}</select></label> : null;
 }
 
 /** Quanto de uma lista salva ja foi resolvido. Lista com busca ou prova depende de outra leitura, entao fica sem o numero. */
@@ -190,7 +190,7 @@ function Resolver({ tabela, vistas, verMaterial, parecidas, onde, provas, filtra
         {fechada && t.k && <button className="discreto" onClick={() => parecidas(t.k!)}>Questões parecidas</button>}
         {fechada && vez.estado === "errada" && <>
           <VirarCartao t={t} caderno={caderno.id} questao={q} gabarito={vez.gabarito} />
-          <TreinarConceito t={tabela} topico={t.topico} materia={t.materia} vistas={() => (t.k ? [...vistas(), t.k] : vistas())} abrir={(id) => abrirProva(id)} parecidas={t.k ? () => parecidas(t.k!) : undefined} />
+          {t.topico && <TreinarConceito t={tabela} topico={t.topico} materia={t.materia} vistas={() => (t.k ? [...vistas(), t.k] : vistas())} abrir={(id) => abrirProva(id)} parecidas={t.k ? () => parecidas(t.k!) : undefined} />}
         </>}
       </div>
       {fechada && vez.vezes > 0 && <Historico prova={prova} q={q} provas={provas} />}

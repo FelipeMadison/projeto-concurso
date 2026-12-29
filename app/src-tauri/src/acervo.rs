@@ -2,7 +2,7 @@
 use crate::{sha_de, simples, txt, Config, Res};
 use rusqlite::{Connection, OpenFlags, OptionalExtension};
 use serde_json::{json, Value};
-use std::{path::Path, sync::{Mutex, MutexGuard}};
+use std::{path::Path, sync::{Mutex, MutexGuard, OnceLock}};
 
 /// Documento de mentira a que os cadernos do acervo se ligam: o texto deles vem de `acervo.db`.
 pub const SHA_ACERVO: &str = "acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac";
@@ -10,7 +10,7 @@ pub const SHA_ACERVO: &str = "acacacacacacacacacacacacacacacacacacacacacacacacac
 pub const SHA_OAB: &str = "0d490f5cf8a94c120b9b4c192d87780c64f96b6370ab7d1e30c85560fd259c66";
 pub fn sem_arquivo(sha: &str) -> bool { sha == SHA_ACERVO || sha == SHA_OAB }
 
-pub struct Acervo(Mutex<Connection>, bool);
+pub struct Acervo(Mutex<Connection>, bool, OnceLock<Vec<GrupoBusca>>);
 /// Banco pequeno que vem no instalador: so o material e as leis.
 pub struct Material(Mutex<Connection>);
 /// Formato do acervo que este programa le. Arquivo sem a marca e de antes dela, no mesmo formato.
@@ -34,7 +34,7 @@ impl Acervo {
         let f: Option<String> = c.query_row("SELECT valor FROM meta WHERE nome='acervo_formato'", [], |r| r.get(0)).optional().map_err(|_| ruim())?;
         if f.is_some_and(|f| f != FORMATO) { return Err("Este acervo é de um formato que esta versão não conhece. Atualize o aplicativo.".into()); }
         let topico = c.prepare("SELECT q.topico FROM questao q").is_ok();
-        Ok(Self(Mutex::new(c), topico))
+        Ok(Self(Mutex::new(c), topico, OnceLock::new()))
     }
     /// Le o arquivo inteiro atras de defeito. Demora: so na troca de acervo.
     pub fn inteiro(&self) -> Res<()> {
@@ -180,9 +180,39 @@ impl Acervo {
 
     pub fn procurar(&self, busca: &str) -> Res<Vec<i64>> {
         let s = simples(busca); if let Some(id) = s.strip_prefix("parecidas com a questao ").and_then(|x| x.trim().parse().ok()) { return self.parecidas(id); }
-        let p: Vec<String> = s.split(|c: char| !c.is_alphanumeric()).filter(|x| !x.is_empty()).take(60).map(|x| format!("\"{x}\"*")).collect(); if p.is_empty() { return Ok(vec![]); }
-        let db = self.db(); let mut q = db.prepare_cached("SELECT rowid FROM busca WHERE busca MATCH ?").map_err(txt)?;
-        let l = q.query_map([p.join(" ")], |r| r.get(0)).map_err(txt)?.collect::<Result<_, _>>().map_err(txt); l
+        let Some(fts) = consulta_fts(&s, 60) else { return Ok(vec![]) };
+        let db = self.db();
+        // O unicode61 descarta + e #. Confirme esses literais apenas nos candidatos.
+        let simbolos: Vec<_> = s.split('"').flat_map(str::split_whitespace)
+            .filter(|x| x.contains("++") || x.contains('#')).collect();
+        let sql = if simbolos.is_empty() {
+            "SELECT rowid FROM busca WHERE busca MATCH ? ORDER BY bm25(busca),rowid"
+        } else {
+            "SELECT b.rowid,q.enunciado,q.alternativas,a.texto FROM busca b
+             JOIN questao q ON q.id=b.rowid LEFT JOIN apoio a ON a.id=q.apoio
+             WHERE busca MATCH ? ORDER BY bm25(busca),b.rowid"
+        };
+        let mut q = db.prepare_cached(sql).map_err(txt)?;
+        let mut linhas = q.query([fts]).map_err(txt)?;
+        let mut ids = Vec::new();
+        while let Some(r) = linhas.next().map_err(txt)? {
+            if !simbolos.is_empty() {
+                let texto = format!("{} {} {}", r.get::<_,String>(1).map_err(txt)?,
+                    r.get::<_,String>(2).map_err(txt)?, r.get::<_,Option<String>>(3).map_err(txt)?.unwrap_or_default()).to_lowercase();
+                if !simbolos.iter().all(|x| texto.contains(x)) { continue; }
+            }
+            ids.push(r.get(0).map_err(txt)?);
+        }
+        let alvo = s.trim_matches('"');
+        // A conexão serializa a primeira carga e o acervo é somente leitura.
+        if self.2.get().is_none() {
+            let _ = self.2.set(rotulos(&db, self.1).map_err(txt)?);
+        }
+        let mut extras = metadados(&db, alvo, self.2.get().unwrap()).map_err(txt)?;
+        extras.sort_unstable();
+        let mut vistos: std::collections::HashSet<_> = ids.iter().copied().collect();
+        ids.extend(extras.into_iter().filter(|id| vistos.insert(*id)));
+        Ok(ids)
     }
     /// Material de estudo pronto em JSON: indice, fichas, leis e guia de redacao. `None` quando nao existe.
     pub fn material(&self, chave: &str) -> Res<Option<String>> { ler_material(&self.db(), chave) }
@@ -204,10 +234,111 @@ fn sem_tabela(e: &rusqlite::Error) -> bool { e.to_string().contains("no such tab
 fn ler_material(db: &Connection, chave: &str) -> Res<Option<String>> {
     match db.query_row("SELECT valor FROM material WHERE chave=?", [chave], |r| r.get(0)).optional() { Ok(v) => Ok(v), Err(e) if sem_tabela(&e) => Ok(None), Err(_) => Err(SEM_MATERIAL.into()) }
 }
+/// Aspas delimitam uma frase. Fora delas, preserve linguagens com símbolos.
+pub(crate) fn termos(s: &str, max: usize) -> Vec<(&str,bool)> {
+    let mut partes = Vec::new();
+    for (i, trecho) in s.split('"').enumerate() {
+        if i % 2 == 1 {
+            if trecho.chars().any(char::is_alphanumeric) { partes.push((trecho.trim(),false)); }
+        } else {
+            for x in trecho.split(|c: char| !c.is_alphanumeric() && !matches!(c,'+'|'#'|'/')) {
+                if !x.chars().any(char::is_alphanumeric) { continue; }
+                partes.push((x, x.chars().count() > 1 && x.chars().all(char::is_alphabetic)));
+                if partes.len() == max { break; }
+            }
+        }
+        if partes.len() == max { break; }
+    }
+    partes
+}
+
+fn consulta_fts(s: &str, max: usize) -> Option<String> {
+    let partes: Vec<_> = termos(s,max).into_iter().map(|(x,prefixo)|
+        format!("\"{x}\"{}", if prefixo { "*" } else { "" })).collect();
+    (!partes.is_empty()).then(|| partes.join(" "))
+}
+
+struct GrupoBusca {
+    consulta: &'static str,
+    nomes: Vec<(String,Value)>,
+}
+
+// Guarde só os rótulos normalizados, sem copiar o texto das questões.
+fn rotulos(db: &Connection, topico: bool) -> rusqlite::Result<Vec<GrupoBusca>> {
+    let mut grupos = Vec::new();
+    for (sql, consulta, por_nome) in [
+        ("SELECT id,nome,banca,orgao FROM prova", "SELECT questao FROM item WHERE prova IN (SELECT value FROM json_each(?))",false),
+        ("SELECT id,nome FROM materia", "SELECT id FROM questao WHERE materia IN (SELECT value FROM json_each(?))",false),
+        ("SELECT DISTINCT topico FROM questao WHERE topico IS NOT NULL", "SELECT id FROM questao WHERE topico IN (SELECT value FROM json_each(?))",true),
+    ] {
+        if por_nome && !topico { continue; }
+        let mut q = db.prepare(sql)?;
+        let n = q.column_count();
+        let mut linhas = q.query([])?;
+        let mut nomes = Vec::new();
+        while let Some(r) = linhas.next()? {
+            if por_nome {
+                let v = r.get::<_,String>(0)?;
+                nomes.push((simples(&v),json!(v)));
+            } else {
+                let id = r.get::<_,i64>(0)?;
+                for i in 1..n {
+                    if let Some(v) = r.get::<_,Option<String>>(i)? {
+                        nomes.push((simples(&v),json!(id)));
+                    }
+                }
+            }
+        }
+        grupos.push(GrupoBusca { consulta, nomes });
+    }
+    Ok(grupos)
+}
+
+fn metadados(db: &Connection, alvo: &str, grupos: &[GrupoBusca]) -> rusqlite::Result<Vec<i64>> {
+    let mut ids = Vec::new();
+    let mut coletar = |sql: &str, parametro: &str| -> rusqlite::Result<()> {
+        let mut q = db.prepare_cached(sql)?;
+        for id in q.query_map([parametro], |r| r.get::<_,i64>(0))? { ids.push(id?); }
+        Ok(())
+    };
+    coletar("SELECT questao FROM item WHERE codigo=? COLLATE NOCASE", alvo)?;
+    let parcial = alvo.chars().count() >= 3 && !alvo.ends_with(char::is_numeric);
+    for grupo in grupos {
+        let chaves: Vec<_> = grupo.nomes.iter()
+            .filter(|(nome,_)| nome == alvo || (parcial && nome.contains(alvo)))
+            .map(|(_,id)| id).collect();
+        if !chaves.is_empty() { coletar(grupo.consulta, &json!(chaves).to_string())?; }
+    }
+    Ok(ids)
+}
+
 fn ler_leis(db: &Connection, busca: &str) -> Res<Vec<Value>> {
-    let s = simples(busca); let p: Vec<String> = s.split(|c: char| !c.is_alphanumeric()).filter(|x| !x.is_empty()).take(20).map(|x| format!("\"{x}\"*")).collect(); if p.is_empty() { return Ok(vec![]); }
-    let r = (|| { let mut q = db.prepare_cached("SELECT a.lei,a.ordem,a.texto FROM busca_lei b JOIN artigo a ON a.id=b.rowid WHERE busca_lei MATCH ? ORDER BY bm25(busca_lei) LIMIT 80")?;
-        let l = q.query_map([p.join(" ")], |r| Ok(json!([r.get::<_, String>(0)?, r.get::<_, i64>(1)?, r.get::<_, String>(2)?])))?.collect::<Result<Vec<_>, _>>(); l })();
+    let s = simples(busca);
+    let Some(fts) = consulta_fts(&s,20) else { return Ok(vec![]) };
+    let alvo = s.trim_matches('"');
+    let numero = alvo.strip_prefix("lei ").unwrap_or(alvo).replace('.', "");
+    let indice = ler_material(db,"indice")?.and_then(|v| serde_json::from_str::<Value>(&v).ok());
+    let sigla = indice.as_ref().and_then(|v| v["leis"].as_array())
+        .and_then(|l| l.iter().find(|v| v["nome"].as_str().is_some_and(|n| simples(n)==alvo)))
+        .and_then(|v| v["sigla"].as_str()).unwrap_or(alvo);
+    let r = (|| -> rusqlite::Result<Vec<Value>> {
+        let mut lista = Vec::new();
+        let mut vistos = std::collections::HashSet::new();
+        for (sql, args) in [
+            ("SELECT id,lei,ordem,texto FROM artigo WHERE lei COLLATE NOCASE IN (?1,?2) ORDER BY ordem LIMIT 80",vec![sigla,numero.as_str()]),
+            ("SELECT a.id,a.lei,a.ordem,a.texto FROM busca_lei b JOIN artigo a ON a.id=b.rowid WHERE busca_lei MATCH ? ORDER BY bm25(busca_lei),a.id LIMIT 80",vec![fts.as_str()]),
+        ] {
+            let mut q = db.prepare_cached(sql)?;
+            let mut linhas = q.query(rusqlite::params_from_iter(args))?;
+            while let Some(r) = linhas.next()? {
+                if vistos.insert(r.get::<_,i64>(0)?) {
+                    lista.push(json!([r.get::<_,String>(1)?,r.get::<_,i64>(2)?,r.get::<_,String>(3)?]));
+                    if lista.len()==80 { return Ok(lista); }
+                }
+            }
+        }
+        Ok(lista)
+    })();
     match r { Ok(l) => Ok(l), Err(e) if sem_tabela(&e) => Ok(vec![]), Err(_) => Err(SEM_MATERIAL.into()) }
 }
 /// Junta numeros seguidos da mesma materia.

@@ -66,5 +66,7 @@ export const api = {
   concluir: (caderno: string, idGabarito: string, itens: Item[] | null, idConclusao: string) => grava(() => invoke<void>("concluir", { caderno, idGabarito, gabarito: itens && { itens }, idConclusao }), `concluir ${caderno}`), // sem itens, vale o gabarito ja guardado
   gerais: () => invoke<Geral[]>("gerais"),
   registrarGeral: (id: string, tipo: string, corpo: unknown) => grava(() => invoke<Geral>("registrar_geral", { id, tipo, corpo }), `geral ${tipo} ${identidade(corpo)}`),
+  /** Chave nula: a recusa fica calada e nao segura a atualizacao; quem reenvia e `estadoLocal`. */
+  guardarEstado: (corpo: { chave: string; valor: unknown }) => grava(() => invoke<Geral>("registrar_geral", { id: crypto.randomUUID(), tipo: "estado_local", corpo })),
   posicao: (caderno: string, pagina: number, questao: number) => invoke<void>("posicao", { caderno, pagina, questao }),
 };

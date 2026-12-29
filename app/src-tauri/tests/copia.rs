@@ -97,3 +97,74 @@ fn rev(q: i64, l: Value) -> Value { json!({ "questao": q, "letra": l, "pagina": 
     for ruim in [json!([{"nome": "A", "de": 40, "ate": 41}]), json!([{"nome": "A", "de": 42, "ate": 43}]), json!([{"nome": "A", "de": 42, "ate": 41}]), json!([{"nome": "A", "de": 41, "ate": 42}, {"nome": "B", "de": 42, "ate": 42}]), json!([{"nome": " A", "de": 41, "ate": 41}]), json!([{"nome": "", "de": 41, "ate": 41}]), json!([{"nome": "é".repeat(61), "de": 41, "ate": 41}]), json!([{"nome": "A", "de": 41, "ate": 41, "x": 1}]), json!([{"nome": "A", "de": 41}]), json!("A")] { assert!(b.registrar(&uid(), &c, "materias", &f(ruim.clone())).is_err(), "{ruim}"); }
     let arq = p.join("c.concurso"); b.copiar(&arq, SENHA).unwrap(); let n = Biblioteca::abrir(&q.join("app")).unwrap(); assert!(n.restaurar(&adulterar(&arq, "PRAGMA user_version=2"), SENHA).unwrap_err().contains("dados inválidos")); assert_eq!(n.restaurar(&arq, SENHA).unwrap().novas, 1); assert_eq!(sem_seq(&n, &c), sem_seq(&b, &c));
 }
+
+#[test]
+fn polimento_estado_local_cifrado() {
+    let p = pasta();
+    let b = Biblioteca::abrir(&p.join("origem")).unwrap();
+    for c in [json!({"chave":"" ,"valor":1}), json!({"chave":"x".repeat(65),"valor":1}),
+              json!({"chave":"x"}), json!({"chave":"x","valor":"a".repeat(4*1024*1024)})] {
+        assert!(b.registrar_geral(&uid(),"estado_local",&c).is_err());
+    }
+    let corpo = json!({"chave":"revisoes","valor":[{"texto":"marcador-privado","dados":"ç".repeat(300000)}]});
+    b.registrar_geral(&uid(),"estado_local",&corpo).unwrap();
+    let arq = p.join("estado.concurso");
+    b.copiar(&arq,SENHA).unwrap();
+    assert!(!fs::read(&arq).unwrap().windows(b"marcador-privado".len()).any(|w| w==b"marcador-privado"));
+    let n = Biblioteca::abrir(&p.join("destino")).unwrap();
+    n.restaurar(&arq,SENHA).unwrap();
+    n.restaurar(&arq,SENHA).unwrap();
+    let eventos = n.gerais().unwrap();
+    assert_eq!(eventos.len(),1);
+    assert_eq!(eventos[0].tipo,"estado_local");
+    assert_eq!(eventos[0].corpo,corpo);
+}
+
+#[test]
+fn polimento_metadados_preservam_respostas_e_conclusao() {
+    let p = pasta();
+    let a = Biblioteca::abrir(&p.join("a")).unwrap();
+    let (id, _) = prova(&a, &p, "inicial");
+    marca(&a, &id, 41, "A");
+    let base = p.join("base.concurso");
+    a.copiar(&base, SENHA).unwrap();
+    let b = Biblioteca::abrir(&p.join("b")).unwrap();
+    b.restaurar(&base, SENHA).unwrap();
+    b.renomear_caderno(&id, "nome antigo").unwrap();
+    b.copiar(&p.join("antiga.concurso"), SENHA).unwrap();
+    a.arquivar_caderno(&id, false).unwrap();
+    marca(&a, &id, 42, "B");
+    a.renomear_caderno(&id, "nome novo").unwrap();
+    a.concluir(&id, &uid(), &gab("A"), &uid()).unwrap();
+    let nova = p.join("nova.concurso");
+    a.copiar(&nova, SENHA).unwrap();
+    b.arquivar_caderno(&id, true).unwrap();
+    let r = b.restaurar(&nova, SENHA).unwrap();
+    assert!(r.divergentes.is_empty());
+    assert_eq!(r.atualizadas, 1);
+    let c = &b.listar().unwrap()[0];
+    assert_eq!(c.config.nome, "nome novo");
+    assert!(c.arquivado && c.concluido);
+    assert_eq!(c.respondidas, 2);
+    assert_eq!(b.restaurar(&nova, SENHA).unwrap().iguais, 1);
+    let reunida = p.join("reunida.concurso");
+    b.copiar(&reunida, SENHA).unwrap();
+    assert_eq!(a.restaurar(&reunida, SENHA).unwrap().atualizadas, 1);
+    assert!(a.listar().unwrap()[0].arquivado);
+}
+
+#[test]
+fn polimento_busca_pdf_respeita_palavras() {
+    let p = pasta();
+    let b = Biblioteca::abrir(&p.join("app")).unwrap();
+    let (id, _) = prova(&b, &p, "teste");
+    let item = |n: i64, texto: &str| json!({"questao":n,"materia":null,"assunto":null,
+        "codigo":null,"banca":null,"orgao":null,"prova":null,"ano":null,"apoio":null,
+        "enunciado":texto,"alternativas":[],"figuras":[],"figura":false,"areas":[],"ce":true});
+    b.registrar(&uid(), &id, "questoes", &json!({"itens":[
+        item(41, "SUS, TCP/IP e administração"), item(42, "Tipo sustentável")
+    ]})).unwrap();
+    for termo in ["sus","ip","administ"] {
+        assert_eq!(b.procurar(termo).unwrap().0, [(id.clone(),41)], "{termo}");
+    }
+}

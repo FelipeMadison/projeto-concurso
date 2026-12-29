@@ -15,6 +15,7 @@ export function lerGabarito(texto: string, c: Pick<Config, "primeira" | "quantid
   if (texto.length > 20_000) return erro("O texto colado é grande demais para ser um gabarito.");
   let t = texto.normalize("NFKC").toUpperCase().replace(/[\u2010-\u2015\u2212]/g, "-").replace(/\r\n?/g, "\n").trim();
   if (c.alternativas === "CE") t = t.replace(/\bCERTO\b/g, "C").replace(/\bERRADO\b/g, "E");
+  t = t.replace(/\bANULAD[AO]\b/g, "X");
   if (!t) return erro("Cole o gabarito.");
   const pares: [number, string][] = [];
   if (!/\d/.test(t)) {

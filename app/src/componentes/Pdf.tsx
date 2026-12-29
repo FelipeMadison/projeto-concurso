@@ -8,7 +8,8 @@ import { api } from "../apoio/api.ts";
 export const temGabarito = (t: string) => /gabarito[^\p{L}\d]{0,20}(?:\d{1,3}\s*[-–.:)=]?\s*(?:[A-EX]|anulada)(?![\p{L}\d])[^\p{L}\d]*){3}/iu.test(t) || (t.match(/(?<![\d\p{L}])\d{1,3}\s*[-–.:)=]?\s*(?:[A-EX]|anulada)(?![\p{L}\d])/giu)?.length ?? 0) >= (/gabarito/i.test(t) ? 8 : 40);
 /** `esconder`: antes de finalizar, a pagina do gabarito nao aparece. */
 export function Pdf({ sha, pagina, mudar, esconder }: { sha: string; pagina: number; mudar: (p: number) => void; esconder?: boolean }) {
-  const [doc, setDoc] = useState<pdfjs.PDFDocumentProxy | null>(null), [erro, setErro] = useState(""), [zoom, setZoom] = useState(1), [largura, setLargura] = useState(0), [fechada, setFechada] = useState(false);
+  const [doc, setDoc] = useState<pdfjs.PDFDocumentProxy | null>(null), [erro, setErro] = useState(""), [zoom, setZoom] = useState(1), [largura, setLargura] = useState(0), [fechada, setFechada] = useState(false), [noturno, setNoturno] = useState(false);
+  const escuro = typeof document !== "undefined" && document.documentElement.dataset.tema === "escuro";
   const tela = useRef<HTMLCanvasElement>(null), area = useRef<HTMLDivElement>(null);
   useEffect(() => {
     let vivo = true, tarefa: pdfjs.PDFDocumentLoadingTask | undefined; setDoc(null); setErro("");
@@ -50,13 +51,14 @@ export function Pdf({ sha, pagina, mudar, esconder }: { sha: string; pagina: num
         <label>Página <input type="number" min={1} max={total || 1} value={campo} onChange={(e) => setCampo(e.target.value)} onBlur={confirmar} onKeyDown={(e) => { if (e.key === "Enter") confirmar(); }} /> de {total || "…"}</label>
         <button onClick={() => ir(p + 1)} disabled={!total || p >= total}>Próxima</button>
         <span className="espaco" />
+        {escuro && <button aria-pressed={noturno} onClick={() => setNoturno((v) => !v)}>Modo noturno</button>}
         <button aria-label="Diminuir a página" onClick={() => setZoom((z) => Math.max(0.5, z - 0.25))} disabled={zoom <= 0.5}>−</button>
         <output>{Math.round(zoom * 100)}%</output>
         <button aria-label="Aumentar a página" onClick={() => setZoom((z) => Math.min(3, z + 0.25))} disabled={zoom >= 3}>+</button>
       </div>
       {erro && <p role="alert" className="erro">{erro}</p>}
       {fechada && <p className="aviso" role="status">Esta página tem o gabarito. Ela aparece depois que você terminar.</p>}
-      <div className="folha" ref={area} tabIndex={0} aria-label={`Página ${p}. Use Page Up e Page Down para trocar.`}><canvas ref={tela} /></div>
+      <div className="folha" ref={area} tabIndex={0} aria-label={`Página ${p}. Use Page Up e Page Down para trocar.`}><canvas ref={tela} className={escuro && noturno ? "noturno" : undefined} /></div>
     </section>
   );
 }

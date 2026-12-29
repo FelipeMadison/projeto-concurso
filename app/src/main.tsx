@@ -30,7 +30,7 @@ import { RaioX, type Escolha } from "./telas/RaioX.tsx";
 import { SessaoCartoes } from "./telas/Cartoes.tsx";
 import { CadernoErros } from "./telas/CadernoErros.tsx";
 import { RevisoesAjustes } from "./telas/Ajustes.tsx";
-import { ajustesDoDia } from "./apoio/guarda.ts";
+import { ajustesDoDia, hidratarGuardado } from "./apoio/guarda.ts";
 import { agenda as agendaCartoes } from "./nucleo/cartoes.ts";
 import { dia } from "./nucleo/revisao.ts";
 import "./estilos/estilo.css";
@@ -48,13 +48,13 @@ function Inicio() {
   const [lendo, setLendo] = useState<{ documentos: Doc[]; falhas: string[] } | null>(null), [filtros, setFiltros] = useState<Filtros>(() => guardados().filtros), [pagina, setPagina] = useState(() => guardados().pagina);
   useEffect(() => { try { localStorage.setItem("lista", JSON.stringify({ filtros: { ...filtros, busca: "" }, pagina: filtros.busca ? 1 : pagina })); } catch { /* sem espaco: so nao lembra os filtros */ } }, [filtros, pagina]);
   // a tela some ate a leitura nova ficar pronta: a antiga ofereceria de novo o que acabou de ser feito
-  const vez = useRef(0), carregar = async () => {
+  const vez = useRef(0), hidratar = useRef(true), carregar = async () => {
     const k = ++vez.current; setDados(null); setErro("");
     try {
       const [u, l, eventos, gerais, indice, a] = await Promise.all([api.ultimaCopia().catch(() => undefined), api.listar(), api.todosEventos(), api.gerais(), api.indice(), (acervo ??= api.acervo())]);
       const base: Base = { acervo: a, proprias: indice.filter((x): x is Indice => !("ks" in x)), ks: new Map(indice.flatMap((x) => ("ks" in x ? [[x.c, x.ks] as const] : []))) }, iguais = iguaisDe(base);
       const provas = emOrdem(l.map((caderno) => ({ caderno, eventos: eventos[caderno.id] ?? [], iguais: iguais.get(caderno.id) })));
-      if (k === vez.current) { setUltima(u); setDados({ provas, gerais, base }); }
+      if (k === vez.current) { if (hidratar.current) { hidratar.current = false; hidratarGuardado(gerais); aplicarAparencia(); } setUltima(u); setDados({ provas, gerais, base }); }
     } catch (e) { acervo = null; if (k === vez.current) setErro(String(e)); }
   };
   useEffect(() => { void carregar(); const v = () => void api.protecao().then(setProtecao, () => {}); v(); const r = setInterval(v, 1_200_000); return () => clearInterval(r); }, []);
@@ -69,7 +69,7 @@ function Inicio() {
   const voltar = () => { setTela(""); setAberto(null); setNovo(null); setLendo(null); esquecerTextos(); void carregar(); };
   if (aberto) return <Prova key={aberto.caderno.id} caderno={aberto.caderno} inicio={aberto.questao} sair={voltar} />;
   if (tela === "copia") return <Copia voltar={voltar} />;
-  if (tela === "restaurar") return <Restaurar arquivo={arquivo} voltar={voltar} />;
+  if (tela === "restaurar") return <Restaurar arquivo={arquivo} voltar={() => { hidratar.current = true; voltar(); }} />;
   /** O registro recem gravado volta sem numero de ordem: aqui ele e sempre o ultimo. */
   const gravado = (e: Geral) => setDados((d) => d && { ...d, gerais: [...d.gerais.filter((x) => x.id !== e.id), { ...e, seq: Math.max(0, ...d.gerais.map((x) => x.seq)) + 1 }] });
   const gravarGeral = async (tipo: Geral["tipo"], corpo: unknown) => gravado(await api.registrarGeral(crypto.randomUUID(), tipo, corpo));

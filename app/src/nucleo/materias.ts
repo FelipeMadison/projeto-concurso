@@ -6,10 +6,19 @@ export const SEM = "Sem matéria", MINIMO = 8;
 export const igual = (n: string) => n.normalize("NFD").replace(/\p{M}/gu, "").replace(/\s+/g, " ").trim().toLowerCase();
 /** Materias que a pessoa costuma procurar juntas. So muda o filtro: cada questao continua na materia dela. */
 export type Grupo = { nome: string; itens: string[] };
-const GRUPOS: Grupo[] = [{ nome: "Tecnologia da Informação", itens: ["Banco de Dados", "Ciência de Dados", "Desenvolvimento de Software", "Governança de TI", "Informática", "Infraestrutura de TI", "Redes de Computadores", "Segurança da Informação"] }];
+/** `tem` recebe o nome ja passado por `igual`. TI fica primeiro e com as mesmas 8. */
+const lista = (...n: string[]) => { const s = new Set(n.map(igual)); return (k: string) => s.has(k); };
+const GRUPOS: { nome: string; tem: (k: string) => boolean }[] = [
+  { nome: "Tecnologia da Informação", tem: lista("Banco de Dados", "Ciência de Dados", "Desenvolvimento de Software", "Governança de TI", "Informática", "Infraestrutura de TI", "Redes de Computadores", "Segurança da Informação") },
+  { nome: "Direito", tem: (k) => /\bdireitos?\b/.test(k) },
+  { nome: "Saúde", tem: lista("Análises Clínicas", "Enfermagem", "Farmácia", "Fisioterapia", "Fonoaudiologia", "Medicina", "Medicina Legal", "Nutrição", "Odontologia", "Psicologia", "Radiologia", "Saúde Pública e SUS", "Terapia Ocupacional", "Vigilância Sanitária") },
+  { nome: "Gestão, Fiscal e Controle", tem: lista("Administração Financeira e Orçamentária", "Administração Geral", "Administração Pública", "Auditoria", "Contabilidade Geral", "Contabilidade Pública", "Controle Externo", "Economia", "Gestão de Pessoas", "Gestão de Projetos e Processos", "Materiais e Logística") },
+  { nome: "Engenharias", tem: (k) => k.startsWith("engenharia ") },
+  { nome: "Básicas", tem: lista("Língua Portuguesa", "Português", "Matemática", "Raciocínio Lógico", "Informática", "Atualidades", "Ética Profissional", "Ética no Serviço Público") },
+];
 /** Os grupos com duas ou mais materias entre as que existem, com o nome escrito como na lista. */
 export function gruposDe(existem: string[]): Grupo[] {
-  return GRUPOS.map((g) => { const s = new Set(g.itens.map(igual)); return { nome: g.nome, itens: existem.filter((n) => s.has(igual(n))) }; }).filter((g) => g.itens.length > 1);
+  return GRUPOS.map((g) => ({ nome: g.nome, itens: existem.filter((n) => g.tem(igual(n))) })).filter((g) => g.itens.length > 1);
 }
 /** Marca ou desmarca o grupo inteiro, sem mexer no resto. */
 export function mudarGrupo(marcados: string[], g: Grupo, sim: boolean): string[] {

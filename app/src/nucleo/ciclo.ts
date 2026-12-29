@@ -36,9 +36,17 @@ export function registrar(c: Ciclo, r: Registro): Ciclo {
   if (r.minutos < 1) return c;
   const registros = [...c.registros, r];
   if (proximas(c, 1)[0] !== r.materia) return { ...c, registros };
-  const feito = c.feito + r.minutos;
-  return feito >= c.bloco ? { ...c, registros, posicao: c.posicao + 1, feito: 0 } : { ...c, registros, feito };
+  // o que passa do bloco nao se perde: fecha quantos blocos couberem
+  const total = c.feito + r.minutos, blocos = Math.floor(total / c.bloco);
+  return { ...c, registros, posicao: c.posicao + blocos, feito: total - blocos * c.bloco };
 }
+/** Pontos de partida para quem ainda nao tem edital; os nomes sao os do acervo. */
+export const MODELOS: { nome: string; itens: ItemCiclo[] }[] = ([
+  ["Área Administrativa", "Língua Portuguesa*3|Direito Administrativo*2|Direito Constitucional*2|Administração Pública*2|Raciocínio Lógico|Informática"],
+  ["Tribunais/Direito", "Língua Portuguesa*3|Direito Constitucional*3|Direito Administrativo*3|Direito Civil*2|Direito Processual Civil*2|Direito Penal|Direito Processual Penal"],
+  ["Fiscal/Controle", "Direito Tributário*3|Contabilidade Geral*3|Auditoria*2|Controle Externo*2|Administração Financeira e Orçamentária*2|Língua Portuguesa*2|Direito Administrativo"],
+  ["TI", "Desenvolvimento de Software*3|Banco de Dados*2|Redes de Computadores*2|Segurança da Informação*2|Infraestrutura de TI|Governança de TI|Língua Portuguesa*2"],
+] as const).map(([nome, l]) => ({ nome, itens: l.split("|").map((x) => { const [materia, peso] = x.split("*"); return { materia, peso: Number(peso ?? 1) }; }) }));
 export const pular = (c: Ciclo): Ciclo => ({ ...c, posicao: c.posicao + 1, feito: 0 });
 
 export function horas(registros: Registro[], desde = ""): { total: number; porMateria: [string, number][] } {

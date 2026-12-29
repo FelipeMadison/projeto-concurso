@@ -46,7 +46,7 @@ fn app(p: &Path) -> Biblioteca { let a = p.join("acervo"); fs::create_dir_all(&a
     let q = |n: i64, apoio: Value, e: &str, alt: Value, ce: bool| json!({ "questao": n, "materia": null, "assunto": null, "codigo": null, "banca": null, "orgao": null, "prova": null, "ano": null, "apoio": apoio, "enunciado": e, "alternativas": alt, "areas": [], "figuras": [], "figura": false, "ce": ce });
     b.registrar(&uid(), &id, "questoes", &json!({ "itens": [q(1, json!("Texto de apoio."), "Julgue: a ação  é VÁLIDA?", json!([]), true), q(2, Value::Null, "Assinale a opção correta sobre prazos.", json!(["um", "dois", "três", "quatro"]), false)] })).unwrap();
     b.adotar(P2).unwrap(); let i = b.indice().unwrap(); let k: Vec<_> = i.iter().filter(|x| x["c"] == json!(id)).map(|x| x["k"].as_i64()).collect(); assert_eq!(k, [Some(1), Some(3)]); assert_eq!(i.iter().find(|x| x["c"] == json!(P2)).unwrap()["ks"], json!([[1, 3], [2, 1]]));
-    let (minhas, ids) = b.procurar("ACAO valida").unwrap(); assert_eq!((minhas, ids), (vec![(id.clone(), 1)], vec![1])); assert_eq!(b.procurar("trf").unwrap().1, [1]); assert!(!b.procurar("parecidas com a questão 1").unwrap().1.contains(&1)); assert!(b.procurar("parecidas com a questão 999999").unwrap().1.is_empty());
+    let (minhas, ids) = b.procurar("ACAO valida").unwrap(); assert_eq!((minhas, ids), (vec![(id.clone(), 1)], vec![1])); assert_eq!(b.procurar("trf").unwrap().1, [1, 2, 4]); assert!(!b.procurar("parecidas com a questão 1").unwrap().1.contains(&1)); assert!(b.procurar("parecidas com a questão 999999").unwrap().1.is_empty());
     let t = b.textos_de(&[(P1.into(), 2), (P1.into(), 77)]).unwrap(); assert_eq!((t[0]["codigo"].as_str(), t[1].is_null()), (Some("TRF 2"), true));
 }
 #[test] fn copia_leva_respostas_do_acervo_e_abre_sem_ele() {
@@ -170,4 +170,49 @@ fn pacote_verifica_hash_e_preserva_fts() {
     let b = Biblioteca::abrir_instalado(&dir, Some(&base), None, false).unwrap();
     assert_eq!(b.acervo_estado().unwrap().versao.as_deref(),Some("nova"));
     assert_eq!(b.procurar("julgue").unwrap().1,vec![1]);
+}
+
+#[test]
+fn pesquisa_metadados_e_frases() {
+    let p = pasta();
+    drop(acervo(&p));
+    let arq = p.join("acervo.db");
+    Connection::open(&arq).unwrap().execute_batch("
+        ALTER TABLE questao ADD COLUMN topico TEXT;
+        UPDATE questao SET topico='Licitação pública' WHERE id=2;
+        UPDATE prova SET orgao='União' WHERE id=1;
+        INSERT INTO questao(id,enunciado,alternativas,gabarito,ce,figura) VALUES
+          (5,'C++ e TCP/IP','[]','C',1,0),(6,'C# e art. 5º da Lei 14.133','[]','C',1,0);
+        INSERT INTO busca(rowid,texto) SELECT id,enunciado FROM questao WHERE id>4;
+        INSERT INTO busca(rowid,texto) VALUES(7,'edital com muitas palavras de exemplo'),(8,'edital edital');
+    ").unwrap();
+    let a = Acervo::abrir(&arq).unwrap();
+    assert_eq!(a.procurar("edital").unwrap(), [8,7]);
+    for (s, ids) in [
+        ("licitaCAO", vec![2]), ("Direito Administrativo", vec![1,2]),
+        ("Cebraspe", vec![1,2,4]), ("uniao", vec![1,2,4]), ("ENEM 2020", vec![1,3]),
+        ("TRF 2", vec![2]), ("\"acao e valida\"", vec![1]), ("\"acao valida\"", vec![]),
+        ("C++", vec![5]), ("C#", vec![6]), ("TCP/IP", vec![5]), ("art. 5º", vec![6]),
+        ("Lei 14.133", vec![6]),
+    ] {
+        let mut encontrados = a.procurar(s).unwrap();
+        encontrados.sort_unstable();
+        assert_eq!(encontrados, ids, "{s}");
+    }
+}
+
+#[test]
+fn pesquisa_lei_por_sigla_numero_e_nome() {
+    let p = pasta();
+    let a = acervo(&p);
+    Connection::open(p.join("acervo.db")).unwrap().execute_batch(r#"
+        INSERT INTO artigo VALUES(3,'14133',0,'Licitações'),(4,'SUM-TCU',0,'Súmula'),(5,'CTN',0,'Tributo');
+        INSERT INTO material VALUES('indice','{"leis":[{"sigla":"CF","nome":"Constituição Federal"}]}');
+        INSERT INTO busca_lei(rowid,texto) VALUES(5,'CF');
+    "#).unwrap();
+    for (s, sigla) in [("cf","CF"), ("constituicao federal","CF"), ("Lei 14.133","14133"), ("sum-tcu","SUM-TCU"), ("CTN","CTN")] {
+        let l = a.procurar_lei(s).unwrap();
+        assert_eq!(l[0][0], sigla);
+        assert_eq!(l.iter().filter(|v| v[0]==sigla).count(), if sigla=="CF" {2} else {1});
+    }
 }

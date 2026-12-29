@@ -150,9 +150,10 @@ function Quadro({ q }: { q: NonNullable<Topico["quadro"]> }) {
 }
 const POR_VEZ = 40;
 function VerLei({ sigla, artigo, voltar, para }: { sigla: string; artigo?: number; voltar: () => void; para: string }) {
-  const { dado: l, erro, tentar } = useMaterial<Lei>(`lei:${sigla}`), [busca, setBusca] = useState(""), [de, setDe] = useState(artigo ?? 0), achados = useMemo(() => (l ? acharArtigos(l.artigos, busca) : []), [l, busca]);
+  const { dado: l, erro, tentar } = useMaterial<Lei>(`lei:${sigla}`), [busca, setBusca] = useState(""), [de, setDe] = useState(artigo ?? 0), [marcados, setMarcados] = useState(false), [notas] = useGuardado("lei-notas", lerNotas), todos = useMemo(() => (l ? acharArtigos(l.artigos, busca) : []), [l, busca]);
+  const achados = marcados && l ? todos.filter((i) => notas[chaveArtigo(l.sigla, l.artigos[i][1])]) : todos;
   // sem busca, comeca no artigo pedido; ha como voltar aos anteriores
-  const inicio = busca.trim() ? 0 : de, [ate, setAte] = useState(POR_VEZ), vista = achados.slice(inicio, inicio + ate); let grupo = "";
+  const inicio = busca.trim() || marcados ? 0 : de, [ate, setAte] = useState(POR_VEZ), vista = achados.slice(inicio, inicio + ate); let grupo = "";
   if (!l) return <><Volta titulo="Lei" voltar={voltar} para={para} />{l === undefined ? <p>Abrindo…</p> : <Falhou texto={erro || "Não encontrei o texto desta lei. Pode ter sido uma falha de leitura."} tentar={tentar} />}</>;
   return (
     <>
@@ -160,11 +161,12 @@ function VerLei({ sigla, artigo, voltar, para }: { sigla: string; artigo?: numbe
       <p className="suave">{versaoDe(l)}. {l.artigos.length.toLocaleString("pt-BR")} {SUMULA.test(l.sigla) ? "súmulas" : "artigos"}.</p>
       {l.fonte && <Fonte t="Fonte" url={l.fonte} />}
       <div className="busca so"><input type="search" value={busca} aria-label="Procurar nesta lei" placeholder="Número do artigo ou palavras" onChange={(e) => { setBusca(e.target.value); setAte(POR_VEZ); }} /></div>
-      {busca.trim() && <p role="status" className="suave">{achados.length === 1 ? "1 artigo" : `${achados.length.toLocaleString("pt-BR")} artigos`}.</p>}
+      <label className="escolha"><input type="checkbox" checked={marcados} onChange={(e) => { setMarcados(e.target.checked); setAte(POR_VEZ); }} /><span>Só grifados e anotados</span></label>
+      {(busca.trim() || marcados) && <p role="status" className="suave">{achados.length === 1 ? "1 artigo" : `${achados.length.toLocaleString("pt-BR")} artigos`}.</p>}
       {inicio > 0 && <button className="mais" onClick={() => { setDe(Math.max(0, de - POR_VEZ)); setAte(ate + Math.min(POR_VEZ, de)); }}>Mostrar artigos anteriores</button>}
-      <p className="suave menor">Selecione um trecho de um artigo para grifar. Grifos e anotações ficam só neste computador.</p>
+      <p className="suave menor">Selecione um trecho de um artigo para grifar. Grifos e anotações ficam neste computador e entram na sua cópia .concurso.</p>
       <div className="lei">{vista.map((i) => { const [t, x] = l.artigos[i], novo = t !== grupo; grupo = t; return <div key={i}>{novo && t && <h2>{t}</h2>}<Artigo chave={chaveArtigo(l.sigla, x)} texto={x} alvo={i === artigo && !busca.trim()} incidencia={l.incidencia?.[i]} /></div>; })}</div>
       {achados.length > inicio + ate && <button className="mais" onClick={() => setAte(ate + POR_VEZ)}>Mostrar mais artigos</button>}
-      {!achados.length && <p className="nada">Nenhum artigo com isso nesta lei.</p>}
+      {!achados.length && <p className="nada">{marcados ? "Nenhum artigo grifado ou anotado aqui." : "Nenhum artigo com isso nesta lei."}</p>}
     </>);
 }

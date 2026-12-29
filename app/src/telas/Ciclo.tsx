@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useGuardado } from "../apoio/guarda.ts";
-import { decorrido, horas, lerCiclo, proximas, pular, registrar, sequencia, tempo, type Ciclo as Dados, type Foco, type Registro } from "../nucleo/ciclo.ts";
+import { decorrido, horas, lerCiclo, MODELOS, proximas, pular, registrar, sequencia, tempo, type Ciclo as Dados, type Foco, type Registro } from "../nucleo/ciclo.ts";
 import { lerEditais } from "../nucleo/edital.ts";
 import { dia } from "../nucleo/revisao.ts";
 import type { Geral } from "../nucleo/tipos.ts";
@@ -23,7 +23,8 @@ export function Ciclo({ gerais, materias }: { gerais: Geral[]; materias: string[
     <Sessao c={c} salvar={salvar} vez={fila[0]} />
     <section className="cartao" aria-labelledby="t-fila"><h2 id="t-fila">Ciclo de estudos</h2>
       <p className="suave">As matérias se revezam conforme o peso. Não há dia marcado: se você parar, continua de onde parou, sem acumular atraso.</p>
-      {!c.itens.length ? <p>Seu ciclo está vazio. {edital ? "Traga as matérias do edital ou inclua uma abaixo." : "Inclua a primeira matéria abaixo."}</p> : <>
+      {!c.itens.length ? <><p>Seu ciclo está vazio. {edital ? "Traga as matérias do edital, comece por um modelo ou inclua uma abaixo." : "Comece por um modelo ou inclua a primeira matéria abaixo."} Você pode mudar tudo depois.</p>
+        <div className="acoes esquerda" role="group" aria-label="Modelos de ciclo">{MODELOS.map((m) => <button key={m.nome} onClick={() => salvar({ ...c, itens: m.itens, posicao: 0, feito: 0 })}>{m.nome}</button>)}</div></> : <>
         <ol className="fila-ciclo">{fila.map((m, i) => <li key={i} aria-current={i === 0 ? "step" : undefined}>{m}{i === 0 && c.feito > 0 && <small className="suave"> {tempo(c.feito)} de {tempo(c.bloco)}</small>}</li>)}</ol>
         <p className="suave menor">Uma volta completa tem {sequencia(c.itens).length} blocos de {tempo(c.bloco)}.</p>
         <div className="acoes esquerda"><button className="discreto" onClick={() => salvar(pular(c))}>Pular a matéria da vez</button></div>
@@ -60,10 +61,11 @@ function Sessao({ c, salvar, vez }: { c: Dados; salvar: (x: Dados) => void; vez:
   useEffect(() => { if (f?.inicio == null) return; setAgora(Date.now()); const t = setInterval(() => setAgora(Date.now()), 500); return () => clearInterval(t); }, [f?.inicio]);
   if (!f) return <section className="cartao" aria-labelledby="t-foco"><h2 id="t-foco">Sessão de estudo</h2>
     <form className="linha-form" key={vez ?? ""} onSubmit={(e) => { e.preventDefault(); const d = new FormData(e.currentTarget), modo = d.get("modo") as Foco["modo"];
-      salvar({ ...c, foco: { materia: String(d.get("materia")).trim(), modo, duracao: 25, tipo: d.get("tipo") as Registro["tipo"], inicio: Date.now(), acumulado: 0 } }); }}>
+      salvar({ ...c, foco: { materia: String(d.get("materia")).trim(), modo, duracao: Number(d.get("duracao")), tipo: d.get("tipo") as Registro["tipo"], inicio: Date.now(), acumulado: 0 } }); }}>
       <label>Matéria<input name="materia" list="lista-materias" required maxLength={120} defaultValue={vez ?? ""} /></label>
       <label>Tipo<select name="tipo">{TIPOS.map(([v, n]) => <option key={v} value={v}>{n}</option>)}</select></label>
-      <label>Contagem<select name="modo"><option value="cronometro">Cronômetro</option><option value="pomodoro">Pomodoro de 25 min</option></select></label>
+      <label>Contagem<select name="modo"><option value="cronometro">Cronômetro</option><option value="pomodoro">Pomodoro</option></select></label>
+      <label>Duração do Pomodoro<select name="duracao">{[25, 40, 50].map((n) => <option key={n} value={n}>{n} min</option>)}</select></label>
       <button className="principal">Começar</button>
     </form></section>;
   const passado = decorrido(f, Math.max(agora, f.inicio ?? 0)), falta = f.modo === "pomodoro" ? f.duracao * 60_000 - passado : null, acabou = falta !== null && falta <= 0;
