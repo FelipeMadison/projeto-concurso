@@ -1,3 +1,4 @@
+import { avisarFalha } from "../apoio/falhas.ts";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Fonte, Vistas, Volta } from "./Estudar.tsx";
 import { type Analise, type Coringa, type Sintese, type Eixo, type Escrita, type Exemplo, type Guia, type LinhaProposta, type Proposta, type Regra, type ResumoAnalise, useMaterial } from "../apoio/material.ts";
@@ -232,9 +233,9 @@ function Escrever({ inicial, pendente, historico, e, gravar, voltar, para }: { i
     if (JSON.stringify(atual.current) === JSON.stringify(x)) largar(x); return true;
   };
   // sair da tela guarda o que mudou; se falhar, o rascunho local continua e entra na proxima abertura
-  useEffect(() => () => { void guardar().catch(() => {}); }, []);
+  useEffect(() => () => { void guardar().catch((f) => avisarFalha(`A redação não foi salva ao sair: ${f}. Abra Redação para conferir o rascunho e salvar de novo.`)); }, []);
   // a cada 20 segundos o texto novo tambem vai para o arquivo de dados: o rascunho local pode se perder numa queda
-  useEffect(() => { const t = setInterval(() => { if (arquivo.devendo(atual.current)) void guardar().catch(() => {}); }, 20_000); return () => clearInterval(t); }, []);
+  useEffect(() => { const t = setInterval(() => { if (arquivo.devendo(atual.current)) void guardar().catch((f) => setErro(`O texto não foi salvo: ${f}. Vamos tentar de novo.`)); }, 20_000); return () => clearInterval(t); }, []);
   useEffect(() => { if (!anda) return; const t = setInterval(() => mudar({ segundos: Math.min(360_000, atual.current.segundos + 1) }), 1000); return () => clearInterval(t); }, [anda]);
   useEffect(() => { if (p && !r.tema) mudar({ tema: [p.evento, p.ano, p.rotulo].filter(Boolean).join(" · ") }); }, [p]);
   const salvar = async (x: Partial<Texto> = {}, diz = "Guardado.") => { mudar(x); setErro(""); try { const gravou = await guardar(); setAviso(gravou && diz === "Guardado." ? "" : diz); } catch (f) { setAviso(""); setErro(`O texto não foi guardado. ${f}`); } };

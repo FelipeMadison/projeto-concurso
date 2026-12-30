@@ -9,6 +9,9 @@ from pathlib import Path
 import re
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "montagem"))
+from higienizar import limpar_texto
+
 import pymupdf
 
 pymupdf.TOOLS.mupdf_display_errors(False)
@@ -81,7 +84,7 @@ def _converter_pdf(caminho: Path) -> str:
                 linhas_txt = []
                 max_sz = 0.0
                 for l in b.get("lines", []):
-                    t = "".join(s.get("text", "") for s in l.get("spans", [])).strip()
+                    t = limpar_texto("".join(s.get("text", "") for s in l.get("spans", [])))
                     if t:
                         linhas_txt.append(t)
                         for s in l.get("spans", []):

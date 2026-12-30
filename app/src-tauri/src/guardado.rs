@@ -278,9 +278,9 @@ impl Biblioteca {
 }
 
 // Atualizar URL, tamanho e hash juntos ao trocar a versão pública.
-const URL_ABERTO: &str = "https://github.com/FelipeMadison/projeto-concurso/releases/download/v0.17.1/acervo-aberto.db";
-const BYTES_ABERTO: u64 = 428_662_784;
-const SHA_ABERTO: &str = "2a2f0b383514e7569e6875f1c332279c3e7f70faca48fadee692c80f505c8df7";
+const URL_ABERTO: &str = "https://github.com/FelipeMadison/projeto-concurso/releases/download/v0.18.2/acervo-aberto.db";
+const BYTES_ABERTO: u64 = 428_654_592;
+const SHA_ABERTO: &str = "07c0d5a7e4bb9aab6fc3c3090d947734dd6971a3c42e2109fa7aaf5079402659";
 
 impl Biblioteca {
     pub fn baixar_acervo_aberto(&self, progresso: impl FnMut(u64, u64)) -> Res<AcervoEstado> {

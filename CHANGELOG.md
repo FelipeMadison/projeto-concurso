@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 0.18.2 (30/12/2026)
+- **Higienização completa do texto das questões e do extrator de PDF:** novo módulo determinístico `higienizar.py` integrado ao pipeline de montagem/extração, removendo vazamentos de texto/cabeçalho da página seguinte na última alternativa (ex.: EFOMM, FUVEST, ENEM), prefixos residuais (`º Questão`, `ª QUESTÃO`), artefatos de PDF (`¬`, soft-hyphen, `#####`) e recuperando 43 sequências de alternativas que estavam coladas no enunciado. **5.231 questões** corrigidas no acervo completo e **572** no `acervo-aberto.db` atualizado (com índice FTS5 reconstruído e SHA-256 atualizado no download direto do app).
+- **Blindagem defensiva na exibição ("Ver em texto"):** limpeza automática na interface para PDFs próprios ou acervos antigos (preservando negação lógica `¬P`), aviso claro `"Alternativas disponíveis na imagem original da prova"` para questões só-imagem e alinhamento refinado do botão riscar (`×`).
+- **Estabilidade e tratamento de erros:** falhas ao salvar tempo, posição ou redação agora mostram aviso claro na tela em vez de falharem silenciosamente, e a abertura do app isola falhas individuais de leitura com botão **"Tentar de novo"**.
+
 ## 0.18.1 (30/12/2026)
 - **Nova marca oficial Órbita C e correção definitiva do ícone:** marca geométrica **Órbita C** (C em branco-gelo + losango verde-menta sobre azul-noite `#101827`) aplicada em `Logo.tsx`, favicon, capa do GitHub, executável Windows (`icon.ico` em 9 resoluções de 16 a 256 px) e instalador NSIS (`installerIcon` + `build.rs` com `rerun-if-changed` + verificação automática em `publicar.py`).
 - **Baixar acervo aberto direto no aplicativo:** novo botão **"Baixar acervo aberto"** com barra de progresso, verificação SHA-256 e ativação automática, além de aviso claro em Questões quando o usuário ainda está vendo apenas provas locais/OAB.

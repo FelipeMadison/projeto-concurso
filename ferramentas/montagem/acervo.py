@@ -5,6 +5,7 @@ Regra: o identificador e a numeracao de uma prova ja publicada nunca mudam; prov
 import sys, os, json, re, hashlib, sqlite3, io, collections, multiprocessing as mp, unicodedata, glob, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nomes import nomear
+from higienizar import higienizar
 T, SAIDA = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
 COLECOES = ['Concursos', 'OAB', 'ENEM e Encceja', 'Vestibulares', 'Carreiras militares', 'Residências em saúde', 'Escolas técnicas', 'Olimpíadas', 'Enade']   # so acrescentar no fim: o filtro guardado aponta para o nome, o indice para a posicao
 
@@ -128,6 +129,7 @@ def principal():
     unicas = {}; U = []; porconj = {}; boas = []
     for p in P:
         for x in p['q']:
+            higienizar(x)
             x['h'] = h_de(x['apoio'], x['enunciado'], x['alternativas']); k = (x['h'] or x['enunciado'], x['gabarito'], x['ce'], x['grupo'] if x['fig'] else '')
             if k not in unicas: unicas[k] = len(U); U.append(dict(x, prova=p)); 
             x['u'] = unicas[k]

@@ -33,6 +33,7 @@ import { RevisoesAjustes } from "./telas/Ajustes.tsx";
 import { agendamento, ajustesDoDia, hidratarGuardado, lerGuardado } from "./apoio/guarda.ts";
 import { agenda as agendaCartoes } from "./nucleo/cartoes.ts";
 import { dia } from "./nucleo/revisao.ts";
+import { EVENTO_FALHA, ouVazio } from "./apoio/falhas.ts";
 import { Logo } from "./componentes/Logo.tsx";
 import { CarregarAcervo } from "./componentes/Acervo.tsx";
 import "./estilos/estilo.css";
@@ -48,16 +49,24 @@ function Inicio() {
   const [dados, setDados] = useState<{ provas: Lida[]; gerais: Geral[]; base: Base } | null>(null), [aba, setAba] = useState<Aba>("questoes"), [material, setMaterial] = useState<string | undefined>(), [novo, setNovo] = useState<Doc | null>(null), [aberto, setAberto] = useState<{ caderno: Caderno; questao?: number } | null>(null), [erro, setErro] = useState(""), [ocupado, setOcupado] = useState(false);
   const [tela, setTela] = useState<"" | "copia" | "restaurar" | "rever" | "cartoes">(""), [topico, setTopico] = useState<string | null>(null), [arquivo, setArquivo] = useState(""), [ultima, setUltima] = useState<string | null | undefined>(undefined), [hora, setHora] = useState(0), [protecao, setProtecao] = useState<Protecao | null>(null), [ciente, setCiente] = useState(false);
   const [semBoasVindas, setSemBoasVindas] = useState(() => lerGuardado("boas-vindas-fechado") === "sim"), fecharBoasVindas = () => { try { localStorage.setItem("boas-vindas-fechado", "sim"); } catch { /* vale so agora */ } setSemBoasVindas(true); };
+  const [falhas, setFalhas] = useState<string[]>([]), [naoSalvo, setNaoSalvo] = useState("");
+  useEffect(() => { const f = (e: Event) => setNaoSalvo((e as CustomEvent<string>).detail); addEventListener(EVENTO_FALHA, f); return () => removeEventListener(EVENTO_FALHA, f); }, []);
   const [lendo, setLendo] = useState<{ documentos: Doc[]; falhas: string[] } | null>(null), [filtros, setFiltros] = useState<Filtros>(() => guardados().filtros), [pagina, setPagina] = useState(() => guardados().pagina);
   useEffect(() => { try { localStorage.setItem("lista", JSON.stringify({ filtros: { ...filtros, busca: "" }, pagina: filtros.busca ? 1 : pagina })); } catch { /* sem espaco: so nao lembra os filtros */ } }, [filtros, pagina]);
   // a tela some ate a leitura nova ficar pronta: a antiga ofereceria de novo o que acabou de ser feito
   const vez = useRef(0), hidratar = useRef(true), carregar = async () => {
     const k = ++vez.current; setDados(null); setErro("");
     try {
-      const [u, l, eventos, gerais, indice, a] = await Promise.all([api.ultimaCopia().catch(() => undefined), api.listar(), api.todosEventos(), api.gerais(), api.indice(), (acervo ??= api.acervo())]);
+      const ruins: string[] = [];
+      // provas e respostas andam juntas: prova sem as respostas apareceria como nunca resolvida
+      const [u, [l, eventos], gerais, indice, a] = await Promise.all([api.ultimaCopia().catch(() => undefined),
+        ouVazio<[Caderno[], Record<string, Evento[]>]>("suas provas e respostas", Promise.all([api.listar(), api.todosEventos()]), [[], {}], ruins),
+        ouVazio<Geral[] | null>("favoritas, listas e ajustes", api.gerais(), null, ruins),
+        ouVazio("o texto das suas provas", api.indice(), [], ruins),
+        ouVazio("o acervo de questões", (acervo ??= api.acervo()).catch((e) => { acervo = null; throw e; }), null, ruins)]);
       const base: Base = { acervo: a, proprias: indice.filter((x): x is Indice => !("ks" in x)), ks: new Map(indice.flatMap((x) => ("ks" in x ? [[x.c, x.ks] as const] : []))) }, iguais = iguaisDe(base);
       const provas = emOrdem(l.map((caderno) => ({ caderno, eventos: eventos[caderno.id] ?? [], iguais: iguais.get(caderno.id) })));
-      if (k === vez.current) { if (hidratar.current) { hidratar.current = false; hidratarGuardado(gerais); aplicarAparencia(); } setUltima(u); setDados({ provas, gerais, base }); }
+      if (k === vez.current) { if (hidratar.current && gerais) { hidratar.current = false; hidratarGuardado(gerais); aplicarAparencia(); } setFalhas(ruins); setUltima(u); setDados({ provas, gerais: gerais ?? [], base }); }
     } catch (e) { acervo = null; if (k === vez.current) setErro(String(e)); }
   };
   useEffect(() => { void carregar(); const v = () => void api.protecao().then(setProtecao, () => {}); v(); const r = setInterval(v, 1_200_000); return () => clearInterval(r); }, []);
@@ -105,8 +114,10 @@ function Inicio() {
       <main className={aba === "questoes" ? "pagina" : "inicio largo"}>
         <AvisoVersao />
         {erro && <p role="alert" className="erro">{erro} {!dados && <button onClick={() => void carregar()}>Tentar de novo</button>}</p>}
+        {falhas.length > 0 && <div role="alert" className="aviso-linha forte"><p>Não foi possível abrir: {falhas.join("; ")}. O restante continua disponível. Antes de responder ou mudar ajustes, tente de novo.</p><button onClick={() => { esquecerTextos(); void carregar(); }}>Tentar de novo</button></div>}
+        {naoSalvo && <div role="alert" className="aviso-linha forte"><p>{naoSalvo}</p><button onClick={() => setNaoSalvo("")}>Entendi</button></div>}
         {protecao?.recuperada && !ciente && <div role="alert" className="aviso-linha forte"><p>O arquivo dos seus dados estava com problema. O aplicativo voltou para a cópia automática de {new Date(protecao.recuperada + "T12:00").toLocaleDateString("pt-BR", { day: "numeric", month: "long" })}. O que você respondeu depois dela pode faltar. O arquivo antigo foi guardado.</p><button onClick={() => setCiente(true)}>Entendi</button></div>}
-        {dados && !dados.base.acervo && !semBoasVindas && aba === "questoes" && <section className="acolhida" aria-labelledby="acolhida-titulo">
+        {dados && !dados.base.acervo && !falhas.length && !semBoasVindas && aba === "questoes" && <section className="acolhida" aria-labelledby="acolhida-titulo">
           <button type="button" className="fechar discreto" aria-label="Fechar" title="Fechar" onClick={fecharBoasVindas}>×</button>
           <Logo tamanho={56} />
           <div><h2 id="acolhida-titulo">Boas-vindas! Vamos carregar suas questões</h2>

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { api, tudoGravado } from "../apoio/api.ts";
+import { avisarFalha } from "../apoio/falhas.ts";
 import { Pdf } from "../componentes/Pdf.tsx";
 import { Cronometro } from "../nucleo/cronometro.ts";
 import { conferidas, modoDe, respostas, resultados, temChave, tempos, type Resultado } from "../nucleo/estado.ts";
@@ -39,13 +40,17 @@ export function Prova({ caderno, sair, inicio }: { caderno: Caderno; sair: () =>
   const reler = () => carregar().then(() => setAviso(""), (e) => setAviso(String(e)));
   const gravar = (tipo: string, corpo: unknown) => { const id = crypto.randomUUID(); return fila.por(() => api.registrar(id, caderno.id, tipo, corpo)); };
   // tempo e posicao ajudam, mas nunca podem segurar as respostas
+  const [semPosicao, setSemPosicao] = useState("");
+  // a mensagem aparece na prova e, se a pessoa ja saiu dela, na tela seguinte
+  const naoSalvou = (oque: string, e: unknown) => { const m = `Não foi possível salvar ${oque} na prova "${c.nome}": ${e}`; setSemPosicao(m); if (saindo.current) avisarFalha(m); };
+  const saindo = useRef(false);
   const tempoPendente = useRef(new Map<string, { questao: number; ms: number }>());
   const gravarTempo = (q: number, ms: number) => {
     setSomado((t) => t + ms);
     tempoPendente.current.set(crypto.randomUUID(), { questao: q, ms }); // o que falhou vai de novo, com o mesmo id, na proxima vez
-    for (const [id, corpo] of tempoPendente.current) fila.por(() => api.registrar(id, caderno.id, "tempo", corpo), true).then(() => tempoPendente.current.delete(id), () => {});
+    for (const [id, corpo] of tempoPendente.current) fila.por(() => api.registrar(id, caderno.id, "tempo", corpo), true).then(() => { tempoPendente.current.delete(id); setSemPosicao(""); }, (e) => naoSalvou("o tempo", e));
   };
-  const gravarPosicao = () => { const { pagina: p, questao: q } = atual.current; return fila.por(() => api.posicao(caderno.id, p, q), true).catch(() => {}); };
+  const gravarPosicao = () => { const { pagina: p, questao: q } = atual.current; return fila.por(() => api.posicao(caderno.id, p, q), true).then(() => setSemPosicao(""), (e) => naoSalvou("a posição", e)); };
   useEffect(() => { void reler(); }, []);
 
   useEffect(() => {
@@ -70,9 +75,9 @@ export function Prova({ caderno, sair, inicio }: { caderno: Caderno; sair: () =>
     const prazo = () => new Promise<boolean>((r) => setTimeout(() => r(false), 4000)), emCurso = envio.current;
     if (emCurso) { let falhou = false; const ok = await Promise.race([emCurso.then(() => true, () => { falhou = true; return false; }), prazo()]); if (!ok) { if (!falhou) setPreso(true); return false; } }
     if (semSalvar()) return false;
-    cron.current?.parar(); void gravarPosicao(); if (fila.estado === "falhou") void fila.andar();
+    saindo.current = true; cron.current?.parar(); void gravarPosicao(); if (fila.estado === "falhou") void fila.andar();
     const ok = await Promise.race([fila.vazia().then(() => true, () => false), prazo()]);
-    if (!ok) { if (!parado.current) cron.current?.continuar(); setPreso(true); }
+    if (!ok) { saindo.current = false; if (!parado.current) cron.current?.continuar(); setPreso(true); }
     return (await tudoGravado()) && ok && !semSalvar(); // o formulario pode ter sido aberto enquanto a fila andava
   })().finally(() => { saida.current = null; }));
   useEffect(() => { const j = getCurrentWindow().onCloseRequested(async (e) => { peloX.current = true; if (!(await pronto())) e.preventDefault(); }); return () => { void j.then((f) => f()); }; }, []);
@@ -113,6 +118,7 @@ export function Prova({ caderno, sair, inicio }: { caderno: Caderno; sair: () =>
         {estado === "falhou" && <button onClick={() => void fila.andar()}>Tentar de novo</button>}
       </header>
       {(aviso || preso) && <div role="alert" className="erro faixa">{aviso || "Ainda há respostas não gravadas."} {preso && <button onClick={() => { if (semSalvar()) return; if (peloX.current) void getCurrentWindow().destroy(); else sair(); }}>Sair e perder essas respostas</button>}</div>}
+      {semPosicao && <p role="alert" className="erro faixa">{semPosicao}</p>}
       {leitura.prontos && !emLista && <Pdf sha={caderno.sha} pagina={pagina} mudar={setPagina} esconder={!concluido} />}
       <aside className="lado">
         {!eventos || !leitura.prontos || (concluido && !lido) ? <div className="notas"><p>{aviso || leitura.erro ? "Seus dados estão guardados, mas não abriram agora." : "Abrindo…"}</p>{(aviso || leitura.erro) && <button onClick={() => { if (leitura.erro) sair(); else void reler(); }}>{leitura.erro ? "Voltar" : "Abrir de novo"}</button>}</div>

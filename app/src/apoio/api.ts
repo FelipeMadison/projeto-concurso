@@ -1,5 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 import { arrumarEnem } from "../nucleo/enem.ts";
+import { limparQuestao } from "./limparTexto.ts";
 import { gravacoes, identidade } from "../nucleo/gravacoes.ts";
 import type { Acervo } from "../nucleo/tabela.ts";
 import type { Caderno, Config, Evento, Geral, Indice, Item, Modo, Texto } from "../nucleo/tipos.ts";
@@ -42,7 +43,7 @@ export const api = {
   adotar: (uid: string) => grava(() => invoke<void>("adotar", { uid })),
   montar: (id: string, nome: string, itens: [string, number][], modo: Modo, desconto = 0) => grava(() => invoke<void>("montar", { id, nome, itens, modo, desconto })),
   itens: (uid: string) => invoke<[number, number][]>("itens", { uid }),
-  textosDe: (itens: [string, number][]) => invoke<(Texto | null)[]>("textos_de", { itens }).then((l) => l.map((t) => t && arrumarEnem(t))),
+  textosDe: (itens: [string, number][]) => invoke<(Texto | null)[]>("textos_de", { itens }).then((l) => l.map((t) => t && limparQuestao(arrumarEnem(t)))),
   comentario: (caderno: string, questao: number) => invoke<string | null>("comentario", { caderno, questao }),
   imagem: (id: number) => invoke<ArrayBuffer>("imagem", { id }),
   /** Material de estudo. Nulo quando nao existe; falha de leitura rejeita com a mensagem. */
@@ -53,7 +54,7 @@ export const api = {
   todosEventos: () => invoke<Record<string, Evento[]>>("todos_eventos"),
   guardar: (novas: Nova[]) => grava(() => invoke<void>("guardar", { novas })), // todas ou nenhuma
   indice: () => invoke<(Indice | { c: string; ks: [number, number][] })[]>("indice"),
-  textos: (caderno: string) => invoke<Texto[]>("textos", { caderno }).then((l) => l.map(arrumarEnem)),
+  textos: (caderno: string) => invoke<Texto[]>("textos", { caderno }).then((l) => l.map((t) => limparQuestao(arrumarEnem(t)))),
   procurar: (busca: string, topico: string | null = null) => invoke<[[string, number][], number[]]>("procurar", { busca, topico }),
   raioX: (banca: string | null, materia: string | null, anoMin: number | null, colecao: string | null = null, orgao: string | null = null) => invoke<RaioX>("acervo_raio_x", { banca, materia, anoMin, colecao, orgao }),
   leiIncidencia: (sigla: string, artigos: string[]) => invoke<Record<string, number>>("lei_incidencia", { sigla, artigos }),

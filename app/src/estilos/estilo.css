@@ -202,3 +202,5 @@ fieldset.linha-form { min-width: 0; max-width: 100%; }
 /* a tabela do resultado rola sozinha em vez de alargar o cartao */
 .secao, .secao > .cartao { min-width: 0; grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 720px) { .secao > .cartao > .tabela { display: block; max-width: 100%; overflow-x: auto; } }
+/* o × de riscar fica junto do texto, não na outra ponta da tela */
+.q .alternativas { max-width: calc(74ch + 100px); }

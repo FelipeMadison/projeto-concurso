@@ -21,6 +21,7 @@ import unicodedata
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from conteudo import AREAS
 from cursos import curso
+from higienizar import higienizar
 
 COLECOES_PADRAO = [
     "Concursos",
@@ -444,6 +445,7 @@ def aplicar(db_path: str | Path, jsonl_paths: list[str | Path], imgs_paths: list
                 if q["figura"] > 0 and not q["img_blobs"] and q["alternativas"] and len(q["enunciado"]) >= 20:
                     q["figura"] = 0
 
+                higienizar(q)
                 h = h_de(q["apoio"], q["enunciado"], q["alternativas"])
                 q["h"] = h
                 if h and q["figura"] == 0 and h in existing_h:

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { api } from "../apoio/api.ts";
+import { avisarFalha } from "../apoio/falhas.ts";
 import { Certeza, Comentario, Corpo, letrasDe, Opcoes, Resolucao, type Filtra } from "../componentes/Completa.tsx";
 import { PorQue } from "./Erros.tsx";
 import { VirarCartao } from "../componentes/VirarCartao.tsx";
@@ -170,7 +171,7 @@ function Resolver({ tabela, vistas, verMaterial, parecidas, onde, provas, filtra
       if (podeRefazer || concluida) { await por("revisao", { questao: q, letra: escolha, pagina }); ultimaResposta = relogio(); }
       else {
         if (vez.marcada !== escolha || certeza) await por("resposta", { questao: q, letra: escolha, confianca: certeza, pagina });
-        const ms = Math.min(600_000, Math.round(relogio() - Math.max(abriu.current, ultimaResposta))); if (vez.marcada === null && ms > 0 && document.hasFocus()) { ultimaResposta = relogio(); await por("tempo", { questao: q, ms }).catch(() => {}); }
+        const ms = Math.min(600_000, Math.round(relogio() - Math.max(abriu.current, ultimaResposta))); if (vez.marcada === null && ms > 0 && document.hasFocus()) { ultimaResposta = relogio(); await por("tempo", { questao: q, ms }).catch((e) => avisarFalha(`O tempo da questão não foi salvo: ${e}`)); }
         if (naHora) await por("conferida", { questoes: [q] });
       }
     } catch (e) { setErro(String(e)); setOcupado(false); return; }

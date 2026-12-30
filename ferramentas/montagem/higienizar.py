@@ -1,0 +1,102 @@
+"""Higiene do texto extraído, sem renumerar alternativas ou inferir respostas."""
+import re
+
+_ROTULO = re.compile(
+    r"^(?:QUESTÃO\s*\d+\s+(?=(?-i:[A-ZÁÉÍÓÚ]))|[°ºª]\s*quest\s*[aã]o\b\s*|quest[aã]o\s*\d+(?:[ \t]*[:.°ºª–-]\s*|[ \t]*\n\s*))",
+    re.I,
+)
+_EFOMM = re.compile(
+    r"(?:\s+(?:s/14|n14|Sn Aa\.|P Focesso Sel|Prova: Brança|16º Questã|[\x22*])\s*)?"
+    r"(?:\s*(?:MATEMÁTICA e )?FÍSICA)?(?:\s*PS-EFOMM/\s*\d{4}\.?(?:\s*27º Questãe)?)?"
+    r"\s*Processo Seletivo EFOMM/\s*\d{4}\b", re.I,
+)
+_RODAPE = re.compile(
+    r"\s+(?:p[áa]gina\s+\d+\s+de\s+\d+\s*$|espaço para rascunho\s*$|"
+    r"(?:Tipo\s+[1-4][\s̶–-]+(?:Branca|Azul|Verde|Amarela)\s*){2,}|"
+    r"PROVA COMENTADA\s*[∙•-]\s*\d+[ºª]?\s*FASE\b|"
+    r"exame de conhecimentos\.{3,}|(?:\d+\s+)?(?:ENEM20\d\d){2,}|"
+    r"(?:\.{5,}\s*)?[cesanr]{24,}\w*\s*$)", re.I,
+)
+_BLOCO = re.compile(
+    r"\s+(?:textos? para as quest[õo]es\s+(?:de\s+)?\d+|"
+    r"text\s+[ivx\d]+\s+read the text below\b|"
+    r"leia o texto(?: e observe a figura)?(?: a seguir| abaixo)?[, ]+para responder [àa]s quest[õo]es\s+(?:de\s+)?\d+|"
+    r"(?:RASCUNHO\s+|LÍNGUA INGLESA\s+)?Directions:\s*(?:Read (?:the text below|text [IVX]+) and )?answer questions \d+|"
+    r"INSTRUÇÕES PARA A REDAÇÃO\s+1\b|"
+    r"RASCUNHO PROVA DISCURSIVA\b|Direction:\s*Consider text [IVX]+ to answer)", re.I,
+)
+_NOTA = re.compile(r"\s+(?=Note e adote\s*:)", re.I)
+_OPCAO = re.compile(r"(?<!\S)([A-E])\s*\([ \t]*(?:\)|J(?=[a-z]))[ \t]*")
+_ESPACOS = re.compile(r"[ \t]+")
+_SEPARADOR = re.compile(r"#{5,}")
+
+
+def limpar_texto(texto, pdf=False):
+    """Preserva parágrafos e o operador lógico ¬ fora de blocos de PDF."""
+    if "\xad" in texto:
+        texto = re.sub(r"\xad[ \t]*\n?[ \t]*", "", texto)
+    if pdf and "¬" in texto:
+        texto = texto.replace("¬", " ")
+    if "#####" in texto:
+        texto = _SEPARADOR.sub(" ", texto)
+    if "  " in texto or "\t" in texto or " \n" in texto or "\n " in texto:
+        texto = "\n".join(_ESPACOS.sub(" ", linha).strip() for linha in texto.split("\n"))
+    return texto.strip()
+
+
+def _separar(enunciado):
+    marcadores = list(_OPCAO.finditer(enunciado))
+    if "".join(m[1] for m in marcadores) != "ABCDE":
+        return enunciado, []
+    partes = [enunciado[:marcadores[0].start()].strip()]
+    for i, m in enumerate(marcadores):
+        fim = marcadores[i + 1].start() if i < 4 else len(enunciado)
+        partes.append(enunciado[m.end():fim].strip())
+    if not all(partes) or len(set(partes[1:])) != 5:
+        return enunciado, []
+    return partes[0], partes[1:]
+
+
+def higienizar(q):
+    """Atualiza somente os campos textuais do registro de montagem."""
+    e, alts = q["enunciado"], q["alternativas"]
+    if not alts and not q.get("ce") and "(" in e:
+        e, alts = _separar(e)
+    pdf = "¬" in e and (bool(re.match(r"^\{\d+\}", e)) or "¬\n" in e or
+                       any("#####" in a or "¬ ¬" in a for a in alts))
+    if pdf:
+        e = re.sub(r"^\{\d+\}\s*", "", e)
+    e = limpar_texto(e, pdf)
+    while (novo := _ROTULO.sub("", e)) and novo != e:
+        e = novo
+    if pdf and (q.get("figura") or q.get("fig")) and alts and all(
+        re.fullmatch(r"[¬\s]+", a) for a in alts
+    ):
+        alts = [f"Figura {chr(65 + i)}" for i in range(len(alts))]
+    limpas = []
+    for i, original in enumerate(alts):
+        a = original
+        if "EFOMM" in a.upper():
+            if rodape := _EFOMM.search(a):
+                a = re.split(r"\s+(?:- )?(?:Prova: Bran[çc]a|Processo (?:Sele?\b|£))",
+                             a[:rodape.start()], 1)[0]
+        if len(a) >= 12:
+            a = _RODAPE.split(a, 1)[0]
+        if i == len(alts) - 1:
+            if "#####" in a and (pdf or re.search(r"\s#{5,}(?:\s*$|\s+Texto para as quest)", a, re.I)):
+                a = a.split("#####", 1)[0]
+            a = _BLOCO.split(a, 1)[0]
+            if len(original) > 250 and len(alts) > 1:
+                tamanhos = sorted(map(len, alts[:-1]))
+                if len(original) > 3.5 * tamanhos[len(tamanhos) // 2]:
+                    a = re.split(r"\s+(?:Objetivo da Questão|Desempenho dos candidatos)\s+", a, 1)[0]
+            if m := _NOTA.search(a):
+                nota = limpar_texto(a[m.end():], pdf)
+                if nota not in e:
+                    e += "\n\n" + nota
+                a = a[:m.start()]
+        limpas.append(limpar_texto(a, pdf) or original)
+    q["enunciado"] = e or q["enunciado"]
+    q["alternativas"] = limpas
+    if q.get("apoio"):
+        q["apoio"] = limpar_texto(q["apoio"]) or q["apoio"]
