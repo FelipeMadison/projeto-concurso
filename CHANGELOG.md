@@ -1,5 +1,14 @@
 # Histórico de versões
 
+## 0.18.0 (30/12/2026)
+- **Nova identidade visual e logo oficial:** emblema próprio (livro aberto + marcador/check em azul-marinho e âmbar) no ícone do aplicativo Windows (`icon.ico`), no cabeçalho em SVG (`Logo.tsx`) e na página do GitHub, com temas Claro, Sépia e Escuro refinados (contraste mínimo >= 5,24:1), leitura confortável (`70ch`), contraste corrigido no botão riscar e banner acolhedor de primeiro uso quando não há acervo carregado.
+- **Filtros e pesquisa aprimorados:** atalho `/` para buscar, dicas de frase entre aspas, dropdown de filtros com `"Selecionar visíveis"` e `"Limpar"`, navegação completa por teclado (`↑`/`↓`/`Enter`/`Esc`), itens marcados fixados no topo e melhor adaptação em telas estreitas.
+- **FSRS completo com 4 botões:** `Errei`, `Difícil`, `Bom` e `Fácil` com prévia do próximo intervalo em cada botão e preferência para não aposentar questões após 3 acertos seguidos (deixando o FSRS espaçar continuamente até a prova).
+- **Anki `.apkg` com progresso real:** exportação e importação agora preservam agendamento (`ivl`, `due`, `reps`, `lapses`, `revlog`) e tags de matéria/assunto.
+- **Simulado com modelos reutilizáveis e peso por bloco:** salve, aplique e exclua modelos de edital nomeados (sincronizados no `.concurso`) com pontos de acerto e desconto configuráveis por bloco.
+- **Lei Seca clicável e Raio-X com desempenho pessoal:** selo `"Citado em X questões"` alimentado por incidência real (`lei_incidencia`) e clicável para abrir as questões da norma, grifos estáveis por artigo com suporte a offset, e **Raio-X da banca** com filtros de `Coleção` e `Órgão` + coluna **"Seu acerto"** cruzada com o histórico do usuário.
+- **Classificador de tópicos refinado:** precisão de **Língua Portuguesa** elevada de ~72% para **93,1%** e **Direito Tributário** para **87,9%** (`133.374` questões classificadas no acervo local `ordem 6`).
+
 ## 0.17.1 (28/12/2026)
 - **Backup `.concurso` 100% completo:** ciclo de estudos e horas líquidas, grifos e anotações da Lei Seca, cartões próprios, regras de simulado, preferências FSRS, tema e tamanho da letra agora são gravados no banco cifrado (`estado_local`, até 4 MiB por chave) e restaurados automaticamente ao trocar de computador. Renomear ou arquivar provas em um PC não gera mais conflito ao restaurar respostas novas do outro PC.
 - **Busca e filtros corrigidos e ampliados:** ranking por relevância (`BM25`), frases exatas entre aspas, termos técnicos e jurídicos (`C++`, `TCP/IP`, `art. 5º`, `Lei 14.133`, `SUS` com fronteira de palavra), busca também por assunto/tópico, matéria, banca, órgão e código, prioridade de sigla/número nas leis, limpeza imediata (0 ms) com botão `×`, barra de rolagem escura e contraste aprimorado no dropdown, `Enter` seleciona o primeiro item e **6 grupos globais de matérias** (TI, Direito, Saúde, Gestão/Fiscal/Controle, Engenharias e Básicas), além do seletor de Assunto destacado com contagem.

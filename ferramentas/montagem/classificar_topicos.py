@@ -31,6 +31,8 @@ deste desta podera devera sera dado dada questao questoes prova anos ano dia pes
 
 # O vocabulario do texto-base vem na questao e engana o BM25: nessas materias so vale a expressao do comando.
 EXIGE_DICA = {'Língua Portuguesa'}
+# Nelas a dica so vale no fim do enunciado (o comando): o texto-base cita "narrativa", "referente", "sentido" etc.
+CAUDA = 450
 
 
 def plano(t):
@@ -107,7 +109,8 @@ class Materia:
             for x, f in d.items():
                 idf = math.log((n + 0.5) / df[x]) / math.log(n + 0.5)
                 self.peso[x].append((i, idf * idf * f / (f + 3) * (1.3 if ' ' in x else 1)))
-        nomes = dic.get(ficha['materia'], {})
+        nomes = dict(dic.get(ficha['materia'], {}))
+        self.veto = nomes.pop('_veto', None)             # enunciado que casa fica sem topico
         falta = set(nomes) - {t['nome'] for t in self.topicos}
         assert not falta, f"{ficha['materia']}: dica para topico que nao existe {falta}"
         self.dicas = [(i, nomes[t['nome']]) for i, t in enumerate(self.topicos) if t['nome'] in nomes]
@@ -154,11 +157,14 @@ def classificar(banco, fichas):
             continue
         alts = json.loads(alt or '[]')
         q = consulta(enun, alts)
-        s, casados, marcado = m.pontuar(q, plano(enun), plano(' \n '.join(alts)))
+        comando = plano(enun[-CAUDA:] if mat in EXIGE_DICA else enun)
+        s, casados, marcado = m.pontuar(q, comando, plano(' \n '.join(alts)))
         mi, ma, mm = ordenar(marcado)
         i, a, margem = ordenar(s)
         topo = None
         so_dica = mat in EXIGE_DICA
+        if m.veto and m.veto.search(plano(enun)):
+            continue
         if ma >= 1 and mm >= 0.5:                       # dica clara; o BM25 nao pode apontar longe
             if i == mi or s[mi] >= 0.45 * a or ma >= 2:
                 topo = mi

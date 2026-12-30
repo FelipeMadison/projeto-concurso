@@ -33,6 +33,7 @@ export function RevisoesAjustes() {
     <section className="cartao"><h2>Revisões</h2>
       <label>Como marcar a próxima revisão<select value={r.metodo} onChange={(e) => mudar({ ...r, metodo: e.target.value as Revisoes["metodo"] })}><option value="fsrs">Ajustada ao seu histórico (FSRS)</option><option value="fixo">Prazos fixos</option></select></label>
       {r.metodo === "fsrs" && <label>Quanto você quer lembrar na revisão<select value={r.retencao} onChange={(e) => mudar({ ...r, retencao: Number(e.target.value) })}>{[...new Set([0.8, 0.85, 0.9, 0.95, r.retencao])].sort().map((x) => <option key={x} value={x}>{Math.round(x * 100)}%{x === 0.9 ? " (recomendado)" : ""}</option>)}</select></label>}
+      {r.metodo === "fsrs" && <label className="escolha"><input type="checkbox" checked={r.aposentarTresAcertos} onChange={(e) => mudar({ ...r, aposentarTresAcertos: e.target.checked })} /><span>Tirar da revisão depois de três acertos seguidos</span></label>}
       <label>Máximo de questões revistas por dia<select value={r.teto} onChange={(e) => mudar({ ...r, teto: Number(e.target.value) })}>{[...new Set([20, 40, 60, 100, 200, 500, r.teto])].sort((a, b) => a - b).map((x) => <option key={x} value={x}>{x}</option>)}</select></label>
       <p className="suave">Lembrar mais significa revisar mais vezes. O que passar do máximo fica para os dias seguintes, começando pelo mais atrasado.</p>
       {erro && <p role="alert" className="erro">{erro}</p>}

@@ -23,7 +23,7 @@ function sugerir(provas: Lida[], g: Geral[], hoje: string, total: number, cheio 
   const minhas = lista ? provas.filter((p) => lista.minhas.has(p.caderno.id)) : provas, fechadas = minhas.filter((p) => p.caderno.concluido && resultados(p.caderno.config, p.eventos).length), abertas = minhas.filter((p) => !p.caderno.concluido && p.caderno.temPdf);
   const fila = levantar(provas, g, hoje, ajustes), vencidas = fila.hoje.length;
   // uma fila so: cartoes vencidos vem logo depois das questoes, dentro do mesmo limite do dia
-  const cabem = ajustes.teto ? Math.max(0, ajustes.teto - revistasNoDia(provas, g, hoje) - vencidas) : Infinity, cartoes = Math.min(cabem, [...agendaCartoes(g, ajustes.retencao).values()].filter((x) => x.vence <= hoje).length + (ajustes.novos ?? 0));
+  const cabem = ajustes.teto ? Math.max(0, ajustes.teto - revistasNoDia(provas, g, hoje) - vencidas) : Infinity, cartoes = Math.min(cabem, [...agendaCartoes(g, ajustes.retencao, ajustes.notas, ajustes.importados).values()].filter((x) => x.vence <= hoje).length + (ajustes.novos ?? 0));
   let sobra = total;
   if (vencidas) { const n = Math.min(vencidas, POR_VEZ), m = Math.min(redondo(n * 2), redondo(total * 0.4)); por("revisao", "revisao", `Rever ${n} ${n === 1 ? "questão" : "questões"}`, insegurosDe(g) ? "Você errou, deixou em branco ou acertou por chute ou dúvida, e o prazo para tentar de novo chegou." : "Você errou ou deixou em branco, e o prazo para tentar de novo chegou.", m); sobra -= m; }
   if (cartoes && (sobra >= 5 || !vencidas)) { const m = Math.min(redondo(cartoes), redondo(total * 0.2)); por("cartoes", "cartoes", `Rever ${cartoes} ${cartoes === 1 ? "cartão" : "cartões"}`, "Chegou o dia de lembrar estes cartões.", m); sobra -= m; }

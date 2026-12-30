@@ -489,9 +489,47 @@ impl Biblioteca {
         let mut l = vec![]; self.cada_questao(Some(caderno), |_, i| l.push(i.clone()))?; Ok(l)
     }
     /// Questoes que tem todas as palavras, sem diferenciar acento nem maiuscula: as da pessoa e as do acervo.
-    pub fn acervo_raio_x(&self, banca: Option<&str>, materia: Option<&str>, ano_min: Option<i64>) -> Res<Value> {
-        self.acervo()?.raio_x(banca, materia, ano_min)
+    pub fn acervo_raio_x(&self, banca: Option<&str>, materia: Option<&str>, ano_min: Option<i64>,
+        colecao: Option<&str>, orgao: Option<&str>) -> Res<Value> {
+        let a = self.acervo()?;
+        // O último registro local pode apagar a letra. Nunca revelar o resultado de um simulado aberto.
+        let linhas = {
+            let db = self.db();
+            let mut stmt = db.prepare_cached("WITH ultimas AS (
+                SELECT caderno, json_extract(corpo,'$.questao') AS n, json_extract(corpo,'$.letra') AS letra,
+                    max(seq) AS ordem FROM evento WHERE tipo='resposta' GROUP BY caderno,n),
+                liberadas AS (SELECT DISTINCT caderno, j.value AS n FROM evento,
+                    json_each(corpo,'$.questoes') j WHERE tipo='conferida')
+                SELECT u.caderno,u.n,u.letra FROM ultimas u LEFT JOIN liberadas l USING(caderno,n)
+                WHERE u.letra IS NOT NULL AND (l.n IS NOT NULL OR u.caderno IN
+                    (SELECT caderno FROM evento WHERE tipo='conclusao')) ORDER BY u.ordem").map_err(txt)?;
+            let rows = stmt.query_map([], |r| Ok((r.get::<_,String>(0)?,r.get::<_,i64>(1)?,r.get::<_,String>(2)?)))
+                .map_err(txt)?.collect::<Result<Vec<_>,_>>().map_err(txt)?;
+            rows
+        };
+        let mut respostas = std::collections::BTreeMap::new();
+        if !linhas.is_empty() {
+            let mut ids = std::collections::HashMap::new();
+            for item in self.indice()? {
+                let Some(c) = item["c"].as_str() else { continue };
+                let mapa = ids.entry(c.to_owned()).or_insert_with(std::collections::HashMap::new);
+                if let Some(pares) = item["ks"].as_array() {
+                    for par in pares {
+                        if let (Some(n),Some(k)) = (par[0].as_i64(),par[1].as_i64()) { mapa.insert(n,k); }
+                    }
+                } else if let (Some(n),Some(k)) = (item["q"].as_i64(),item["k"].as_i64()) { mapa.insert(n,k); }
+            }
+            for (c,n,letra) in linhas {
+                if let Some(k) = ids.get(&c).and_then(|m| m.get(&n)) { respostas.insert(*k,letra); }
+            }
+        }
+        a.raio_x_com(banca,materia,ano_min,colecao,orgao,&respostas)
     }
+
+    pub fn lei_incidencia(&self, sigla: &str, artigos: &[String]) -> Res<std::collections::BTreeMap<String,i64>> {
+        self.acervo()?.lei_incidencia(sigla, artigos)
+    }
+
     pub fn acervo_ineditas_topico(&self, topico: &str, materia: Option<&str>, excluir: &[i64], limite: i64) -> Res<Vec<i64>> {
         self.acervo()?.ineditas_topico(topico, materia, excluir, limite)
     }

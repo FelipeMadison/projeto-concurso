@@ -39,20 +39,21 @@
  "Impostos federais, estaduais e municipais": "icms|iss\\b|issqn|iptu|ipva|itbi|itcmd|itr\\b|ipi\\b|iof|imposto (?:de |sobre )(?:renda|importacao|exportacao|servicos|propriedade|produtos)",
  "Administração, dívida ativa e execução fiscal": "divida ativa|execucao fiscal|certidao|fiscalizacao tributaria|sigilo fiscal|6\\.830|administracao tributaria",
  "Legislação, interpretação e aplicação tributária": "legislacao tributaria|interpreta\\w+ (?:literalmente|da legislacao)|vigencia|analogia|normas complementares|retroativ",
- "Reforma tributária e regimes de apuração": "simples nacional|reforma tributaria|ibs\\b|cbs\\b|lucro (?:real|presumido)|microempresa|123/2006|imposto seletivo|ec 132"
+ "Reforma tributária e regimes de apuração": "simples nacional|reforma tributaria|ibs\\b|cbs\\b|lucro (?:real|presumido)|microempresa|123/2006|imposto seletivo|ec 132",
+ "_veto": "insignificancia|crimes? (?:contra a ordem )?tributari|solucao de consulta|processo de consulta|lei organica|apreenderam"
 },
 "Língua Portuguesa": {
  "Pontuação": "virgulas?|pontuac|dois.pontos|travess(?:ao|oes)|ponto e virgula|reticencias|(?:uso|emprego|isolad)\\w* (?:d\\w+ |por |entre )?(?:aspas|parenteses)",
  "Regência e Crase": "crase|regencia|acento grave|indicativo de crase",
- "Concordância Verbal e Nominal": "concordancia|concorda com|flexao (?:verbal )?para o plural|passasse para o plural",
+ "Concordância Verbal e Nominal": "concordancia|concorda com|desvio de flexao|flexao (?:verbal )?para o plural|passasse para o plural",
  "Ortografia, Acentuação e Formação de Palavras": "acentuac|acentuad|ortograf|grafad|escrit\\w+ corretamente|erro de grafia|hifen|prefixo|sufixo|formacao d\\w+ palavra|derivacao|composicao por",
  "Funções Sintáticas da Oração": "funcao sintatica|sujeito\\b|objeto (?:direto|indireto)|predicativo|adjunto|complemento nominal|aposto|vocativo|agente da passiva",
  "Coordenação e Subordinação": "oracao (?:subordinada|coordenada|reduzida)|oracoes (?:subordinadas|coordenadas)|subordina|coordenacao|adversativa|concessiva|adjetiva (?:restritiva|explicativa)",
- "Coesão, Coerência e Conectivos": "coesa|coesao|coerencia|conectivo|conector|conjuncao|locucao conjuntiva|refere.se|retoma|referente|anaforic",
+ "Coesão, Coerência e Conectivos": "coesa|coesao|coerencia|conectivo|conector|conjuncao|locucao conjuntiva|refere.se (?:a|ao)\\b|retoma|anaforic|evitar a repeticao",
  "Classes de Palavras, Verbos e Pronomes": "classe (?:gramatical|de palavra)|adverbio|adjetivo|substantivo|preposicao|pronome|tempo verbal|modo (?:subjuntivo|indicativo|imperativo)|forma verbal|voz (?:passiva|ativa)|colocacao pronominal|proclise|enclise",
  "Reescrita e Paralelismo": "reescrit|reescrev|paralelismo|correcao gramatical|substituic\\w+ d\\w+ (?:trecho|segmento)|prejuizo (?:para|a) (?:a )?correcao",
  "Semântica, Vocabulário e Figuras": "sinonim|antonim|significado|figura de linguagem|metafora|metonimia|ironia|denotativ|conotativ|polissemi|ambiguidade|sentido (?:figurado|da palavra|do vocabulo)",
- "Tipologia, Gêneros e Discurso": "genero textual|tipologia|tipo textual|dissertativ|narrativ|descritiv|injuntiv|discurso (?:direto|indireto)|funcao (?:da linguagem|referencial|emotiva|apelativa)",
+ "Tipologia, Gêneros e Discurso": "genero textual|tipologia|tipo textual|dissertativ|(?:texto|tipo|sequencia|trecho|predominantemente|carater) (?:\\w+ )?(?:narrativ|descritiv|injuntiv|argumentativ|expositiv)\\w*|injuntiv|discurso (?:direto|indireto)|funcao (?:da linguagem|referencial|emotiva|apelativa)",
  "Compreensão e Interpretação de Texto": "infere.se|depreende|de acordo com o texto|segundo o texto|ideia (?:central|principal)|o autor|finalidade do texto|tema do texto"
 },
 "Medicina": {

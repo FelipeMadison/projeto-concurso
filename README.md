@@ -1,20 +1,30 @@
-# Projeto Concurso
+<p align="center">
+  <img src="docs/logo-projeto-concurso.png" alt="Logo do Projeto Concurso" width="112" height="112" />
+</p>
 
-Aplicativo gratuito e de código aberto para estudar para concursos públicos, Enem e vestibulares. Roda no Windows, funciona sem internet e guarda as respostas cifradas no próprio computador.
+<h1 align="center">Projeto Concurso</h1>
 
-**[Baixar a versão mais recente](https://github.com/FelipeMadison/projeto-concurso/releases/latest)** · [Contribuir](CONTRIBUTING.md) · [Avisar um erro](https://github.com/FelipeMadison/projeto-concurso/issues/new/choose)
+<p align="center">
+  Aplicativo gratuito, offline e de código aberto para estudar para concursos públicos, OAB, Enade, ENEM e vestibulares no Windows — com respostas cifradas no próprio computador.
+</p>
+
+<p align="center">
+  <strong><a href="https://github.com/FelipeMadison/projeto-concurso/releases/latest">Baixar a versão mais recente</a></strong> ·
+  <a href="CONTRIBUTING.md">Contribuir</a> ·
+  <a href="https://github.com/FelipeMadison/projeto-concurso/issues/new/choose">Avisar um erro</a>
+</p>
 
 ## O que ele faz
-- **Materiais:** 102 matérias em 890 assuntos, todas com resumo, pontos-chave, pegadinhas, teste rápido, exemplo resolvido, quadro comparativo, erros comuns e cartões de memória (5.184 ao todo). Traz 94 leis e súmulas com busca e 387 livros e cursos gratuitos.
-- **Questões:** lê provas em PDF que você já tenha, separa as questões e mostra em lista, com filtros por matéria, banca, ano, órgão e situação (incluindo o grupo Tecnologia da Informação e 284 questões com resolução comentada). Resolve pelo teclado.
-- **Redação:** guias por prova, redações bem avaliadas analisadas, estruturas adaptáveis, regras de editais, editor com tempo e comparação entre versões.
-- **Plano de hoje:** tarefas no tempo disponível, revisão espaçada dos erros e edital verticalizado com cobertura por matéria.
-- **Desempenho:** acertos por matéria, banca, formato e ano, separando a primeira tentativa das repetições.
+- **Materiais e Lei Seca:** 102 matérias em 890 assuntos (com resumo, pontos-chave, pegadinhas, teste rápido, exemplo resolvido, quadro comparativo, erros comuns e 5.184 cartões de memória), **96 leis, súmulas e julgados do TCU** grifáveis com notas pessoais e incidência clicável em provas, e 387 livros e cursos gratuitos.
+- **Questões, Busca e Raio-X:** importa provas em PDF ou carrega um banco de questões (como o `acervo-aberto.db` disponível na página de releases), com busca ranqueada (`BM25`), frases exatas, 6 grupos globais de matérias, filtro por assunto, **384 resoluções comentadas**, **Raio-X da banca** (com seu acerto pessoal por assunto) e **"Treinar este conceito"**.
+- **Revisão FSRS, Anki e Ciclo de Estudos:** revisão espaçada **FSRS** com 4 botões (`Errei`, `Difícil`, `Bom`, `Fácil`), 1 clique erro → cartão, exportação/importação **Anki `.apkg`** com progresso e tags, **Ciclo de Estudos** com Pomodoro (25/40/50 min) e modelos prontos, **Simulado com templates e pesos por bloco** e **Caderno de Erros imprimível**.
+- **Redação:** 22 guias por prova, 288 redações reais analisadas, 16 estruturas coringas, regras de 154 editais, editor com cronômetro e comparação entre versões.
+- **Backup cifrado `.concurso`:** exporta e restaura tudo entre computadores (respostas, ciclo, grifos, cartões próprios, regras de simulado, FSRS, tema e tamanho da letra).
 
 ## Instalar
 1. Abra a [versão mais recente](https://github.com/FelipeMadison/projeto-concurso/releases/latest) e baixe `Projeto-Concurso-<versão>.exe`.
-2. Abra o arquivo. O Windows pode mostrar um aviso, porque o instalador não tem certificado pago. Para conferir o arquivo, compare com o `SHA256.txt` da mesma página.
-3. O aplicativo procura versão nova uma vez por dia e só atualiza com o seu clique. A busca pode ser desligada em Ajustes.
+2. *(Opcional)* Para já começar com **27.741 questões abertas** offline (Enade, ENEM/Encceja, Revalida/Residências, OAB e POSCOMP), baixe também o `acervo-aberto.db` na mesma página e selecione em **Ajustes > Versão e acervo**.
+3. O aplicativo procura versão nova uma vez por dia e só atualiza com o seu clique (pode desligar em Ajustes).
 
 ## Contribuir
 Toda ajuda conta, inclusive sem programar: corrigir uma ficha, avisar que uma lei mudou, sugerir uma função ou escrever novas resoluções comentadas de questões. O caminho está em [CONTRIBUTING.md](CONTRIBUTING.md).

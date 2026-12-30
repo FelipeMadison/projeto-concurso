@@ -30,9 +30,10 @@ import { RaioX, type Escolha } from "./telas/RaioX.tsx";
 import { SessaoCartoes } from "./telas/Cartoes.tsx";
 import { CadernoErros } from "./telas/CadernoErros.tsx";
 import { RevisoesAjustes } from "./telas/Ajustes.tsx";
-import { ajustesDoDia, hidratarGuardado } from "./apoio/guarda.ts";
+import { agendamento, ajustesDoDia, hidratarGuardado } from "./apoio/guarda.ts";
 import { agenda as agendaCartoes } from "./nucleo/cartoes.ts";
 import { dia } from "./nucleo/revisao.ts";
+import { Logo } from "./componentes/Logo.tsx";
 import "./estilos/estilo.css";
 
 type Aba = "questoes" | "materiais" | "redacao" | "hoje" | "ciclo" | "raiox" | "provas" | "progresso" | "ajustes";
@@ -72,8 +73,8 @@ function Inicio() {
   if (tela === "restaurar") return <Restaurar arquivo={arquivo} voltar={() => { hidratar.current = true; voltar(); }} />;
   /** O registro recem gravado volta sem numero de ordem: aqui ele e sempre o ultimo. */
   const gravado = (e: Geral) => setDados((d) => d && { ...d, gerais: [...d.gerais.filter((x) => x.id !== e.id), { ...e, seq: Math.max(0, ...d.gerais.map((x) => x.seq)) + 1 }] });
-  const gravarGeral = async (tipo: Geral["tipo"], corpo: unknown) => gravado(await api.registrarGeral(crypto.randomUUID(), tipo, corpo));
-  const ativas = (dados?.provas ?? []).filter((p) => !p.caderno.arquivado), ajustes = ajustesDoDia(agendaCartoes(dados?.gerais ?? []));
+  const gravarGeral = async (tipo: Geral["tipo"], corpo: unknown, id: string = crypto.randomUUID()) => gravado(await api.registrarGeral(id, tipo, corpo));
+  const ativas = (dados?.provas ?? []).filter((p) => !p.caderno.arquivado), ajustes = ajustesDoDia(agendaCartoes(dados?.gerais ?? [], undefined, undefined, agendamento().importados));
   const rever = dados && levantar(ativas, dados.gerais, dia(new Date()), ajustes);
   if (tela === "rever" && rever) return <Rever itens={rever.hoje} sair={voltar} gerais={dados!.gerais} gravarGeral={gravarGeral} />;
   if (tela === "cartoes" && dados) return <main className="inicio largo"><SessaoCartoes gerais={dados.gerais} gravarGeral={gravarGeral} voltar={voltar} para="Voltar ao plano de hoje" /></main>;
@@ -88,8 +89,8 @@ function Inicio() {
     const x: Lida = { caderno: { ...caderno, respondidas: [...respostas(eventos).values()].filter((r) => r.letra).length }, eventos, iguais }; setDados((d) => d && { ...d, provas: d.provas.some((y) => y.caderno.id === id) ? d.provas.map((y) => (y.caderno.id === id ? x : y)) : [x, ...d.provas] });
   };
   const abrirCaderno = (id: string, questao?: number) => void tentar(async () => { const c = (await api.listar().catch((e) => { void carregar(); throw e; })).find((x) => x.id === id); if (c) setAberto({ caderno: c, questao }); });
-  const resolverPor = (c: Campo, v: string) => { setTopico(null); setFiltros({ ...SEM_FILTRO, [c]: [v] }); setPagina(1); setAba("questoes"); }, resolver = (materia: string) => resolverPor("materia", materia), resolverAssunto = (materia: string, busca = "") => { setTopico(null); setFiltros({ ...SEM_FILTRO, materia: [materia], busca }); setPagina(1); setAba("questoes"); };
-  const resolverRaioX = (e: Escolha) => { setTopico(e.topico); setFiltros({ ...SEM_FILTRO, materia: e.materia ? [e.materia] : [], banca: e.banca ? [e.banca] : [] }); setPagina(1); setAba("questoes"); scrollTo(0, 0); };
+  const resolverPor = (c: Campo, v: string) => { setTopico(null); setFiltros({ ...SEM_FILTRO, [c]: [v] }); setPagina(1); setAba("questoes"); }, resolver = (materia: string) => resolverPor("materia", materia), resolverAssunto = (materia: string, busca = "") => { setTopico(null); setFiltros({ ...SEM_FILTRO, materia: materia ? [materia] : [], busca }); setPagina(1); setAba("questoes"); };
+  const resolverRaioX = (e: Escolha) => { setTopico(e.topico); setFiltros({ ...SEM_FILTRO, materia: e.materia ? [e.materia] : [], banca: e.banca ? [e.banca] : [], colecao: e.colecao ? [e.colecao] : [], orgao: e.orgao ? [e.orgao] : [] }); setPagina(1); setAba("questoes"); scrollTo(0, 0); };
   const verMaterial = (m: string) => { setMaterial(m); setAba("materiais"); scrollTo(0, 0); };
   const fazer = (e: Etapa) => {
     if (e.tipo === "revisao") { setTela("rever"); return; } if (e.tipo === "cartoes") { setTela("cartoes"); return; } if (e.tipo === "adicionar") { void adicionar(); return; } if (e.tipo === "lista") { if (e.materia) resolver(e.materia); else setAba("questoes"); return; }
@@ -98,12 +99,18 @@ function Inicio() {
   };
   return (
     <>
-      <header className="cima"><div><strong>Projeto Concurso</strong><nav aria-label="Áreas">{ABAS.map(([a, t]) => <button key={a} aria-current={aba === a ? "page" : undefined} onClick={() => { setErro(""); setMaterial(undefined); setAba(a); }}>{t}</button>)}</nav></div></header>
+      <header className="cima"><div><span className="marca"><Logo /><strong>Projeto Concurso</strong></span><nav aria-label="Áreas">{ABAS.map(([a, t]) => <button key={a} aria-current={aba === a ? "page" : undefined} onClick={() => { setErro(""); setMaterial(undefined); setAba(a); }}>{t}</button>)}</nav></div></header>
       <main className={aba === "questoes" ? "pagina" : "inicio largo"}>
         <AvisoVersao />
         {erro && <p role="alert" className="erro">{erro} {!dados && <button onClick={() => void carregar()}>Tentar de novo</button>}</p>}
         {protecao?.recuperada && !ciente && <div role="alert" className="aviso-linha forte"><p>O arquivo dos seus dados estava com problema. O aplicativo voltou para a cópia automática de {new Date(protecao.recuperada + "T12:00").toLocaleDateString("pt-BR", { day: "numeric", month: "long" })}. O que você respondeu depois dela pode faltar. O arquivo antigo foi guardado.</p><button onClick={() => setCiente(true)}>Entendi</button></div>}
-        {dados && !dados.base.acervo && aba === "questoes" && <p role="status" className="aviso-linha">O arquivo de questões não está neste computador. Escolha o arquivo em Ajustes, ou adicione suas provas em PDF. Materiais e Redação já funcionam.</p>}
+        {dados && !dados.base.acervo && aba === "questoes" && <section className="acolhida" aria-labelledby="acolhida-titulo">
+          <Logo tamanho={56} />
+          <div><h2 id="acolhida-titulo">Boas-vindas! Vamos carregar suas questões</h2>
+            <p>O arquivo de questões não está neste computador. Materiais e Redação já funcionam; para resolver questões, escolha um caminho:</p>
+            <ul><li><strong>Acervo pronto:</strong> baixe <code>acervo-aberto.db</code> (ou <code>acervo-completo.db</code>) e escolha o arquivo em Ajustes.</li><li><strong>Suas provas:</strong> adicione o PDF da prova e o app separa as questões.</li></ul>
+            <div className="acoes esquerda"><button className="principal" onClick={() => setAba("ajustes")}>Escolher o arquivo</button><button onClick={() => void adicionar()}>Adicionar prova em PDF</button></div></div>
+        </section>}
         {!dados || !rever || !t ? !erro && <p>Abrindo…</p> : aba === "questoes" ? <Questoes topico={topico} mudarTopico={(x) => { setTopico(x); setPagina(1); }} t={t} provas={dados.provas} gerais={dados.gerais} filtros={filtros} mudar={(f) => { if (f === SEM_FILTRO) setTopico(null); setFiltros(f); setPagina(1); }} pagina={pagina} irPagina={setPagina} mudou={mudou} gravarGeral={gravarGeral} hoje={geralDe.hoje} ocupado={ocupado} adicionar={() => void adicionar()} abrirProva={abrirCaderno} verMaterial={verMaterial} /> : aba === "hoje" ? <>
             <Hoje provas={ativas} gerais={dados.gerais} fazer={fazer} gravado={gravado} lista={{ minhas: new Set(ativas.filter((p) => propria(p, dados.base)).map((p) => p.caderno.id)), materias: new Set(t.col.materia.nomes.map(igual)), questoes: t.total }} />
             <AvisoRevisao s={rever} gerais={dados.gerais} gravarGeral={gravarGeral} />

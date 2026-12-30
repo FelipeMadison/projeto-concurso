@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { guardar, lerGuardado } from "../apoio/guarda.ts";
 import { resultados } from "../nucleo/estado.ts";
-import { corrigirSimulado, modelo, problema, type Modelo, type Nota, type Regra } from "../nucleo/simulado.ts";
+import { aplicarModelo, corrigirSimulado, lerModelos, modelo, problema, salvarModelo, type Modelo, type Nota, type Regra } from "../nucleo/simulado.ts";
 import type { Lida } from "../nucleo/tipos.ts";
 
 const num = (n: number) => n.toLocaleString("pt-BR", { maximumFractionDigits: 2 });
@@ -26,16 +26,20 @@ function Regras({ p }: { p: Lida }) {
   const { config: c, id } = p.caderno, itens = resultados(c, p.eventos).at(-1)!.itens;
   // os blocos sao digitados com o numero que aparece na prova
   const novo = (m: Modelo) => { const r = modelo(m, c.quantidade), d = c.primeira - 1; return { ...r, blocos: r.blocos.map((b) => ({ ...b, de: b.de + d, ate: b.ate + d })) }; };
+  const [modelos, setModelos] = useState(() => lerModelos(lerGuardado("simulado-modelos"))), [nome, setNome] = useState("");
   const [r, setR] = useState<Regra>(() => valida(regras()[id]) ?? novo(c.alternativas === "CE" ? "certoErrado" : "basicos")), [falha, setFalha] = useState("");
   const mudar = (x: Regra) => { setR(x); if (!problema(x)) try { guardar(CHAVE, { ...regras(), [id]: x }); setFalha(""); } catch { setFalha("Não foi possível guardar estas regras neste computador."); } };
   const bloco = (i: number, campo: "nome" | "de" | "ate" | "peso" | "minimo", v: string) => mudar({ ...r, blocos: r.blocos.map((b, j) => (j === i ? { ...b, [campo]: campo === "nome" ? v : Number(v) } : b)) });
+  const guardarModelos = (l: Regra[]) => { try { guardar("simulado-modelos", l); setModelos(l); setFalha(""); } catch { setFalha("Não foi possível guardar o modelo neste computador."); } };
+  const salvo = modelos.find((m) => m.nome === r.nome);
+  const proprio = (i: number, campo: "certo" | "erro", v: string) => mudar({ ...r, blocos: r.blocos.map((b, j) => (j === i ? { ...b, [campo]: v === "" ? undefined : Number(v) } : b)) });
   const erro = problema(r), res = erro ? null : corrigirSimulado(r, itens);
   const linha = (n: Nota) => <tr key={n.nome}><th scope="row">{n.nome}</th><td>{n.certas}</td><td>{n.erradas}</td><td>{n.brancos}</td><td>{n.anuladas}</td><td>{num(n.pontos)} de {num(n.maximo)}</td><td>{num(n.percentual)}% {n.minimo > 0 && <small className="suave">(mínimo {num(n.minimo)}%)</small>}</td><td className={n.aprovado ? "visto bom" : "visto ruim"}>{n.aprovado ? "Passou" : "Não passou"}</td></tr>;
   const campo = (rotulo: string, valor: number, aoMudar: (v: number) => void, passo = "0.5") => <label>{rotulo}<input type="number" min={0} step={passo} value={valor} onChange={(e) => aoMudar(Number(e.target.value))} /></label>;
   return (
     <div className="cartao">
       <div className="linha-form">
-        <label>Modelo<select value="" onChange={(e) => { if (e.target.value) mudar(novo(e.target.value as Modelo)); }}><option value="">{r.nome}</option><option value="basicos">Básicos e específicos</option><option value="certoErrado">Certo ou errado com desconto</option><option value="unico">Bloco único</option></select></label>
+        <label>Modelo<select value="" onChange={(e) => { const v = e.target.value, m = modelos.find((x) => `meu:${x.nome}` === v); if (m) mudar(aplicarModelo(m, c.primeira)); else if (v) mudar(novo(v as Modelo)); }}><option value="">{r.nome}</option><option value="basicos">Básicos e específicos</option><option value="certoErrado">Certo ou errado com desconto</option><option value="unico">Bloco único</option>{modelos.length > 0 && <optgroup label="Meus modelos de edital">{modelos.map((m) => <option key={m.nome} value={`meu:${m.nome}`}>{m.nome}</option>)}</optgroup>}</select></label>
         {campo("Pontos por acerto", r.certo, (v) => mudar({ ...r, certo: v }), "0.25")}
         {campo("Desconto por erro", r.erro, (v) => mudar({ ...r, erro: v }), "0.25")}
         {campo("Mínimo no total (%)", r.minimoGeral, (v) => mudar({ ...r, minimoGeral: v }), "1")}
@@ -47,9 +51,16 @@ function Regras({ p }: { p: Lida }) {
         {campo("Até a questão", b.ate, (v) => bloco(i, "ate", String(v)), "1")}
         {campo("Peso", b.peso, (v) => bloco(i, "peso", String(v)))}
         {campo("Mínimo (%)", b.minimo, (v) => bloco(i, "minimo", String(v)), "1")}
+        <label>Acerto no bloco<input type="number" min={0} step="0.25" value={b.certo ?? ""} placeholder={num(r.certo)} onChange={(e) => proprio(i, "certo", e.target.value)} /></label>
+        <label>Desconto no bloco<input type="number" min={0} step="0.25" value={b.erro ?? ""} placeholder={num(r.erro)} onChange={(e) => proprio(i, "erro", e.target.value)} /></label>
         {r.blocos.length > 1 && <button className="discreto" onClick={() => mudar({ ...r, blocos: r.blocos.filter((_, j) => j !== i) })}>Tirar bloco</button>}
       </fieldset>)}
       {r.blocos.length < 8 && <button onClick={() => { const de = Math.max(c.primeira - 1, ...r.blocos.map((b) => b.ate)) + 1; mudar({ ...r, blocos: [...r.blocos, { nome: `Bloco ${r.blocos.length + 1}`, de, ate: Math.max(de, c.primeira + c.quantidade - 1), peso: 1, minimo: 0 }] }); }}>Acrescentar bloco</button>}
+      <form className="linha-form" onSubmit={(e) => { e.preventDefault(); if (nome.trim() && !problema(r)) { const l = salvarModelo(modelos, nome, r, c.primeira); guardarModelos(l); mudar({ ...r, nome: nome.trim().slice(0, 60) }); setNome(""); } }}>
+        <label>Salvar como modelo de edital<input value={nome} maxLength={60} placeholder="Ex.: Cebraspe C/E" onChange={(e) => setNome(e.target.value)} /></label>
+        <button disabled={!nome.trim() || !!erro}>Salvar modelo</button>
+        {salvo && <button type="button" className="discreto" onClick={() => guardarModelos(modelos.filter((m) => m.nome !== salvo.nome))}>Excluir o modelo “{salvo.nome}”</button>}
+      </form>
       {falha && <p role="alert" className="erro">{falha}</p>}
       {erro ? <p role="alert" className="erro">{erro}</p> : res && <>
         <p role="status" className={res.aprovado ? "visto bom" : "visto ruim"}><strong>{res.aprovado ? "Aprovado nestas regras." : "Não passou nestas regras."}</strong> {res.motivos.join(". ")}</p>

@@ -1,5 +1,5 @@
 import { lerGuardado, useGuardado } from "../apoio/guarda.ts";
-import { chaveArtigo, comNota, CORES, lerNotas, partes, SUMULA, type NotaArtigo } from "../nucleo/lei.ts";
+import { chaveArtigo, chavesArtigos, citacao, comNota, notaDe, CORES, lerNotas, partes, SUMULA, type NotaArtigo } from "../nucleo/lei.ts";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { api } from "../apoio/api.ts";
 import { Cartoes, SessaoCartoes } from "./Cartoes.tsx";
@@ -38,7 +38,7 @@ export function Estudar({ gerais, gravarGeral, resolver, inicio }: Props) {
   const aqui = onde.at(-1)!, ir = (l: Lugar) => setOnde([...onde, l]), voltar = () => setOnde(onde.slice(0, -1)), antes = onde.at(-2), para = !antes || antes.t === "inicio" ? "Materiais" : antes.t === "ficha" ? antes.materia : antes.t === "cartoes" ? "Cartões" : "Lei";
   if (aqui.t === "ficha" && ind.materias.some((x) => x.nome === aqui.materia)) return <VerFicha key={aqui.materia} m={ind.materias.find((x) => x.nome === aqui.materia)!} abrir={aqui.topico} leis={ind.leis} feitos={ja.get(aqui.materia) ?? new Set()} marcar={(topico, sim) => gravarGeral("topico", { materia: aqui.materia, topico, sim })} resolver={resolver} voltar={voltar} para={para} lei={(sigla) => ir({ t: "lei", sigla })} cartoes={(topico) => ir({ t: "cartoes", materia: aqui.materia, topico })} />;
   if (aqui.t === "cartoes") return <SessaoCartoes key={`${aqui.materia}|${aqui.topico}`} materia={aqui.materia} topico={aqui.topico} gerais={gerais} gravarGeral={gravarGeral} voltar={voltar} para={para} />;
-  if (aqui.t === "lei") return <VerLei key={aqui.sigla} sigla={aqui.sigla} artigo={aqui.artigo} voltar={voltar} para={para} />;
+  if (aqui.t === "lei") return <VerLei resolver={resolver} key={aqui.sigla} sigla={aqui.sigla} artigo={aqui.artigo} voltar={voltar} para={para} />;
   return (
     <>
       <div className="titulo"><div><h1>Materiais</h1><p>Resumo, dicas e pegadinhas de cada matéria, as leis mais cobradas com o texto completo e livros gratuitos para ir além.</p></div></div>
@@ -60,11 +60,20 @@ function Materias({ l, busca, ja, abrir }: { l: MateriaDe[]; busca: string; ja: 
 }
 
 /** Um artigo com grifos e anotacao. A selecao com o mouse ou o teclado oferece as cores. */
-function Artigo({ chave, texto, alvo, incidencia }: { chave: string; texto: string; alvo: boolean; incidencia?: number | null }) {
-  const [notas, gravar] = useGuardado("lei-notas", lerNotas), atual = notas[chave] ?? { grifos: [], nota: "" };
-  const [trecho, setTrecho] = useState(""), [aberta, setAberta] = useState(false), [erro, setErro] = useState("");
-  const salvar = (v: NotaArtigo) => { try { gravar(comNota(lerNotas(lerGuardado("lei-notas")), chave, v)); setErro(""); } catch { setErro("Não foi possível guardar neste computador."); } };
-  const marcar = () => { const s = getSelection()?.toString() ?? ""; setTrecho(s.trim() && texto.includes(s.trim()) ? s.trim() : ""); };
+function Artigo({ chave, antiga, texto, alvo, incidencia, abrirQuestoes }: { chave: string; antiga: string; texto: string; alvo: boolean; incidencia?: number | null; abrirQuestoes?: () => void }) {
+  const [notas, gravar] = useGuardado("lei-notas", lerNotas), atual = notaDe(notas, chave, antiga) ?? { grifos: [], nota: "" };
+  const [trecho, setTrecho] = useState(""), [onde, setOnde] = useState<number | undefined>(), [aberta, setAberta] = useState(false), [erro, setErro] = useState("");
+  const salvar = (v: NotaArtigo) => { try { gravar(comNota(lerNotas(lerGuardado("lei-notas")), chave, v, antiga)); setErro(""); } catch { setErro("Não foi possível guardar neste computador."); } };
+  const marcar = (ev: { currentTarget: HTMLElement }) => {
+    const sel = getSelection(), s = (sel?.toString() ?? "").trim();
+    setTrecho(s && texto.includes(s) ? s : "");
+    if (!s || !sel?.rangeCount) return setOnde(undefined);
+    // a posicao no artigo: o que vem antes da selecao dentro do paragrafo
+    const faixa = sel.getRangeAt(0), antes = document.createRange(), bruto = faixa.toString();
+    antes.selectNodeContents(ev.currentTarget); antes.setEnd(faixa.startContainer, faixa.startOffset);
+    const i = antes.toString().length + bruto.length - bruto.trimStart().length;
+    setOnde(texto.startsWith(s, i) ? i : undefined);
+  };
   const cabeca = texto.match(/^(Art\.?\s*[\d.]+\s*[º°o]?(?:-[A-Z]{1,2})?\.?)/)?.[1].length ?? 0;
   // o numero do artigo em negrito, mesmo quando um grifo passa por ele
   let pos = 0;
@@ -72,9 +81,9 @@ function Artigo({ chave, texto, alvo, incidencia }: { chave: string; texto: stri
   return (
     <div className="artigo">
       <p className={alvo ? "alvo" : undefined} onMouseUp={marcar} onKeyUp={marcar}>{pedacos}</p>
-      {!!incidencia && <p className="selo">{incidencia === 1 ? "Citado em 1 questão" : `Citado em ${incidencia.toLocaleString("pt-BR")} questões`}</p>}
+      {!!incidencia && (() => { const t = incidencia === 1 ? "Citado em 1 questão" : `Citado em ${incidencia.toLocaleString("pt-BR")} questões`; return abrirQuestoes ? <button className="selo" title="Abrir essas questões" onClick={abrirQuestoes}>{t} →</button> : <p className="selo">{t}</p>; })()}
       <div className="ferramentas">
-        {trecho && <span role="group" aria-label="Cor do grifo">{CORES.map((c) => <button key={c} className={`grifo ${c}`} onClick={() => { salvar({ ...atual, grifos: [...atual.grifos.filter((g) => g.t !== trecho), { t: trecho, c }] }); setTrecho(""); getSelection()?.removeAllRanges(); }}>Grifar em {c}</button>)}</span>}
+        {trecho && <span role="group" aria-label="Cor do grifo">{CORES.map((c) => <button key={c} className={`grifo ${c}`} onClick={() => { salvar({ ...atual, grifos: [...atual.grifos.filter((g) => g.t !== trecho), { t: trecho, c, i: onde }] }); setTrecho(""); getSelection()?.removeAllRanges(); }}>Grifar em {c}</button>)}</span>}
         {!trecho && <button className="discreto" onClick={() => { const c = CORES[0]; salvar({ ...atual, grifos: atual.grifos.some((g) => g.t === texto) ? [] : [{ t: texto, c }] }); }}>{atual.grifos.some((g) => g.t === texto) ? "Tirar o grifo" : "Grifar artigo inteiro"}</button>}
         {atual.grifos.length > 0 && !atual.grifos.some((g) => g.t === texto) && <button className="discreto" onClick={() => salvar({ ...atual, grifos: [] })}>Tirar grifos</button>}
         <button className="discreto" aria-expanded={aberta} onClick={() => setAberta(!aberta)}>{atual.nota ? "Editar anotação" : "Anotar"}</button>
@@ -149,11 +158,14 @@ function Quadro({ q }: { q: NonNullable<Topico["quadro"]> }) {
   return <div className="quadro" role="region" aria-label={q.titulo} tabIndex={0}><table><caption>{q.titulo}</caption><thead><tr>{q.colunas.map((c, i) => <th key={i} scope="col">{c}</th>)}</tr></thead><tbody>{q.linhas.map((l, i) => <tr key={i}>{l.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody></table></div>;
 }
 const POR_VEZ = 40;
-function VerLei({ sigla, artigo, voltar, para }: { sigla: string; artigo?: number; voltar: () => void; para: string }) {
-  const { dado: l, erro, tentar } = useMaterial<Lei>(`lei:${sigla}`), [busca, setBusca] = useState(""), [de, setDe] = useState(artigo ?? 0), [marcados, setMarcados] = useState(false), [notas] = useGuardado("lei-notas", lerNotas), todos = useMemo(() => (l ? acharArtigos(l.artigos, busca) : []), [l, busca]);
-  const achados = marcados && l ? todos.filter((i) => notas[chaveArtigo(l.sigla, l.artigos[i][1])]) : todos;
+function VerLei({ sigla, artigo, voltar, para, resolver }: { sigla: string; artigo?: number; voltar: () => void; para: string; resolver: Props["resolver"] }) {
+  const { dado: l, erro, tentar } = useMaterial<Lei>(`lei:${sigla}`), [busca, setBusca] = useState(""), [de, setDe] = useState(artigo ?? 0), [marcados, setMarcados] = useState(false), [notas] = useGuardado("lei-notas", lerNotas), todos = useMemo(() => (l ? acharArtigos(l.artigos, busca) : []), [l, busca]), chaves = useMemo(() => (l ? chavesArtigos(l.sigla, l.artigos.map((a) => a[1])) : []), [l]);
+  const achados = marcados && l ? todos.filter((i) => notaDe(notas, chaves[i], chaveArtigo(l.sigla, l.artigos[i][1]))) : todos;
   // sem busca, comeca no artigo pedido; ha como voltar aos anteriores
   const inicio = busca.trim() || marcados ? 0 : de, [ate, setAte] = useState(POR_VEZ), vista = achados.slice(inicio, inicio + ate); let grupo = "";
+  // contagem atual de citacoes so dos artigos na tela; sem o comando, vale a que veio com o material
+  const [citados, setCitados] = useState<Record<string, number>>({}), pedir = l ? [...new Set(vista.flatMap((i) => citacao(l.sigla, l.artigos[i][1])?.chave ?? []))].join("|") : "";
+  useEffect(() => { if (!pedir) return; let vale = true; api.leiIncidencia(sigla, pedir.split("|").slice(0, 4096)).then((x) => { if (vale) setCitados((a) => ({ ...a, ...x })); }, () => {}); return () => { vale = false; }; }, [sigla, pedir]);
   if (!l) return <><Volta titulo="Lei" voltar={voltar} para={para} />{l === undefined ? <p>Abrindo…</p> : <Falhou texto={erro || "Não encontrei o texto desta lei. Pode ter sido uma falha de leitura."} tentar={tentar} />}</>;
   return (
     <>
@@ -165,7 +177,7 @@ function VerLei({ sigla, artigo, voltar, para }: { sigla: string; artigo?: numbe
       {(busca.trim() || marcados) && <p role="status" className="suave">{achados.length === 1 ? "1 artigo" : `${achados.length.toLocaleString("pt-BR")} artigos`}.</p>}
       {inicio > 0 && <button className="mais" onClick={() => { setDe(Math.max(0, de - POR_VEZ)); setAte(ate + Math.min(POR_VEZ, de)); }}>Mostrar artigos anteriores</button>}
       <p className="suave menor">Selecione um trecho de um artigo para grifar. Grifos e anotações ficam neste computador e entram na sua cópia .concurso.</p>
-      <div className="lei">{vista.map((i) => { const [t, x] = l.artigos[i], novo = t !== grupo; grupo = t; return <div key={i}>{novo && t && <h2>{t}</h2>}<Artigo chave={chaveArtigo(l.sigla, x)} texto={x} alvo={i === artigo && !busca.trim()} incidencia={l.incidencia?.[i]} /></div>; })}</div>
+      <div className="lei">{vista.map((i) => { const [t, x] = l.artigos[i], novo = t !== grupo; grupo = t; return <div key={i}>{novo && t && <h2>{t}</h2>}<Artigo chave={chaves[i]} antiga={chaveArtigo(l.sigla, x)} texto={x} alvo={i === artigo && !busca.trim()} incidencia={citados[citacao(l.sigla, x)?.chave ?? ""] ?? l.incidencia?.[i]} abrirQuestoes={citacao(l.sigla, x) ? () => resolver("", citacao(l.sigla, x)!.busca) : undefined} /></div>; })}</div>
       {achados.length > inicio + ate && <button className="mais" onClick={() => setAte(ate + POR_VEZ)}>Mostrar mais artigos</button>}
       {!achados.length && <p className="nada">{marcados ? "Nenhum artigo grifado ou anotado aqui." : "Nenhum artigo com isso nesta lei."}</p>}
     </>);

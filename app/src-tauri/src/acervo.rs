@@ -134,23 +134,67 @@ impl Acervo {
     }
 
     pub fn raio_x(&self, banca: Option<&str>, materia: Option<&str>, ano_min: Option<i64>) -> Res<Value> {
+        self.raio_x_com(banca, materia, ano_min, None, None, &Default::default())
+    }
+
+    pub fn raio_x_com(&self, banca: Option<&str>, materia: Option<&str>, ano_min: Option<i64>,
+        colecao: Option<&str>, orgao: Option<&str>, respostas: &std::collections::BTreeMap<i64,String>) -> Res<Value> {
         if !self.1 { return Ok(json!({"total":0,"topicos":[]})); }
         let db = self.db();
         let mut stmt = db.prepare_cached("WITH amostra AS (
-            SELECT DISTINCT q.id, nullif(trim(q.topico),'') AS assunto FROM prova p
+            SELECT DISTINCT q.id, nullif(trim(q.topico),'') AS assunto, q.gabarito FROM prova p
             JOIN item i ON i.prova=p.id JOIN questao q ON q.id=i.questao
             LEFT JOIN materia m ON m.id=q.materia
             WHERE q.gabarito<>'X' AND q.id <= coalesce((SELECT json_array_length(valor,'$.p') FROM meta WHERE nome='indice'),9999999)
             AND (?1 IS NULL OR p.banca=?1)
-            AND (?2 IS NULL OR m.nome=?2) AND (?3 IS NULL OR p.ano>=?3))
-            SELECT assunto,count(*) FROM amostra GROUP BY assunto ORDER BY count(*) DESC,assunto").map_err(txt)?;
-        let linhas = stmt.query_map(rusqlite::params![banca,materia,ano_min], |r|
-            Ok((r.get::<_,Option<String>>(0)?, r.get::<_,i64>(1)?))).map_err(txt)?
+            AND (?2 IS NULL OR m.nome=?2) AND (?3 IS NULL OR p.ano>=?3)
+            AND (?4 IS NULL OR p.colecao IN (SELECT j.key FROM meta, json_each(meta.valor,'$.colecoes') j
+                WHERE meta.nome='indice' AND j.value=?4))
+            AND (?5 IS NULL OR p.orgao=?5)),
+            pessoal AS MATERIALIZED (SELECT CAST(key AS INTEGER) AS id, value AS letra FROM json_each(?6))
+            SELECT assunto,count(*),count(letra),count(*) FILTER (WHERE letra=gabarito)
+            FROM amostra LEFT JOIN pessoal USING(id) GROUP BY assunto ORDER BY count(*) DESC,assunto").map_err(txt)?;
+        let linhas = stmt.query_map(rusqlite::params![banca,materia,ano_min,colecao,orgao,json!(respostas).to_string()], |r|
+            Ok((r.get::<_,Option<String>>(0)?, r.get::<_,i64>(1)?, r.get::<_,i64>(2)?, r.get::<_,i64>(3)?))).map_err(txt)?
             .collect::<Result<Vec<_>,_>>().map_err(txt)?;
         let total: i64 = linhas.iter().map(|x| x.1).sum();
-        let topicos: Vec<_> = linhas.into_iter().map(|(topico,quantidade)|
-            json!({"topico":topico,"quantidade":quantidade,"percentual":quantidade as f64 * 100.0 / total as f64})).collect();
+        let topicos: Vec<_> = linhas.into_iter().map(|(topico,quantidade,respondidas,acertos)|
+            json!({"topico":topico,"quantidade":quantidade,"percentual":quantidade as f64 * 100.0 / total as f64,
+                "respondidas":respondidas,"acertos":acertos})).collect();
         Ok(json!({"total":total,"topicos":topicos}))
+    }
+
+    /// Uma linha FTS por questão. Proximidade textual não equivale a uma remissão jurídica validada.
+    pub fn lei_incidencia(&self, sigla: &str, artigos: &[String]) -> Res<std::collections::BTreeMap<String,i64>> {
+        let sigla = sigla.trim();
+        if sigla.len() > 96 || !sigla.chars().any(char::is_alphanumeric)
+            || !sigla.chars().all(|c| c.is_alphanumeric() || " ./_-".contains(c)) || artigos.len() > 4096 {
+            return Err("Sigla inválida ou lote muito grande.".into());
+        }
+        let mut consultas = std::collections::BTreeMap::new();
+        for chave in artigos {
+            let texto = simples(chave);
+            let numero = texto.strip_prefix("art. ").or_else(|| texto.strip_prefix("artigo "))
+                .or_else(|| texto.strip_prefix("sumula ")).unwrap_or(&texto).trim_end_matches(['º','°','.']);
+            let (base, sufixo) = numero.split_once('-').unwrap_or((numero,""));
+            if chave.len() > 40 || base.is_empty() || !base.bytes().all(|c| c.is_ascii_digit() || c == b'.')
+                || !base.bytes().any(|c| c.is_ascii_digit()) || !sufixo.bytes().all(|c| c.is_ascii_alphabetic()) {
+                return Err("Número de artigo ou súmula inválido.".into());
+            }
+            let mut termos = Vec::new();
+            for tipo in ["art","artigo","sumula","sumula vinculante"] {
+                for ordinal in ["","º"] {
+                    termos.push(format!(r#"NEAR("{tipo} {base}{ordinal} {sufixo}" "{sigla}", 8)"#));
+                }
+            }
+            consultas.insert(chave, termos.join(" OR "));
+        }
+        let db = self.db();
+        let mut stmt = db.prepare_cached("SELECT j.key, (SELECT count(*) FROM busca WHERE busca MATCH j.value)
+            FROM json_each(?1) j").map_err(txt)?;
+        let mapa = stmt.query_map([json!(consultas).to_string()], |r| Ok((r.get(0)?, r.get(1)?)))
+            .map_err(txt)?.collect::<Result<_,_>>().map_err(txt)?;
+        Ok(mapa)
     }
 
     pub fn ineditas_topico(&self, topico: &str, materia: Option<&str>, excluir: &[i64], limite: i64) -> Res<Vec<i64>> {

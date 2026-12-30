@@ -5,7 +5,10 @@ import { Corpo, letrasDe, Opcoes } from "../componentes/Completa.tsx";
 import { useTextos } from "../apoio/textos.ts";
 import { letras } from "./Prova.tsx";
 import { VirarCartao } from "../componentes/VirarCartao.tsx";
-import { agendamento } from "../apoio/guarda.ts";
+import { agendamento, guardar, lerGuardado } from "../apoio/guarda.ts";
+import { previa, type Nota, type Passo } from "../nucleo/fsrs.ts";
+import { lerNotasFsrs } from "../nucleo/preferencias.ts";
+import { Notas } from "../componentes/Notas.tsx";
 import { agenda, grupo, insegurosDe, POR_VEZ, type ParaRever, type Situacao } from "../nucleo/revisao.ts";
 import type { Geral, Revisao, Texto } from "../nucleo/tipos.ts";
 
@@ -65,6 +68,7 @@ function Questao({ t, item, pagina, gravando, ultima, feita, seguir }: { t: Text
   const { caderno, questao, gabarito, marcada } = item, c = caderno.config, nome = (l: string) => letras(c).find(([x]) => x === l)?.[1] ?? l;
   const [escolha, setEscolha] = useState<string | null | undefined>(undefined), [erro, setErro] = useState(""), [ocupado, setOcupado] = useState(false), [fim, setFim] = useState<{ acertou: boolean; volta: string | null } | null>(null);
   // o registro fica igual ate ser aceito: repetir nunca grava duas vezes
+  const [nota, setNota] = useState<Nota | undefined>(undefined), [prazos, setPrazos] = useState<number[] | null>(null);
   const envio = useRef<{ id: string; corpo: Revisao } | null>(null), titulo = useRef<HTMLHeadingElement>(null), proxima = useRef<HTMLButtonElement>(null);
   useEffect(() => { titulo.current?.focus(); }, []);
   useEffect(() => { gravando(ocupado); return () => gravando(false); }, [ocupado]);
@@ -82,10 +86,22 @@ function Questao({ t, item, pagina, gravando, ultima, feita, seguir }: { t: Text
     try { gravou = (await api.eventos(caderno.id)).some((e) => e.id === id); } catch (x) { setErro(String(x)); setOcupado(false); return; }
     if (gravou) { setErro(""); await mostrar(); } else seguir();
   };
+  /** A data vem do historico gravado; se a leitura falhar, a resposta ja esta guardada. Com FSRS, guarda tambem o prazo de cada nota. */
+  const ler = async () => {
+    const g = agendamento(), passos = new Map<number, Passo[]>();
+    return api.eventos(caderno.id).then((l) => {
+      const vence = agenda(c, l, item.inseguro, g.retencao, { ...g, passos }).find((x) => x.questao === questao)?.vence, p = passos.get(questao);
+      if (g.retencao && p && p.length > 1) { setPrazos(previa(p.slice(0, -1), g.retencao, p[p.length - 1].quando)); setNota(g.notas[envio.current!.id] ?? (p[p.length - 1].certa ? 3 : 1)); }
+      return vence;
+    }, () => undefined);
+  };
+  const avaliar = async (n: Nota) => {
+    try { guardar("fsrs-notas", { ...lerNotasFsrs(lerGuardado("fsrs-notas")), [envio.current!.id]: n }); } catch (x) { setErro(String(x)); return; }
+    setNota(n); const volta = await ler(); setFim((f) => f && { ...f, volta: volta === undefined ? "" : volta });
+  };
   const mostrar = async () => {
     const acertou = envio.current!.corpo.letra === gabarito;
-    // a data vem do historico gravado; se a leitura falhar, a resposta ja esta guardada
-    const volta = await api.eventos(caderno.id).then((l) => agenda(c, l, item.inseguro, agendamento().retencao).find((x) => x.questao === questao)?.vence, () => undefined);
+    const volta = await ler();
     feita(acertou); setFim({ acertou, volta: volta === undefined ? "" : volta }); setOcupado(false);
   };
   return (
@@ -100,6 +116,8 @@ function Questao({ t, item, pagina, gravando, ultima, feita, seguir }: { t: Text
         <p>Resposta certa: {nome(gabarito)}. {marcada ? `Na primeira vez, você marcou ${nome(marcada)}.` : "Na primeira vez, você deixou em branco."}</p>
         {fim.volta !== "" && <p>{fim.volta ? `Ela volta em ${porExtenso(fim.volta)}.` : "Três acertos seguidos: ela saiu da revisão."}</p>}
         {!fim.acertou && <p><VirarCartao t={t} caderno={caderno.id} questao={questao} gabarito={gabarito} /></p>}</div>}</div>
+      {fim && prazos && <Notas previa={prazos} marcada={nota} podem={fim.acertou ? [1, 2, 3, 4] : [1]} escolher={(n) => void avaliar(n)} />}
+      {fim && prazos && <Notas previa={prazos} marcada={nota} podem={fim.acertou ? [1, 2, 3, 4] : [1]} escolher={(n) => void avaliar(n)} />}
       {erro && <p role="alert" className="erro">Não foi possível confirmar a gravação: {erro}</p>}
       <div className="acoes">{fim ? <button ref={proxima} type="button" className="principal" onClick={seguir}>{ultima ? "Terminar" : "Próxima questão"}</button>
         : <><button type="button" disabled={ocupado} onClick={() => void pular()}>Deixar para depois</button><button className="principal" disabled={escolha === undefined || ocupado}>{erro ? "Tentar de novo" : "Conferir"}</button></>}</div>

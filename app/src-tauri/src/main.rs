@@ -38,7 +38,12 @@ fn importar(app: AppHandle, b: State<Biblioteca>) -> Res<Option<Importados>> {
 #[tauri::command(async)] fn procurar(b: State<Biblioteca>, busca: String, topico: Option<String>) -> Res<ResultadoBusca> { b.procurar_topico(&busca, topico.as_deref()) }
 #[tauri::command(async)] fn renomear_caderno(b: State<Biblioteca>, id: String, novo_nome: String) -> Res<Evento> { b.renomear_caderno(&id, &novo_nome) }
 #[tauri::command(async)] fn arquivar_caderno(b: State<Biblioteca>, id: String, arquivado: bool) -> Res<Evento> { b.arquivar_caderno(&id, arquivado) }
-#[tauri::command(async)] fn acervo_raio_x(b: State<Biblioteca>, banca: Option<String>, materia: Option<String>, ano_min: Option<i64>) -> Res<Value> { b.acervo_raio_x(banca.as_deref(), materia.as_deref(), ano_min) }
+#[tauri::command(async)] fn acervo_raio_x(b: State<Biblioteca>, banca: Option<String>, materia: Option<String>, ano_min: Option<i64>, colecao: Option<String>, orgao: Option<String>) -> Res<Value> {
+    b.acervo_raio_x(banca.as_deref(), materia.as_deref(), ano_min, colecao.as_deref(), orgao.as_deref())
+}
+#[tauri::command(async)] fn lei_incidencia(b: State<Biblioteca>, sigla: String, artigos: Vec<String>) -> Res<std::collections::BTreeMap<String,i64>> {
+    b.lei_incidencia(&sigla, &artigos)
+}
 #[tauri::command(async)] fn acervo_ineditas_topico(b: State<Biblioteca>, topico: String, materia: Option<String>, excluir_ids: Vec<i64>, limite: i64) -> Res<Vec<i64>> { b.acervo_ineditas_topico(&topico, materia.as_deref(), &excluir_ids, limite) }
 #[tauri::command(async)] fn ler_pdf(b: State<Biblioteca>, sha: String) -> Res<Response> { b.ler(&sha).map(Response::new) }
 #[tauri::command(async)] fn listar(b: State<Biblioteca>) -> Res<Vec<Caderno>> { b.listar() }
@@ -180,6 +185,6 @@ fn main() {
             }
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![renomear_caderno, arquivar_caderno, acervo_raio_x, acervo_ineditas_topico, importar, acervo_indice, adotar, itens, montar, textos_de, comentario, imagem, material, procurar_lei, descartar, todos_eventos, guardar, indice, textos, procurar, ler_pdf, listar, criar, eventos, registrar, concluir, posicao, registrar_geral, gerais, protecao, ultima_copia, copiar, escolher_copia, restaurar, acervo_estado, escolher_acervo, usar_acervo, aplicar_pacote_acervo, voltar_acervo, procurar_versao, baixar_versao, instalar_versao])
+        .invoke_handler(tauri::generate_handler![renomear_caderno, arquivar_caderno, acervo_raio_x, lei_incidencia, acervo_ineditas_topico, importar, acervo_indice, adotar, itens, montar, textos_de, comentario, imagem, material, procurar_lei, descartar, todos_eventos, guardar, indice, textos, procurar, ler_pdf, listar, criar, eventos, registrar, concluir, posicao, registrar_geral, gerais, protecao, ultima_copia, copiar, escolher_copia, restaurar, acervo_estado, escolher_acervo, usar_acervo, aplicar_pacote_acervo, voltar_acervo, procurar_versao, baixar_versao, instalar_versao])
         .run(tauri::generate_context!()).expect("falha ao iniciar");
 }

@@ -17,10 +17,10 @@ export function dia(quando: Date | string, mais = 0) {
  *  Se a letra certa de uma questao muda, a contagem dela recomeca na data do gabarito novo.
  *  Com `inseguros`, o acerto marcado como chute ou duvida segue a mesma contagem das erradas.
  *  Com `retencao`, as datas vem do FSRS sobre o mesmo historico e a questao nao sai da revisao: os intervalos so crescem. */
-export function agenda(c: Config, eventos: Evento[], inseguros = false, retencao?: number): Revisar[] {
+export function agenda(c: Config, eventos: Evento[], inseguros = false, retencao?: number, extra: Pick<Agendamento, "notas" | "aposentar"> & { passos?: Map<number, Passo[]> } = {}): Revisar[] {
   const ordem = [...eventos].sort((a, b) => a.seq - b.seq), versoes = resultados(c, ordem), ultima = versoes.at(-1), vistas = jaVistas(ordem), base0 = ultima?.itens ?? [...vistas.values()].sort((a, b) => a.questao - b.questao);
   const chaves = ordem.filter((e) => e.tipo === "gabarito"), fim = ordem.find((e) => e.tipo === "conclusao"), dadas = respostas(ordem, fim?.corpo.limiteSeq);
-  const porQuestao = new Map<number, { seq: number; criadoEm: string; corpo: Revisao }[]>();
+  const porQuestao = new Map<number, { id: string; seq: number; criadoEm: string; corpo: Revisao }[]>();
   for (const e of ordem) if (e.tipo === "revisao") porQuestao.set(e.corpo.questao, [...(porQuestao.get(e.corpo.questao) ?? []), e]);
   const lista: Revisar[] = []; let perto = 1; // pagina da resposta anterior: ponto de partida para a que nunca foi marcada
   base0.forEach((it, i) => {
@@ -31,10 +31,11 @@ export function agenda(c: Config, eventos: Evento[], inseguros = false, retencao
     const vista = vistas.get(it.questao), desde = vista && v <= 0 && vista.gabarito === it.gabarito ? vista : chaves[v];
     const feitas = porQuestao.get(it.questao) ?? [], fora = INTERVALOS.length, inseguro = inseguros && it.situacao === "acerto" && (it.confianca === 1 || it.confianca === 2); let certas = it.situacao === "acerto" && !inseguro ? fora : 0, base = desde.criadoEm, errou = it.situacao !== "acerto" || inseguro;
     const passos: Passo[] = [{ certa: false, quando: desde.criadoEm }];
-    for (const e of feitas) if (e.seq > desde.seq) passos.push({ certa: e.corpo.letra === it.gabarito, quando: e.criadoEm });
+    for (const e of feitas) if (e.seq > desde.seq) passos.push({ certa: e.corpo.letra === it.gabarito, quando: e.criadoEm, nota: extra.notas?.[e.id] });
     for (const e of feitas) if (e.seq > desde.seq) { if (e.corpo.letra !== it.gabarito) { certas = 0; base = e.criadoEm; errou = true; } else if (certas < fora && dia(e.criadoEm) >= dia(base, INTERVALOS[certas])) { certas++; base = e.criadoEm; } }
     if (!errou) return;
-    lista.push({ questao: it.questao, vence: retencao ? vencimento(passos, retencao) : certas < INTERVALOS.length ? dia(base, INTERVALOS[certas]) : null, pagina: feitas.at(-1)?.corpo.pagina ?? pagina, marcada: it.marcada, gabarito: it.gabarito!, ...(inseguro && { inseguro }) });
+    extra.passos?.set(it.questao, passos);
+    lista.push({ questao: it.questao, vence: retencao ? (extra.aposentar && certas >= INTERVALOS.length ? null : vencimento(passos, retencao)) : certas < INTERVALOS.length ? dia(base, INTERVALOS[certas]) : null, pagina: feitas.at(-1)?.corpo.pagina ?? pagina, marcada: it.marcada, gabarito: it.gabarito!, ...(inseguro && { inseguro }) });
   });
   return lista;
 }
@@ -49,7 +50,7 @@ export const revistasNoDia = (provas: Lida[], gerais: Geral[], hoje: string) => 
 export function levantar(provas: Lida[], gerais: Geral[] = [], hoje = dia(new Date()), ajustes: Agendamento = {}): Situacao {
   const s: Situacao = { hoje: [], proxima: null, semPdf: [], adiadas: 0 }, postas = new Set<string>(), inseguros = insegurosDe(gerais);
   for (const { caderno, eventos, iguais } of provas) {
-    for (const r of agenda(caderno.config, eventos, inseguros, ajustes.retencao)) {
+    for (const r of agenda(caderno.config, eventos, inseguros, ajustes.retencao, ajustes)) {
       if (!r.vence) continue;
       if (r.vence > hoje) { if (!s.proxima || r.vence < s.proxima) s.proxima = r.vence; }
       else if (caderno.temPdf) { const k = iguais?.get(r.questao); if (k && postas.has(k)) continue; if (k) postas.add(k); s.hoje.push({ ...r, vence: r.vence, caderno }); }

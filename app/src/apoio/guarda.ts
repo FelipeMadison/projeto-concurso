@@ -2,8 +2,9 @@ import { useCallback, useSyncExternalStore } from "react";
 import { api } from "./api.ts";
 import { estadoLocal } from "../nucleo/estadoLocal.ts";
 import type { Geral } from "../nucleo/tipos.ts";
+import { lerImportados } from "../nucleo/cartoes.ts";
 import { lerMeus } from "../nucleo/meusCartoes.ts";
-import { lerRevisoes, paraAgenda } from "../nucleo/preferencias.ts";
+import { lerNotasFsrs, lerRevisoes, paraAgenda } from "../nucleo/preferencias.ts";
 
 const ouvintes = new Set<() => void>(), avisar = () => ouvintes.forEach((f) => f());
 const assinar = (f: () => void) => { ouvintes.add(f); return () => { ouvintes.delete(f); }; };
@@ -20,7 +21,7 @@ export function useGuardado<T>(chave: string, ler: (texto: string | null) => T):
   const texto = useSyncExternalStore(assinar, () => lerGuardado(chave));
   return [ler(texto), useCallback((v: T) => guardar(chave, v), [chave])];
 }
-export const agendamento = () => paraAgenda(lerRevisoes(lerGuardado("revisoes")));
+export const agendamento = () => ({ ...paraAgenda(lerRevisoes(lerGuardado("revisoes"))), notas: lerNotasFsrs(lerGuardado("fsrs-notas")), importados: lerImportados(lerGuardado("cartoes-progresso")) });
 /** `agendamento` mais os cartoes proprios que ainda nao foram vistos: eles entram na fila de hoje. */
 export function ajustesDoDia(vistos: ReadonlyMap<string, unknown>) {
   return { ...agendamento(), novos: lerMeus(lerGuardado("cartoes-meus")).filter((c) => !vistos.has(c.id)).length };

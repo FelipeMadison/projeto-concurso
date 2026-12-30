@@ -26,3 +26,13 @@ test("tsv: ida e volta", () => {
   assert.deepEqual(lerTsv(criarTsv(cartoes)).map((c) => [c.frente, c.verso, c.baralho]), cartoes.map((c) => [c.frente, c.verso, c.baralho]));
   assert.throws(() => lerTsv("sem separador"), /frente e verso/);
 });
+
+test("apkg: progresso, revlog e etiquetas vao e voltam", async () => {
+  const SQL = await initSqlJs(), agora = Date.now();
+  const d = new Date(agora + 5 * 86400000), due = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const estado = { ivl: 7, due, reps: 2, lapses: 1, revisoes: [{ quando: "2026-12-01T12:00:00.000Z", nota: 1 as const, ivl: 1 }, { quando: "2026-12-02T12:00:00.000Z", nota: 3 as const, ivl: 7 }] };
+  const lidos = lerApkg(SQL, criarApkg(SQL, [{ frente: "a", verso: "b", baralho: "Direito", tags: ["Direito Penal", "Direito Penal::Crimes"], estado }, { frente: "c", verso: "d", baralho: "Direito" }], agora)), c = lidos.find((x) => x.frente === "a")!, novo = lidos.find((x) => x.frente === "c")!;
+  assert.deepEqual(c.estado, estado);
+  assert.deepEqual(c.tags, ["Direito Penal", "Direito Penal::Crimes"]);
+  assert.equal(novo.estado, undefined);
+});

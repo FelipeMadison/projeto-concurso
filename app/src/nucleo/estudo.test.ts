@@ -44,7 +44,7 @@ test("preferencias: padrao, valores fora da faixa e metodo fixo", () => {
   assert.deepEqual(lerRevisoes(null), REVISOES_PADRAO);
   assert.deepEqual(lerRevisoes("{quebrado"), REVISOES_PADRAO);
   assert.deepEqual(lerRevisoes('{"metodo":"x","retencao":2,"teto":1}'), REVISOES_PADRAO);
-  assert.deepEqual(paraAgenda({ metodo: "fixo", retencao: 0.9, teto: 30 }), { teto: 30 });
+  assert.deepEqual(paraAgenda({ metodo: "fixo", retencao: 0.9, teto: 30, aposentarTresAcertos: false }), { teto: 30 });
   assert.deepEqual(paraAgenda(REVISOES_PADRAO), { retencao: 0.9, teto: 60 });
 });
 

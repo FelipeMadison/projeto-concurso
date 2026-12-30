@@ -1,4 +1,8 @@
 /** Cartoes criados por quem estuda (ou importados do Anki), guardados neste computador. */
+import type { CartaoAnki, EstadoAnki } from "./anki.ts";
+import { type Importados, passosDe } from "./cartoes.ts";
+import type { Nota } from "./fsrs.ts";
+import { dia } from "./revisao.ts";
 export type MeuCartao = { id: string; materia: string; topico: string; frente: string; verso: string; nota: string; caderno?: string; questao?: number };
 export const SEM_MATERIA = "Sem matéria", MAX_MEUS = 20000;
 
@@ -35,11 +39,19 @@ export function rascunho(q: DaQuestao, numero: number): { frente: string; verso:
 }
 
 /** Junta os importados sem repetir frente e verso ja existentes. */
-export function importados(l: MeuCartao[], novos: { frente: string; verso: string; baralho: string }[]): { lista: MeuCartao[]; novos: number } {
-  const chave = (f: string, v: string) => `${f}\n${v}`, ja = new Set(l.flatMap((c) => [chave(c.frente, c.verso), chave(c.frente, paraSessao(c).verso)])), lista = [...l];
+export function importados(l: MeuCartao[], novos: CartaoAnki[]): { lista: MeuCartao[]; novos: number; progresso: Importados } {
+  const chave = (f: string, v: string) => `${f}\n${v}`, ja = new Set(l.flatMap((c) => [chave(c.frente, c.verso), chave(c.frente, paraSessao(c).verso)])), lista = [...l], progresso: Importados = {};
   for (const n of novos) {
-    const c = normalizar({ frente: n.frente, verso: n.verso, materia: n.baralho === "Default" ? "" : n.baralho });
-    if (c && !ja.has(chave(c.frente, c.verso))) { ja.add(chave(c.frente, c.verso)); lista.push(c); }
+    const c = normalizar({ frente: n.frente, verso: n.verso, materia: n.baralho === "Default" ? "" : n.baralho, topico: n.tags?.find((x) => x.includes("::"))?.split("::").at(-1) });
+    if (c && !ja.has(chave(c.frente, c.verso))) { ja.add(chave(c.frente, c.verso)); lista.push(c); const e = n.estado; if (e) progresso[c.id] = { materia: c.materia, vence: e.due, passos: (e.revisoes.length ? e.revisoes.map((r): [string, 1 | 2 | 3 | 4] => [r.quando.slice(0, 10), r.nota]) : [[dia(e.due + "T12:00", -e.ivl), 3] as [string, 3]]) }; }
   }
-  return { lista, novos: lista.length - l.length };
+  return { lista, novos: lista.length - l.length, progresso };
+}
+/** Estado de revisao de um cartao para o Anki; sem nenhuma resposta, nao ha estado. */
+export function estadoDe(id: string, gerais: Parameters<typeof passosDe>[1], vence: string | undefined, notas?: Record<string, Nota>, progresso?: Importados): EstadoAnki | undefined {
+  const passos = passosDe(id, gerais, notas, progresso);
+  if (!passos.length || !vence) return undefined;
+  const dias = (a: string, b: string) => Math.max(1, Math.round((Date.parse(b) - Date.parse(a)) / 86400000));
+  const revisoes = passos.map((p, i) => ({ quando: new Date(p.quando).toISOString(), nota: (p.certa ? p.nota ?? 3 : 1) as Nota, ivl: dias(dia(p.quando), i + 1 < passos.length ? dia(passos[i + 1].quando) : vence) }));
+  return { ivl: revisoes[revisoes.length - 1].ivl, due: vence, reps: passos.length, lapses: revisoes.filter((r) => r.nota === 1).length, revisoes };
 }

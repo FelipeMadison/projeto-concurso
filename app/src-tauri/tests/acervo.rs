@@ -216,3 +216,43 @@ fn pesquisa_lei_por_sigla_numero_e_nome() {
         assert_eq!(l.iter().filter(|v| v[0]==sigla).count(), if sigla=="CF" {2} else {1});
     }
 }
+
+#[test]
+fn raio_x_filtra_e_usa_ultima_resposta_conferida() {
+    let p = pasta();
+    let b = app(&p);
+    b.adotar(P1).unwrap();
+    b.registrar(&uid(), P1, "resposta", &resp(1, "E")).unwrap();
+    b.registrar(&uid(), P1, "conferida", &json!({"questoes":[1]})).unwrap();
+    let id = uid();
+    b.montar(&id, "Treino", &[(P2.into(),2),(P1.into(),2)], &modo("aprendizagem")).unwrap();
+    b.registrar(&uid(), &id, "resposta", &resp(1,"C")).unwrap();
+    b.registrar(&uid(), &id, "resposta", &resp(2,"E")).unwrap();
+    b.registrar(&uid(), &id, "conferida", &json!({"questoes":[1]})).unwrap();
+    drop(b);
+    let arq = p.join("acervo/acervo.db");
+    Connection::open(&arq).unwrap().execute_batch(r#"ALTER TABLE questao ADD COLUMN topico TEXT;
+        UPDATE questao SET topico='Atos' WHERE id IN (1,2);
+        UPDATE meta SET valor='{"colecoes":["Concursos","OAB","ENEM"],"p":[0,0,1],"provas":[]}' WHERE nome='indice';"#).unwrap();
+    let b = Biblioteca::abrir_com(&p.join("app"), Some(Acervo::abrir(&arq).unwrap())).unwrap();
+    let x = b.acervo_raio_x(None,None,None,Some("Concursos"),Some("TRF")).unwrap();
+    assert_eq!(x["total"],2);
+    assert_eq!(x["topicos"][0]["respondidas"],1);
+    assert_eq!(x["topicos"][0]["acertos"],1);
+    assert_eq!(b.acervo_raio_x(None,None,None,Some("ENEM"),Some("TRF")).unwrap()["total"],0);
+    assert_eq!(b.acervo_raio_x(None,None,None,None,None).unwrap()["total"],3);
+}
+
+#[test]
+fn incidencia_conta_questoes_distintas_por_dispositivo() {
+    let p = pasta();
+    drop(app(&p));
+    let arq = p.join("acervo/acervo.db");
+    Connection::open(&arq).unwrap().execute_batch("INSERT INTO busca(busca) VALUES('delete-all');
+        INSERT INTO busca(rowid,texto) VALUES(1,'Art. 5º da CF e art. 5 da CF'),(2,'Artigo 50 da CF'),(3,'Art. 5 do CP'),(4,'Súmula 10 do STF')").unwrap();
+    let b = Biblioteca::abrir_com(&p.join("app"), Some(Acervo::abrir(&arq).unwrap())).unwrap();
+    let mapa = b.lei_incidencia("CF", &["5".into(),"50".into(),"1".into()]).unwrap();
+    assert_eq!(json!(mapa),json!({"5":1,"50":1,"1":0}));
+    assert_eq!(b.lei_incidencia("STF",&["10".into()]).unwrap()["10"],1);
+    assert!(b.lei_incidencia("CF",&["5 OR 50".into()]).is_err());
+}

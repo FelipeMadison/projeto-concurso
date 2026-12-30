@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { api } from "../apoio/api.ts";
 import { guardar, PADRAO, planejar, rotinaDe, somaDias, type Etapa, type Lista } from "../nucleo/hoje.ts";
 import type { Geral, Lida, Rotina } from "../nucleo/tipos.ts";
-import { ajustesDoDia } from "../apoio/guarda.ts";
+import { agendamento, ajustesDoDia } from "../apoio/guarda.ts";
 import { agenda as agendaCartoes } from "../nucleo/cartoes.ts";
 
 const DIAS = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"], OBJETIVOS: [Rotina["objetivo"], string][] = [["edital", "Um concurso com edital"], ["base", "Construir uma base"], ["descobrir", "Ainda estou escolhendo"]];
@@ -25,7 +25,7 @@ export function FormRotina({ atual, salvar, cancelar }: { atual: Rotina | null; 
 export function Hoje({ provas, gerais, gravado, fazer, lista }: { lista: Lista; provas: Lida[]; gerais: Geral[]; gravado: (e: Geral) => void; fazer: (e: Etapa) => void }) {
   const rotina = rotinaDe(gerais), [editar, setEditar] = useState(!rotina && !gerais.length && !provas.length), [erro, setErro] = useState(""), [ocupado, setOcupado] = useState(false);
   const envio = useRef<{ chave: string; id: string } | null>(null);
-  const p = planejar(provas, gerais, new Date(), lista, ajustesDoDia(agendaCartoes(gerais))), aFazer = p.etapas.filter((e) => !e.feita);
+  const p = planejar(provas, gerais, new Date(), lista, ajustesDoDia(agendaCartoes(gerais, undefined, undefined, agendamento().importados))), aFazer = p.etapas.filter((e) => !e.feita);
   const gravar = async (tipo: Geral["tipo"], corpo: unknown) => { const chave = tipo + JSON.stringify(corpo); if (envio.current?.chave !== chave) envio.current = { chave, id: crypto.randomUUID() }; const e = await api.registrarGeral(envio.current.id, tipo, corpo); envio.current = null; gravado(e); }; // o mesmo pedido repetido leva o mesmo id
   const tentar = async (f: () => Promise<void>) => { if (ocupado) return; setOcupado(true); setErro(""); try { await f(); } catch (e) { setErro(String(e)); } setOcupado(false); };
   const plano = (etapas = p.etapas, puladas = p.puladas, minutos = p.minutos) => tentar(() => gravar("plano", guardar(p, etapas, puladas, minutos)));
