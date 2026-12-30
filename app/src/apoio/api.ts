@@ -23,6 +23,8 @@ export const api = {
   /** Janela do Windows para escolher o arquivo de questoes, sem trocar nada. Nulo quando a pessoa desiste. */
   escolherAcervo: () => invoke<Comparacao | null>("escolher_acervo"),
   usarAcervo: (aceitarMenor: boolean) => grava(() => invoke<AcervoEstado>("usar_acervo", { aceitarMenor })),
+  /** Baixa o acervo aberto da pagina de versoes e passa a usar. Usa a internet, so no clique. */
+  baixarAcervo: () => invoke<AcervoEstado>("baixar_acervo_aberto"),
   voltarAcervo: () => grava(() => invoke<void>("voltar_acervo")),
   /** Unica chamada que usa a internet. */
   procurarVersao: () => invoke<VersaoNova | null>("procurar_versao"),

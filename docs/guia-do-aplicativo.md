@@ -1,6 +1,6 @@
 # Guia do aplicativo
 
-Versão 0.18.0, de 30/12/2026. Funciona sem internet e guarda tudo neste computador.
+Versão 0.18.1, de 30/12/2026. Funciona sem internet e guarda tudo neste computador.
 
 ## O que faz
 

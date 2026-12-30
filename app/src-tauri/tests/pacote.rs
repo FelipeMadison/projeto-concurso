@@ -227,3 +227,25 @@ const CORTADO: &str = r#"UPDATE meta SET valor='{"provas":[' WHERE nome='indice'
     let mut instalou = false; let e = b.antes_de_sair(|| instalou = true); assert!(e.is_err() && !instalou);
     fs::remove_file(p.join("app/seguranca")).unwrap(); b.antes_de_sair(|| instalou = true).unwrap(); assert!(instalou);
 }
+
+#[test]
+#[ignore = "Baixa 409 MiB do GitHub. Executar explicitamente com --ignored"]
+fn download_publico_ativa_acervo_na_reabertura() {
+    let p = pasta();
+    let dados = p.join("app");
+    let b = Biblioteca::abrir_instalado(&dados, None, None, false).unwrap();
+    let mut anterior = 0;
+    let estado = b.baixar_acervo_aberto(|n, total| {
+        assert!(n >= anterior && n <= total);
+        anterior = n;
+    }).unwrap();
+    assert!(estado.tem && estado.questoes > 0);
+    assert_eq!(estado.bytes, anterior);
+    assert_eq!(na_pasta(&p, ".parcial"), 0);
+    assert!(atual(&p)["novo"].as_bool().unwrap());
+    drop(b);
+    let b = Biblioteca::abrir_instalado(&dados, None, None, false).unwrap();
+    assert_eq!(b.acervo_estado().unwrap().questoes, estado.questoes);
+    drop(b);
+    fs::remove_dir_all(p).unwrap();
+}

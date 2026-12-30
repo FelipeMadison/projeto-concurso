@@ -276,3 +276,68 @@ impl Biblioteca {
         Ok(f())
     }
 }
+
+// Atualizar URL, tamanho e hash juntos ao trocar a versão pública.
+const URL_ABERTO: &str = "https://github.com/FelipeMadison/projeto-concurso/releases/download/v0.17.1/acervo-aberto.db";
+const BYTES_ABERTO: u64 = 428_662_784;
+const SHA_ABERTO: &str = "2a2f0b383514e7569e6875f1c332279c3e7f70faca48fadee692c80f505c8df7";
+
+impl Biblioteca {
+    pub fn baixar_acervo_aberto(&self, progresso: impl FnMut(u64, u64)) -> Res<AcervoEstado> {
+        let _vez = self.troca.try_lock().map_err(|_| "Já há uma troca de acervo em andamento.")?;
+        self.preparar_acervo(BYTES_ABERTO, false, |tmp| {
+            let cliente = reqwest::blocking::Client::builder()
+                .https_only(true)
+                .connect_timeout(Duration::from_secs(30))
+                .timeout(Duration::from_secs(3600))
+                .build().map_err(|_| "Não foi possível iniciar o download.")?;
+            let resposta = cliente.get(URL_ABERTO).send()
+                .and_then(reqwest::blocking::Response::error_for_status)
+                .map_err(|_| "Não foi possível baixar o acervo. Confira sua conexão e tente novamente.")?;
+            if resposta.content_length().is_some_and(|n| n != BYTES_ABERTO) {
+                return Err("Tamanho inesperado do acervo.".into());
+            }
+            let mut arquivo = fs::File::create_new(tmp).map_err(txt)?;
+            receber(resposta, &mut arquivo, BYTES_ABERTO, SHA_ABERTO, progresso)?;
+            arquivo.sync_all().map_err(txt)
+        })
+    }
+}
+
+fn receber(mut origem: impl std::io::Read, mut destino: impl Write, total: u64, sha: &str,
+           mut progresso: impl FnMut(u64, u64)) -> Res<()> {
+    let mut hash = Sha256::new();
+    let mut bloco = vec![0; 256 * 1024];
+    let (mut baixado, mut informado) = (0, 0);
+    progresso(0, total);
+    loop {
+        let n = origem.read(&mut bloco).map_err(|_| "Download interrompido. Tente novamente.")?;
+        if n == 0 { break; }
+        baixado += n as u64;
+        if baixado > total { return Err("O acervo excede o tamanho esperado.".into()); }
+        destino.write_all(&bloco[..n]).map_err(txt)?;
+        hash.update(&bloco[..n]);
+        if baixado < total && baixado - informado >= 1_048_576 {
+            progresso(baixado, total);
+            informado = baixado;
+        }
+    }
+    if baixado != total || format!("{:x}", hash.finalize()) != sha {
+        return Err("O download está incompleto ou corrompido. Tente novamente.".into());
+    }
+    progresso(total, total);
+    Ok(())
+}
+
+#[test]
+fn download_exige_tamanho_e_hash_e_informa_progresso() {
+    let mut eventos = vec![];
+    let mut saida = Vec::new();
+    let hash = sha_de(b"abc");
+    receber(&b"abc"[..], &mut saida, 3, &hash, |n,t| eventos.push((n,t))).unwrap();
+    assert_eq!(saida, b"abc");
+    assert_eq!(eventos, [(0,3),(3,3)]);
+    for dados in [&b"ab"[..], b"abcd", b"xyz"] {
+        assert!(receber(dados, Vec::new(), 3, &hash, |_,_| {}).is_err());
+    }
+}

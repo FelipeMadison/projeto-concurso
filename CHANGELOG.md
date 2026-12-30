@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 0.18.1 (30/12/2026)
+- **Nova marca oficial Órbita C e correção definitiva do ícone:** marca geométrica **Órbita C** (C em branco-gelo + losango verde-menta sobre azul-noite `#101827`) aplicada em `Logo.tsx`, favicon, capa do GitHub, executável Windows (`icon.ico` em 9 resoluções de 16 a 256 px) e instalador NSIS (`installerIcon` + `build.rs` com `rerun-if-changed` + verificação automática em `publicar.py`).
+- **Baixar acervo aberto direto no aplicativo:** novo botão **"Baixar acervo aberto"** com barra de progresso, verificação SHA-256 e ativação automática, além de aviso claro em Questões quando o usuário ainda está vendo apenas provas locais/OAB.
+- **Raio-X limpo e Boas-vindas fechável:** o banner "Boas-vindas!" agora tem botão explícito `×` (salvo localmente) e a aba **Raio-X** não exibe mais erro vermelho sem `acervo.db` — mostra o resumo local por matéria das provas já presentes e atalho direto para baixar/escolher o acervo.
+
 ## 0.18.0 (30/12/2026)
 - **Nova identidade visual e logo oficial:** emblema próprio (livro aberto + marcador/check em azul-marinho e âmbar) no ícone do aplicativo Windows (`icon.ico`), no cabeçalho em SVG (`Logo.tsx`) e na página do GitHub, com temas Claro, Sépia e Escuro refinados (contraste mínimo >= 5,24:1), leitura confortável (`70ch`), contraste corrigido no botão riscar e banner acolhedor de primeiro uso quando não há acervo carregado.
 - **Filtros e pesquisa aprimorados:** atalho `/` para buscar, dicas de frase entre aspas, dropdown de filtros com `"Selecionar visíveis"` e `"Limpar"`, navegação completa por teclado (`↑`/`↓`/`Enter`/`Esc`), itens marcados fixados no topo e melhor adaptação em telas estreitas.

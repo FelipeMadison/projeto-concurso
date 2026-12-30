@@ -30,10 +30,11 @@ import { RaioX, type Escolha } from "./telas/RaioX.tsx";
 import { SessaoCartoes } from "./telas/Cartoes.tsx";
 import { CadernoErros } from "./telas/CadernoErros.tsx";
 import { RevisoesAjustes } from "./telas/Ajustes.tsx";
-import { agendamento, ajustesDoDia, hidratarGuardado } from "./apoio/guarda.ts";
+import { agendamento, ajustesDoDia, hidratarGuardado, lerGuardado } from "./apoio/guarda.ts";
 import { agenda as agendaCartoes } from "./nucleo/cartoes.ts";
 import { dia } from "./nucleo/revisao.ts";
 import { Logo } from "./componentes/Logo.tsx";
+import { CarregarAcervo } from "./componentes/Acervo.tsx";
 import "./estilos/estilo.css";
 
 type Aba = "questoes" | "materiais" | "redacao" | "hoje" | "ciclo" | "raiox" | "provas" | "progresso" | "ajustes";
@@ -46,6 +47,7 @@ function guardados(): { filtros: Filtros; pagina: number } { try { const x = JSO
 function Inicio() {
   const [dados, setDados] = useState<{ provas: Lida[]; gerais: Geral[]; base: Base } | null>(null), [aba, setAba] = useState<Aba>("questoes"), [material, setMaterial] = useState<string | undefined>(), [novo, setNovo] = useState<Doc | null>(null), [aberto, setAberto] = useState<{ caderno: Caderno; questao?: number } | null>(null), [erro, setErro] = useState(""), [ocupado, setOcupado] = useState(false);
   const [tela, setTela] = useState<"" | "copia" | "restaurar" | "rever" | "cartoes">(""), [topico, setTopico] = useState<string | null>(null), [arquivo, setArquivo] = useState(""), [ultima, setUltima] = useState<string | null | undefined>(undefined), [hora, setHora] = useState(0), [protecao, setProtecao] = useState<Protecao | null>(null), [ciente, setCiente] = useState(false);
+  const [semBoasVindas, setSemBoasVindas] = useState(() => lerGuardado("boas-vindas-fechado") === "sim"), fecharBoasVindas = () => { try { localStorage.setItem("boas-vindas-fechado", "sim"); } catch { /* vale so agora */ } setSemBoasVindas(true); };
   const [lendo, setLendo] = useState<{ documentos: Doc[]; falhas: string[] } | null>(null), [filtros, setFiltros] = useState<Filtros>(() => guardados().filtros), [pagina, setPagina] = useState(() => guardados().pagina);
   useEffect(() => { try { localStorage.setItem("lista", JSON.stringify({ filtros: { ...filtros, busca: "" }, pagina: filtros.busca ? 1 : pagina })); } catch { /* sem espaco: so nao lembra os filtros */ } }, [filtros, pagina]);
   // a tela some ate a leitura nova ficar pronta: a antiga ofereceria de novo o que acabou de ser feito
@@ -104,12 +106,14 @@ function Inicio() {
         <AvisoVersao />
         {erro && <p role="alert" className="erro">{erro} {!dados && <button onClick={() => void carregar()}>Tentar de novo</button>}</p>}
         {protecao?.recuperada && !ciente && <div role="alert" className="aviso-linha forte"><p>O arquivo dos seus dados estava com problema. O aplicativo voltou para a cópia automática de {new Date(protecao.recuperada + "T12:00").toLocaleDateString("pt-BR", { day: "numeric", month: "long" })}. O que você respondeu depois dela pode faltar. O arquivo antigo foi guardado.</p><button onClick={() => setCiente(true)}>Entendi</button></div>}
-        {dados && !dados.base.acervo && aba === "questoes" && <section className="acolhida" aria-labelledby="acolhida-titulo">
+        {dados && !dados.base.acervo && !semBoasVindas && aba === "questoes" && <section className="acolhida" aria-labelledby="acolhida-titulo">
+          <button type="button" className="fechar discreto" aria-label="Fechar" title="Fechar" onClick={fecharBoasVindas}>×</button>
           <Logo tamanho={56} />
           <div><h2 id="acolhida-titulo">Boas-vindas! Vamos carregar suas questões</h2>
             <p>O arquivo de questões não está neste computador. Materiais e Redação já funcionam; para resolver questões, escolha um caminho:</p>
-            <ul><li><strong>Acervo pronto:</strong> baixe <code>acervo-aberto.db</code> (ou <code>acervo-completo.db</code>) e escolha o arquivo em Ajustes.</li><li><strong>Suas provas:</strong> adicione o PDF da prova e o app separa as questões.</li></ul>
-            <div className="acoes esquerda"><button className="principal" onClick={() => setAba("ajustes")}>Escolher o arquivo</button><button onClick={() => void adicionar()}>Adicionar prova em PDF</button></div></div>
+            <ul><li><strong>Acervo pronto:</strong> baixe o acervo aberto ou escolha um arquivo que você já tem. Essa opção também fica em Ajustes.</li><li><strong>Suas provas:</strong> adicione o PDF da prova e o app separa as questões.</li></ul>
+            <CarregarAcervo />
+            <div className="acoes esquerda"><button onClick={() => void adicionar()}>Adicionar prova em PDF</button></div></div>
         </section>}
         {!dados || !rever || !t ? !erro && <p>Abrindo…</p> : aba === "questoes" ? <Questoes topico={topico} mudarTopico={(x) => { setTopico(x); setPagina(1); }} t={t} provas={dados.provas} gerais={dados.gerais} filtros={filtros} mudar={(f) => { if (f === SEM_FILTRO) setTopico(null); setFiltros(f); setPagina(1); }} pagina={pagina} irPagina={setPagina} mudou={mudou} gravarGeral={gravarGeral} hoje={geralDe.hoje} ocupado={ocupado} adicionar={() => void adicionar()} abrirProva={abrirCaderno} verMaterial={verMaterial} /> : aba === "hoje" ? <>
             <Hoje provas={ativas} gerais={dados.gerais} fazer={fazer} gravado={gravado} lista={{ minhas: new Set(ativas.filter((p) => propria(p, dados.base)).map((p) => p.caderno.id)), materias: new Set(t.col.materia.nomes.map(igual)), questoes: t.total }} />
@@ -122,6 +126,7 @@ function Inicio() {
               <p className="suave">{protecao?.falhou ? "A cópia automática de hoje não foi feita. Faça uma cópia sua." : protecao?.automatica ? "O aplicativo também guarda uma cópia automática por dia, neste computador. Ela serve se o arquivo se danificar, mas não se o computador falhar." : "Depois das primeiras respostas, o aplicativo passa a guardar uma cópia automática por dia, neste computador."}</p>
               <div className="acoes"><button className="principal" disabled={(!dados.provas.length && !dados.gerais.length) || ocupado} onClick={() => setTela("copia")}>Fazer cópia</button><button disabled={ocupado} onClick={() => void tentar(async () => { const n = await api.escolherCopia(); if (n) { setArquivo(n); setTela("restaurar"); } })}>Restaurar cópia</button></div>
             </section>
+            {!dados.base.acervo && <section className="cartao" aria-labelledby="t-baixar"><h2 id="t-baixar">Acervo aberto</h2><p className="suave">Baixa as questões abertas para este computador. Usa a internet só quando você clica.</p><CarregarAcervo escolher={false} /></section>}
             {dados.base.acervo && <Colecoes nomes={dados.base.acervo.colecoes} gerais={dados.gerais} gravar={gravarGeral} />}
             <Aparencia />
             <RevisoesAjustes />

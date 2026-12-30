@@ -155,14 +155,16 @@ button.grifo { color: #182438; }
 }
 
 /* identidade visual (v0.18): emblema, superficies, abas e acolhida */
-:root { --logo-fundo: #0f172a; --logo-livro: #fff; --logo-marca: #f59e0b; --logo-borda: transparent; --raio: 14px; --elevacao: 0 1px 2px rgb(15 23 42 / .05), 0 6px 18px -12px rgb(15 23 42 / .18); }
-[data-tema=sepia] { --logo-livro: #faf4e8; }
-[data-tema=escuro] { --logo-borda: #45505e; --elevacao: 0 1px 2px rgb(0 0 0 / .35), 0 8px 22px -14px rgb(0 0 0 / .7); }
-.logo { flex: none; display: block; } .logo-fundo { fill: var(--logo-fundo); stroke: var(--logo-borda); stroke-width: 2; } .logo-livro { fill: var(--logo-livro); } .logo-marca { fill: var(--logo-marca); }
+:root { --logo-marca: #45e5ac; --raio: 14px; --elevacao: 0 1px 2px rgb(15 23 42 / .05), 0 6px 18px -12px rgb(15 23 42 / .18); }
+[data-tema=escuro] { --elevacao: 0 1px 2px rgb(0 0 0 / .35), 0 8px 22px -14px rgb(0 0 0 / .7); }
+.logo { flex: none; display: block; } [data-tema=escuro] .logo { outline: 1px solid #45505e; border-radius: 23%; }
 .marca { display: flex; align-items: center; gap: 10px; min-width: 0; padding-block: 6px; }
 nav button { border-radius: 8px 8px 0 0; } nav button:hover:not(:disabled) { background: var(--acao-leve); } nav button[aria-current] { background: linear-gradient(transparent, var(--acao-leve)); } nav button:focus-visible, .caixa input:focus-visible { outline-offset: -3px; }
 .cartao, .etapas > li, .topico, .papel { border-radius: var(--raio); box-shadow: var(--elevacao); } .etapas > .feita { box-shadow: none; }
 .acolhida { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: start; margin: 16px 0; padding: 24px; background: var(--papel); border: 1px solid var(--fina); border-top: 4px solid var(--logo-marca); border-radius: var(--raio); box-shadow: var(--elevacao); }
+.acolhida { position: relative; padding-right: 64px; } .acolhida .fechar { position: absolute; top: 8px; right: 8px; min-width: 40px; min-height: 40px; font-size: 1.25rem; line-height: 1; }
+.carregar-acervo { display: grid; gap: 8px; min-width: 0; } .carregar-acervo code { overflow-wrap: anywhere; user-select: all; } .carregar-acervo progress { width: min(100%, 320px); }
+.so-locais { display: flex; gap: 8px; align-items: center; justify-content: space-between; } .so-locais button { min-width: 32px; }
 .acolhida > div { display: grid; gap: 10px; min-width: 0; } .acolhida p, .acolhida ul { max-width: 68ch; color: var(--suave); } .acolhida ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; } .acolhida strong { color: var(--texto); } .acolhida code { overflow-wrap: anywhere; background: var(--chip); color: var(--texto); border-radius: 4px; padding: 0 4px; }
 kbd { font: inherit; font-size: .8125rem; line-height: 1.3; display: inline-block; min-width: 1.6em; text-align: center; padding: 0 5px; border: 1px solid var(--borda); border-bottom-width: 2px; border-radius: 5px; background: var(--papel); color: var(--suave); }
 .principal kbd { background: transparent; border-color: currentColor; color: inherit; }

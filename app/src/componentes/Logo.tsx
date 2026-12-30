@@ -1,9 +1,9 @@
-/** Emblema do Projeto Concurso: livro aberto e marcador com o "check" em ambar. As cores vem do tema (--logo-*). */
+/** Marca Orbita C: o "C" aberto com o losango ao centro. Cores fixas, iguais as do icone. */
 export function Logo({ tamanho = 32, titulo }: { tamanho?: number; titulo?: string }) {
   return (
     <svg className="logo" width={tamanho} height={tamanho} viewBox="0 0 64 64" focusable="false" {...(titulo ? { role: "img", "aria-label": titulo } : { "aria-hidden": true })}>
-      <rect className="logo-fundo" x="1" y="1" width="62" height="62" rx="15" />
-      <path className="logo-livro" d="M11 22c7-2.500 14-1.500 19.500 3v24c-5.500-3.800-12.500-4.800-19.500-3zM53 33v13c-7-1.800-14-.8-19.500 3V39z" />
-      <path className="logo-marca" d="M22 30.500l6.500-5.500 5.500 6.500L46 13h9v19l-4.500-3.500L46 32v-9L34.500 41z" />
+      <rect width="64" height="64" rx="15" fill="#101827" />
+      <path d="M 46.142136 17.857864 A 20 20 0 1 0 46.142136 46.142136 L 40.485281 40.485281 A 12 12 0 1 1 40.485281 23.514719 Z" fill="#F1F5F9" />
+      <path d="M 34 25 L 41 32 L 34 39 L 27 32 Z" fill="#45E5AC" />
     </svg>);
 }

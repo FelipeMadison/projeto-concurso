@@ -84,6 +84,14 @@ fn restaurar(b: State<Biblioteca>, e: State<Escolhida>, senha: String) -> Res<Re
 
 #[derive(Clone, serde::Serialize)]
 struct Andamento { feito: u64, total: u64 }
+#[tauri::command]
+async fn baixar_acervo_aberto(app: AppHandle) -> Res<AcervoEstado> {
+    tauri::async_runtime::spawn_blocking(move || {
+        app.state::<Biblioteca>().baixar_acervo_aberto(|baixado, total| {
+            let _ = app.emit("acervo-progresso", serde_json::json!({ "baixado": baixado, "total": total }));
+        })
+    }).await.map_err(|_| "O download foi interrompido.")?
+}
 #[tauri::command(async)] fn acervo_estado(b: State<Biblioteca>) -> Res<AcervoEstado> { b.acervo_estado() }
 #[tauri::command(async)]
 fn escolher_acervo(app: AppHandle, b: State<Biblioteca>, e: State<AcervoEscolhido>) -> Res<Option<Comparacao>> {
@@ -185,6 +193,6 @@ fn main() {
             }
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![renomear_caderno, arquivar_caderno, acervo_raio_x, lei_incidencia, acervo_ineditas_topico, importar, acervo_indice, adotar, itens, montar, textos_de, comentario, imagem, material, procurar_lei, descartar, todos_eventos, guardar, indice, textos, procurar, ler_pdf, listar, criar, eventos, registrar, concluir, posicao, registrar_geral, gerais, protecao, ultima_copia, copiar, escolher_copia, restaurar, acervo_estado, escolher_acervo, usar_acervo, aplicar_pacote_acervo, voltar_acervo, procurar_versao, baixar_versao, instalar_versao])
+        .invoke_handler(tauri::generate_handler![renomear_caderno, arquivar_caderno, acervo_raio_x, lei_incidencia, acervo_ineditas_topico, importar, acervo_indice, adotar, itens, montar, textos_de, comentario, imagem, material, procurar_lei, descartar, todos_eventos, guardar, indice, textos, procurar, ler_pdf, listar, criar, eventos, registrar, concluir, posicao, registrar_geral, gerais, protecao, ultima_copia, copiar, escolher_copia, restaurar, acervo_estado, baixar_acervo_aberto, escolher_acervo, usar_acervo, aplicar_pacote_acervo, voltar_acervo, procurar_versao, baixar_versao, instalar_versao])
         .run(tauri::generate_context!()).expect("falha ao iniciar");
 }

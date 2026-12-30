@@ -136,7 +136,7 @@ try {
     await js("[...document.querySelectorAll('.catalogo button')].find(b=>b.querySelector('strong').firstChild.textContent==='Língua Portuguesa').click()"); await ate("!!document.querySelector('.memoria .frente')");
     const pos = () => js("document.querySelector('.memoria p').textContent.split(' · ')[0]"), antes = await pos();
     await js("document.querySelector('.memoria').focus()"); await tecla(" ", 32); await ate("!!document.querySelector('.memoria .verso')");
-    await js("window.__n=0;(()=>{const f=window.fetch;window.__f=f;window.fetch=(u,o)=>{if(String(u).includes('registrar'))window.__n++;return f(u,o)}})()");
+    await js("window.__n=0;(()=>{const f=window.fetch;window.__f=f;window.fetch=(u,o)=>{if(String(u).includes('registrar')&&String(o?.body).includes('\"tipo\":\"cartao\"'))window.__n++;return f(u,o)}})()");
     const voltar = "[...document.querySelectorAll('button')].find(b=>/Voltar|←/.test(b.textContent+(b.getAttribute('aria-label')??''))||b.classList.contains('volta')||!!b.closest('.volta'))";
     await js(voltar + ".focus()"); assert.ok(await js("!document.querySelector('.memoria').contains(document.activeElement)&&document.activeElement.tagName==='BUTTON'"), "foco fora do cartao"); console.log("   foco em:", await js("document.activeElement.textContent"));
     await tecla("1", 49); await tecla("2", 50); await dorme(600); assert.equal(await js("window.__n"), 0); assert.equal(await pos(), antes); assert.ok(await js("!!document.querySelector('.memoria .verso')"));

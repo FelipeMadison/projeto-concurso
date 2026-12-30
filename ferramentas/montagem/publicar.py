@@ -46,7 +46,29 @@ def senha_assinatura(permitir_vazia=False):
     return senha
 
 
+def conferir_icone(icone):
+    if not icone.is_file() or icone.stat().st_size <= 10 * 1024:
+        raise SystemExit('Falta icons/icon.ico ou o arquivo e pequeno demais. Gere novamente os icones.')
+    dados = icone.read_bytes()
+    if dados[:4] != bytes((0, 0, 1, 0)):
+        raise SystemExit('Cabecalho ICO invalido.')
+    quantidade = int.from_bytes(dados[4:6], 'little')
+    fim = 6 + quantidade * 16
+    tamanhos = set()
+    for pos in range(6, fim, 16):
+        entrada = dados[pos:pos + 16]
+        tamanho = int.from_bytes(entrada[8:12], 'little')
+        inicio = int.from_bytes(entrada[12:16], 'little')
+        if not tamanho or inicio < fim or inicio + tamanho > len(dados):
+            raise SystemExit('Imagem ICO truncada ou invalida.')
+        if entrada[0] == entrada[1]:
+            tamanhos.add(entrada[0] or 256)
+    if not {16, 32, 48, 256}.issubset(tamanhos):
+        raise SystemExit('O ICO precisa incluir 16, 32, 48 e 256 px.')
+
 def montar(notas, permitir_vazia=False):
+    icone = TAURI / 'icons/icon.ico'
+    conferir_icone(icone)
     senha = senha_assinatura(permitir_vazia)
     v = versao()
     if json.loads(ler(TAURI / 'tauri.conf.json'))['plugins']['updater']['pubkey'] == MARCADOR: raise SystemExit('Falta a chave publica em src-tauri/tauri.conf.json. Veja docs/manutencao.md, "Lancar uma versao".')
@@ -54,6 +76,8 @@ def montar(notas, permitir_vazia=False):
     conferir_material(TAURI / 'acervo/material.db')
     rodar('npm', 'run', 'teste'); rodar('cargo', 'test', pasta=TAURI)
     shutil.rmtree(APP / 'instalador' / v, ignore_errors=True)  # nada de uma montagem anterior interrompida
+    # Invalida o recurso do Windows mesmo quando o checkout preservou datas antigas.
+    icone.touch(exist_ok=True)
     rodar('npm', 'run', 'tauri', 'build', env=os.environ | {'TAURI_SIGNING_PRIVATE_KEY': str(CHAVE), 'TAURI_SIGNING_PRIVATE_KEY_PASSWORD': senha})
     feito = TAURI / f'target/release/bundle/nsis/Projeto Concurso_{v}_x64-setup.exe'; saida = APP / 'instalador' / v; saida.mkdir(parents=True, exist_ok=True); nome = f'Projeto-Concurso-{v}.exe'
     shutil.copy2(feito, saida / nome); sig = ler(feito.with_name(feito.name + '.sig'))
