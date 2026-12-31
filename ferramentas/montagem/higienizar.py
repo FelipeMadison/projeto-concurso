@@ -1,6 +1,42 @@
 """Higiene do texto extraído, sem renumerar alternativas ou inferir respostas."""
 import re
 
+# Delimitadores confirmados por pares e pelo contexto das fórmulas.
+_GLIFOS = str.maketrans("ሺሻሼሽሾሿቀቁቂቃቄቅ", "(){}[]()[]{}")
+_CONTROLES = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
+_LISTA = re.compile(r"(?m)^\|-(?= [^\n]+\n2- )")
+_CABECALHO = re.compile(
+    r"Prova:\s*Bran[çc]a(?=\s*(?:$|[-–]|PS-EFOMM|Processo Seletivo))|"
+    r"Exame de Conhecimentos(?:\.{3,}|(?=\s*[-–]\s*Prova:))", re.I,
+)
+_ANEXO = re.compile(
+    r"\s+(?:(?:• \d+ • )?(?:QUÍMICA Constantes\b|FÍSICA Constantes Físicas\b)|"
+    r"• \d+ • TABELA PERIÓDICA\b|"
+    r"Os Textos \d+(?:, \d+)* e \d+ servem de base [àa]s? [Qq]uest(?:ão|ões) \d+|"
+    r"(?:▬ )?RASCUNHO(?: RASCUNHO)*(?:\s*(?:\d+)?$| (?:▬|[A-F0-9]{32}|CONCURSO DE ADMISSÃO|MATEMÁTICA\b))|"
+    r"Rascunho(?: CIÊNCIAS)?$|TIPO 1 – BRANCA Rascunho Realização|"
+    r"Espaço livre (?:Historicamente, a química|Com base no documentário Histórias da fome no Brasil|Soluções de glutaraldeído)\b|"
+    r"(?:\d{1,2} )?FÍSICA Nas questões (?:de Física|com respostas numéricas)|"
+    r"Direction: Read (?:text [IVX]+ to|the text below and) answer questions \d+|"
+    r"PARA AS QUESTÕES (?:DE )?\d+ [Aa] \d+ *, (?:RESPONDA DE ACORDO COM O TEXTO|ESCOLHA A ALTERNATIVA)|"
+    r"(?:\d{1,2} )?SSA (?:UPE )?[–-] \dª FASE \dº DIA\b|"
+    r"(?:(?:\d{1,2} )?(?:INGLÊS|ESPANHOL) )(?=Text[o]? \d+ (?:\(|for |para las ))|"
+    r"Texto para (?:las cuestiones \d+|as duas próximas questões)|"
+    r"(?:• \d+ • |\d{1,2} )?As questões (?:de )?(?:números )?\(?\d+\)? [ae] \(?\d+\)? "
+    r"(?:referem-se (?:ao|à)|devem ser respondi-?das com base|avaliam o conhecimento de língua estrangeira)|"
+    r"(?:(?:Atenção|Instruções): )?Para responder às questões (?:de números )?\d+ [ae] \d+|"
+    r"(?:Língua Estrangeira \(Inglês\) |TEXT *[IVX]* )?Read the text below and answer "
+    r"(?:questions? \d+|the (?:following three|five) questions)|"
+    r"Leia atentamente o texto a seguir para responder às questões de \d+|"
+    r"(?:\. COMUNICAÇÃO E EXPRESSÃO \. )?QUESTÕES \d+ [ae] \d+ Leia atentamente o texto|"
+    r"(?:\d{1,2} )?Text \d+ \(?for questions? \d+|"
+    r"(?:• )?Texto \d+ \(questões (?:de )?\d+|"
+    r"Questões de \d+ a \d+ \(Opção (?:Inglês|Espanhol)\)|"
+    r"ATENÇÃO: use o (?:enunciado|caso clínico) a seguir para responder|"
+    r"PRÓ-REITORIA DE ENSINO DEPARTAMENTO DE INGRESSO\b|"
+    r"\d{1,2} O texto e as imagens que se seguem referem-se às questões \d+)"
+)
+
 _ROTULO = re.compile(
     r"^(?:QUESTÃO\s*\d+\s+(?=(?-i:[A-ZÁÉÍÓÚ]))|[°ºª]\s*quest\s*[aã]o\b\s*|quest[aã]o\s*\d+(?:[ \t]*[:.°ºª–-]\s*|[ \t]*\n\s*))",
     re.I,
@@ -48,6 +84,9 @@ _SEPARADOR = re.compile(r"#{5,}")
 
 def limpar_texto(texto, pdf=False):
     """Preserva parágrafos e o operador lógico ¬ fora de blocos de PDF."""
+    if not texto.isascii() and re.search("[ሺ-ቅ]", texto):
+        texto = texto.translate(_GLIFOS)
+    texto = _CONTROLES.sub(" ", texto)
     if "\xad" in texto:
         texto = re.sub(r"\xad[ \t]*\n?[ \t]*", "", texto)
     if pdf and "¬" in texto:
@@ -81,7 +120,7 @@ def higienizar(q):
                        any("#####" in a or "¬ ¬" in a for a in alts))
     if pdf:
         e = re.sub(r"^\{\d+\}\s*", "", e)
-    e = limpar_texto(e, pdf)
+    e = _LISTA.sub("1-", limpar_texto(e, pdf))
     while (novo := _ROTULO.sub("", e)) and novo != e:
         e = novo
     if pdf and (q.get("figura") or q.get("fig")) and alts and all(
@@ -90,7 +129,7 @@ def higienizar(q):
         alts = [f"Figura {chr(65 + i)}" for i in range(len(alts))]
     limpas = []
     for i, original in enumerate(alts):
-        a = original
+        a = _CABECALHO.split(original, 1)[0]
         if "EFOMM" in a.upper():
             if rodape := _EFOMM.search(a):
                 a = re.split(r"\s+(?:- )?(?:Prova: Bran[çc]a|Processo (?:Sele?\b|£))",
@@ -101,6 +140,7 @@ def higienizar(q):
         if i == len(alts) - 1:
             if "#####" in a and (pdf or re.search(r"\s#{5,}(?:\s*$|\s+Texto para as quest)", a, re.I)):
                 a = a.split("#####", 1)[0]
+            a = _ANEXO.split(a, 1)[0]
             a = _BLOCO.split(a, 1)[0]
             if len(original) > 250 and len(alts) > 1:
                 tamanhos = sorted(map(len, alts[:-1]))

@@ -290,9 +290,9 @@ impl Biblioteca {
 }
 
 // Atualizar URL, tamanho e hash juntos ao trocar a versão pública.
-const URL_ABERTO: &str = "https://github.com/FelipeMadison/projeto-concurso/releases/download/v1.0.0/acervo-aberto.db";
-const BYTES_ABERTO: u64 = 432_881_664;
-const SHA_ABERTO: &str = "9f3c9cf9df8048c38a4dacfb84d4b79798acdeca3869cdbef6e2bcab89d90af0";
+const URL_ABERTO: &str = "https://github.com/FelipeMadison/projeto-concurso/releases/download/v1.0.1/acervo-aberto.db";
+const BYTES_ABERTO: u64 = 436_174_848;
+const SHA_ABERTO: &str = "00257ea3c3bd2527b2270f94dbbffae4de6e0ef8f91064eeac90c1286b85f0df";
 
 const MANIFESTO: &str = "https://github.com/FelipeMadison/projeto-concurso/releases/latest/download/manifest-acervo.json";
 

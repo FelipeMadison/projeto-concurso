@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { limparAlternativa, limparEnunciado, limparQuestao, limparTexto } from "../src/apoio/limparTexto.ts";
+import { limparAlternativa, limparEnunciado, limparQuestao, limparTexto, temIlegivel } from "../src/apoio/limparTexto.ts";
 import { ouVazio } from "../src/apoio/falhas.ts";
 
 test("tira o prefixo residual de número da questão", () => {
@@ -38,4 +38,34 @@ test("uma leitura que falha não derruba as outras", async () => {
   const r = await Promise.all([ouVazio("acervo", Promise.reject("corrompido"), null, falhas), ouVazio("provas", Promise.resolve([1]), [], falhas)]);
   assert.deepEqual(r, [null, [1]]);
   assert.deepEqual(falhas, ["acervo (corrompido)"]);
+});
+
+test("corta cabeçalho de banca colado sem espaço na alternativa", () => {
+  assert.equal(limparAlternativa("(1) un- / (2) dis- / (3) un- /(4) unProcesso Seletivo EFOMM/ 2027 - Exame de Conhecimentos... secssecscerenscanassenesaseacasesanemessertananss"), "(1) un- / (2) dis- / (3) un- /(4) un");
+  assert.equal(limparAlternativa("12 m/sExame de Conhecimentos....sessesssensenesseases"), "12 m/s");
+  assert.equal(limparAlternativa("unir......secssecscerenscanassenes"), "unir");
+  assert.equal(limparAlternativa("O Exame de Conhecimentos é a primeira etapa."), "O Exame de Conhecimentos é a primeira etapa.");
+});
+
+test("tira o cabeçalho do meio do enunciado sem perder o texto que continua", () => {
+  assert.equal(limparEnunciado("So Alcort's Processo Seletivo EFOMM/ 2027 - Exame de Conhecimentos......scecescecasanenuneceocunancasasoseeisaserasers first employee"), "So Alcort's first employee");
+  assert.equal(limparEnunciado("(E) 791\nProcesso Seletivo EFOMM/ 2027 - Exame de Conhecimentos... cce cer sen ine series serenas"), "(E) 791");
+});
+
+test("corta a tabela de constantes grudada no fim", () => {
+  assert.equal(limparAlternativa("apenas III. QUÍMICA Constantes Constante de Avogadro (NA) = 6,02"), "apenas III.");
+  assert.equal(limparAlternativa("28 kg do tipo II. • 31 • FÍSICA Constantes Físicas Temperatura"), "28 kg do tipo II.");
+  assert.equal(limparEnunciado("E ( ) todas. QUÍMICA\nConstantes 6,02"), "E ( ) todas.");
+  assert.equal(limparAlternativa("Na aula de Física, constantes são medidas."), "Na aula de Física, constantes são medidas.");
+});
+
+test("troca os parênteses e chaves mal decodificados e tira controles invisíveis", () => {
+  assert.equal(limparTexto("\u123c𝑥\u123d"), "{𝑥}");
+  assert.equal(limparTexto("S = \u1244x | 0 < x\u1245, f\u123a𝑥\u123b \u1240a\u1241 \u1242b\u1243"), "S = {x | 0 < x}, f(𝑥) (a) [b]");
+  assert.equal(limparTexto("f\ufefflying\u200b car\u0007pet\nfim"), "flying carpet\nfim");
+});
+
+test("reconhece texto com símbolos que o PDF não entregou", () => {
+  for (const s of ["\ufffd + \ufffd", "dó\uf023 menor", "𝐸 = \u0bdc"]) assert.equal(temIlegivel([s]), true, s);
+  assert.equal(temIlegivel(["ação ≤ 2π → 𝑥", null]), false);
 });

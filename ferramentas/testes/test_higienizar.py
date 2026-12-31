@@ -119,3 +119,74 @@ def test_note_e_adote_vai_para_o_enunciado(nota):
 def test_nao_corta_texto_legitimo(texto):
     q = aplicar("Assinale a alternativa correta.", [texto, "outra opção."])
     assert q["alternativas"][0] == texto
+
+
+@pytest.mark.parametrize("sufixo", [
+    "Processo Seletivo EFOMM/ 2027 - Exame de Conhecimentos...",
+    "Exame de Conhecimentos... secssecscerenscan",
+    "Prova: Branca - PS-EFOMM/2027",
+    " QUÍMICA Constantes Constante de Avogadro (Na)",
+    " • 31 • FÍSICA Constantes Físicas Temperatura de fusão",
+    " • 37 • TABELA PERIÓDICA • 38 • QUÍMICA",
+    " Os Textos 5, 6, 7 e 8 servem de base à Questão 03. Texto 6",
+    " Os Textos 5, 6, 7 e 8 servem de base às Questões 03 e 04. Texto 5",
+    " 15 As questões de 20 a 23 avaliam o conhecimento de língua estrangeira",
+    " 14 SSA UPE – 2ª FASE 1º DIA Text 3 (for question 23)",
+    " SSA - 2ª FASE 2º DIA Texto para a questão 17.",
+    " 20 INGLÊS Text 1 (for questions 20 and 21)",
+    " ESPANHOL Texto 1 (Preguntas de 33 a 36)",
+    " Texto para las cuestiones 22 y 23",
+    " Texto para as duas próximas questões",
+    " 6 As questões (03) e (04) referem-se ao texto a seguir",
+    " As questões de 37 a 40 referem-se ao texto destacado a seguir",
+    " As questões de números 41 a 43 devem ser respondidas com base no enunciado",
+    " Atenção: Para responder às questões de números 16 e 17, considere",
+    " PARA AS QUESTÕES 38 a 40 , RESPONDA DE ACORDO COM O TEXTO 3",
+    " TEXTII Read the text below and answer questions 27 and 28.",
+    " Read the text below and answer the following three questions.",
+    " Leia atentamente o texto a seguir para responder às questões de 34 a 36.",
+    " QUESTÕES 71 e 72 Leia atentamente o texto seguinte:",
+    " Rascunho", " Rascunho CIÊNCIAS", " TIPO 1 – BRANCA Rascunho Realização",
+    " Espaço livre Com base no documentário Histórias da fome no Brasil, julgue",
+    " Espaço livre Soluções de glutaraldeído (0,5-2,5%)",
+    " RASCUNHO", " RASCUNHO RASCUNHO", " ▬ RASCUNHO ▬▬▬ 26/26", " RASCUNHO 13",
+    " RASCUNHO CONCURSO DE ADMISSÃO QUESTÕES DE 16 A 40",
+    " RASCUNHO MATEMÁTICA x ∈", " RASCUNHO " + "A0" * 16,
+    " Espaço livre Historicamente, a química desenvolveu-se",
+    " FÍSICA Nas questões de Física, quando necessário, utilize:",
+    " Direction: Read text IV to answer questions 13 to 16.",
+    " Direction: Read the text below and answer questions 33 to 35",
+    " PARA AS QUESTÕES DE 38 A 40, RESPONDA DE ACORDO COM O TEXTO 3",
+    " 21 Text 2 for question 35. The Fiocruz response",
+    " Text 2 (for questions 20 and 21)", " • Texto 2 (questões de 34 a 38)",
+    " Questões de 20 a 23 (Opção Inglês) Text 1",
+    " ATENÇÃO: use o enunciado a seguir para responder às duas próximas questões.",
+    " PRÓ-REITORIA DE ENSINO DEPARTAMENTO DE INGRESSO Texto IX",
+    " 8 O texto e as imagens que se seguem referem-se às questões 9 e 10",
+])
+def test_fim_de_alternativa(sufixo):
+    assert aplicar("Qual?", ["A", "un" + sufixo])["alternativas"] == ["A", "un"]
+
+
+def test_caracteres_pdf():
+    assert limpar_texto("S = ቄx ∈IR | 0 < x < 1 2ቅ") == "S = {x ∈IR | 0 < x < 1 2}"
+    assert limpar_texto("ሼሺxሻሽ ሾxሿ ቀyቁ ቃ0,1ቂ") == "{(x)} [x] (y) ]0,1["
+    assert limpar_texto("a\x00b\x0bc\x0cd\x1fe\nf") == "a b c d e\nf"
+    assert limpar_texto("� + � \uf06c ሮ") == "� + � \uf06c ሮ"
+
+
+def test_lista_numerada():
+    assert aplicar("Prefixos\n|- Before\n2- The", [])["enunciado"] == "Prefixos\n1- Before\n2- The"
+    for e in ("|- a\n3- b", "a |- b\n2- c", "|- a\nb\n2- c"):
+        assert aplicar(e, [])["enunciado"] == e
+
+
+@pytest.mark.parametrize("texto", [
+    "Os Textos 9 e 10 também exploram a linguagem figurada.",
+    "A. Os Textos 13 e 14 evidenciam relações intertextuais.",
+    "A tabela periódica é útil.", "Uma Prova: Branca de Neve.",
+    "Salvo na pasta Rascunho, automaticamente.", "modo rascunho",
+    "O RASCUNHO deve ser entregue.", "A alternativa RASCUNHO indica um estado.",
+])
+def test_preserva_referencias(texto):
+    assert aplicar("Qual?", [texto])["alternativas"] == [texto]

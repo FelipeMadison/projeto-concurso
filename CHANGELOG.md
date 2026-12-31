@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 1.0.1 (31/12/2026)
+- **Varredura visual e higienização profunda das alternativas e enunciados:** corrigidos vazamentos grudados sem espaço (ex.: `unProcesso Seletivo EFOMM/...`), cabeçalhos no meio de enunciados, tabelas de constantes coladas (`QUÍMICA Constantes`, `FÍSICA Constantes`), parênteses/colchetes/chaves corrompidos (`ቄ`/`ቅ` → `{`/`}`, glifos etíopes reduzidos de 411 para 89) e artefatos OCR (`|-` → `1-`). **382 questões** higienizadas no `acervo-completo.db` (`ordem 9`) e **30** no `acervo-aberto.db` (`ordem 4`), com delta `.pcq` de **14,48 MB** validado byte-a-byte.
+- **Blindagem de exibição e correção visual nas alternativas:** `limparTexto.ts` endurecido na tela contra cabeçalhos colados e símbolos quebrados; `"Ver em texto"` exibe aviso claro para consultar a imagem original quando houver caractere ilegível (`\ufffd` — confirmado que 100% das 2.233 questões com `\ufffd` possuem imagem vinculada); corrigido o alinhamento lateral da barra de hover/seleção das alternativas e do botão `×` nos 3 temas (contraste > 5:1).
+
 ## 1.0.0 (31/12/2026)
 - **Modo Prova / Foco Total e Diagnóstico de Erro:** tela limpa sem distrações (`F`), grade de navegação rápida por número da questão (respondida / em branco / revisão `M`), **marca-texto no enunciado** (destaque de pegadinhas como *EXCETO*, *INCORRETA*, *NÃO* + grifos manuais), curva de **tempo × acerto por bloco** (detecção de fadiga) no Simulado com botão **"Transformar erros em Caderno + Cartões FSRS"**, e painel **"Onde você mais perde ponto"** em Desempenho com geração de **caderno cirúrgico de correção** em 1 clique.
 - **Importador Universal 2.0 com Drag & Drop nativo:** arrastar-e-soltar múltiplos PDFs (provas + gabaritos) direto na janela (`importar_caminhos`), bateria fixa de regressão multi-banca (FCC, Vunesp, IBFC, Quadrix, FGV, Cebraspe) e **Catálogo de Provas Oficiais (2024–2026)** na aba Provas.

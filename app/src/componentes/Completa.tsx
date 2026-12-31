@@ -4,6 +4,7 @@ import { api } from "../apoio/api.ts";
 import { documento, motivo } from "../apoio/ler.ts";
 import { useMaterial } from "../apoio/material.ts";
 import { CONFIANCA } from "../nucleo/diagnostico.ts";
+import { temIlegivel } from "../apoio/limparTexto.ts";
 import { temResolucao, type Resolvida, type Resolvidas } from "../nucleo/resolucao.ts";
 import type { Area, Config, Texto } from "../nucleo/tipos.ts";
 
@@ -54,7 +55,7 @@ export function Corpo({ t, sha, ordem, titulo, apoioVisto, extra, filtrar, enunc
       <header className="q-cima"><h2 className="q-num" aria-label={`Questão ${ordem}`}>{ordem}</h2>{t.codigo && <span className="q-cod">{t.codigo}</span>}<span className="q-tema">{t.materia ? <Dado campo="materia" valor={t.materia} filtrar={filtrar} /> : !t.prova && titulo}{t.materia && t.assunto && <><i aria-hidden="true"> &gt; </i><Dado campo="assunto" valor={t.assunto} filtrar={filtrar} /></>}</span>{!t.figura && t.areas.length > 0 && <button type="button" className="discreto menor ver-original" aria-expanded={original} onClick={() => setOriginal(!original)}>{original ? "Fechar original" : "Ver original"}</button>}{extra}</header>
       <Ficha t={t} filtrar={filtrar} />
       {fotos.length > 0 && <figure className="original">{fotos.map((i) => <Figura key={i} id={i} nome={t.enunciado || dizer} />)}</figure>}
-      {fotos.length > 0 ? <details className="menor"><summary>Ver em texto</summary>{t.soImagem && <p className="suave">O texto pode ter falhas. Na dúvida, vale a imagem.</p>}{t.apoio && <p className="enunciado">{t.apoio}</p>}<p className="enunciado">{t.enunciado}</p>{semAlternativas}</details> : <>
+      {fotos.length > 0 ? <details className="menor"><summary>Ver em texto</summary>{temIlegivel([t.apoio, t.enunciado, ...t.alternativas]) ? <p className="aviso-texto" role="note">Este texto contém símbolos que não puderam ser lidos do PDF — use a imagem original acima.</p> : t.soImagem && <p className="suave">O texto pode ter falhas. Na dúvida, vale a imagem.</p>}{t.apoio && <p className="enunciado">{t.apoio}</p>}<p className="enunciado">{t.enunciado}</p>{semAlternativas}</details> : <>
       {t.apoio && <details className="apoio" open={apoio} onToggle={(e) => setApoio(e.currentTarget.open)}><summary>Texto de apoio</summary><p>{t.apoio}</p></details>}
       {t.enunciado && (enunciado ?? <p className="enunciado">{t.enunciado}</p>)}</>}
       {!mostrar && t.figuras.map((a, i) => <Recorte key={i} sha={sha} area={a} nome={`Figura da questão ${t.questao}`} />)}
