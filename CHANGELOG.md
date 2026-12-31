@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 1.0.3 (31/12/2026)
+- **Filtros:** clicar no nome de uma matéria, banca ou ano marca a opção. Antes, a caixa fechava sem marcar, e só o quadradinho funcionava.
+- As questões são as mesmas da 1.0.1.
+
 ## 1.0.2 (31/12/2026)
 - **Acabamento visual em todo o aplicativo, com as mesmas cores:** botões, abas e alternativas respondem ao clique; a linha do cabeçalho e o fundo das abas deslizam até a opção escolhida; janelas, filtros e a troca de tema têm transição suave. Com movimento reduzido no Windows, só a cor muda.
 - **Correções visuais:** cabeçalho em uma linha na janela padrão, conteúdo sem deslocamento ao trocar de área, "Você acertou" ou "Você errou" antes das ações, abas da Redação em uma linha, tabelas e campos alinhados e ícones desenhados.

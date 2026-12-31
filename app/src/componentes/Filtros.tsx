@@ -29,7 +29,7 @@ export function Escolha({ nome, opcoes, marcados, mudar, grupos = [] }: { nome: 
   /** O marcado sobe para o topo; o foco acompanha o item. */
   const manter = (el: HTMLInputElement) => { if (document.activeElement === el) requestAnimationFrame(() => el.focus()); };
   return (
-    <div className="filtro" ref={caixa} onKeyDown={teclas} onBlur={(e) => { if (e.relatedTarget && !caixa.current?.contains(e.relatedTarget as Node)) setAberto(false); }}>
+    <div className="filtro" ref={caixa} onKeyDown={teclas} onBlur={(e) => { const para = e.relatedTarget as Node | null; if (para && !caixa.current?.contains(para) && !para.contains(caixa.current)) setAberto(false); }}>
       <button ref={botao} type="button" className={marcados.length ? "com" : ""} aria-expanded={aberto} onClick={() => { setBusca(""); const tela = document.documentElement.clientWidth, x = caixa.current?.getBoundingClientRect().left ?? 0; setRecuo(Math.min(0, Math.max(16 - x, tela - 16 - Math.min(380, innerWidth - 64) - x))); setAberto(!aberto); }}><span>{nome}</span>{marcados.length > 0 && <b aria-label={`${marcados.length} escolhidos`}>{marcados.length}</b>}</button>
       {aberto && <div className="caixa" style={{ left: recuo }} role="group" aria-label={nome}>
         {(todas.length > 8 || marcados.length > 0) && <div className="caixa-topo">
