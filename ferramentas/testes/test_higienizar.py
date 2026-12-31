@@ -77,3 +77,45 @@ def test_recuperar_opcoes():
     q = aplicar("Pode ser substituída por A( )partial. B( Jlegal. C( Jthorough. D( )confined. E( Jillicit.", [])
     assert q["alternativas"] == ["partial.", "legal.", "thorough.", "confined.", "illicit."]
     assert aplicar("Exemplo A( )sim B( )não", [])["alternativas"] == []
+
+
+@pytest.mark.parametrize("suja,limpa", [
+    ("situações coloquiais de comunicação. 7 • LINGUAGENS, CÓDIGOS E SUAS TECNOLOGIAS E REDAÇÃO • 1º DIA • CADERNO 1 • AZUL", "situações coloquiais de comunicação."),
+    ("visão republicana de nação. CIÊNCIAS HUMANAS E SUAS TECNOLOGIAS • 1º DIA • CADERNO 1 • AZUL •", "visão republicana de nação."),
+    ("o viés racial. 2025ENEM2025ENEM2025 MATEMÁTICA E SUAS TECNOLOGIAS Questões de 136 a 180", "o viés racial."),
+    ("recusar a publicação do romance. Questões de 01 a 05 (opção espanhol)", "recusar a publicação do romance."),
+    ("fiel ao real. INSTRUÇÕES PARA A REDAÇÃO • O rascunho da redação deve ser feito", "fiel ao real."),
+    ("despercebida.\nLeia o texto a seguir para responder às questões de 3 a 5.", "despercebida."),
+    ("plano diretor.\nLeia o texto a seguir para responder às questões de nos 28 a 31.\nAraci", "plano diretor."),
+    ("alternância de turnos de fala. Leia o Texto III para responder às questões 8 e 9. Texto III", "alternância de turnos de fala."),
+    ("II e IV Leia o Texto IV para responder às questões 10 e 11.", "II e IV"),
+    ("dos cantos a serem entoados. Texto para as questões 116 e 117 Canção do vento", "dos cantos a serem entoados."),
+    ("meados de 1980.\nInstrução: Texto para as questões de números 13 a 16.\nLeia o depoimento", "meados de 1980."),
+    ("write Shakespearean jokes. Directions: Read texts I, II and III and answer", "write Shakespearean jokes."),
+    ("o Brasil e Portugal. Sobre isso, leia o Texto 2, uma notícia", "o Brasil e Portugal."),
+    ("como a Cordilheira dos Andes. Desempenho dos candidatos Conforme o gráfico acima", "como a Cordilheira dos Andes."),
+    ("a situação melhor no futuro. Para as questões 36 e 37, leia o texto abaixo. Advice", "a situação melhor no futuro."),
+])
+def test_vazamento_de_cabecalho_ou_instrucao(suja, limpa):
+    q = aplicar("Assinale a alternativa correta.", [suja, "outra opção.", "mais uma opção."])
+    assert q["alternativas"] == [limpa, "outra opção.", "mais uma opção."]
+
+
+@pytest.mark.parametrize("nota", ["Note e adote: Despreze a massa do fio.", "NOTE E ADOTE g = 10 m/s2"])
+def test_note_e_adote_vai_para_o_enunciado(nota):
+    q = aplicar("Qual a velocidade?", ["3 m/s " + nota, "4 m/s", "5 m/s"])
+    assert q["alternativas"] == ["3 m/s", "4 m/s", "5 m/s"]
+    assert q["enunciado"].endswith(nota)
+
+
+@pytest.mark.parametrize("texto", [
+    "melhorar o desempenho dos candidatos nas provas.",
+    "propor estratégias para responder às questões sociais.",
+    "Leia o texto com atenção antes de responder.",
+    "cobrir as questões de 1 a 5 do edital.",
+    "o 1º dia • caderno de campo.",
+    "o ensino de Ciências Humanas e suas Tecnologias no ensino médio.",
+])
+def test_nao_corta_texto_legitimo(texto):
+    q = aplicar("Assinale a alternativa correta.", [texto, "outra opção."])
+    assert q["alternativas"][0] == texto

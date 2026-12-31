@@ -2,7 +2,8 @@ import { useRef, useState } from "react";
 import { agendamento, guardar, useGuardado } from "../apoio/guarda.ts";
 import { agenda } from "../nucleo/cartoes.ts";
 import type { Geral } from "../nucleo/tipos.ts";
-import { exportar, lerArquivoAnki } from "../apoio/anki.ts";
+import { exportarCartoes } from "../apoio/celular.ts";
+import { baixar, exportar, lerArquivoAnki } from "../apoio/anki.ts";
 import { estadoDe, importados, lerMeus, MAX_MEUS } from "../nucleo/meusCartoes.ts";
 
 const nc = (n: number) => `${n} ${n === 1 ? "cartão" : "cartões"}`;
@@ -18,6 +19,7 @@ export function MeusCartoes({ gerais = [] }: { gerais?: Geral[] }) {
       <button disabled={ocupado} onClick={() => arquivo.current?.click()}>Importar do Anki</button>
       <button disabled={ocupado || !meus.length} onClick={() => sair("apkg")}>Exportar .apkg</button>
       <button disabled={ocupado || !meus.length} onClick={() => sair("txt")}>Exportar texto</button>
+      <button disabled={ocupado || !meus.length} onClick={() => void fazer(async () => { baixar("cartoes-celular.json", JSON.stringify(exportarCartoes(meus)), "application/json"); setAviso("Arquivo salvo. No celular, abra a aba Cartões e toque em Importar."); })}>Levar para o celular</button>
       <input ref={arquivo} type="file" accept=".apkg,.txt,.tsv" hidden aria-label="Arquivo do Anki" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void fazer(async () => {
         const r = importados(meus, await lerArquivoAnki(f));
         if (r.lista.length > MAX_MEUS) throw new Error(`O limite é de ${MAX_MEUS} cartões.`);

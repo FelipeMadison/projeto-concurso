@@ -52,16 +52,28 @@ Versão 0.18.1, de 30/12/2026. Funciona sem internet e guarda tudo neste computa
 
 **Nota de corte.** No resultado de uma prova ou simulado, "Comparar com a área" mostra onde seu aproveitamento líquido fica diante de uma faixa de Tribunais, Fiscal, Policial, Controle, Administrativo ou TI. São referências estimadas pelo aplicativo, não o corte oficial de um edital.
 
-**Celular (`app/mobile/`).** Página instalável que funciona sem internet depois da primeira visita. Importa o arquivo de um caderno fixo, guarda as respostas no aparelho e exporta um arquivo com elas.
+Publicado pelo GitHub Pages (fluxo `pages.yml`; é preciso ativar Pages com a origem "GitHub Actions" nas configurações do repositório).
+
+**Celular (`app/mobile/`).** Página instalável que funciona sem internet depois da primeira visita, com três abas: **Questões** (cadernos fixos), **Cartões** (revisão rápida; o que você marca ali não altera o agendamento FSRS do computador) e **Lei Seca** (artigos com busca). No computador, **Levar para o celular** (em Meus cartões e na tela da lei) gera os arquivos.
+
+**Pelo Wi-Fi.** Em Cadernos fixos, **Enviar pelo Wi-Fi (QR Code)** abre um convite de 5 minutos. O celular, na mesma rede, lê o QR Code, baixa o caderno e devolve as respostas em um toque, sem duplicar. O navegador pede permissão de acesso à rede local (Chrome); onde isso não existe, como no Safari, use o arquivo.
 
 - Precisa ser publicada em um endereço https (ou aberta em `localhost`) para instalar e funcionar offline. Abrir o `index.html` direto do arquivo não funciona.
 - Em **Questões**, "Cadernos fixos", **Exportar para o celular** gera o arquivo com enunciado, alternativas, texto de apoio, matéria, assunto e o tipo (Certo/Errado ou alternativas). Figuras e imagens não vão: o celular avisa para ver no computador.
 - O gabarito só vai nas questões já conferidas no computador, para o arquivo não revelar o que o aplicativo ainda esconde. Nas outras, o celular deixa marcar "Acertei" ou "Errei"; na importação, vale a correção do computador, não essa marcação.
 - **Importar respostas do celular** registra o arquivo no histórico. Importar o mesmo arquivo de novo não duplica. Questão nova é respondida e conferida (quando a prova confere na hora); questão já conferida conta como nova tentativa; uma resposta guardada e ainda não conferida no computador não é trocada; simulado em andamento não recebe nada.
 
+## Modo prova, diagnóstico e provas oficiais
+
+- **Atalhos:** `A` a `E` escolhem, `←` e `→` trocam de questão, `R` risca, `M` marca para revisão, `F` liga o modo foco, `S` marca favorita.
+- **Marca-texto:** realça EXCETO, INCORRETA, NÃO, VEDADO, SALVO, APENAS e afins; clique numa palavra ou selecione um trecho para grifar. Os grifos e as marcas de revisão valem até fechar o aplicativo.
+- **Fadiga:** o resultado do Simulado mostra acerto e tempo médio por bloco e avisa queda no final.
+- **Onde você mais perde ponto:** cruza matéria, motivo, certeza e tempo; um botão gera o caderno e os cartões dos erros.
+- **Provas oficiais:** em Provas, a lista traz as páginas das bancas para baixar PDF e gabarito.
+
 ## O que ainda não faz
 
-Cópia automática fora deste computador e envio automático entre computador e celular (o arquivo é levado por você). As decisões de visual estão em `../DESIGN.md`.
+Cópia automática fora deste computador e sincronização pela internet (a troca com o celular é por arquivo ou pela rede local). As decisões de visual estão em `../DESIGN.md`.
 
 ## Como as questões são lidas
 

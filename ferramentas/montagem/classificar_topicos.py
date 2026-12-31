@@ -150,6 +150,25 @@ def reservar(enunciado):
     return int(hashlib.sha256(chave.encode()).hexdigest()[:8], 16) % 10 == 0
 
 
+_GRAMATICA = {'Pontuação', 'Regência e Crase', 'Concordância Verbal e Nominal', 'Ortografia, Acentuação e Formação de Palavras'}
+_ANALISE = {'Coesão, Coerência e Conectivos', 'Semântica, Vocabulário e Figuras', 'Funções Sintáticas da Oração', 'Coordenação e Subordinação'}
+# Quando dois tópicos casam, o mais geral cede ao ponto específico cobrado.
+PREFERIR = (
+    ('Compreensão e Interpretação de Texto', _GRAMATICA | _ANALISE | {'Reescrita e Paralelismo', 'Classes de Palavras, Verbos e Pronomes', 'Tipologia, Gêneros e Discurso'}),
+    ('Reescrita e Paralelismo', _GRAMATICA),
+    ('Classes de Palavras, Verbos e Pronomes', _GRAMATICA | _ANALISE | {'Reescrita e Paralelismo'}),
+    ('Semântica, Vocabulário e Figuras', {'Reescrita e Paralelismo'}),
+    ('Coesão, Coerência e Conectivos', {'Reescrita e Paralelismo', 'Pontuação'}),
+)
+
+
+# Pergunta sobre o conteúdo do texto, sem falar da língua: é interpretação.
+LEITURA = re.compile(r'\b(?:o autor|a autora|para o autor|o texto|no texto|do texto|nos textos|os textos|narrador|o poeta|o eu lirico|nesse texto|neste texto|a cronica|o cartum|a charge|a tirinha|o anuncio|a campanha|os dois textos|o cronista|o enunciador|a reportagem|a noticia|a entrevista)\b')
+METALINGUAGEM = re.compile(r'\b(?:palavra|vocabul|termo|expressao|frase|oracao|periodo|verb|pronome|substitu|correc|correto emprego|gramati|linguisti|linguage|virgula|'
+                           r'sentido|figura|genero|tipolog|narrativ|descritiv|argumentativ|dissertativ|estrutur|literatur|romantis|modernis|arcadis|parnasian|'
+                           r'simbolis|realis|barroc|emprego|segmento|trecho|forma|nivel de|coesa|coeren|paragrafo que|palavras)')
+
+
 @functools.lru_cache(maxsize=1)
 def regras_portugues():
     return dicas()['Língua Portuguesa']
@@ -166,10 +185,22 @@ def portugues(comando, alternativas, ce):
         return None
     # Eliminar o contexto introdutório de julgamentos independentes.
     texto = re.split(r'julgue (?:o|os) ite(?:m|ns)[^.]*\.\s*|\n\s*\n', texto)[-1] or texto
-    candidatos = [nome for nome, regra in regras_portugues().items() if regra.search(texto)]
-    if len(candidatos) != 1:
-        return None
-    return candidatos[0]
+    # o comando fica no fim: a última frase decide antes do parágrafo inteiro
+    ultima = re.split(r'(?<=[.!?])\s+(?=\S)|\n+', texto)[-1]
+    return escolher(ultima) or escolher(texto) or (LEITURA.search(texto) and not METALINGUAGEM.search(texto)
+                                                 and not regras_casam(texto) and 'Compreensão e Interpretação de Texto' or None)
+
+
+def regras_casam(texto):
+    return {nome for nome, regra in regras_portugues().items() if regra.search(texto)}
+
+
+def escolher(texto):
+    candidatos = regras_casam(texto)
+    for geral, especificos in PREFERIR:
+        if geral in candidatos and candidatos & especificos:
+            candidatos.discard(geral)
+    return candidatos.pop() if len(candidatos) == 1 else None
 
 
 def classificar(banco, fichas):

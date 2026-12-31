@@ -2,6 +2,7 @@
 
   python ferramentas/montagem/publicar.py versao 0.13.0              troca o numero nos arquivos
   python ferramentas/montagem/publicar.py montar "O que mudou"       testa, compila assinado e monta saida em instalador/<versao>/
+  python ferramentas/montagem/publicar.py acervo [base-aberta.db ...]   gera manifest-acervo.json e deltas a partir de instalador/<versao>/acervo-aberto.db
   python ferramentas/montagem/publicar.py publicar                   envia instalador e latest.json para a pagina de versoes
 
 `montar` nao usa a internet. So `publicar` envia algo, e so o que esta em instalador/<versao>/.
@@ -85,6 +86,60 @@ def montar(notas, permitir_vazia=False):
     with open(saida / nome, 'rb') as f: h = hashlib.file_digest(f, 'sha256').hexdigest()
     (saida / 'SHA256.txt').write_text(f'{h}  {nome}\n', encoding='utf8'); print(f'{saida} | {(saida / nome).stat().st_size / 1e6:.1f} MB | {h}')
 
+def metadados_acervo(arq):
+    from contextlib import closing
+    with closing(sqlite3.connect(arq.resolve().as_uri() + '?mode=ro', uri=True)) as db:
+        meta = dict(db.execute("SELECT nome,valor FROM meta WHERE nome IN ('acervo_versao','acervo_ordem')"))
+    ordem = int(meta['acervo_ordem'])
+    if ordem <= 0 or not meta['acervo_versao'].endswith('-aberto'):
+        raise ValueError('Somente acervos abertos com ordem positiva podem ser publicados.')
+    return meta['acervo_versao'], ordem
+
+
+def manifesto_acervo(saida, bases=()):
+    from tempfile import TemporaryDirectory
+    banco = saida / 'acervo-aberto.db'
+    versao_db, ordem = metadados_acervo(banco)
+    def item(arq):
+        with arq.open('rb') as f:
+            sha = hashlib.file_digest(f, 'sha256').hexdigest()
+        return dict(url=f'https://github.com/{VERSOES}/releases/download/v{saida.name}/{arq.name}',
+                    bytes=arq.stat().st_size, sha256=sha)
+    m = dict(versao=versao_db, ordem=ordem, **item(banco), deltas=[])
+    arquivos = [banco]
+    for base in bases:
+        if __package__:
+            from .pacote import gerar
+        else:
+            from pacote import gerar
+        _, de = metadados_acervo(base)
+        if de >= ordem or any(d['de_ordem'] == de for d in m['deltas']):
+            raise ValueError('Cada base precisa ter uma ordem distinta e anterior à atual.')
+        destino = saida / f'acervo-{de}-{ordem}.pcq'
+        with TemporaryDirectory(dir=saida) as tmp:
+            pacote = pathlib.Path(tmp) / destino.name
+            gerar(base, banco, pacote)
+            pacote.replace(destino)
+        m['deltas'].append(dict(de_ordem=de, **item(destino)))
+        arquivos.append(destino)
+    manifest = saida / 'manifest-acervo.json'
+    manifest.write_text(json.dumps(m, indent=2), encoding='utf8')
+    return [manifest, *arquivos]
+
+
+def arquivos_acervo(saida):
+    banco = saida / 'acervo-aberto.db'
+    if not banco.exists():
+        return []
+    _, ordem = metadados_acervo(banco)
+    anteriores = {}
+    for base in sorted(saida.parent.glob('*/acervo-aberto.db'), key=lambda p: p.stat().st_mtime):
+        _, de = metadados_acervo(base)
+        if de < ordem:
+            anteriores[de] = base
+    return manifesto_acervo(saida, [anteriores[max(anteriores)]] if anteriores else [])
+
+
 def publicar():
     v = versao(); saida = APP / 'instalador' / v; l = [saida / f'Projeto-Concurso-{v}.exe', saida / 'latest.json', saida / 'SHA256.txt']
     if any(not p.is_file() for p in l): raise SystemExit('Rode "montar" antes.')
@@ -92,6 +147,7 @@ def publicar():
     with open(l[0], 'rb') as f:
         if hashlib.file_digest(f, 'sha256').hexdigest() != ler(l[2]).split()[0]: raise SystemExit('O instalador nao bate com SHA256.txt. Rode "montar" de novo.')
     if l[0].stat().st_size > 300e6: raise SystemExit('Instalador grande demais: parece o completo, com o acervo. Ele nao vai para a pagina de versoes.')
+    l.extend(arquivos_acervo(saida))
     # rascunho primeiro: quem procura versao so ve a publicacao quando os arquivos ja estao la; material.db serve a quem compila o codigo
     rodar('gh', 'release', 'create', f'v{v}', *l, TAURI / 'acervo/material.db', '-R', VERSOES, '--title', f'Projeto Concurso {v}', '--notes', m['notes'], '--draft')
     rodar('gh', 'release', 'edit', f'v{v}', '-R', VERSOES, '--draft=false', '--latest'); print('publicada', v)
@@ -100,5 +156,8 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['versao'] and len(a) == 2: trocar(a[1])
     elif a[:1] == ['montar'] and len(a) >= 2 and a[2:] in ([], ['--permitir-senha-vazia']): montar(a[1], len(a) == 3)
+    elif a[:1] == ['acervo']:
+        saida = APP / 'instalador' / versao()
+        print(*(manifesto_acervo(saida, map(pathlib.Path, a[1:])) if a[1:] else arquivos_acervo(saida)))
     elif a == ['publicar']: publicar()
     else: raise SystemExit(__doc__)

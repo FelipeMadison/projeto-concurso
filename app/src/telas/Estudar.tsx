@@ -7,6 +7,8 @@ import { type Ficha, type Indice, type Lei, type Livro, type MateriaDe, type Res
 import { acharArtigos, estudados } from "../nucleo/escrita.ts";
 import { igual } from "../nucleo/materias.ts";
 import type { Geral } from "../nucleo/tipos.ts";
+import { exportarLei } from "../apoio/celular.ts";
+import { baixar } from "../apoio/anki.ts";
 import "../estilos/estudar.css";
 
 export const nq = (n: number) => `${n.toLocaleString("pt-BR")} ${n === 1 ? "questão" : "questões"}`;
@@ -159,7 +161,7 @@ function Quadro({ q }: { q: NonNullable<Topico["quadro"]> }) {
 }
 const POR_VEZ = 40;
 function VerLei({ sigla, artigo, inicial, voltar, para, resolver }: { sigla: string; artigo?: number; inicial?: string; voltar: () => void; para: string; resolver: Props["resolver"] }) {
-  const { dado: l, erro, tentar } = useMaterial<Lei>(`lei:${sigla}`), [busca, setBusca] = useState(inicial ?? ""), [de, setDe] = useState(artigo ?? 0), [marcados, setMarcados] = useState(false), [notas] = useGuardado("lei-notas", lerNotas), todos = useMemo(() => (l ? acharArtigos(l.artigos, busca) : []), [l, busca]), chaves = useMemo(() => (l ? chavesArtigos(l.sigla, l.artigos.map((a) => a[1])) : []), [l]);
+  const { dado: l, erro, tentar } = useMaterial<Lei>(`lei:${sigla}`), [busca, setBusca] = useState(inicial ?? ""), [de, setDe] = useState(artigo ?? 0), [marcados, setMarcados] = useState(false), [notas] = useGuardado("lei-notas", lerNotas), [avisoLei, setAvisoLei] = useState(""), todos = useMemo(() => (l ? acharArtigos(l.artigos, busca) : []), [l, busca]), chaves = useMemo(() => (l ? chavesArtigos(l.sigla, l.artigos.map((a) => a[1])) : []), [l]);
   const achados = marcados && l ? todos.filter((i) => notaDe(notas, chaves[i], chaveArtigo(l.sigla, l.artigos[i][1]))) : todos;
   // sem busca, comeca no artigo pedido; ha como voltar aos anteriores
   const inicio = busca.trim() || marcados ? 0 : de, [ate, setAte] = useState(POR_VEZ), vista = achados.slice(inicio, inicio + ate); let grupo = "";
@@ -172,6 +174,8 @@ function VerLei({ sigla, artigo, inicial, voltar, para, resolver }: { sigla: str
       <Volta titulo={l.nome} voltar={voltar} para={para} />
       <p className="suave">{versaoDe(l)}. {l.artigos.length.toLocaleString("pt-BR")} {SUMULA.test(l.sigla) ? "súmulas" : "artigos"}.</p>
       {l.fonte && <Fonte t="Fonte" url={l.fonte} />}
+      <button className="discreto" onClick={() => { baixar(`lei-${l.sigla.replace(/[^\w-]+/g, "-")}-celular.json`, JSON.stringify(exportarLei(l)), "application/json"); setAvisoLei("Arquivo salvo. No celular, abra a aba Lei Seca e toque em Importar."); }}>Levar para o celular</button>
+      <p role="status" className="suave menor">{avisoLei}</p>
       <div className="busca so"><input type="search" value={busca} aria-label="Procurar nesta lei" placeholder="Número do artigo ou palavras" onChange={(e) => { setBusca(e.target.value); setAte(POR_VEZ); }} /></div>
       <label className="escolha"><input type="checkbox" checked={marcados} onChange={(e) => { setMarcados(e.target.checked); setAte(POR_VEZ); }} /><span>Só grifados e anotados</span></label>
       {(busca.trim() || marcados) && <p role="status" className="suave">{achados.length === 1 ? "1 artigo" : `${achados.length.toLocaleString("pt-BR")} artigos`}.</p>}

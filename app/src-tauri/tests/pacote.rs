@@ -163,7 +163,15 @@ fn maior(arq: PathBuf, extra: usize, ordem: i64) -> PathBuf {
 /// So a leitura do arquivo do projeto: `cargo test --test pacote -- --ignored`.
 #[test] #[ignore] fn acervo_real_passa_na_validacao() {
     let a = Acervo::abrir(Path::new("acervo/acervo.db")).unwrap(); a.inteiro().unwrap(); a.utilizavel().unwrap(); let (v, n) = a.resumo().unwrap(); println!("versão {v:?}, {n} questões");
-    let m = Material::abrir(Path::new("acervo/material.db")).unwrap(); assert!(m.material("indice").unwrap().is_some()); assert!(m.material("propostas").unwrap().is_none()); assert!(!m.procurar_lei("administração pública").unwrap().is_empty()); assert_eq!(m.procurar_lei("princípios fundamentais").unwrap(), a.procurar_lei("princípios fundamentais").unwrap());
+    let m = Material::abrir(Path::new("acervo/material.db")).unwrap(); assert!(m.material("indice").unwrap().is_some()); assert!(m.material("propostas").unwrap().is_none()); assert!(!m.procurar_lei("administração pública").unwrap().is_empty());
+    let p = pasta();
+    let biblioteca = Biblioteca::abrir_instalado(&p, Some(Path::new("acervo/acervo.db")), Some(Path::new("acervo/material.db")), false).unwrap();
+    let busca = "princípios fundamentais";
+    let esperado = m.procurar_lei(busca).unwrap();
+    assert!(!esperado.is_empty());
+    assert_eq!(biblioteca.procurar_lei(busca).unwrap(), esperado);
+    drop(biblioteca);
+    fs::remove_dir_all(p).unwrap();
 }
 fn sql(arq: PathBuf, s: &str) -> PathBuf { Connection::open(&arq).unwrap().execute_batch(s).unwrap(); arq }
 /// As duas questoes com o mesmo gabarito; `troca` inverte qual e a 1 e qual e a 2 na prova.

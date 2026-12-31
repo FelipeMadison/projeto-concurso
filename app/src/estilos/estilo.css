@@ -208,3 +208,12 @@ fieldset.linha-form { min-width: 0; max-width: 100%; }
 .lei-alterada { margin: .25rem 0; font-size: .85em; opacity: .85; border-left: 3px solid currentColor; padding-left: .5rem; }
 .entenda > section { margin: .5rem 0; }
 .entenda h3 { margin: .25rem 0; font-size: 1em; }
+.zona-pdf { border: 2px dashed var(--borda); border-radius: var(--raio); padding: 24px; display: grid; justify-items: center; gap: 8px; text-align: center; background: var(--papel); }
+.zona-pdf[data-sobre=true], body.soltando .zona-pdf { border-color: var(--acao); background: var(--acao-leve); }
+.no-sumario { display: inline; }
+.enunciado.marcavel { display: block; cursor: pointer; } .marcavel .armadilha { font-weight: 700; color: var(--erro); background: var(--erro-leve); border-radius: 3px; text-decoration: underline; } .marcavel .meu { background: #ffe58a; color: #1f2430; border-radius: 3px; }
+.barra-foco { display: grid; gap: 8px; justify-items: start; }
+.navegador { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; overflow: visible; } .navegador button { min-width: 44px; min-height: 40px; padding: 0 8px; font-variant-numeric: tabular-nums; } .navegador button.respondida { background: var(--acao-leve); border-color: var(--acao); } .navegador button[data-revisar] { border-style: dashed; border-width: 2px; }
+body.foco .cima, body.foco .filtros, body.foco .contagem, body.foco .dica { display: none; }
+.qr { width: min(320px, 100%); justify-self: center; } .qr svg { width: 100%; height: auto; display: block; } .endereco { overflow-wrap: anywhere; font-size: .8125rem; }
+.arquivadas.oficiais li { display: grid; justify-content: stretch; justify-items: start; gap: 2px; padding-block: 8px; border-bottom: 1px solid var(--fina); } .oficiais li p { margin: 0; overflow-wrap: anywhere; }

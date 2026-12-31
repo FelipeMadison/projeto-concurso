@@ -197,8 +197,12 @@ impl Biblioteca {
     }
 
     pub fn aplicar_pacote_acervo(&self, origem: &Path) -> Res<AcervoEstado> {
-        use std::io::{BufReader, BufWriter, Read};
         let _vez = self.troca.try_lock().map_err(|_| "Já há uma troca de acervo em andamento.")?;
+        self.aplicar_pcq(origem, None)
+    }
+
+    fn aplicar_pcq(&self, origem: &Path, alvo: Option<&ManifestoAcervo>) -> Res<AcervoEstado> {
+        use std::io::{BufReader, BufWriter, Read};
         let base = self.em_uso.as_ref().ok_or("Escolha o acervo base antes de aplicar o pacote.")?;
         let mut arquivo = BufReader::new(fs::File::open(origem).map_err(txt)?);
         let mut cab = [0u8; 76];
@@ -206,6 +210,11 @@ impl Biblioteca {
         let tamanho = u64::from_le_bytes(cab[68..].try_into().map_err(txt)?);
         if &cab[..4] != b"PCQ1" || !(1..=16u64 << 30).contains(&tamanho) {
             return Err("Pacote desconhecido ou tamanho inválido.".into());
+        }
+        if let Some(m) = alvo {
+            if tamanho != m.banco.bytes || cab[36..68].iter().map(|b| format!("{b:02x}")).collect::<String>() != m.banco.sha256 {
+                return Err("O pacote não corresponde ao manifesto.".into());
+            }
         }
         self.preparar_acervo(tamanho, false, |tmp| {
             let mut anterior = BufReader::new(fs::File::open(base).map_err(txt)?);
@@ -238,7 +247,10 @@ impl Biblioteca {
                 return Err("Pacote corrompido ou destinado a outro acervo.".into());
             }
             destino.flush().map_err(txt)?;
-            destino.get_ref().sync_all().map_err(txt)
+            destino.get_ref().sync_all().map_err(txt)?;
+            drop(destino);
+            if let Some(m) = alvo { conferir_publicacao(tmp, m)?; }
+            Ok(())
         })
     }
 
@@ -278,28 +290,77 @@ impl Biblioteca {
 }
 
 // Atualizar URL, tamanho e hash juntos ao trocar a versão pública.
-const URL_ABERTO: &str = "https://github.com/FelipeMadison/projeto-concurso/releases/download/v0.19.0/acervo-aberto.db";
-const BYTES_ABERTO: u64 = 432_160_768;
-const SHA_ABERTO: &str = "b9124b7981e636b293cf8ccb945f76427ff2cbc36a6f94bc137a4eff3f7bdda7";
+const URL_ABERTO: &str = "https://github.com/FelipeMadison/projeto-concurso/releases/download/v1.0.0/acervo-aberto.db";
+const BYTES_ABERTO: u64 = 432_881_664;
+const SHA_ABERTO: &str = "9f3c9cf9df8048c38a4dacfb84d4b79798acdeca3869cdbef6e2bcab89d90af0";
+
+const MANIFESTO: &str = "https://github.com/FelipeMadison/projeto-concurso/releases/latest/download/manifest-acervo.json";
+
+#[derive(Deserialize)]
+struct Artefato { url: String, bytes: u64, sha256: String }
+#[derive(Deserialize)]
+struct Delta { de_ordem: i64, #[serde(flatten)] arquivo: Artefato }
+#[derive(Deserialize)]
+struct ManifestoAcervo {
+    versao: String, ordem: i64,
+    #[serde(flatten)] banco: Artefato,
+    #[serde(default)] deltas: Vec<Delta>,
+}
+
+fn conferir_publicacao(tmp: &Path, m: &ManifestoAcervo) -> Res<()> {
+    let a = Acervo::abrir(tmp)?;
+    if m.ordem > 0 && (a.ordem() != m.ordem || a.resumo()?.0.as_deref() != Some(&m.versao)) {
+        return Err("Versão do acervo diferente do manifesto.".into());
+    }
+    let db = Connection::open_with_flags(tmp, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY).map_err(txt)?;
+    db.execute_batch("PRAGMA trusted_schema=OFF").map_err(txt)?;
+    let resultado: String = db.query_row("PRAGMA integrity_check(1)", [], |r| r.get(0)).map_err(txt)?;
+    if resultado != "ok" { return Err("Acervo corrompido.".into()); }
+    Ok(())
+}
 
 impl Biblioteca {
-    pub fn baixar_acervo_aberto(&self, progresso: impl FnMut(u64, u64)) -> Res<AcervoEstado> {
+    pub fn baixar_acervo_aberto(&self, mut progresso: impl FnMut(u64, u64)) -> Res<AcervoEstado> {
+        use std::io::Read;
         let _vez = self.troca.try_lock().map_err(|_| "Já há uma troca de acervo em andamento.")?;
-        self.preparar_acervo(BYTES_ABERTO, false, |tmp| {
-            let cliente = reqwest::blocking::Client::builder()
-                .https_only(true)
-                .connect_timeout(Duration::from_secs(30))
-                .timeout(Duration::from_secs(3600))
-                .build().map_err(|_| "Não foi possível iniciar o download.")?;
-            let resposta = cliente.get(URL_ABERTO).send()
-                .and_then(reqwest::blocking::Response::error_for_status)
+        let cliente = reqwest::blocking::Client::builder()
+            .https_only(true).connect_timeout(Duration::from_secs(30)).timeout(Duration::from_secs(3600))
+            .build().map_err(|_| "Não foi possível iniciar o download.")?;
+        let m = cliente.get(MANIFESTO).timeout(Duration::from_secs(20)).send()
+            .and_then(reqwest::blocking::Response::error_for_status).ok()
+            .and_then(|r| serde_json::from_reader::<_, ManifestoAcervo>(r.take(256 * 1024)).ok())
+            .filter(|m| m.ordem > 0 && !m.versao.is_empty())
+            .unwrap_or_else(|| ManifestoAcervo {
+                versao: String::new(), ordem: 0, deltas: vec![],
+                banco: Artefato { url: URL_ABERTO.into(), bytes: BYTES_ABERTO, sha256: SHA_ABERTO.into() },
+            });
+        self.atualizar_aberto(&m, |item, tmp| {
+            if !item.url.starts_with("https://github.com/FelipeMadison/projeto-concurso/releases/download/")
+                || !(1..=16u64 << 30).contains(&item.bytes) {
+                return Err("Arquivo inválido no manifesto.".into());
+            }
+            let resposta = cliente.get(&item.url).send().and_then(reqwest::blocking::Response::error_for_status)
                 .map_err(|_| "Não foi possível baixar o acervo. Confira sua conexão e tente novamente.")?;
-            if resposta.content_length().is_some_and(|n| n != BYTES_ABERTO) {
+            if resposta.content_length().is_some_and(|n| n != item.bytes) {
                 return Err("Tamanho inesperado do acervo.".into());
             }
             let mut arquivo = fs::File::create_new(tmp).map_err(txt)?;
-            receber(resposta, &mut arquivo, BYTES_ABERTO, SHA_ABERTO, progresso)?;
+            receber(resposta, &mut arquivo, item.bytes, &item.sha256, &mut progresso)?;
             arquivo.sync_all().map_err(txt)
+        })
+    }
+
+    fn atualizar_aberto(&self, m: &ManifestoAcervo, mut baixar: impl FnMut(&Artefato, &Path) -> Res<()>) -> Res<AcervoEstado> {
+        let ordem = self.acervo.as_ref().map_or(0, Acervo::ordem);
+        if let Some(d) = m.deltas.iter().find(|d| ordem > 0 && d.de_ordem == ordem && ordem < m.ordem) {
+            let arquivo = self.pasta.join(format!("{}.pcq", uuid::Uuid::new_v4()));
+            let resultado = baixar(&d.arquivo, &arquivo).and_then(|_| self.aplicar_pcq(&arquivo, Some(m)));
+            let _ = fs::remove_file(arquivo);
+            if let Ok(estado) = resultado { return Ok(estado); }
+        }
+        self.preparar_acervo(m.banco.bytes, false, |tmp| {
+            baixar(&m.banco, tmp)?;
+            conferir_publicacao(tmp, m)
         })
     }
 }
@@ -340,4 +401,50 @@ fn download_exige_tamanho_e_hash_e_informa_progresso() {
     for dados in [&b"ab"[..], b"abcd", b"xyz"] {
         assert!(receber(dados, Vec::new(), 3, &hash, |_,_| {}).is_err());
     }
+}
+
+#[test]
+fn delta_automatico_e_fallback() {
+    use flate2::{write::GzEncoder, Compression};
+    let dir = std::env::temp_dir().join(uuid::Uuid::new_v4().to_string());
+    fs::create_dir(&dir).unwrap();
+    let base = dir.join("base.db");
+    let db = Connection::open(&base).unwrap();
+    db.execute_batch(r#"CREATE TABLE meta(nome,valor);
+        INSERT INTO meta VALUES ('indice','{"provas":[]}'),('acervo_ordem','1'),('acervo_versao','v');
+        CREATE TABLE prova(id,uid,config,legado,nome,banca,orgao,ano);
+        CREATE TABLE questao(id,gabarito,materia,h,enunciado,apoio,alternativas,ce,figura,comentario);
+        CREATE TABLE imagem(b); CREATE TABLE figura(questao,ordem,imagem);
+        CREATE TABLE busca(texto); CREATE TABLE apoio(id,texto); CREATE TABLE materia(id,nome);
+        CREATE TABLE item(questao,prova,codigo,numero);"#).unwrap();
+    drop(db);
+    let nova = dir.join("nova.db");
+    fs::copy(&base, &nova).unwrap();
+    Connection::open(&nova).unwrap().execute_batch("UPDATE meta SET valor='2' WHERE nome='acervo_ordem'").unwrap();
+    let cheio = fs::read(nova).unwrap();
+    let mut pcq = b"PCQ1".to_vec();
+    pcq.extend(Sha256::digest(fs::read(&base).unwrap()));
+    pcq.extend(Sha256::digest(&cheio));
+    pcq.extend((cheio.len() as u64).to_le_bytes());
+    let mut gzip = GzEncoder::new(pcq, Compression::fast());
+    for bloco in cheio.chunks(8192) { gzip.write_all(&[1]).unwrap(); gzip.write_all(bloco).unwrap(); }
+    let pcq = gzip.finish().unwrap();
+    let b = Biblioteca::abrir_instalado(&dir.join("app"), Some(&base), None, false).unwrap();
+    for (de, falha, esperado) in [(1,false,"d"), (1,true,"dc"), (3,false,"c")] {
+        let mut chamadas = String::new();
+        let m: ManifestoAcervo = serde_json::from_value(serde_json::json!({
+            "ordem":2, "versao":"v", "url":"c", "bytes":cheio.len(), "sha256":format!("{:x}",Sha256::digest(&cheio)),
+            "deltas":[{"de_ordem":de,"url":"d","bytes":pcq.len(),"sha256":format!("{:x}",Sha256::digest(&pcq))}]
+        })).unwrap();
+        b.atualizar_aberto(&m, |item, path| {
+            chamadas.push_str(&item.url);
+            let dados = if item.url == "c" || falha { &cheio } else { &pcq };
+            receber(&dados[..], fs::File::create_new(path).unwrap(), item.bytes, &item.sha256, |_,_| {})
+        }).unwrap();
+        assert_eq!(chamadas, esperado);
+        let pasta = dir.join("app/acervo");
+        assert_eq!(fs::read(pasta.join(ler_atual(&pasta).unwrap().arquivo)).unwrap(), cheio);
+    }
+    drop(b);
+    fs::remove_dir_all(dir).unwrap();
 }

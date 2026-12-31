@@ -1,4 +1,4 @@
-name: Testes
+name: CI
 on:
   push: { branches: [main] }
   pull_request:
@@ -14,7 +14,9 @@ jobs:
         with: { node-version: 24, cache: npm, cache-dependency-path: app/package-lock.json }
       - run: npm ci
       - run: npx tsc --noEmit
-      - run: npm run teste
+      - run: npm test
+      - run: node --test mobile/logica.test.mjs
+      - run: npm run build
   conteudo:
     runs-on: windows-latest
     steps:

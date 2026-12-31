@@ -1,5 +1,8 @@
 import { useMemo, useState } from "react";
 import { api } from "../apoio/api.ts";
+import { CATALOGO } from "../apoio/catalogoFontes.ts";
+import { ZonaPdf } from "../componentes/ZonaPdf.tsx";
+import { Fonte } from "./Estudar.tsx";
 import { SimuladoBlocos } from "./Simulado.tsx";
 import { EscolherModo, ExtrasModo, nomeModo } from "../componentes/Modalidade.tsx";
 import { modoDe } from "../nucleo/estado.ts";
@@ -13,9 +16,14 @@ export function Provas({ t, provas, ocupado, adicionar, abrir, mudou }: { mudou:
   return (
     <>
       <div className="titulo"><h1>Provas</h1><button disabled={ocupado} onClick={adicionar}>{ocupado ? "Abrindo…" : "Adicionar provas"}</button></div>
+      <ZonaPdf ocupado={ocupado} adicionar={adicionar} />
       {minhas.length > 0 && <section className="secao"><h2>Suas provas</h2><ul className="cadernos">{minhas.map(({ caderno: c, eventos }) => <li key={c.id} className="com-gestao"><button onClick={() => abrir(c)}><strong>{c.config.nome}</strong><span className={c.concluido ? "pronta" : ""}>{c.concluido ? "Corrigida" : c.respondidas ? `${c.respondidas} de ${c.config.quantidade} respondidas` : `Não iniciada · ${nomeModo(modoDe(eventos).modo)}`}</span>{!c.concluido && c.respondidas > 0 && <span className="andamento" aria-hidden="true"><i style={{ width: `${(100 * c.respondidas) / c.config.quantidade}%` }} /></span>}</button><Gerir c={c} mudou={mudou} /></li>)}</ul></section>}
       {arquivadas.length > 0 && <details className="secao"><summary>Arquivadas ({arquivadas.length})</summary><ul className="arquivadas">{arquivadas.map(({ caderno: c }) => <li key={c.id}><span>{c.config.nome}</span><Gerir c={c} mudou={mudou} /></li>)}</ul></details>}
       <SimuladoBlocos provas={minhas} />
+      <details className="secao"><summary><h2 className="no-sumario">Baixar provas oficiais (2024–2026)</h2></summary>
+        <p className="suave">Copie o endereço, baixe o PDF da prova e do gabarito no site da banca e arraste para cá.</p>
+        <ul className="arquivadas oficiais">{CATALOGO.map((f) => <li key={f.url}><span><strong>{f.nome}</strong> <small className="suave">{f.grupo} · {f.banca}</small></span><Fonte t="Página oficial" url={f.url} /></li>)}</ul>
+      </details>
       {t.base.acervo ? <DoAcervo a={t.base.acervo} minhas={new Set(minhas.map((p) => p.caderno.id))} provas={provas} abrir={abrir} /> : !minhas.length && <div className="cartao"><h2>Nenhuma prova ainda</h2><p>Escolha os PDFs das provas. O aplicativo separa as questões e você resolve na tela. Tudo fica neste computador.</p></div>}
     </>);
 }

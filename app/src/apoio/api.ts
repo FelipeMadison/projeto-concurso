@@ -19,6 +19,7 @@ const portao = gravacoes();
 const grava = <T,>(fazer: () => Promise<T>, chave: string | null = null) => portao.grava(chave, fazer);
 /** `fecharGravacoes`: so para instalar a versao nova; falso quando ha algo em curso ou sem gravar. */
 export const { tudoGravado, fechar: fecharGravacoes, abrir: abrirGravacoes } = portao;
+export type Importados = { documentos: { sha: string; nome: string }[]; falhas: string[] };
 export const api = {
   acervoEstado: () => invoke<AcervoEstado>("acervo_estado"),
   /** Janela do Windows para escolher o arquivo de questoes, sem trocar nada. Nulo quando a pessoa desiste. */
@@ -37,7 +38,9 @@ export const api = {
   copiar: (senha: string, nome: string) => invoke<{ provas: number; respostas: number; pdfsFaltando: number } | null>("copiar", { senha, nome }),
   escolherCopia: () => invoke<string | null>("escolher_copia"),
   restaurar: (senha: string) => invoke<Restauro>("restaurar", { senha }),
-  importar: () => invoke<{ documentos: { sha: string; nome: string }[]; falhas: string[] } | null>("importar"),
+  importar: () => invoke<Importados | null>("importar"),
+  iniciarTroca: (cadernoJson: string) => invoke<{ api_url: string; token: string; expira_em: number }>("iniciar_troca_celular", { cadernoJson }),
+  pararTroca: () => invoke<void>("parar_troca_celular"),
   /** Filtros de todas as questoes que vem com o aplicativo. Nulo quando o arquivo do acervo nao esta la. */
   acervo: async () => JSON.parse(new TextDecoder().decode(await invoke<ArrayBuffer>("acervo_indice"))) as Acervo | null,
   adotar: (uid: string) => grava(() => invoke<void>("adotar", { uid })),

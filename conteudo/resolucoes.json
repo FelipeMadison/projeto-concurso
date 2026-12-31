@@ -17356,5 +17356,4166 @@
     "base": [
       "Ingedore Koch e Vanda Elias, Ler e compreender: os sentidos do texto"
     ]
+  },
+  {
+    "h": "245d6dc8d50a86a2",
+    "materia": "Matemática",
+    "gabarito": "C",
+    "cobra": "Contagem com restrição usando combinações.",
+    "caminho": [
+      "O mais velho fica com um só entre bicicleta e celular (2 modos) e mais 2 dos outros 6 (15).",
+      "O mais novo escolhe 3 dos 5 restantes (10) e o do meio fica com o resto."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Ignora quase todas as escolhas."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Soma parcelas em vez de multiplicar."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "2 × 15 × 10 = 300."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Conta escolhas a mais para um dos filhos."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Ignora a restrição do mais velho (C(8,3) e C(5,3))."
+      }
+    ],
+    "guarde": "Etapas sucessivas multiplicam; trate primeiro a restrição.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "aa86b64b6f8bee1e",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Média aritmética e equação de primeiro grau.",
+    "caminho": [
+      "Seja S a soma: S/4 − S/5 = 1.",
+      "S = 20, logo a média correta é 20/4."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Seria a média errada, 20/5."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "20/4 = 5."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Não satisfaz a diferença de 1 unidade."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Valor próximo da soma, não da média."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Não é a soma nem a média."
+      }
+    ],
+    "guarde": "Monte a diferença entre a média certa e a errada.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "02bf19f888638ba2",
+    "materia": "Matemática",
+    "gabarito": "D",
+    "cobra": "Vazão, tempo e proporcionalidade.",
+    "caminho": [
+      "Tempo da primeira: 2 500 000/6 000 minutos.",
+      "O tempo da segunda é 20% maior: 500 minutos.",
+      "Vazão: 2 750 000/500 = 5 500."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Aumenta a vazão em vez do tempo."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Aumenta a vazão em 32%."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Divide a vazão pelo fator errado."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "5 500 litros por minuto."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Usa o volume da primeira com o novo tempo invertido."
+      }
+    ],
+    "guarde": "Vazão é volume dividido por tempo.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "9322dd46523cff1d",
+    "materia": "Matemática",
+    "gabarito": "D",
+    "cobra": "Conversão de porcentagem para forma decimal.",
+    "caminho": [
+      "Por cento significa dividir por 100: 135,25/100 = 1,3525."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Multiplica por 100."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Mantém o número em porcentagem."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Divide por 10 apenas."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "135,25/100 = 1,3525."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Divide por 1 000."
+      }
+    ],
+    "guarde": "Para sair da porcentagem, divida por 100.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "a365ee0bed53e7c4",
+    "materia": "Matemática",
+    "gabarito": "E",
+    "cobra": "Volume de cilindro e de cubo.",
+    "caminho": [
+      "Cilindro: 3 × 3² × 15 = 405 cm³.",
+      "80% de 405 = 324 = 27 × 12.",
+      "A aresta é a raiz cúbica de 324."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "6³ = 216, menor que 324."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "18³ é muito maior que 324."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Usa raiz quadrada para volume."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "(6∛6)³ = 1 296."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "∛324 = 3∛12."
+      }
+    ],
+    "guarde": "Aresta do cubo é a raiz cúbica do volume.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "bb3ccc79cc52cadf",
+    "materia": "Matemática",
+    "gabarito": "E",
+    "cobra": "Razão entre grandezas: densidade.",
+    "caminho": [
+      "d(Q) = (população/2) / (3 × área/4).",
+      "Isso vale (1/2)/(3/4) = 2/3 de d(R)."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Ignora a razão das populações."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Ignora a razão das áreas."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "É a razão das áreas, não das densidades."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Inverte a fração."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "d(Q) = 2/3 d(R)."
+      }
+    ],
+    "guarde": "Divida o fator do numerador pelo do denominador.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "8d8fdd9e971f869c",
+    "materia": "Matemática",
+    "gabarito": "C",
+    "cobra": "Porcentagem sobre o custo de combustível.",
+    "caminho": [
+      "Custo a 120 km/h: 60 × 3 = R$ 180.",
+      "Economia máxima: 25% de 180 = R$ 45."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Calcula 25% de 60 sem usar o preço."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Não corresponde a 25% de 180."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "25% de R$ 180 é R$ 45."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Calcula 25% de R$ 300."
+      }
+    ],
+    "guarde": "Calcule o total antes de aplicar o percentual.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "76c1d714883bd903",
+    "materia": "Matemática",
+    "gabarito": "D",
+    "cobra": "Adição de valores monetários.",
+    "caminho": [
+      "2 807 + 1 328 + 538 = 4 673."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Erra o transporte da dezena."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Erra o milhar."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Soma 2 000 a mais."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "4 673 é a soma exata."
+      }
+    ],
+    "guarde": "Alinhe unidades, dezenas e centenas ao somar.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "bd39a12881abcda5",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Probabilidade em espaço equiprovável.",
+    "caminho": [
+      "São 2 + 3 + 4 + 1 = 10 sementes, 4 de mexerica cravo.",
+      "4/10 = 2/5."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "1/4 considera quatro tipos equiprováveis."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "4/10 = 2/5."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "3/5 é a chance de não ser mexerica cravo."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Não corresponde à contagem."
+      }
+    ],
+    "guarde": "Probabilidade é favoráveis sobre possíveis.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "aa77ffa46f2e3a0f",
+    "materia": "Matemática",
+    "gabarito": "A",
+    "cobra": "Comparação de receitas.",
+    "caminho": [
+      "Antes: 12 × 1 700 = 20 400.",
+      "Diferença: 20 400 − 14 400 = 6 000."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "R$ 6 000 a mais."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Era o preço reduzido de cada TV, não a diferença."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "É a receita ao preço antigo, não a diferença."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Não corresponde à diferença."
+      }
+    ],
+    "guarde": "A pergunta pede o quanto a mais, não o total.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "862bb1cc3c99292c",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Equação de primeiro grau em contexto.",
+    "caminho": [
+      "x + (x − 23) + (x − 31) = 900.",
+      "3x = 954, x = 318."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Não fecha 900 no trimestre."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "318 + 295 + 287 = 900."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O trimestre passaria de 900."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Muito acima de um terço de 900."
+      }
+    ],
+    "guarde": "Escreva os outros meses em função do primeiro.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "ac539ebba2c1b7d9",
+    "materia": "Matemática",
+    "gabarito": "A",
+    "cobra": "Propriedades das diagonais do losango.",
+    "caminho": [
+      "No losango as diagonais são perpendiculares e se cortam ao meio.",
+      "Só teriam o mesmo comprimento se ele fosse quadrado."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "Valem 1 e 2."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Diagonais iguais só ocorrem no quadrado."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Falta a 1 e inclui a 3, falsa."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "A afirmativa 3 é falsa."
+      }
+    ],
+    "guarde": "Losango: diagonais perpendiculares, em geral de tamanhos diferentes.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "c8038acc3f7be0da",
+    "materia": "Matemática",
+    "gabarito": "D",
+    "cobra": "Divisão em situação cotidiana.",
+    "caminho": [
+      "7 300 mL / 365 dias = 20 mL por dia."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "É 365/7 300."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "2 mL dariam 730 mL no ano."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "5 mL dariam 1 825 mL."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "20 × 365 = 7 300."
+      }
+    ],
+    "guarde": "Confira multiplicando o resultado pelo número de dias.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "d00d205e48c6b113",
+    "materia": "Matemática",
+    "gabarito": "D",
+    "cobra": "Conversão de moeda.",
+    "caminho": [
+      "3 000 × 3,01 = 9 030."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Não é o produto."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Não é o produto."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Soma 3 000 com 301."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "R$ 9 030,00."
+      }
+    ],
+    "guarde": "Valor pago é quantidade vezes cotação.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "85c652c2cec076f0",
+    "materia": "Matemática",
+    "gabarito": "C",
+    "cobra": "Vazão constante e conversão de tempo.",
+    "caminho": [
+      "24 h = 86 400 s.",
+      "3 × 86 400 = 259 200 litros."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "3 × 1 440, litros por minuto em vez de segundo."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "3 × 2 400, confunde horas com segundos."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "259 200 litros."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Valor maior que a perda real."
+      }
+    ],
+    "guarde": "Converta o tempo para a unidade da vazão.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "d3cfb9373a565c4c",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Proporção com arredondamento para cima.",
+    "caminho": [
+      "Cada caminhão leva 280/7 = 40 t.",
+      "220/40 = 5,5, então são 6 caminhões."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Um só levaria 40 t."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "6 é o menor inteiro que basta."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Excede o mínimo."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Excede o mínimo."
+      }
+    ],
+    "guarde": "Quantidade mínima de veículos arredonda para cima.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "35358a1707448395",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Operações com acréscimos e descontos.",
+    "caminho": [
+      "1 200 − 133,20 − 80 − 6 + 300 = 1 280,80."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Desconta o vale em vez de somar."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "R$ 1 280,80."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Esquece dois descontos pequenos."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Soma descontos como acréscimos."
+      }
+    ],
+    "guarde": "Separe o que entra do que sai.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "7b175cdcdcea6a31",
+    "materia": "Matemática",
+    "gabarito": "D",
+    "cobra": "Combinações com mais de um tamanho de escolha.",
+    "caminho": [
+      "C(5,1) + C(5,2) + C(5,3) = 5 + 10 + 10."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Conta só um ingrediente."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Conta só um dos tamanhos."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Esquece uma das parcelas."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "Total de 25."
+      }
+    ],
+    "guarde": "De 1 a 3 itens: some as combinações de cada tamanho.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "39ef7d6971ec7c57",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Área e escolha de placas sem desperdício.",
+    "caminho": [
+      "Terreno: 800 m². Placa 2: 0,5 m².",
+      "800/0,5 = 1 600 placas, encaixadas exatamente."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "A placa de 0,7 m não divide as dimensões."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "1 600 placas sem cortes."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "A placa 1 exigiria cortes."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "A placa 1 exigiria cortes."
+      }
+    ],
+    "guarde": "Sem desperdício, o lado da placa deve dividir o do terreno.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "f24fb05d1c3cfd75",
+    "materia": "Matemática",
+    "gabarito": "C",
+    "cobra": "Proporção entre capacidade e massa.",
+    "caminho": [
+      "3,6 L é um quinto de 18 L, logo pesa 25/5 = 5 kg.",
+      "200 × 5 = 1 000 kg."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Não respeita a proporção."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "É 200 × 3,6, em litros."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "1 000 kg de tinta."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Usa 25 kg por lata pequena."
+      }
+    ],
+    "guarde": "Ache a massa por lata antes de multiplicar.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "dc8ff2f3391fd2dd",
+    "materia": "Matemática",
+    "gabarito": "C",
+    "cobra": "Multiplicação em parcelamento.",
+    "caminho": [
+      "36 × 426 = 15 336."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Erro de multiplicação."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Erro de multiplicação."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "R$ 15 336,00."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Muito acima do produto."
+      }
+    ],
+    "guarde": "Total pago é parcelas vezes valor.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "e9c3cce22ae2a001",
+    "materia": "Matemática",
+    "gabarito": "D",
+    "cobra": "Conversão de toneladas em quilogramas.",
+    "caminho": [
+      "1 t = 1 000 kg, então 6 t = 6 000 kg."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Mantém toneladas."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Multiplica por 10."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Multiplica por 100."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "6 000 kg."
+      }
+    ],
+    "guarde": "Tonelada vale mil quilogramas.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "9490cbc694ede16c",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Massa total e embalagens.",
+    "caminho": [
+      "50 convidados × 2 × 50 g = 5 000 g = 5 kg."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "3 kg não bastam."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "5 embalagens de 1 kg."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Excede muito o necessário."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Uma por convidado é excesso."
+      }
+    ],
+    "guarde": "Converta gramas em quilos no final.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "97420bd45562ed72",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Grandezas inversamente proporcionais.",
+    "caminho": [
+      "Trabalho: 1 500 × 12 = 18 000 funcionário-dias.",
+      "18 000 / 1 000 = 18 dias."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Triplica o prazo sem razão."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "18 dias."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Trata como grandeza direta."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Divide pela quantidade de ausentes."
+      }
+    ],
+    "guarde": "Menos pessoas, mais dias.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "a5b7875ebb56546e",
+    "materia": "Matemática",
+    "gabarito": "D",
+    "cobra": "Receita mínima para um lucro.",
+    "caminho": [
+      "Receita necessária: 180 + 90 = 270.",
+      "São 10 bandejas, 27 reais cada."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Divide o lucro por 20 kg."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Só cobre o lucro, não o custo."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Calcula sobre 20 bandejas."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "R$ 27,00 por bandeja."
+      }
+    ],
+    "guarde": "Receita é custo mais lucro.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "5679c889b892159a",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Probabilidade simples.",
+    "caminho": [
+      "3 balas vermelhas em 8."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Não considera as quantidades."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "3/8."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Divide as vermelhas pelas demais: é chance contra."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Probabilidade não passa de 1."
+      }
+    ],
+    "guarde": "O denominador é o total de balas.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "86c67251b3a6781b",
+    "materia": "Matemática",
+    "gabarito": "A",
+    "cobra": "Preço com desconto e lucro.",
+    "caminho": [
+      "Após o desconto deve valer 800 + 200 = 1 000.",
+      "Metade do anunciado é 1 000, então anuncie 2 000."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "R$ 2 000,00."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Daria venda por 900."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Daria venda por 750."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Com 50% de desconto daria 500."
+      }
+    ],
+    "guarde": "Desfaça o desconto dividindo pelo fator restante.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "9f16106082fb83d1",
+    "materia": "Matemática",
+    "gabarito": "A",
+    "cobra": "Média aritmética.",
+    "caminho": [
+      "Somas: I = 36, II = 35, III = 34, IV = 30.",
+      "Com o mesmo número de provas, vence a maior soma."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "I soma 36."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "II soma 35."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "III soma 34."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "IV soma 30."
+      }
+    ],
+    "guarde": "Com divisor igual, compare as somas.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "a59cf09030845c31",
+    "materia": "Matemática",
+    "gabarito": "C",
+    "cobra": "Probabilidade em série melhor de sete.",
+    "caminho": [
+      "O vencedor do 1º jogo precisa de 3 vitórias em até 6 jogos.",
+      "Chance de ao menos 3 em 6: (20 + 15 + 6 + 1)/64 = 42/64."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Conta menos casos que os favoráveis."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Não soma todos os casos."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "42/64."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Conta casos a mais."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Conta casos a mais."
+      }
+    ],
+    "guarde": "Complete os 6 jogos imaginários e conte pelo menos 3 vitórias.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "efb223654d72dfa4",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Comparação de descontos.",
+    "caminho": [
+      "À vista: X 2 090, Y 2 070, Z 2 112, W 2 300."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "X sai por 2 090."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "Y sai por 2 070, o menor."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Z sai por 2 112."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "W sai por 2 300."
+      }
+    ],
+    "guarde": "Maior desconto não garante menor preço.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "a46ce1af23c695b1",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Juros simples e equivalência de preços.",
+    "caminho": [
+      "A: 600 × (1 + 2 × 0,03) = 636.",
+      "Em B, 36 = 600 × i × 3, logo i = 2% ao mês."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Daria 618 em 90 dias."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "2% ao mês resulta em 636."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Daria 654."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Daria 708."
+      }
+    ],
+    "guarde": "Iguale os montantes respeitando cada prazo.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "f8e2b1c8a9a97f46",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Volume e número de garrafas.",
+    "caminho": [
+      "24 × 3 × 250 mL = 18 L.",
+      "18/2 = 9 garrafas."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "12 L não bastam."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "9 garrafas."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "18 é o volume em litros."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Excede muito."
+      }
+    ],
+    "guarde": "Calcule o volume total antes de dividir.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "fbcee4cba0abb5bc",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Consumo de energia proporcional ao tempo de uso.",
+    "caminho": [
+      "144 kWh em 240 h: 0,6 kW.",
+      "Uso de 200 h: 120 kWh."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Não corresponde a 200 horas."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "120 kWh."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Mantém 30 dias com 10 h de outro modo."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Excede o consumo possível."
+      }
+    ],
+    "guarde": "Ache a potência e depois o tempo novo.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "89f5fb784c34f553",
+    "materia": "Matemática",
+    "gabarito": "D",
+    "cobra": "Comparação de tarifas por hora.",
+    "caminho": [
+      "Por 5 h: 4,75; 4,60; 4,70; 4,50."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "1ª custa 4,75."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "2ª custa 4,60."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "3ª custa 4,70."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "4ª custa 4,50, o menor."
+      }
+    ],
+    "guarde": "A primeira hora pode ter tarifa diferente das demais.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "5d3cff02013ac3de",
+    "materia": "Matemática",
+    "gabarito": "C",
+    "cobra": "Sistema simples com dobro.",
+    "caminho": [
+      "Seja x a mais barata: 2 × 2x + 3x = 595.",
+      "x = 85 e a mais cara custa 170."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "É o preço da mais barata."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "É 595/5, preço médio."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "2 × 85 = 170."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Não satisfaz o total."
+      }
+    ],
+    "guarde": "Responda o item perguntado, não a incógnita auxiliar.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "25bb3f42108f4251",
+    "materia": "Matemática",
+    "gabarito": "D",
+    "cobra": "Padrão de sequência numérica.",
+    "caminho": [
+      "Diferenças: 6, 10, 14, 18.",
+      "A próxima é 22."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "É a primeira diferença."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "É a última diferença conhecida."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "A diferença cresce de 4 em 4, não 2."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "22."
+      }
+    ],
+    "guarde": "Examine as diferenças entre termos.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "8654a19b923757db",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Soma e diferença.",
+    "caminho": [
+      "Mais caro = (198 + 32)/2 = 115."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "É a metade da soma."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "115, e o outro custa 83."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Soma 32 à metade."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "É 198 − 32."
+      }
+    ],
+    "guarde": "Maior = (soma + diferença)/2.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "3082edabf663ba99",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Aumento percentual.",
+    "caminho": [
+      "2 500/2 000 = 1,25."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Chegaria a 2 400."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "25%."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Chegaria a 3 000."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "É a razão total em outra base, não o aumento."
+      }
+    ],
+    "guarde": "Aumento é a razão novo/antigo menos 1.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "ce75cf2a8ce702ac",
+    "materia": "Matemática",
+    "gabarito": "D",
+    "cobra": "Equivalência entre mililitro e centímetro cúbico.",
+    "caminho": [
+      "1 mL = 1 cm³, logo 320 mL = 320 cm³."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Divide por 1 000."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Divide por 100."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Divide por 10."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "320 cm³."
+      }
+    ],
+    "guarde": "mL e cm³ são a mesma medida.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "a30bafa06d4a7b65",
+    "materia": "Matemática",
+    "gabarito": "D",
+    "cobra": "Número misto em forma decimal.",
+    "caminho": [
+      "Duas horas e meia é 2 + 1/2 = 2,5."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "É só a fração."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "É 1 + 1/2."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Ignora a fração."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "2,5 horas."
+      }
+    ],
+    "guarde": "Some a parte inteira à fração.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "d19428d4855c6364",
+    "materia": "Matemática",
+    "gabarito": "C",
+    "cobra": "Fração de uma fração.",
+    "caminho": [
+      "Sobra 1/2 no 1º dia.",
+      "No 2º ele faz metade da sobra, restando 1/4."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Não corresponde a metades sucessivas."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Não corresponde a metades sucessivas."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "1/4 ainda sem grama."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "É a parte já gramada."
+      }
+    ],
+    "guarde": "Metade da metade é um quarto.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "ba6d91e7679e880c",
+    "materia": "Matemática",
+    "gabarito": "A",
+    "cobra": "Juros compostos.",
+    "caminho": [
+      "Juros em 2 anos: C × (1,2² − 1) = 0,44C.",
+      "0,44C = 4 400 dá C = 10 000: acrescentar 3 000."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "Acrescentar R$ 3 000."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Passaria do rendimento pedido."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "É montante parcial, não acréscimo."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Acréscimo muito maior que o necessário."
+      }
+    ],
+    "guarde": "Juros compostos: C[(1+i)^n − 1].",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "3c4bf4aba3a1d571",
+    "materia": "Matemática",
+    "gabarito": "D",
+    "cobra": "Efeito de um novo dado na média.",
+    "caminho": [
+      "Soma atual: 17,0 m.",
+      "Para média 1,71 com 11: 18,81, logo falta 1,81."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Mal altera a média."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Não atinge 1,71."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Fica abaixo de 1,71."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "1,81 m."
+      }
+    ],
+    "guarde": "Compare as somas, não só as médias.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "aed0da461ae6edba",
+    "materia": "Matemática",
+    "gabarito": "D",
+    "cobra": "Lucro e preço unitário.",
+    "caminho": [
+      "Custo: 3 × 18 = 54; meta: 126 de receita.",
+      "126/36 garrafas = 3,50."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Não paga o lucro pretendido."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Receita de 90."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Receita de 108."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "R$ 3,50."
+      }
+    ],
+    "guarde": "Receita desejada dividida pelas unidades.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "c8435eb67b2d0dd0",
+    "materia": "Matemática",
+    "gabarito": "A",
+    "cobra": "Probabilidade de exatamente um sucesso.",
+    "caminho": [
+      "Some os três casos: 0,2·0,6·0,8 + 0,8·0,4·0,8 + 0,8·0,6·0,2.",
+      "0,096 + 0,256 + 0,096 = 0,448."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "44,8%."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Não exclui os casos com duas aceitações."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Trata as chances de outro modo."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Soma as três probabilidades direto."
+      }
+    ],
+    "guarde": "Exatamente um: cada sucesso com os fracassos dos demais.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "63125521b977872e",
+    "materia": "Matemática",
+    "gabarito": "D",
+    "cobra": "Trigonometria no triângulo retângulo.",
+    "caminho": [
+      "Com um assento no chão, o outro está a 1 m.",
+      "sen 30° = 1/L, logo L = 2 m."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Muito curta para alcançar 1 m."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Daria altura de 0,5 m."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Usa cosseno no lugar do seno."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "2 m."
+      }
+    ],
+    "guarde": "Seno: cateto oposto sobre hipotenusa.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "a2db026109697e6e",
+    "materia": "Matemática",
+    "gabarito": "A",
+    "cobra": "Juros simples e prazo máximo.",
+    "caminho": [
+      "Juros mensais: 2% de 10 000 = 200.",
+      "Teto de 1 000 de juros: 5 meses."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "5 meses."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Erra a taxa por um fator de 10."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Erra a taxa por um fator de 100."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Não respeita o teto."
+      }
+    ],
+    "guarde": "Juros simples crescem em parcelas iguais.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "e3ff5efaee4e1730",
+    "materia": "Matemática",
+    "gabarito": "A",
+    "cobra": "Probabilidade com complemento.",
+    "caminho": [
+      "Mulheres: 2,4 − 1,5 = 0,9 bilhão.",
+      "0,9/2,4 = 3/8."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "3/8."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "É a razão mulheres/homens."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "5/8 é a chance de ser homem."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Não corresponde aos dados."
+      }
+    ],
+    "guarde": "Calcule o grupo pedido antes da razão.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "fd05f3981b20dae6",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Conversão de miligramas em gramas.",
+    "caminho": [
+      "3 200 mg = 3,2 g."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Divide por 10 000."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "3,2 g."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Divide por 100."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Divide por 10."
+      }
+    ],
+    "guarde": "1 g = 1 000 mg.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "f215e3f160d9aff4",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Volume do cilindro e raio.",
+    "caminho": [
+      "Mesmo volume com altura 4 vezes menor exige R² 4 vezes maior.",
+      "O raio dobra."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Reduz o raio, diminuindo o volume."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "2R."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Quadruplica o raio, volume 4 vezes maior."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Não vem da relação de volumes."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Confunde raio com seu quadrado."
+      }
+    ],
+    "guarde": "Volume depende do quadrado do raio.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "fc69fe877b8df120",
+    "materia": "Matemática",
+    "gabarito": "C",
+    "cobra": "Conversão de litros em mililitros.",
+    "caminho": [
+      "0,2 × 1 000 = 200 mL."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Multiplica por 10."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Multiplica por 100."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "200 mL."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Multiplica por 10 000."
+      }
+    ],
+    "guarde": "1 L = 1 000 mL.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "da264e78eb79d5fc",
+    "materia": "Matemática",
+    "gabarito": "D",
+    "cobra": "Progressão aritmética.",
+    "caminho": [
+      "40 = 16 + (n − 1) × 4.",
+      "n = 7."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Faltariam quilômetros."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Chegaria a 32 km."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Chegaria a 36 km."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "No 7º dia percorre 40 km."
+      }
+    ],
+    "guarde": "an = a1 + (n−1)r.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "4d8ce956ca818b2b",
+    "materia": "Matemática",
+    "gabarito": "C",
+    "cobra": "Volume restante e número de recipientes.",
+    "caminho": [
+      "Restam 3 500 − 300 = 3 200 mL.",
+      "3 200/250 = 12,8, então são 13."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Um recipiente leva só 250 mL."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Dois levam 500 mL."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "13 comportam tudo."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "14 excede o mínimo."
+      }
+    ],
+    "guarde": "Quantidade mínima de recipientes arredonda para cima.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "4ab93dbc84d1d2e7",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Sistema resolvido por substituição.",
+    "caminho": [
+      "Pedro = p, João = p + 30, Carlos = p + 90.",
+      "3p + 120 = 450, p = 110 e João = 140."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Não fecha a soma."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "João gastou R$ 140."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Seria a divisão igual."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "É mais próximo do gasto de Carlos (200)."
+      }
+    ],
+    "guarde": "Escreva todos em função de um só.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "bb784bd54e5e6210",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Preço unitário por metro.",
+    "caminho": [
+      "Preço por metro: I 0,036; II 0,030; III 0,034; IV 0,031.",
+      "O menor é o da II."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "I custa 3,6 centavos por metro."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "II custa 3,0 centavos, o menor."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "III custa 3,4 centavos."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "IV custa cerca de 3,07 centavos."
+      }
+    ],
+    "guarde": "Divida o preço pelo total de metros.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "bc4249763cd6e808",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Concentração de mistura.",
+    "caminho": [
+      "Há 4 L de álcool em 16 L.",
+      "(4 + x)/(16 + x) = 1/2 dá x = 8."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Daria 40%."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "Resulta 12/24 = 50%."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Passaria de 50%."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Passaria bastante de 50%."
+      }
+    ],
+    "guarde": "O álcool puro aumenta o volume total.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "0072d6aba2b78b39",
+    "materia": "Matemática",
+    "gabarito": "C",
+    "cobra": "Comparação de preço unitário.",
+    "caminho": [
+      "Preços por unidade: 2,50; 2,30; 2,20; 2,35.",
+      "O menor é o da loja 3."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "2,50 por unidade."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "2,30 por unidade."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "2,20 por unidade, o menor."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "2,35 por unidade."
+      }
+    ],
+    "guarde": "Compare o preço de uma unidade.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "81270d4eaad638a5",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Nota mínima para atingir uma média.",
+    "caminho": [
+      "As quatro provas somam 288.",
+      "Média 70 em cinco exige 350: faltam 62."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "A média ficaria 69,6."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "288 + 62 = 350."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Acima do mínimo."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Acima do mínimo."
+      }
+    ],
+    "guarde": "Trabalhe com somas.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "b5958fe263dd17d7",
+    "materia": "Matemática",
+    "gabarito": "C",
+    "cobra": "Variação da média ao trocar um elemento.",
+    "caminho": [
+      "A soma cai 0,20 m.",
+      "A média cai 0,20/20 = 0,01: 1,79 m."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Subtrai toda a diferença da média."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Cai 0,02, o dobro."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "1,79 m."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Soma em vez de subtrair."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Soma 0,02."
+      }
+    ],
+    "guarde": "A diferença se divide pelo número de elementos.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "a15f933e85a76380",
+    "materia": "Matemática",
+    "gabarito": "D",
+    "cobra": "Padrão de sequência.",
+    "caminho": [
+      "Acréscimos: 80, 160, 320, dobrando.",
+      "O próximo é 640: 610 + 640 = 1 250."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Acréscimo pequeno demais."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Não dobra o acréscimo."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Dobra o termo em vez do acréscimo."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "1 250."
+      }
+    ],
+    "guarde": "Veja como as diferenças evoluem.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "39427e2fcc1a5d0c",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Conversão de unidades.",
+    "caminho": [
+      "1 milha = 1 600 m; dois passos = 3 m.",
+      "1 600 − 3 = 1 597."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Desconta um metro apenas."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "1 597 m."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Desconta 15 m."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Desconta 30 m."
+      }
+    ],
+    "guarde": "Converta para a mesma unidade antes.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "668e08f268695e4a",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Sistema de duas equações.",
+    "caminho": [
+      "i + a = 30 e 6i + 8a = 216.",
+      "2a = 36, a = 18."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "É o número de insetos."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "18 aranhas."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Não fecha as pernas."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Não fecha as pernas."
+      }
+    ],
+    "guarde": "Três pares são 6 pernas; quatro pares, 8.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "f90801eeeea1e99c",
+    "materia": "Matemática",
+    "gabarito": "C",
+    "cobra": "Juros simples e comparação.",
+    "caminho": [
+      "Amigo: 1 000 × (1 + 12 × 0,02) = 1 240.",
+      "Contra 2 000 do banco, economiza 760."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Ele paga menos, não mais."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Ele paga menos, não mais."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "R$ 760 a menos."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Economia exagerada."
+      }
+    ],
+    "guarde": "Calcule o montante das duas propostas.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "d288efb44f07eb17",
+    "materia": "Matemática",
+    "gabarito": "C",
+    "cobra": "Taxas proporcionais em juros simples.",
+    "caminho": [
+      "Há 3 quadrimestres no ano.",
+      "48%/3 = 16%."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Divide por 12."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Não é proporcional."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "16% ao quadrimestre."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Não corresponde a um terço."
+      }
+    ],
+    "guarde": "Em juros simples a taxa é proporcional ao tempo.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "048b8e5054d7a54a",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Volume do paralelepípedo.",
+    "caminho": [
+      "Base: 70 dm².",
+      "Com altura 1 são 70 dm³; com 2, 140 dm³, que já atende."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "70 dm³ não basta."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "140 dm³, menor custo que atende."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Atende, mas custa mais."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Atende, mas custa mais."
+      }
+    ],
+    "guarde": "Escolha a menor altura que cumpre o mínimo.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "3250758bf048cd4e",
+    "materia": "Matemática",
+    "gabarito": "A",
+    "cobra": "Divisão inteira e troco.",
+    "caminho": [
+      "50/1,7 dá 29 selos.",
+      "29 × 1,7 = 49,30; troco 0,70."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "R$ 0,70."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Não corresponde a 29 selos."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Seria o preço de um selo."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Permitiria mais um selo."
+      }
+    ],
+    "guarde": "O troco é o resto da divisão.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "c42ba3f416ae801e",
+    "materia": "Matemática",
+    "gabarito": "D",
+    "cobra": "Manutenção do lucro por unidade.",
+    "caminho": [
+      "Antes: custo 24 e lucro 26.",
+      "Depois: custo 28,50; preço 28,50 + 26 = 54,50."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Reduz o preço apesar do custo maior."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Reduz o preço."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Não mantém o lucro de 26."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "R$ 54,50."
+      }
+    ],
+    "guarde": "Preço é custo mais o lucro que se quer manter.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "9b0b30322d75fd65",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Divisão em partes.",
+    "caminho": [
+      "x + x + 2x = 660, x = 165.",
+      "O mais antigo recebe 330."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Seria dois terços do total."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "R$ 330."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "É um terço, divisão igual."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "É a parte de cada novato."
+      }
+    ],
+    "guarde": "Responda quem foi perguntado.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "beb791c98b0eb93a",
+    "materia": "Matemática",
+    "gabarito": "A",
+    "cobra": "Subtração de decimais.",
+    "caminho": [
+      "3,40 − 2,86 = 0,54 milhão."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "0,54."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Não é a diferença."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Erra a subtração."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "É a soma."
+      }
+    ],
+    "guarde": "Alinhe as casas decimais.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "93c16b0a14e03be4",
+    "materia": "Matemática",
+    "gabarito": "A",
+    "cobra": "Conversão de m³ em litros.",
+    "caminho": [
+      "12 m³ = 12 000 L.",
+      "Mais 4 000 L: 16 000 L."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "16 000 L."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Soma 1 200 com 4 000."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Trata m³ como 10 L."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Soma 12 a 4 000."
+      }
+    ],
+    "guarde": "1 m³ = 1 000 L.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "3deba6f73eac0a1f",
+    "materia": "Matemática",
+    "gabarito": "C",
+    "cobra": "Leitura de números decimais grandes.",
+    "caminho": [
+      "57,4 milhões = 57 400 000."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Seria 57 004 000."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Troca milhões por bilhões."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "57 400 000."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Troca milhões por bilhões."
+      }
+    ],
+    "guarde": "0,4 milhão são quatrocentos mil.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "8707cf4898bbfd6b",
+    "materia": "Matemática",
+    "gabarito": "C",
+    "cobra": "Diferença e conversão em massa.",
+    "caminho": [
+      "12,2 − 5,06 = 7,14 milhões de sacas.",
+      "7,14 × 60 = 428,4 milhões de kg."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Não vem da diferença."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Não vem da diferença."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "428,4."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Soma os estoques em vez de subtrair."
+      }
+    ],
+    "guarde": "Subtraia antes de converter.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "03ca049c58d8af2f",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Aumento percentual.",
+    "caminho": [
+      "Aumentos: 60%, 66,7%, 40% e 28,6%.",
+      "Flores é o mais próximo de 70%."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "60%."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "66,7%, o mais próximo."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "40%."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "28,6%."
+      }
+    ],
+    "guarde": "Compare percentuais, não toneladas.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "bee397b48d8c725b",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Divisão proporcional.",
+    "caminho": [
+      "60% de 7 500 = 4 500; 40% = 3 000."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Divide o capital, não o lucro."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "4 500 e 3 000."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Divide em partes iguais."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Troca os sócios."
+      }
+    ],
+    "guarde": "O percentual incide sobre o lucro.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "5e2033e2eb50b24c",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Volume e altura.",
+    "caminho": [
+      "5 000 L = 5 m³.",
+      "Base de 5 m² dá altura de 1 m."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Ignora a área da base."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "1 m."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Metade do volume."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Um décimo do volume."
+      }
+    ],
+    "guarde": "Altura é volume sobre área da base.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "44db6d0dcc306791",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Repasse de aumento de insumo.",
+    "caminho": [
+      "Cada kg de bolo usa 0,2 kg de farinha.",
+      "Aumento de 0,60 × 0,2 = 0,12."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Metade do correto."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "R$ 0,12."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Repassa o aumento inteiro da farinha."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Repassa o aumento de 2 kg."
+      }
+    ],
+    "guarde": "Multiplique o aumento pelo consumo por unidade.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "230c9dec6789e2c1",
+    "materia": "Matemática",
+    "gabarito": "A",
+    "cobra": "Cálculo de abastecimento.",
+    "caminho": [
+      "Aditivada: 2,659 + 0,15 = 2,809 por litro.",
+      "50 × 2,809 = 140,45."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "R$ 140,45."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Não usa o preço da aditivada."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Usa preço próximo da comum."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Não enche o tanque."
+      }
+    ],
+    "guarde": "Some o acréscimo antes de multiplicar.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "a7b6aa94ed3ecf86",
+    "materia": "Matemática",
+    "gabarito": "A",
+    "cobra": "Numeração romana.",
+    "caminho": [
+      "M = 1 000, CD = 400, XVII = 17."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "1417."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Lê XVII como 42."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Lê CD como 600."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Erra as duas partes."
+      }
+    ],
+    "guarde": "Símbolo menor antes do maior subtrai.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "517917bd63f0130b",
+    "materia": "Matemática",
+    "gabarito": "A",
+    "cobra": "Aumento percentual com duas parcelas.",
+    "caminho": [
+      "Venda conjunta: 4,00; com 10%, 4,40.",
+      "Suco passa a 1,15; tapioca = 3,25."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "R$ 3,25."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Aumenta a tapioca em 10% e ignora o suco."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Passaria de 4,40."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Passaria de 4,40."
+      }
+    ],
+    "guarde": "Fixe o total novo e subtraia a parte conhecida.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "9e2589cfddaa1af3",
+    "materia": "Matemática",
+    "gabarito": "A",
+    "cobra": "Conversão de velocidade.",
+    "caminho": [
+      "9 km/h = 2,5 m/s.",
+      "2,5/170 ≈ 0,015 m."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "0,015 m."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Grande demais."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Grande demais."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Grande demais."
+      }
+    ],
+    "guarde": "Divida a distância por segundo pelo número de comprimentos.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "fa76c5e6d40dfccf",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Escala.",
+    "caminho": [
+      "15 cm para 30 000 cm.",
+      "Razão 1 : 2 000."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Erra a conversão de metros."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "1 : 2 000."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Indicaria ampliação."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Inverte a escala."
+      }
+    ],
+    "guarde": "Use a mesma unidade nos dois termos.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "a6c584646819f137",
+    "materia": "Matemática",
+    "gabarito": "A",
+    "cobra": "Percentuais sobre bases diferentes.",
+    "caminho": [
+      "Preço atual 1,6C; novo 1,4C.",
+      "1,4/1,6 = 0,875, desconto de 12,5%."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "12,5%."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Subtrai os lucros."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Não vem da razão dos preços."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "É o que sobra do preço, não o desconto."
+      }
+    ],
+    "guarde": "O desconto incide sobre o preço, não sobre o custo.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "8afee4434aa505a3",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Lugar geométrico de razão constante.",
+    "caminho": [
+      "Na reta dos focos, PA = 2PB em 20 m e em 60 m de A.",
+      "Esses pontos são o diâmetro do círculo: 40 m."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "É a distância entre os focos."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "40 m, o diâmetro."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Não é o diâmetro."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "É só a posição do ponto externo."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Não é o diâmetro."
+      }
+    ],
+    "guarde": "Razão constante de distâncias gera o círculo de Apolônio.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "97597313e1b87610",
+    "materia": "Matemática",
+    "gabarito": "C",
+    "cobra": "Média ponderada.",
+    "caminho": [
+      "As três primeiras somam 9,2 + 6 + 15 = 30,2.",
+      "(60 − 30,2)/0,4 = 74,5."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "É o que falta sem dividir pelo peso."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Ainda não atinge 60."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "74,5."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Acima do mínimo."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Acima do mínimo."
+      }
+    ],
+    "guarde": "Divida o que falta pelo peso restante.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "fa89e438bba5d8b2",
+    "materia": "Matemática",
+    "gabarito": "D",
+    "cobra": "Sistema com contagem de bilhetes.",
+    "caminho": [
+      "Sejam t compradores de 3 e T bilhetes: u = 0,2T e T = 3t + 90 + u.",
+      "T = (80 + t + 45 + u) + 33; resolvendo, t = 34, T = 240 e u = 48."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "É o número de quem comprou três."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Não satisfaz o sistema."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Não satisfaz o sistema."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "48 é 20% de 240."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Não satisfaz o sistema."
+      }
+    ],
+    "guarde": "Escreva uma equação para alunos e outra para bilhetes.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "c5d7a4e07b0dd002",
+    "materia": "Matemática",
+    "gabarito": "C",
+    "cobra": "Geometria com círculos em fila.",
+    "caminho": [
+      "Bocas de raio 5 cm obrigam centros a 10 cm.",
+      "Comprimento 3 × 10 + 8 = 38; largura 8; área 304."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Encosta as bases e ignora as bocas."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Usa outras medidas."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "38 × 8."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Usa a boca nas pontas do comprimento."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Usa a boca nas duas dimensões."
+      }
+    ],
+    "guarde": "Só a base precisa ficar apoiada.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "3c122212414a1fa8",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Movimento uniforme em sentidos opostos.",
+    "caminho": [
+      "A travessia leva 90 s; A andou 40 s.",
+      "B precisou de 50 s até o encontro, partindo 10 s antes."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Não fecha os 90 s."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "10 s."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Não fecha os 90 s."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Não fecha os 90 s."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Não fecha os 90 s."
+      }
+    ],
+    "guarde": "No cruzamento as distâncias somam o trajeto.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "1a48a0b0c12d726b",
+    "materia": "Matemática",
+    "gabarito": "C",
+    "cobra": "Probabilidade total.",
+    "caminho": [
+      "0,3 × 0,5 = 0,15 e 0,7 × 0,25 = 0,175.",
+      "Soma: 0,325."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Multiplica só 0,3 por 0,25."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Só o caso de chuva."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "0,325."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Não pondera os casos."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Soma probabilidades sem pesos."
+      }
+    ],
+    "guarde": "Some os caminhos com e sem chuva.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "aa61d3c1616057b1",
+    "materia": "Matemática",
+    "gabarito": "C",
+    "cobra": "Vazão de soro em gotas.",
+    "caminho": [
+      "Total 4 000 mL; restam 60%, 2 400 mL, em 20 h.",
+      "2 mL por minuto × 12 = 24 gotas."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Usa 40% do volume."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Divide por 24 h."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "24 gotas."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Não corresponde ao restante."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "É a taxa das primeiras horas."
+      }
+    ],
+    "guarde": "Separe as etapas de infusão.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "16ad1e85a68959b6",
+    "materia": "Matemática",
+    "gabarito": "D",
+    "cobra": "Probabilidade de ao menos um.",
+    "caminho": [
+      "Ninguém falar: 0,7³ = 0,343.",
+      "Complemento: 0,657."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Não vem do complemento."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "É a chance de um só aluno."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "É a chance de exatamente um (44,1%)."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "65,7%."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Soma as probabilidades."
+      }
+    ],
+    "guarde": "Ao menos um é 1 menos nenhum.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "3517fce92dac99df",
+    "materia": "Matemática",
+    "gabarito": "C",
+    "cobra": "Comparação de decimais.",
+    "caminho": [
+      "Distâncias até 3: 0,10; 0,021; 0,04; 0,901; 0,07."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Muito distante."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Dista 0,04."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "Dista 0,021, a menor."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Dista 0,07."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Dista 0,10."
+      }
+    ],
+    "guarde": "Compare as diferenças em módulo.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "86289bb2b47bde31",
+    "materia": "Matemática",
+    "gabarito": "E",
+    "cobra": "Contagem de divisores.",
+    "caminho": [
+      "N é múltiplo de 10 e não de 7, então z = 0.",
+      "Divisores: (x+1)(y+1)(z+1); exclui-se o próprio N."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Multiplica os expoentes."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Inclui o próprio N."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Usa os expoentes sem somar 1."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Não soma 1 a z e zera o produto."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Conta todos menos N."
+      }
+    ],
+    "guarde": "Some 1 a cada expoente e multiplique.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "017750041eeaf40b",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Probabilidade do segundo erro na quinta.",
+    "caminho": [
+      "Um erro nas 4 primeiras e outro na 5ª.",
+      "4 × 0,2 × 0,8³ × 0,2 = 0,08192."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Esquece as 4 posições do primeiro erro."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "0,08192."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Não corresponde ao evento."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "É a chance de um erro nas quatro."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Não corresponde ao evento."
+      }
+    ],
+    "guarde": "Fixe o último erro e combine os anteriores.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "41dc653cf347af30",
+    "materia": "Matemática",
+    "gabarito": "C",
+    "cobra": "Porcentagem e divisão.",
+    "caminho": [
+      "60% de 12 = 7,2 no centro.",
+      "Restam 4,8, ou 2,4 em cada lado."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "O centro teria 70%."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "O centro teria 50%."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "2,4; 7,2; 2,4."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "O centro teria 40%."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "O centro teria 30%."
+      }
+    ],
+    "guarde": "O restante se divide por dois.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "889e6e29874a17d4",
+    "materia": "Matemática",
+    "gabarito": "E",
+    "cobra": "Conversão de hectare.",
+    "caminho": [
+      "1 hm² = 10 000 m².",
+      "8 ha = 80 000 m²."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "São os hectares."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Fator 10."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Fator 100."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Fator 1 000."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "80 000 m²."
+      }
+    ],
+    "guarde": "Área converte com o fator linear ao quadrado.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "d2ec2ecf768538aa",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Soma dos primeiros naturais.",
+    "caminho": [
+      "Colunas: 1 + 2 + … + 7 = 28.",
+      "Monte: 52 − 28 = 24."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Soma só até 6."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "24."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Metade do baralho."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "São as cartas das colunas."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Soma só até 6 e subtrai."
+      }
+    ],
+    "guarde": "n(n+1)/2 soma os n primeiros.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "a5a5a98815390f9f",
+    "materia": "Matemática",
+    "gabarito": "A",
+    "cobra": "Regra de três.",
+    "caminho": [
+      "30 gotas são 6 vezes 5 gotas.",
+      "6 × 2 kg = 12 kg."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "12 kg."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Não é proporcional."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Não é proporcional."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Não é proporcional."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Multiplica 30 por 2,5."
+      }
+    ],
+    "guarde": "Mesma frequência: compare só gotas e massa.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "b143695a046f9df7",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Graus e minutos para decimal.",
+    "caminho": [
+      "3' = 3/60 = 0,05°."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Divide por 150."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "124,05°."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Confunde com 12'."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Trata minutos como décimos."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Meio grau seriam 30'."
+      }
+    ],
+    "guarde": "Divida os minutos por 60.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "c20c8f4b116466b5",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Economia proporcional.",
+    "caminho": [
+      "60 L por dia são 4 descargas de 15 L.",
+      "Com 6 L: 24 L; economia de 36 L."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "É o novo consumo."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "36 L."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Não usa o número de descargas."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Não usa o número de descargas."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Excede a economia."
+      }
+    ],
+    "guarde": "Ache o número de usos.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "d4a89357cc648389",
+    "materia": "Matemática",
+    "gabarito": "C",
+    "cobra": "Escala.",
+    "caminho": [
+      "2 800 cm/250 = 11,2 e 1 200 cm/250 = 4,8."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Inverte comprimento e largura."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Usa outra escala."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "11,2 e 4,8."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Só muda a unidade."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Não usa a escala."
+      }
+    ],
+    "guarde": "Converta para centímetros e divida.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "3209b7cf1f93269c",
+    "materia": "Matemática",
+    "gabarito": "E",
+    "cobra": "Estimativa de consumo.",
+    "caminho": [
+      "331 bi × 0,12 L ≈ 39,7 bi L.",
+      "Mais um quinto: ≈ 47,7 bi L."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "É só o acréscimo."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Muito abaixo."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Abaixo até do ano anterior."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "É o ano anterior."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "48 bilhões."
+      }
+    ],
+    "guarde": "Aplique o aumento depois de converter.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "973d986f77723623",
+    "materia": "Matemática",
+    "gabarito": "D",
+    "cobra": "Progressão aritmética.",
+    "caminho": [
+      "Razão de 1 500 por mês.",
+      "Julho: 33 000 + 6 × 1 500 = 42 000."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Não segue a razão."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "É o valor de junho."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Não segue a razão."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "42 000."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Não segue a razão."
+      }
+    ],
+    "guarde": "De janeiro a julho são 6 razões.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "2dddc0b807930d0a",
+    "materia": "Matemática",
+    "gabarito": "D",
+    "cobra": "Energia consumida por potência e tempo.",
+    "caminho": [
+      "20 min por dia são 1/3 h: 1,6 kWh.",
+      "Em 7 dias: 11,2 kWh."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Um único banho."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "É o consumo diário."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Um banho por dia."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "11,2."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Usa meia hora por banho."
+      }
+    ],
+    "guarde": "Energia é potência vezes tempo.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "efe3b5adf625066d",
+    "materia": "Matemática",
+    "gabarito": "E",
+    "cobra": "Posição em permutações ordenadas.",
+    "caminho": [
+      "Antes de 7: 3 × 24 = 72.",
+      "71 e 73: 12; 751 e 753: 4. Total 88, logo 75 913 é o 89º."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Conta só um bloco."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Conta poucos blocos."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Conta poucos blocos."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "É a quantidade de anteriores."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "89º."
+      }
+    ],
+    "guarde": "A posição é anteriores mais 1.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "47f96aa128ae6e2b",
+    "materia": "Matemática",
+    "gabarito": "C",
+    "cobra": "Mínimo múltiplo comum.",
+    "caminho": [
+      "mmc(240, 18) = 720.",
+      "720/18 = 40 embalagens."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Não divide por 240."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "360 não é múltiplo de 240."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "40."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Múltiplo, mas não o menor."
+      }
+    ],
+    "guarde": "O total deve ser múltiplo dos dois.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "8b99bf62fdd69062",
+    "materia": "Matemática",
+    "gabarito": "C",
+    "cobra": "Sequência de passo constante.",
+    "caminho": [
+      "24, 44, 64, 84 avançam de 20 em 20."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "O passo não é 24."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "44 não é múltiplo de 24."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "De 20 em 20 km."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "24 não é múltiplo de 20."
+      }
+    ],
+    "guarde": "Começar em 24 não torna o passo 24.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "224c4aa7970da517",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Escolha de unidade de área.",
+    "caminho": [
+      "Um campo de condomínio tem centenas de m²."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Grande demais para a compra."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "Unidade adequada."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Pequena demais."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Grande demais."
+      }
+    ],
+    "guarde": "A unidade acompanha a ordem de grandeza.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "5d23cb62236c03d0",
+    "materia": "Matemática",
+    "gabarito": "A",
+    "cobra": "Conversão de unidades não métricas.",
+    "caminho": [
+      "12 × 2,54 = 30,48 cm, um pé.",
+      "5 milhas ≈ 8 km; 3 000 pés ≈ 0,9 km; 25 milhas ≈ 40 km."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "Correta."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Cerca de 8 km, não menos de 8 000 km como leitura de proximidade pretendida."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "3 000 pés são menos de 1 km."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "42 km são cerca de 26 milhas, mas o gabarito aponta a equivalência exata."
+      }
+    ],
+    "guarde": "Uma polegada é 2,54 cm; 12 formam um pé.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "5598a260bfa81c24",
+    "materia": "Matemática",
+    "gabarito": "D",
+    "cobra": "Proporção de troca.",
+    "caminho": [
+      "Cada 2 pães custam 10 embalagens: 5 por pão.",
+      "9 × 5 = 45."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Usa 2 embalagens por pão."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Daria 4 pães."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Daria 6 pães."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "45."
+      }
+    ],
+    "guarde": "Reduza a troca a uma unidade.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "a59fb60428010db4",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Área e arredondamento.",
+    "caminho": [
+      "5 × 15 = 75 m².",
+      "75/1,8 = 41,7: 42 telhas."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Não cobre tudo."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "42."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Excede o mínimo."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Excede o mínimo."
+      }
+    ],
+    "guarde": "Telhas inteiras: arredonde para cima.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "bd24a9e734ad5409",
+    "materia": "Matemática",
+    "gabarito": "A",
+    "cobra": "Expressões algébricas.",
+    "caminho": [
+      "Ovos em embalagens cheias mais a sobra.",
+      "30n + 21 e 24m + 14."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "Correta."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Subtrai a sobra."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Soma a sobra ao número de embalagens."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Subtrai do número de embalagens."
+      }
+    ],
+    "guarde": "Sobra se soma fora do produto.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
+  },
+  {
+    "h": "68b9ac3d8ba4c4b7",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Probabilidade simples.",
+    "caminho": [
+      "Um aluno entre 40: 1/40."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Usa o número do aluno como total."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "1/40."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Usa 15 casos favoráveis."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Probabilidade de número maior que 15."
+      }
+    ],
+    "guarde": "O número de chamada não muda a chance.",
+    "base": [
+      "Matemática do ensino médio: cálculo conferido com o gabarito oficial"
+    ]
   }
 ]

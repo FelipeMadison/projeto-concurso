@@ -93,3 +93,12 @@ export async function aplicarRespostas(respostas: RespostaCelular[], g: Gravacao
   }
   return resumo;
 }
+
+/** Pacotes de estudo para o celular (sem agendamento: la e so revisao rapida). */
+export const exportarCartoes = (meus: { id: string; materia: string; topico: string; frente: string; verso: string; nota: string }[]) =>
+  ({ tipo: "cartoes", versao: 1, cartoes: meus.map((c) => ({ id: c.id, materia: c.materia, frente: c.frente, verso: c.nota ? `${c.verso}\n\n${c.nota}` : c.verso })) });
+export const exportarLei = (l: { sigla: string; nome: string; artigos: [string, string][] }) => ({ tipo: "lei-seca", versao: 1, sigla: l.sigla, nome: l.nome, artigos: l.artigos });
+
+/** Endereco que vai no QR: a versao de celular publicada, apontando para este computador na rede local. */
+export const PWA = "https://felipemadison.github.io/projeto-concurso/";
+export const linkCelular = (t: { api_url: string; token: string }) => `${PWA}?sync=${encodeURIComponent(t.api_url)}&t=${encodeURIComponent(t.token)}`;

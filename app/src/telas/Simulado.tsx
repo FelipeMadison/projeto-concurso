@@ -1,7 +1,11 @@
 import { AREAS, AVISO, area, comparar } from "../apoio/notasCorte.ts";
+import { falhasDe } from "../apoio/correcao.ts";
+import { GerarCorrecao } from "../componentes/GerarCorrecao.tsx";
+import { porBloco } from "../nucleo/diagnosticoErro.ts";
+import { duracao } from "../nucleo/tempoMedio.ts";
 import { useState } from "react";
 import { guardar, lerGuardado } from "../apoio/guarda.ts";
-import { resultados } from "../nucleo/estado.ts";
+import { resultados, tempos } from "../nucleo/estado.ts";
 import { aplicarModelo, corrigirSimulado, lerModelos, modelo, problema, salvarModelo, type Modelo, type Nota, type Regra } from "../nucleo/simulado.ts";
 import type { Lida } from "../nucleo/tipos.ts";
 
@@ -78,6 +82,10 @@ function Regras({ p }: { p: Lida }) {
       {erro ? <p role="alert" className="erro">{erro}</p> : res && <>
         <p role="status" className={res.aprovado ? "visto bom" : "visto ruim"}><strong>{res.aprovado ? "Aprovado nestas regras." : "Não passou nestas regras."}</strong> {res.motivos.join(". ")}</p>
         <table className="tabela esquerda"><thead><tr><th scope="col">Bloco</th><th scope="col">Certas</th><th scope="col">Erradas</th><th scope="col">Em branco</th><th scope="col">Anuladas</th><th scope="col">Pontos</th><th scope="col">Aproveitamento</th><th scope="col">Situação</th></tr></thead><tbody>{res.blocos.map(linha)}{linha(res.geral)}</tbody></table>
+        <h3>Fadiga por bloco</h3>
+        <table className="tabela esquerda"><thead><tr><th scope="col">Bloco</th><th scope="col">Acertos</th><th scope="col">Aproveitamento</th><th scope="col">Tempo médio</th><th scope="col">Alerta</th></tr></thead>
+          <tbody>{porBloco(r.blocos, itens, tempos(p.eventos)).map((b) => <tr key={b.nome}><th scope="row">{b.nome}</th><td>{b.certas} de {b.total}</td><td>{num(100 * b.aproveitamento)}%</td><td>{b.tempoMedio ? duracao(b.tempoMedio) : "sem medida"}</td><td className={b.queda ? "visto ruim" : undefined}>{b.queda ? "Queda no final" : "—"}</td></tr>)}</tbody></table>
+        <GerarCorrecao rotulo="Transformar erros em Caderno + Cartões FSRS" nome={`Erros de ${c.nome}`.slice(0, 80)} falhas={falhasDe([p])} provas={[p]} />
         <ComparaCorte percentual={res.geral.percentual} />
         {res.fora > 0 && <p className="suave">{res.fora === 1 ? "1 questão ficou" : `${res.fora} questões ficaram`} fora dos blocos e não {res.fora === 1 ? "entrou" : "entraram"} na conta.</p>}
       </>}

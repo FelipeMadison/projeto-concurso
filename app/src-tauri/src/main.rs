@@ -1,10 +1,47 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+mod lan;
+
+#[tauri::command(async)]
+fn iniciar_troca_celular(app: AppHandle, troca: State<lan::Troca>, caderno_json: String) -> Res<lan::Info> {
+    let ip = lan::ip_local().map_err(|e| e.to_string())?;
+    troca.iniciar(ip, caderno_json, move |v| app.emit("respostas-celular", v).is_ok()).map_err(|e| e.to_string())
+}
+
+#[tauri::command(async)]
+fn parar_troca_celular(troca: State<lan::Troca>) { troca.parar(); }
+
 use nucleo::*;
 use serde_json::Value;
 use std::{path::PathBuf, sync::Mutex};
 use tauri::{ipc::Response, AppHandle, Emitter, Manager, State};
 use tauri_plugin_dialog::{DialogExt, MessageDialogKind};
 use tauri_plugin_updater::{Update, UpdaterExt};
+
+#[derive(serde::Serialize)]
+struct ArquivoPdf { nome: String, bytes: Vec<u8> }
+
+#[tauri::command(async)]
+fn ler_arquivos_pdf(caminhos: Vec<String>) -> Res<Vec<ArquivoPdf>> {
+    use std::io::Read;
+    const MAX: u64 = 200 << 20;
+    let mut restante = MAX;
+    caminhos.into_iter().map(|caminho| {
+        let p = PathBuf::from(caminho);
+        if !p.extension().is_some_and(|e| e.eq_ignore_ascii_case("pdf")) || !p.is_file() {
+            return Err("Escolha um arquivo PDF.".into());
+        }
+        let arquivo = std::fs::File::open(&p).map_err(|e| e.to_string())?;
+        let tamanho = arquivo.metadata().map_err(|e| e.to_string())?.len();
+        if tamanho > restante { return Err("O lote de PDFs excede 200 MiB.".into()); }
+        let mut bytes = Vec::with_capacity(tamanho as usize);
+        arquivo.take(tamanho + 1).read_to_end(&mut bytes).map_err(|e| e.to_string())?;
+        if bytes.len() as u64 != tamanho || !bytes.starts_with(b"%PDF-") {
+            return Err("PDF inválido ou alterado durante a leitura.".into());
+        }
+        restante -= tamanho;
+        Ok(ArquivoPdf { nome: p.file_name().unwrap().to_string_lossy().into_owned(), bytes })
+    }).collect()
+}
 
 #[derive(serde::Serialize)]
 struct Importados { documentos: Vec<Documento>, falhas: Vec<String> }
@@ -15,9 +52,28 @@ fn importar(app: AppHandle, b: State<Biblioteca>) -> Res<Option<Importados>> {
     #[cfg(debug_assertions)] // so em compilacao de teste: evita a janela nativa
     if let Ok(p) = std::env::var("CONCURSO_PDF_TESTE") { l = Some(p.split('|').map(PathBuf::from).collect()); }
     if l.is_none() { l = app.dialog().file().add_filter("PDF ou pacote de questões", &["pdf", "json"]).blocking_pick_files().map(|v| v.into_iter().filter_map(|f| f.into_path().ok()).collect()); }
-    let Some(l) = l else { return Ok(None) }; let mut r = Importados { documentos: vec![], falhas: vec![] };
-    for p in l { match b.importar(&p) { Ok(d) => r.documentos.push(d), Err(e) => r.falhas.push(format!("{}: {e}", p.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default())) } }
-    Ok(Some(r))
+    Ok(l.map(|caminhos| importar_lote(&b, caminhos, false)))
+}
+
+#[tauri::command(async)]
+fn importar_caminhos(b: State<Biblioteca>, caminhos: Vec<String>) -> Res<Importados> {
+    Ok(importar_lote(&b, caminhos.into_iter().map(PathBuf::from), true))
+}
+
+fn importar_lote(b: &Biblioteca, caminhos: impl IntoIterator<Item = PathBuf>, somente_pdf: bool) -> Importados {
+    let mut r = Importados { documentos: vec![], falhas: vec![] };
+    for caminho in caminhos {
+        let resultado = if somente_pdf && (!caminho.extension().is_some_and(|e| e.eq_ignore_ascii_case("pdf")) || !caminho.is_file()) {
+            Err("Escolha um arquivo PDF.".into())
+        } else {
+            b.importar(&caminho)
+        };
+        match resultado {
+            Ok(d) => r.documentos.push(d),
+            Err(e) => r.falhas.push(format!("{}: {e}", caminho.file_name().unwrap_or_default().to_string_lossy())),
+        }
+    }
+    r
 }
 /// Filtros do acervo que vem com o aplicativo. Origem e licenca em acervo/README.md.
 #[tauri::command(async)] fn acervo_indice(b: State<Biblioteca>) -> Res<Response> { b.acervo_indice().map(Response::new) }
@@ -165,7 +221,7 @@ fn instalar_versao(b: State<Biblioteca>, x: State<Baixada>) -> Res<()> {
 }
 
 fn main() {
-    tauri::Builder::default().plugin(tauri_plugin_dialog::init()).plugin(tauri_plugin_updater::Builder::new().build()).manage(Escolhida(Mutex::new(None))).manage(Achada(Mutex::new(None))).manage(Baixada(Mutex::new(None))).manage(AcervoEscolhido(Mutex::new(None)))
+    tauri::Builder::default().manage(lan::Troca::default()).plugin(tauri_plugin_dialog::init()).plugin(tauri_plugin_updater::Builder::new().build()).manage(Escolhida(Mutex::new(None))).manage(Achada(Mutex::new(None))).manage(Baixada(Mutex::new(None))).manage(AcervoEscolhido(Mutex::new(None)))
         .setup(|app| {
             #[allow(unused_mut)] let mut pasta = app.path().app_local_data_dir()?;
             #[cfg(debug_assertions)] if let Ok(p) = std::env::var("CONCURSO_DADOS_TESTE") { pasta = p.into(); }
@@ -193,6 +249,40 @@ fn main() {
             }
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![renomear_caderno, arquivar_caderno, acervo_raio_x, lei_incidencia, acervo_ineditas_topico, importar, acervo_indice, adotar, itens, montar, textos_de, comentario, imagem, material, procurar_lei, descartar, todos_eventos, guardar, indice, textos, procurar, ler_pdf, listar, criar, eventos, registrar, concluir, posicao, registrar_geral, gerais, protecao, ultima_copia, copiar, escolher_copia, restaurar, acervo_estado, baixar_acervo_aberto, escolher_acervo, usar_acervo, aplicar_pacote_acervo, voltar_acervo, procurar_versao, baixar_versao, instalar_versao])
+        .invoke_handler(tauri::generate_handler![iniciar_troca_celular, parar_troca_celular, ler_arquivos_pdf, renomear_caderno, arquivar_caderno, acervo_raio_x, lei_incidencia, acervo_ineditas_topico, importar, importar_caminhos, acervo_indice, adotar, itens, montar, textos_de, comentario, imagem, material, procurar_lei, descartar, todos_eventos, guardar, indice, textos, procurar, ler_pdf, listar, criar, eventos, registrar, concluir, posicao, registrar_geral, gerais, protecao, ultima_copia, copiar, escolher_copia, restaurar, acervo_estado, baixar_acervo_aberto, escolher_acervo, usar_acervo, aplicar_pacote_acervo, voltar_acervo, procurar_versao, baixar_versao, instalar_versao])
         .run(tauri::generate_context!()).expect("falha ao iniciar");
+}
+
+#[test]
+fn leitura_pdf_em_lote() {
+    let dir = std::env::temp_dir().join(uuid::Uuid::new_v4().to_string());
+    std::fs::create_dir(&dir).unwrap();
+    let caminho = |nome: &str| dir.join(nome).to_string_lossy().into_owned();
+    for nome in ["a.PDF", "b.pdf", "c.txt"] { std::fs::write(caminho(nome), b"%PDF-1.7").unwrap(); }
+    let l = ler_arquivos_pdf(vec![caminho("a.PDF"), caminho("b.pdf")]).unwrap();
+    assert_eq!(l.len(), 2);
+    assert_eq!(l[1].nome, "b.pdf");
+    assert_eq!(l[0].bytes, b"%PDF-1.7");
+    assert!(ler_arquivos_pdf(vec![caminho("c.txt")]).is_err());
+    std::fs::File::create(caminho("grande.pdf")).unwrap().set_len((200 << 20) + 1).unwrap();
+    assert!(ler_arquivos_pdf(vec![caminho("grande.pdf")]).is_err());
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn importar_lote_preserva_pdfs_e_informa_falhas() {
+    let dir = std::env::temp_dir().join(uuid::Uuid::new_v4().to_string());
+    let b = Biblioteca::abrir(&dir).unwrap();
+    let caminhos = ["um.PDF", "pacote.json", "ruim.pdf", "dois.pdf"].map(|nome| dir.join(nome));
+    for (p, dados) in caminhos.iter().zip(["%PDF-1.4", "{}", "invalido", "%PDF-1.7"]) {
+        std::fs::write(p, dados).unwrap();
+    }
+    let lote = importar_lote(&b, caminhos.clone(), true);
+    assert_eq!(lote.documentos.len(), 2);
+    assert_eq!(lote.falhas.len(), 2);
+    assert!(lote.falhas[0].starts_with("pacote.json:"));
+    assert!(lote.falhas[1].starts_with("ruim.pdf:"));
+    assert_eq!(importar_lote(&b, [caminhos[1].clone()], false).documentos.len(), 1);
+    drop(b);
+    std::fs::remove_dir_all(dir).unwrap();
 }

@@ -45,7 +45,7 @@ const Dado = ({ campo, valor, filtrar }: { campo: Parameters<Filtra>[0]; valor: 
 const Ficha = ({ t, filtrar }: { t: Texto; filtrar?: Filtra }) => { const l = ([["Ano", "ano", t.ano], ["Banca", "banca", t.banca], ["Órgão", "orgao", t.orgao], ["Prova", "prova", t.prova]] as const).filter(([, , v]) => v); return l.length ? <p className="ficha">{l.map(([n, c, v]) => <span key={n}><b>{n}:</b> <Dado campo={c} valor={String(v)} filtrar={filtrar} /></span>)}</p> : null; };
 
 /** Cabecalho e enunciado, iguais em todas as telas. */
-export function Corpo({ t, sha, ordem, titulo, apoioVisto, extra, filtrar }: { t: Texto; sha: string; ordem: number; titulo?: string; apoioVisto?: boolean; extra?: ReactNode; filtrar?: Filtra }) {
+export function Corpo({ t, sha, ordem, titulo, apoioVisto, extra, filtrar, enunciado }: { enunciado?: ReactNode; t: Texto; sha: string; ordem: number; titulo?: string; apoioVisto?: boolean; extra?: ReactNode; filtrar?: Filtra }) {
   const [original, setOriginal] = useState(false), [apoio, setApoio] = useState(!apoioVisto), fotos = t.imagens ?? [], mostrar = original || (t.figura && !fotos.length), dizer = `Questão ${t.questao} como está na prova`;
   // sem texto de alternativas, as letras sozinhas so fazem sentido com a imagem
   const semAlternativas = !t.ce && !t.alternativas.length && <p className="suave">Alternativas disponíveis na imagem original da prova.</p>;
@@ -56,7 +56,7 @@ export function Corpo({ t, sha, ordem, titulo, apoioVisto, extra, filtrar }: { t
       {fotos.length > 0 && <figure className="original">{fotos.map((i) => <Figura key={i} id={i} nome={t.enunciado || dizer} />)}</figure>}
       {fotos.length > 0 ? <details className="menor"><summary>Ver em texto</summary>{t.soImagem && <p className="suave">O texto pode ter falhas. Na dúvida, vale a imagem.</p>}{t.apoio && <p className="enunciado">{t.apoio}</p>}<p className="enunciado">{t.enunciado}</p>{semAlternativas}</details> : <>
       {t.apoio && <details className="apoio" open={apoio} onToggle={(e) => setApoio(e.currentTarget.open)}><summary>Texto de apoio</summary><p>{t.apoio}</p></details>}
-      {t.enunciado && <p className="enunciado">{t.enunciado}</p>}</>}
+      {t.enunciado && (enunciado ?? <p className="enunciado">{t.enunciado}</p>)}</>}
       {!mostrar && t.figuras.map((a, i) => <Recorte key={i} sha={sha} area={a} nome={`Figura da questão ${t.questao}`} />)}
       {mostrar && t.areas.length > 0 && <figure className="original"><figcaption>Como está na prova</figcaption>{t.areas.map((a, i) => <Recorte key={i} sha={sha} area={a} nome={dizer} />)}</figure>}
       {!fotos.length && mostrar && t.areas.length > 0 && semAlternativas}

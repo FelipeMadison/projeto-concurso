@@ -25,7 +25,22 @@ _BLOCO = re.compile(
     r"INSTRUÇÕES PARA A REDAÇÃO\s+1\b|"
     r"RASCUNHO PROVA DISCURSIVA\b|Direction:\s*Consider text [IVX]+ to answer)", re.I,
 )
-_NOTA = re.compile(r"\s+(?=Note e adote\s*:)", re.I)
+_NOTA = re.compile(r"\s+(?=(?i:Note e adote\s*:)|NOTE E ADOTE\b)")
+# Cabeçalho corrente ou instrução do próximo bloco que vazou para uma alternativa.
+_VAZAMENTO = re.compile(
+    r"\s+(?:(?:\d{1,3}\s+)?(?:•\s*)?(?:(?:\d{4})?(?:ENEM20\d\d)+\s*)?"
+    r"(?:LINGUAGENS, CÓDIGOS|CIÊNCIAS HUMANAS|CIÊNCIAS DA NATUREZA|MATEMÁTICA)[^•]{0,40}?TECNOLOGIAS(?: E REDAÇÃO)?"
+    r"(?=\s*•\s*\d[ºª]\s*DIA|\s+Questões de \d)|"
+    r"(?<=[.!?] )Questões de \d+ a \d+(?:\s*\((?i:opção \w+)\))?\s*$|"
+    r"(?:(?:Instruç(?:ão|ões):|Sobre isso,|Nesse sentido,)\s*)?(?:"
+    r"(?i:leia os? textos?\b[^?]{0,90}?\brespond(?:er|a)\b[^?]{0,20}?quest(?:ão|ões)(?:(?:\s+de)?\s*$|\s+(?:de\s+)?(?:(?:números?|nos|n[º°]s?\.?)\s+)?\d))|"
+    r"(?i:textos? para as quest[õo]es\s+(?:de\s+)?(?:números?\s+)?\d)|"
+    r"Para as quest[õo]es\s+(?:de\s+)?\d+[^?.]{0,12}?, leia o texto|"
+    r"Para responder (?:[àa] )?quest[ãa]o \d+, leia o texto|"
+    r"Directions:\s*Read|INSTRUÇÕES PARA A REDAÇÃO\s*(?:1\b|•)|"
+    r"Desempenho dos [Cc]andidatos\b|Objetivo da Questão\b|Leia o texto a seguir:\s*$)|"
+    r"(?:Sobre isso|Nesse sentido),\s*leia o Texto \d)"
+)
 _OPCAO = re.compile(r"(?<!\S)([A-E])\s*\([ \t]*(?:\)|J(?=[a-z]))[ \t]*")
 _ESPACOS = re.compile(r"[ \t]+")
 _SEPARADOR = re.compile(r"#{5,}")
@@ -82,6 +97,7 @@ def higienizar(q):
                              a[:rodape.start()], 1)[0]
         if len(a) >= 12:
             a = _RODAPE.split(a, 1)[0]
+        a = _VAZAMENTO.split(a, 1)[0]
         if i == len(alts) - 1:
             if "#####" in a and (pdf or re.search(r"\s#{5,}(?:\s*$|\s+Texto para as quest)", a, re.I)):
                 a = a.split("#####", 1)[0]
@@ -90,11 +106,11 @@ def higienizar(q):
                 tamanhos = sorted(map(len, alts[:-1]))
                 if len(original) > 3.5 * tamanhos[len(tamanhos) // 2]:
                     a = re.split(r"\s+(?:Objetivo da Questão|Desempenho dos candidatos)\s+", a, 1)[0]
-            if m := _NOTA.search(a):
-                nota = limpar_texto(a[m.end():], pdf)
-                if nota not in e:
-                    e += "\n\n" + nota
-                a = a[:m.start()]
+        if m := _NOTA.search(a):
+            nota = limpar_texto(a[m.end():], pdf)
+            if nota not in e:
+                e += "\n\n" + nota
+            a = a[:m.start()]
         limpas.append(limpar_texto(a, pdf) or original)
     q["enunciado"] = e or q["enunciado"]
     q["alternativas"] = limpas

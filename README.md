@@ -19,6 +19,8 @@
 - **Questões, Busca e Raio-X:** importa provas em PDF ou carrega um banco de questões (como o `acervo-aberto.db` disponível na página de releases), com busca ranqueada (`BM25`), frases exatas, 6 grupos globais de matérias, filtro por assunto, **384 resoluções comentadas**, **Raio-X da banca** (com seu acerto pessoal por assunto) e **"Treinar este conceito"**.
 - **Revisão FSRS, Anki e Ciclo de Estudos:** revisão espaçada **FSRS** com 4 botões (`Errei`, `Difícil`, `Bom`, `Fácil`), 1 clique erro → cartão, exportação/importação **Anki `.apkg`** com progresso e tags, **Ciclo de Estudos** com Pomodoro (25/40/50 min) e modelos prontos, **Simulado com templates e pesos por bloco** e **Caderno de Erros imprimível**.
 - **Redação:** 22 guias por prova, 288 redações reais analisadas, 16 estruturas coringas, regras de 154 editais, editor com cronômetro e comparação entre versões.
+- **Modo prova e diagnóstico:** modo foco (`F`), grade rápida por número, marca-texto com palavras de pegadinha, `M` para revisar depois; no Simulado, desempenho e tempo por bloco; em Desempenho, "Onde você mais perde ponto" com caderno e cartões gerados dos erros.
+- **Celular (PWA, sem internet):** Questões, Cartões e Lei Seca; na mesma rede Wi-Fi, o caderno vai por QR Code e as respostas voltam em um toque. Funciona no Chrome (que pede permissão de rede local); em navegadores sem esse acesso, como o Safari, use o arquivo.
 - **Backup cifrado `.concurso`:** exporta e restaura tudo entre computadores (respostas, ciclo, grifos, cartões próprios, regras de simulado, FSRS, tema e tamanho da letra).
 
 ## Instalar

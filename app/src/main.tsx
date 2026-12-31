@@ -1,3 +1,5 @@
+import { importarSoltos, ondeSoltar } from "./apoio/soltar.ts";
+import { OndePerde } from "./componentes/OndePerde.tsx";
 import { TempoMedio } from "./componentes/TempoMedio.tsx";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -81,6 +83,10 @@ function Inicio() {
   // aplicativo aberto de um dia para o outro: refaz a conta ao voltar para a janela
   useEffect(() => { const f = () => setHora((n) => n + 1); addEventListener("focus", f); return () => removeEventListener("focus", f); }, []);
   const voltar = () => { setTela(""); setAberto(null); setNovo(null); setLendo(null); esquecerTextos(); void carregar(); };
+  // PDFs soltos em qualquer tela do aplicativo entram pela mesma porta do botao
+  const [sobrePdf, setSobrePdf] = useState(false), receberSoltos = useRef<(c: string[]) => void>(() => {});
+  useEffect(() => ondeSoltar(setSobrePdf, (c) => receberSoltos.current(c)), []);
+  useEffect(() => { document.body.classList.toggle("soltando", sobrePdf); }, [sobrePdf]);
   if (aberto) return <Prova key={aberto.caderno.id} caderno={aberto.caderno} inicio={aberto.questao} sair={voltar} />;
   if (tela === "copia") return <Copia voltar={voltar} />;
   if (tela === "restaurar") return <Restaurar arquivo={arquivo} voltar={() => { hidratar.current = true; voltar(); }} />;
@@ -95,6 +101,7 @@ function Inicio() {
   if (novo) return <Novo doc={novo} anterior={dados?.provas.find((p) => p.caderno.sha === novo.sha)?.caderno} cancelar={voltar} criado={async (id, abrir) => { if (!abrir) { setAba("provas"); voltar(); return; } const c = (await api.listar()).find((x) => x.id === id); setNovo(null); if (c) setAberto({ caderno: c }); else voltar(); }} />;
   const tentar = async (f: () => Promise<void>) => { setErro(""); setOcupado(true); try { await f(); } catch (e) { setErro(String(e)); } setOcupado(false); };
   const adicionar = () => tentar(async () => { const d = await api.importar(); if (d) setLendo(d); });
+  receberSoltos.current = (c) => void tentar(async () => setLendo(await importarSoltos(c)));
   /** Atualiza so a prova respondida. Prova do acervo entra aqui na primeira resposta. */
   const mudou = async (p: Lida, eventos: Evento[]) => {
     const id = p.caderno.id, nova = !dados!.provas.some((x) => x.caderno.id === id); let { caderno, iguais } = p;
@@ -134,7 +141,7 @@ function Inicio() {
             <Hoje provas={ativas} gerais={dados.gerais} fazer={fazer} gravado={gravado} lista={{ minhas: new Set(ativas.filter((p) => propria(p, dados.base)).map((p) => p.caderno.id)), materias: new Set(t.col.materia.nomes.map(igual)), questoes: t.total }} />
             <AvisoRevisao s={rever} gerais={dados.gerais} gravarGeral={gravarGeral} />
             <Edital gerais={dados.gerais} gravarGeral={gravarGeral} resolver={resolverAssunto} estudar={verMaterial} raioX={verRaioX} />
-          </> : aba === "ciclo" ? <Ciclo gerais={dados.gerais} materias={t.col.materia.nomes} /> : aba === "raiox" ? <RaioX t={t} inicio={raioXDe} resolver={resolverRaioX} /> : aba === "materiais" ? <Estudar gerais={dados.gerais} gravarGeral={gravarGeral} resolver={resolverAssunto} inicio={material} /> : aba === "redacao" ? <Redacao gerais={dados.gerais} gravarGeral={gravarGeral} /> : aba === "provas" ? <Provas t={t} provas={dados.provas} ocupado={ocupado} adicionar={() => void adicionar()} abrir={(caderno) => setAberto({ caderno })} mudou={() => void carregar()} /> : aba === "progresso" ? <><h1>Desempenho</h1>{praticado.length > 0 && <Evolucao p={geralDe} />}<Constancia provas={dados.provas} gerais={dados.gerais} /><PorMateria provas={dados.provas} resolver={resolver} /><TempoMedio t={t} provas={dados.provas} />{quadro && <PorGrupo t={t} quadro={quadro} resolver={resolverPor} />}<Motivos provas={dados.provas} /><CadernoErros provas={dados.provas} /></> : <>
+          </> : aba === "ciclo" ? <Ciclo gerais={dados.gerais} materias={t.col.materia.nomes} /> : aba === "raiox" ? <RaioX t={t} inicio={raioXDe} resolver={resolverRaioX} /> : aba === "materiais" ? <Estudar gerais={dados.gerais} gravarGeral={gravarGeral} resolver={resolverAssunto} inicio={material} /> : aba === "redacao" ? <Redacao gerais={dados.gerais} gravarGeral={gravarGeral} /> : aba === "provas" ? <Provas t={t} provas={dados.provas} ocupado={ocupado} adicionar={() => void adicionar()} abrir={(caderno) => setAberto({ caderno })} mudou={() => void carregar()} /> : aba === "progresso" ? <><h1>Desempenho</h1>{praticado.length > 0 && <Evolucao p={geralDe} />}<Constancia provas={dados.provas} gerais={dados.gerais} /><PorMateria provas={dados.provas} resolver={resolver} /><TempoMedio t={t} provas={dados.provas} />{quadro && <PorGrupo t={t} quadro={quadro} resolver={resolverPor} />}<OndePerde t={t} provas={dados.provas} /><Motivos provas={dados.provas} /><CadernoErros provas={dados.provas} /></> : <>
             <h1>Ajustes</h1>
             <section className="cartao" aria-labelledby="t-copia"><h2 id="t-copia">Cópia de segurança</h2>
               <p className="suave">{ultima ? `Última cópia: ${new Date(ultima).toLocaleString("pt-BR", { dateStyle: "long", timeStyle: "short" })}.` : ultima === undefined ? "Não foi possível ver a data da última cópia." : "Você ainda não fez nenhuma. Se este computador falhar, suas respostas se perdem."}</p>

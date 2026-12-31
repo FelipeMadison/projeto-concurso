@@ -29,3 +29,14 @@ test("placar e exportação levam só o que foi respondido", () => {
   assert.equal(x.tipo, "respostas-caderno");
   assert.deepEqual(x.respostas.map((i) => [i.numero, i.marcada, i.acerto]), [[1, "D", true], [2, "A", false]]);
 });
+
+test("cartões e lei seca: aceita o formato exportado e recusa o resto", async () => {
+  const { lerCartoes, lerLei, lerSync, tipoDe } = await import("./logica.js");
+  assert.equal(tipoDe(JSON.stringify({ tipo: "cartoes" })), "cartoes");
+  assert.throws(() => lerCartoes(JSON.stringify({ tipo: "cartoes", cartoes: [] })));
+  assert.throws(() => lerLei(JSON.stringify({ tipo: "lei-seca", sigla: "X", nome: "Y", artigos: [[1]] })));
+  assert.equal(lerSync(""), null);
+  assert.equal(lerSync("?sync=javascript:alert(1)&t=a"), null);
+  assert.equal(lerSync("?sync=http://10.0.0.2:1"), null);
+  assert.equal(lerSync("?sync=https://exemplo.com&t=a"), null);
+});
