@@ -13,7 +13,7 @@ const certeza = (n: number) => CONFIANCA.find(([v]) => v === n)?.[1] ?? "Não in
 export function OndePerde({ t, provas }: { t: Tabela; provas: Lida[] }) {
   const falhas = useMemo(() => falhasDe(provas, t), [t, provas]), grupos = useMemo(() => ondePerde(falhas), [falhas]);
   return (
-    <section className="secao" aria-labelledby="t-perde">
+    <section className="cartao" aria-labelledby="t-perde">
       <h2 id="t-perde">Onde você mais perde ponto</h2>
       {!grupos.length ? <p className="suave">Ainda não há erros corrigidos. Resolva questões e o cruzamento aparece aqui.</p> : <>
         <div className="rolagem" role="region" aria-label="Erros cruzados" tabIndex={0}><table className="tabela esquerda"><thead><tr><th scope="col">Matéria</th><th scope="col">Motivo</th><th scope="col">Certeza</th><th scope="col">Tempo</th><th scope="col">Erros</th></tr></thead>

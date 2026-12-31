@@ -9,7 +9,7 @@ export const aplicarAparencia = () => { const d = document.documentElement.datas
 
 export function Aparencia() {
   const [, setVez] = useState(0), por = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* sem espaco: vale so agora */ } aplicarAparencia(); sincronizar(k); setVez((n) => n + 1); };
-  const grupo = (k: string, nome: string, l: readonly (readonly [string, string])[]) => <fieldset className="dias"><legend>{nome}</legend><div>{l.map(([v, t]) => <label key={v} className="escolha"><input type="radio" name={k} checked={ler(k, l) === v} onChange={() => por(k, v)} /><span>{t}</span></label>)}</div></fieldset>;
+  const grupo = (k: string, nome: string, l: readonly (readonly [string, string])[]) => <fieldset className="dias"><legend>{nome}</legend><div>{l.map(([v, t]) => <label key={v} className="escolha"><input type="radio" name={k} checked={ler(k, l) === v} onChange={() => { if (document.startViewTransition) document.startViewTransition(() => por(k, v)); else por(k, v); }} /><span>{t}</span></label>)}</div></fieldset>;
   return <section className="cartao"><h2>Aparência</h2>{grupo("letra", "Tamanho da letra", LETRAS)}{grupo("tema", "Cores", TEMAS)}</section>;
 }
 

@@ -37,6 +37,7 @@ import { agendamento, ajustesDoDia, hidratarGuardado, lerGuardado } from "./apoi
 import { agenda as agendaCartoes } from "./nucleo/cartoes.ts";
 import { dia } from "./nucleo/revisao.ts";
 import { EVENTO_FALHA, ouVazio } from "./apoio/falhas.ts";
+import { Icone } from "./componentes/Icone.tsx";
 import { Logo } from "./componentes/Logo.tsx";
 import { CarregarAcervo } from "./componentes/Acervo.tsx";
 import "./estilos/estilo.css";
@@ -129,7 +130,7 @@ function Inicio() {
         {naoSalvo && <div role="alert" className="aviso-linha forte"><p>{naoSalvo}</p><button onClick={() => setNaoSalvo("")}>Entendi</button></div>}
         {protecao?.recuperada && !ciente && <div role="alert" className="aviso-linha forte"><p>O arquivo dos seus dados estava com problema. O aplicativo voltou para a cópia automática de {new Date(protecao.recuperada + "T12:00").toLocaleDateString("pt-BR", { day: "numeric", month: "long" })}. O que você respondeu depois dela pode faltar. O arquivo antigo foi guardado.</p><button onClick={() => setCiente(true)}>Entendi</button></div>}
         {dados && !dados.base.acervo && !falhas.length && !semBoasVindas && aba === "questoes" && <section className="acolhida" aria-labelledby="acolhida-titulo">
-          <button type="button" className="fechar discreto" aria-label="Fechar" title="Fechar" onClick={fecharBoasVindas}>×</button>
+          <button type="button" className="fechar discreto" aria-label="Fechar" title="Fechar" onClick={fecharBoasVindas}><Icone nome="fechar" /></button>
           <Logo tamanho={56} />
           <div><h2 id="acolhida-titulo">Boas-vindas! Vamos carregar suas questões</h2>
             <p>O arquivo de questões não está neste computador. Materiais e Redação já funcionam; para resolver questões, escolha um caminho:</p>

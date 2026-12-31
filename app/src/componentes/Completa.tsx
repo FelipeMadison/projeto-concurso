@@ -1,3 +1,4 @@
+import { Icone } from "./Icone.tsx";
 import { limitar } from "../nucleo/tela.ts";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { api } from "../apoio/api.ts";
@@ -94,7 +95,7 @@ export function Opcoes({ opcoes, escolha, mudar, travada, certa, naoSei, riscada
   const nome = useId();
   return (
     <fieldset className="alternativas" disabled={travada}><legend className="oculto">Alternativas</legend>
-      {opcoes.map(([l, x]) => <label key={l} className={certa ? (l === certa ? "certa" : l === escolha ? "errada" : "") : riscadas?.has(l) ? "riscada" : ""}><input type="radio" name={nome} value={l} checked={escolha === l} onChange={() => mudar(l)} /><span className="letra">{l}</span><span className="texto">{x || <span className="suave">Alternativa {l}</span>}{certa === l && <small> Resposta certa</small>}{certa && certa !== l && escolha === l && <small> Sua resposta</small>}</span>{riscar && !travada && <button type="button" className="riscar" aria-pressed={!!riscadas?.has(l)} aria-label={`Riscar a alternativa ${l}`} title="Riscar" onClick={(e) => { e.preventDefault(); riscar(l); }}>✕</button>}</label>)}
+      {opcoes.map(([l, x]) => <label key={l} className={certa ? (l === certa ? "certa" : l === escolha ? "errada" : "") : riscadas?.has(l) ? "riscada" : ""}><input type="radio" name={nome} value={l} checked={escolha === l} onChange={() => mudar(l)} /><span className="letra">{l}</span><span className="texto">{x || <span className="suave">Alternativa {l}</span>}{certa === l && <small> Resposta certa</small>}{certa && certa !== l && escolha === l && <small> Sua resposta</small>}</span>{riscar && !travada && <button type="button" className="riscar" aria-pressed={!!riscadas?.has(l)} aria-label={`Riscar a alternativa ${l}`} title="Riscar" onClick={(e) => { e.preventDefault(); riscar(l); }}><Icone nome="fechar" tamanho={16} /></button>}</label>)}
       {naoSei && <label><input type="radio" name={nome} checked={escolha === null} onChange={() => mudar(null)} /><span className="letra">?</span><span className="texto">Não sei</span></label>}
     </fieldset>
   );

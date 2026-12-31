@@ -1,3 +1,4 @@
+import { Icone } from "../componentes/Icone.tsx";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { api } from "../apoio/api.ts";
 import type { Resultado } from "../nucleo/estado.ts";
@@ -37,7 +38,7 @@ export function FormMaterias({ c, atuais, cancelar, salvar, mudou }: { c: Config
           <input ref={i === linhas.length - 1 ? nova : undefined} aria-label={`Nome da matéria ${i + 1}`} list="nomes-materias" maxLength={80} value={l.nome} onChange={(e) => muda(i, { nome: e.target.value })} />
           <input aria-label={`Primeira questão da matéria ${i + 1}`} inputMode="numeric" value={l.de} onChange={(e) => muda(i, { de: e.target.value })} />
           <input aria-label={`Última questão da matéria ${i + 1}`} inputMode="numeric" value={l.ate} onChange={(e) => muda(i, { ate: e.target.value })} />
-          <button type="button" aria-label={`Remover ${l.nome.trim() || `a matéria ${i + 1}`}`} onClick={() => { setErro(""); setLinhas(linhas.filter((_, j) => j !== i)); somar.current?.focus(); }}>×</button>
+          <button type="button" aria-label={`Remover ${l.nome.trim() || `a matéria ${i + 1}`}`} onClick={() => { setErro(""); setLinhas(linhas.filter((_, j) => j !== i)); somar.current?.focus(); }}><Icone nome="fechar" tamanho={16} /></button>
         </div>)}
         <button ref={somar} type="button" disabled={linhas.length >= 60} onClick={() => { focar.current = true; const n = Math.max(c.primeira - 1, ...linhas.map((l) => Number(l.ate) || 0)) + 1; setLinhas([...linhas, { k: k.current++, nome: "", de: n < c.primeira + c.quantidade ? String(n) : "", ate: "" }]); }}>Adicionar matéria</button>
       </fieldset>

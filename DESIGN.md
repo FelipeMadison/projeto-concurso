@@ -75,5 +75,16 @@ Mesma linguagem. Ainda não foi aprovada pelo usuário.
 - Opção de ligar e desligar é caixa simples. O fundo azul fica só para escolha entre alternativas.
 - "Ainda não há versão publicada" é aviso neutro, não erro.
 
+## Mudança de acabamento e movimento, 31/12/2026
+Mesma linguagem e as mesmas cores nos três temas. Aprovada pelo usuário em 31/12/2026.
+
+- Um só vocabulário de estado: passar o mouse clareia, apertar escurece e encolhe pouco, escolher preenche. Com movimento reduzido só a cor muda.
+- A linha do cabeçalho e o fundo das vistas deslizam até a opção escolhida. O cabeçalho fica em uma linha só na janela de 1280 px.
+- Alternativa: a letra se preenche do centro ao escolher; no acerto, um anel sai dela. A correção traz primeiro o veredito e depois as ações, em cinza.
+- Movimento entre 150 e 280 ms, sem mola; barras de progresso e o anel do acerto podem ir até 600 ms.
+- Ícones são desenhos em `Icone.tsx`, não caracteres. Listas que abrem outra tela têm seta à direita.
+- O conteúdo não se desloca de lado entre áreas com e sem barra de rolagem.
+- No celular (`app/mobile`), a alternativa errada marcada agora fica vermelha; antes ficava com a borda de escolhida.
+
 ## Preservar
 Foco visível, uso só com teclado, contraste AA, nenhuma pista do gabarito antes da hora e nenhum aviso de dívida ou culpa.

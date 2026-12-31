@@ -192,8 +192,7 @@ function Notas({ caderno, refazer, ver, versao: escolhida, setVersao, c, eventos
   const serve: Record<typeof quais, (i: Resultado["itens"][number]) => boolean> = { rever: (i) => i.situacao === "erro" || i.situacao === "branco", erro: (i) => i.situacao === "erro", branco: (i) => i.situacao === "branco", duvida, anulada: (i) => i.situacao === "anulada", todas: () => true };
   const itens = r.itens.filter(serve[quais]), novo0 = lista[lista.length - 1], refaz = novo0.itens.filter((i) => i.gabarito !== null && (quais === "duvida" ? duvida(i) : serve.rever(i)));
   return (
-    // .notas tambem estiliza os botoes de revisao (grade de 4 colunas); aqui o resultado e uma coluna so.
-    <div className="notas" style={{ gridTemplateColumns: "minmax(0, 1fr)", maxWidth: 760 }}>
+    <div className="notas" style={{ maxWidth: 760 }}>
       <h2>Resultado</h2>
       {lista.length > 1 && <label>Gabarito <select value={versao} onChange={(e) => setVersao(Number(e.target.value))}>{lista.map((x) => <option key={x.versao} value={x.versao}>{x.versao}º, de {new Date(x.criadoEm).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}</option>)}</select></label>}
       <p className="nota"><strong>{numero(r.nota)}</strong> de {numero(r.maximo)}{r.maximo > 0 && r.nota >= 0 && <span> · {Math.round((100 * r.nota) / r.maximo)}%</span>}</p>

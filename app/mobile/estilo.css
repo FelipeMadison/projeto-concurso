@@ -38,3 +38,18 @@ button.largo { width: 100%; margin-top: .75rem; }
 input[type="search"] { font: inherit; width: 100%; min-height: 44px; padding: .5rem .75rem; margin-top: .5rem; border: 1px solid var(--borda); border-radius: .6rem; background: var(--papel); color: var(--texto); }
 .verso { border-top: 2px solid var(--borda); padding-top: .75rem; }
 .artigo { border-bottom: 1px solid var(--borda); padding-bottom: .75rem; }
+
+/* toque, escolha e correcao: mesmas cores, resposta na hora; so o tamanho depende do movimento */
+button, label { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button:active:not(:disabled), label:has(input:enabled):active { background: color-mix(in srgb, var(--certo) 14%, var(--papel)); }
+button.principal:active:not(:disabled), button[aria-pressed="true"]:active { background: #2fcf97; }
+label:has(input:checked) { background: color-mix(in srgb, var(--texto) 6%, var(--papel)); }
+label.certa, label.certa:has(input:checked) { border-color: var(--certo); background: color-mix(in srgb, var(--certo) 12%, var(--papel)); }
+label.errada, label.errada:has(input:checked) { border-color: var(--erro); background: color-mix(in srgb, var(--erro) 12%, var(--papel)); }
+.abas button { padding-inline: .5rem; }
+.abas button[aria-current="page"] { background: color-mix(in srgb, var(--certo) 12%, var(--papel)); }
+@media (prefers-reduced-motion: no-preference) {
+  button, label { transition: background-color .15s, border-color .15s, color .15s, scale .2s cubic-bezier(.16, 1, .3, 1); }
+  button:active:not(:disabled) { scale: .97; transition-duration: .05s; }
+  label:has(input:enabled):active { scale: .99; }
+}

@@ -11,7 +11,7 @@ export function TempoMedio({ t, provas }: { t: Tabela; provas: Lida[] }) {
     return [...tempos(p.eventos)].map(([q, ms]) => ({ materia: t.col.materia.nomes[t.col.materia.v[t.lugar.get(`${p.caderno.id} ${q}`) ?? -1]] ?? materiaDe(f, q) ?? SEM, ms }));
   })), [t, provas]);
   return (
-    <section aria-labelledby="t-tempo">
+    <section className="cartao" aria-labelledby="t-tempo">
       <h2 id="t-tempo">Tempo por questão</h2>
       {!geral ? <p className="suave">Ainda não há tempo medido. Ele é contado quando você responde uma questão com o aplicativo em uso.</p> : <>
         <p>Em média, <strong>{duracao(geral.media)}</strong> por questão ({geral.questoes.toLocaleString("pt-BR")} {geral.questoes === 1 ? "medida" : "medidas"}).</p>
