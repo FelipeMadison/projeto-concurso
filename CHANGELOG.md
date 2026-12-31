@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 1.0.2 (31/12/2026)
+- **Acabamento visual em todo o aplicativo, com as mesmas cores:** botões, abas e alternativas respondem ao clique; a linha do cabeçalho e o fundo das abas deslizam até a opção escolhida; janelas, filtros e a troca de tema têm transição suave. Com movimento reduzido no Windows, só a cor muda.
+- **Correções visuais:** cabeçalho em uma linha na janela padrão, conteúdo sem deslocamento ao trocar de área, "Você acertou" ou "Você errou" antes das ações, abas da Redação em uma linha, tabelas e campos alinhados e ícones desenhados.
+- **Celular:** a alternativa errada que você marcou agora fica vermelha.
+- As questões são as mesmas da 1.0.1.
+
 ## 1.0.1 (31/12/2026)
 - **Varredura visual e higienização profunda das alternativas e enunciados:** corrigidos vazamentos grudados sem espaço (ex.: `unProcesso Seletivo EFOMM/...`), cabeçalhos no meio de enunciados, tabelas de constantes coladas (`QUÍMICA Constantes`, `FÍSICA Constantes`), parênteses/colchetes/chaves corrompidos (`ቄ`/`ቅ` → `{`/`}`, glifos etíopes reduzidos de 411 para 89) e artefatos OCR (`|-` → `1-`). **382 questões** higienizadas no `acervo-completo.db` (`ordem 9`) e **30** no `acervo-aberto.db` (`ordem 4`), com delta `.pcq` de **14,48 MB** validado byte-a-byte.
 - **Blindagem de exibição e correção visual nas alternativas:** `limparTexto.ts` endurecido na tela contra cabeçalhos colados e símbolos quebrados; `"Ver em texto"` exibe aviso claro para consultar a imagem original quando houver caractere ilegível (`\ufffd` — confirmado que 100% das 2.233 questões com `\ufffd` possuem imagem vinculada); corrigido o alinhamento lateral da barra de hover/seleção das alternativas e do botão `×` nos 3 temas (contraste > 5:1).
