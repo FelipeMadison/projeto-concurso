@@ -1,3 +1,4 @@
+import { AREAS, AVISO, area, comparar } from "../apoio/notasCorte.ts";
 import { useState } from "react";
 import { guardar, lerGuardado } from "../apoio/guarda.ts";
 import { resultados } from "../nucleo/estado.ts";
@@ -10,6 +11,18 @@ function regras(): Record<string, Regra> { try { const x = JSON.parse(lerGuardad
 const valida = (r: Regra | undefined) => (r && Array.isArray(r.blocos) && !problema(r) ? r : null);
 
 /** Aprovacao por blocos, com os pesos e minimos do edital, sobre uma prova ja corrigida. */
+/** Comparativo discreto do aproveitamento liquido com a faixa estimada de uma area. */
+export function ComparaCorte({ percentual }: { percentual: number }) {
+  const [id, setId] = useState(() => { try { return localStorage.getItem("corte-area") ?? ""; } catch { return ""; } }), a = area(id);
+  return (
+    <div className="menor">
+      <label>Comparar com a área<select value={a ? id : ""} onChange={(e) => { setId(e.target.value); try { localStorage.setItem("corte-area", e.target.value); } catch { /* sem armazenamento, so nao lembra */ } }}>
+        <option value="">Nenhuma</option>{AREAS.map((x) => <option key={x.id} value={x.id}>{x.nome}</option>)}</select></label>
+      {a && <><p role="status">{comparar(percentual, a).texto}</p><p className="suave">{AVISO}</p></>}
+    </div>
+  );
+}
+
 export function SimuladoBlocos({ provas }: { provas: Lida[] }) {
   const corrigidas = provas.filter((p) => resultados(p.caderno.config, p.eventos).length), [id, setId] = useState("");
   const p = corrigidas.find((x) => x.caderno.id === id);
@@ -65,6 +78,7 @@ function Regras({ p }: { p: Lida }) {
       {erro ? <p role="alert" className="erro">{erro}</p> : res && <>
         <p role="status" className={res.aprovado ? "visto bom" : "visto ruim"}><strong>{res.aprovado ? "Aprovado nestas regras." : "Não passou nestas regras."}</strong> {res.motivos.join(". ")}</p>
         <table className="tabela esquerda"><thead><tr><th scope="col">Bloco</th><th scope="col">Certas</th><th scope="col">Erradas</th><th scope="col">Em branco</th><th scope="col">Anuladas</th><th scope="col">Pontos</th><th scope="col">Aproveitamento</th><th scope="col">Situação</th></tr></thead><tbody>{res.blocos.map(linha)}{linha(res.geral)}</tbody></table>
+        <ComparaCorte percentual={res.geral.percentual} />
         {res.fora > 0 && <p className="suave">{res.fora === 1 ? "1 questão ficou" : `${res.fora} questões ficaram`} fora dos blocos e não {res.fora === 1 ? "entrou" : "entraram"} na conta.</p>}
       </>}
     </div>);

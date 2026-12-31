@@ -1,3 +1,4 @@
+import { TempoMedio } from "./componentes/TempoMedio.tsx";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { getCurrentWindow } from "@tauri-apps/api/window";
@@ -46,10 +47,11 @@ let acervo: ReturnType<typeof api.acervo> | null = null; // nao muda enquanto o 
 function guardados(): { filtros: Filtros; pagina: number } { try { const x = JSON.parse(localStorage.getItem("lista") ?? "null"); return { filtros: lerFiltros(x?.filtros), pagina: Number.isInteger(x?.pagina) && x.pagina > 0 ? x.pagina : 1 }; } catch { return { filtros: SEM_FILTRO, pagina: 1 }; } }
 
 function Inicio() {
-  const [dados, setDados] = useState<{ provas: Lida[]; gerais: Geral[]; base: Base } | null>(null), [aba, setAba] = useState<Aba>("questoes"), [material, setMaterial] = useState<string | undefined>(), [novo, setNovo] = useState<Doc | null>(null), [aberto, setAberto] = useState<{ caderno: Caderno; questao?: number } | null>(null), [erro, setErro] = useState(""), [ocupado, setOcupado] = useState(false);
+  const [dados, setDados] = useState<{ provas: Lida[]; gerais: Geral[]; base: Base } | null>(null), [aba, setAba] = useState<Aba>("questoes"), [material, setMaterial] = useState<string | { lei: string; artigo: string } | undefined>(), [novo, setNovo] = useState<Doc | null>(null), [aberto, setAberto] = useState<{ caderno: Caderno; questao?: number } | null>(null), [erro, setErro] = useState(""), [ocupado, setOcupado] = useState(false);
   const [tela, setTela] = useState<"" | "copia" | "restaurar" | "rever" | "cartoes">(""), [topico, setTopico] = useState<string | null>(null), [arquivo, setArquivo] = useState(""), [ultima, setUltima] = useState<string | null | undefined>(undefined), [hora, setHora] = useState(0), [protecao, setProtecao] = useState<Protecao | null>(null), [ciente, setCiente] = useState(false);
   const [semBoasVindas, setSemBoasVindas] = useState(() => lerGuardado("boas-vindas-fechado") === "sim"), fecharBoasVindas = () => { try { localStorage.setItem("boas-vindas-fechado", "sim"); } catch { /* vale so agora */ } setSemBoasVindas(true); };
   const [falhas, setFalhas] = useState<string[]>([]), [naoSalvo, setNaoSalvo] = useState("");
+  const [raioXDe, setRaioXDe] = useState<string | undefined>();
   useEffect(() => { const f = (e: Event) => setNaoSalvo((e as CustomEvent<string>).detail); addEventListener(EVENTO_FALHA, f); return () => removeEventListener(EVENTO_FALHA, f); }, []);
   const [lendo, setLendo] = useState<{ documentos: Doc[]; falhas: string[] } | null>(null), [filtros, setFiltros] = useState<Filtros>(() => guardados().filtros), [pagina, setPagina] = useState(() => guardados().pagina);
   useEffect(() => { try { localStorage.setItem("lista", JSON.stringify({ filtros: { ...filtros, busca: "" }, pagina: filtros.busca ? 1 : pagina })); } catch { /* sem espaco: so nao lembra os filtros */ } }, [filtros, pagina]);
@@ -103,6 +105,8 @@ function Inicio() {
   const resolverPor = (c: Campo, v: string) => { setTopico(null); setFiltros({ ...SEM_FILTRO, [c]: [v] }); setPagina(1); setAba("questoes"); }, resolver = (materia: string) => resolverPor("materia", materia), resolverAssunto = (materia: string, busca = "") => { setTopico(null); setFiltros({ ...SEM_FILTRO, materia: materia ? [materia] : [], busca }); setPagina(1); setAba("questoes"); };
   const resolverRaioX = (e: Escolha) => { setTopico(e.topico); setFiltros({ ...SEM_FILTRO, materia: e.materia ? [e.materia] : [], banca: e.banca ? [e.banca] : [], colecao: e.colecao ? [e.colecao] : [], orgao: e.orgao ? [e.orgao] : [] }); setPagina(1); setAba("questoes"); scrollTo(0, 0); };
   const verMaterial = (m: string) => { setMaterial(m); setAba("materiais"); scrollTo(0, 0); };
+  const verLei = (lei: string, artigo: string) => { setMaterial({ lei, artigo }); setAba("materiais"); scrollTo(0, 0); };
+  const verRaioX = (m: string) => { setRaioXDe(m); setAba("raiox"); scrollTo(0, 0); };
   const fazer = (e: Etapa) => {
     if (e.tipo === "revisao") { setTela("rever"); return; } if (e.tipo === "cartoes") { setTela("cartoes"); return; } if (e.tipo === "adicionar") { void adicionar(); return; } if (e.tipo === "lista") { if (e.materia) resolver(e.materia); else setAba("questoes"); return; }
     const p = dados?.provas.find((x) => x.caderno.id === e.caderno); if (!p) return;
@@ -110,7 +114,7 @@ function Inicio() {
   };
   return (
     <>
-      <header className="cima"><div><span className="marca"><Logo /><strong>Projeto Concurso</strong></span><nav aria-label="Áreas">{ABAS.map(([a, t]) => <button key={a} aria-current={aba === a ? "page" : undefined} onClick={() => { setErro(""); setMaterial(undefined); setAba(a); }}>{t}</button>)}</nav></div></header>
+      <header className="cima"><div><span className="marca"><Logo /><strong>Projeto Concurso</strong></span><nav aria-label="Áreas">{ABAS.map(([a, t]) => <button key={a} aria-current={aba === a ? "page" : undefined} onClick={() => { setErro(""); setMaterial(undefined); setRaioXDe(undefined); setAba(a); }}>{t}</button>)}</nav></div></header>
       <main className={aba === "questoes" ? "pagina" : "inicio largo"}>
         <AvisoVersao />
         {erro && <p role="alert" className="erro">{erro} {!dados && <button onClick={() => void carregar()}>Tentar de novo</button>}</p>}
@@ -126,11 +130,11 @@ function Inicio() {
             <CarregarAcervo />
             <div className="acoes esquerda"><button onClick={() => void adicionar()}>Adicionar prova em PDF</button></div></div>
         </section>}
-        {!dados || !rever || !t ? !erro && <p>Abrindo…</p> : aba === "questoes" ? <Questoes topico={topico} mudarTopico={(x) => { setTopico(x); setPagina(1); }} t={t} provas={dados.provas} gerais={dados.gerais} filtros={filtros} mudar={(f) => { if (f === SEM_FILTRO) setTopico(null); setFiltros(f); setPagina(1); }} pagina={pagina} irPagina={setPagina} mudou={mudou} gravarGeral={gravarGeral} hoje={geralDe.hoje} ocupado={ocupado} adicionar={() => void adicionar()} abrirProva={abrirCaderno} verMaterial={verMaterial} /> : aba === "hoje" ? <>
+        {!dados || !rever || !t ? !erro && <p>Abrindo…</p> : aba === "questoes" ? <Questoes topico={topico} mudarTopico={(x) => { setTopico(x); setPagina(1); }} t={t} provas={dados.provas} gerais={dados.gerais} filtros={filtros} mudar={(f) => { if (f === SEM_FILTRO) setTopico(null); setFiltros(f); setPagina(1); }} pagina={pagina} irPagina={setPagina} mudou={mudou} gravarGeral={gravarGeral} hoje={geralDe.hoje} ocupado={ocupado} adicionar={() => void adicionar()} abrirProva={abrirCaderno} verMaterial={verMaterial} verLei={verLei} /> : aba === "hoje" ? <>
             <Hoje provas={ativas} gerais={dados.gerais} fazer={fazer} gravado={gravado} lista={{ minhas: new Set(ativas.filter((p) => propria(p, dados.base)).map((p) => p.caderno.id)), materias: new Set(t.col.materia.nomes.map(igual)), questoes: t.total }} />
             <AvisoRevisao s={rever} gerais={dados.gerais} gravarGeral={gravarGeral} />
-            <Edital gerais={dados.gerais} gravarGeral={gravarGeral} resolver={resolverAssunto} estudar={verMaterial} />
-          </> : aba === "ciclo" ? <Ciclo gerais={dados.gerais} materias={t.col.materia.nomes} /> : aba === "raiox" ? <RaioX t={t} resolver={resolverRaioX} /> : aba === "materiais" ? <Estudar gerais={dados.gerais} gravarGeral={gravarGeral} resolver={resolverAssunto} inicio={material} /> : aba === "redacao" ? <Redacao gerais={dados.gerais} gravarGeral={gravarGeral} /> : aba === "provas" ? <Provas t={t} provas={dados.provas} ocupado={ocupado} adicionar={() => void adicionar()} abrir={(caderno) => setAberto({ caderno })} mudou={() => void carregar()} /> : aba === "progresso" ? <><h1>Desempenho</h1>{praticado.length > 0 && <Evolucao p={geralDe} />}<Constancia provas={dados.provas} gerais={dados.gerais} /><PorMateria provas={dados.provas} resolver={resolver} />{quadro && <PorGrupo t={t} quadro={quadro} resolver={resolverPor} />}<Motivos provas={dados.provas} /><CadernoErros provas={dados.provas} /></> : <>
+            <Edital gerais={dados.gerais} gravarGeral={gravarGeral} resolver={resolverAssunto} estudar={verMaterial} raioX={verRaioX} />
+          </> : aba === "ciclo" ? <Ciclo gerais={dados.gerais} materias={t.col.materia.nomes} /> : aba === "raiox" ? <RaioX t={t} inicio={raioXDe} resolver={resolverRaioX} /> : aba === "materiais" ? <Estudar gerais={dados.gerais} gravarGeral={gravarGeral} resolver={resolverAssunto} inicio={material} /> : aba === "redacao" ? <Redacao gerais={dados.gerais} gravarGeral={gravarGeral} /> : aba === "provas" ? <Provas t={t} provas={dados.provas} ocupado={ocupado} adicionar={() => void adicionar()} abrir={(caderno) => setAberto({ caderno })} mudou={() => void carregar()} /> : aba === "progresso" ? <><h1>Desempenho</h1>{praticado.length > 0 && <Evolucao p={geralDe} />}<Constancia provas={dados.provas} gerais={dados.gerais} /><PorMateria provas={dados.provas} resolver={resolver} /><TempoMedio t={t} provas={dados.provas} />{quadro && <PorGrupo t={t} quadro={quadro} resolver={resolverPor} />}<Motivos provas={dados.provas} /><CadernoErros provas={dados.provas} /></> : <>
             <h1>Ajustes</h1>
             <section className="cartao" aria-labelledby="t-copia"><h2 id="t-copia">Cópia de segurança</h2>
               <p className="suave">{ultima ? `Última cópia: ${new Date(ultima).toLocaleString("pt-BR", { dateStyle: "long", timeStyle: "short" })}.` : ultima === undefined ? "Não foi possível ver a data da última cópia." : "Você ainda não fez nenhuma. Se este computador falhar, suas respostas se perdem."}</p>

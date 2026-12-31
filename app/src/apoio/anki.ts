@@ -5,7 +5,7 @@ async function sqlite() {
   const [m, w] = await Promise.all([import("sql.js"), import("sql.js/dist/sql-wasm.wasm?url")]);
   return m.default({ locateFile: () => w.default });
 }
-function baixar(nome: string, dados: BlobPart, tipo: string) {
+export function baixar(nome: string, dados: BlobPart, tipo: string) {
   const a = document.createElement("a"), url = URL.createObjectURL(new Blob([dados], { type: tipo }));
   a.href = url; a.download = nome; document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 60_000);

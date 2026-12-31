@@ -43,18 +43,18 @@
  "_veto": "insignificancia|crimes? (?:contra a ordem )?tributari|solucao de consulta|processo de consulta|lei organica|apreenderam"
 },
 "Língua Portuguesa": {
- "Pontuação": "virgulas?|pontuac|dois.pontos|travess(?:ao|oes)|ponto e virgula|reticencias|(?:uso|emprego|isolad)\\w* (?:d\\w+ |por |entre )?(?:aspas|parenteses)",
- "Regência e Crase": "crase|regencia|acento grave|indicativo de crase",
- "Concordância Verbal e Nominal": "concordancia|concorda com|desvio de flexao|flexao (?:verbal )?para o plural|passasse para o plural",
- "Ortografia, Acentuação e Formação de Palavras": "acentuac|acentuad|ortograf|grafad|escrit\\w+ corretamente|erro de grafia|hifen|prefixo|sufixo|formacao d\\w+ palavra|derivacao|composicao por",
- "Funções Sintáticas da Oração": "funcao sintatica|sujeito\\b|objeto (?:direto|indireto)|predicativo|adjunto|complemento nominal|aposto|vocativo|agente da passiva",
- "Coordenação e Subordinação": "oracao (?:subordinada|coordenada|reduzida)|oracoes (?:subordinadas|coordenadas)|subordina|coordenacao|adversativa|concessiva|adjetiva (?:restritiva|explicativa)",
- "Coesão, Coerência e Conectivos": "coesa|coesao|coerencia|conectivo|conector|conjuncao|locucao conjuntiva|refere.se (?:a|ao)\\b|retoma|anaforic|evitar a repeticao",
- "Classes de Palavras, Verbos e Pronomes": "classe (?:gramatical|de palavra)|adverbio|adjetivo|substantivo|preposicao|pronome|tempo verbal|modo (?:subjuntivo|indicativo|imperativo)|forma verbal|voz (?:passiva|ativa)|colocacao pronominal|proclise|enclise",
- "Reescrita e Paralelismo": "reescrit|reescrev|paralelismo|correcao gramatical|substituic\\w+ d\\w+ (?:trecho|segmento)|prejuizo (?:para|a) (?:a )?correcao",
- "Semântica, Vocabulário e Figuras": "sinonim|antonim|significado|figura de linguagem|metafora|metonimia|ironia|denotativ|conotativ|polissemi|ambiguidade|sentido (?:figurado|da palavra|do vocabulo)",
- "Tipologia, Gêneros e Discurso": "genero textual|tipologia|tipo textual|dissertativ|(?:texto|tipo|sequencia|trecho|predominantemente|carater) (?:\\w+ )?(?:narrativ|descritiv|injuntiv|argumentativ|expositiv)\\w*|injuntiv|discurso (?:direto|indireto)|funcao (?:da linguagem|referencial|emotiva|apelativa)",
- "Compreensão e Interpretação de Texto": "infere.se|depreende|de acordo com o texto|segundo o texto|ideia (?:central|principal)|o autor|finalidade do texto|tema do texto"
+ "Compreensão e Interpretação de Texto": "infere.se (?:do|da|a partir)|depreende.se|conclui.se (?:do|da|que|a partir)|entende.se (?:do|da|que)|de acordo com (?:o texto|as ideias|as informacoes)|segundo (?:o texto|o autor|a autora)|ideia (?:central|principal)|finalidade (?:principal )?do texto|tema (?:central )?do texto|compreensao (?:do|de) texto|interpretacao (?:do|de) texto|tese (?:central|defendida)|informacoes (?:expressas|veiculadas|contidas) no texto|texto (?:afirma|sugere|permite concluir|informa)|leitura do texto (?:permite|leva)",
+ "Tipologia, Gêneros e Discurso": "genero textual|tipologia textual|tipo textual|discurso (?:direto|indireto)|funcao (?:da linguagem|referencial|emotiva|apelativa)|predominantemente (?:narrativ|descritiv|injuntiv|argumentativ|expositiv)",
+ "Coesão, Coerência e Conectivos": "coesao|coesivo|coerencia textual|conectivos?|conectores?|retoma(?:m)?\\b|anaforic|referente (?:do|da)|faz referencia (?:ao|a expressao|a palavra)|refere.se (?:ao termo|a expressao|a palavra)|evitar a repeticao",
+ "Semântica, Vocabulário e Figuras": "sinonim[oa]s? (?:de|da|do)|antonim|significado (?:do|da|de|equivalente)|mesmo significado|figuras? de linguagem|metafora|metonimia|denotativ|conotativ|polissemi|ambiguidade|sentido (?:figurado|da palavra|do vocabulo|oposto)|paronim|homonimos",
+ "Classes de Palavras, Verbos e Pronomes": "classe (?:gramatical|de palavra)|tempo (?:e modo )?verbal|modo (?:subjuntivo|indicativo|imperativo)|voz (?:passiva|ativa)|colocacao pronominal|proclise|enclise|mesoclise|preterito (?:perfeito|imperfeito)|flexao verbal|pronome (?:relativo|pessoal|indefinido|demonstrativo|possessivo)",
+ "Funções Sintáticas da Oração": "funcao sintatica|analise sintatica|sujeito (?:da|do|composto|simples|indeterminado|oculto)|objeto (?:direto|indireto)|predicativo|adjunto (?:adnominal|adverbial)|complemento nominal|aposto\\b|vocativo|agente da passiva",
+ "Coordenação e Subordinação": "orac(?:ao|oes) (?:subordinada|coordenada|reduzida|substantiva|adjetiva|adverbial)|subordinacao (?:de|entre|das) oracoes|coordenacao (?:ou|e) subordinacao (?:de|entre|das) oracoes|conjuncao (?:adversativa|concessiva|integrante)|adjetiva (?:restritiva|explicativa)",
+ "Pontuação": "virgulas?\\b|pontuacao|dois.pontos|travess(?:ao|oes)|ponto e virgula|reticencias|(?:uso|emprego|isolad)\\w* (?:d\\w+ |por |entre )?(?:aspas|parenteses)",
+ "Reescrita e Paralelismo": "reescrit|reescrev|reescrevess|paralelismo|correcao gramatical.{0,110}(?:substitu|desloc|alter|mant|preserv|redig)|(?:substitu|desloc|alter|mant|preserv|redig).{0,110}correcao gramatical",
+ "Concordância Verbal e Nominal": "concordancia (?:verbal|nominal|gramatical)|concorda (?:com|em)|flexao (?:verbal )?para o plural|passasse para o plural|regras? de concordancia",
+ "Regência e Crase": "crase|regencia (?:verbal|nominal|do|da)|acento grave|indicativo de crase",
+ "Ortografia, Acentuação e Formação de Palavras": "acentuacao|acentuad|ortograf|grafadas? (?:correta|incorreta)|escrit\\w+ corretamente|erro de grafia|hifen|prefixo|sufixo|formacao d\\w+ palavra|derivacao (?:prefixal|sufixal|regressiva)|composicao por"
 },
 "Medicina": {
  "Cardiologia e pneumologia": "cardiac|infarto|hipertensao|arritmia|fibrilacao atrial|coronar|miocard|asma|dpoc|pneumonia|pulmonar|dispneia|valv|eletrocardiograma|derrame pleural",

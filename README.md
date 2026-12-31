@@ -26,6 +26,18 @@
 2. *(Opcional)* Para já começar com **27.741 questões abertas** offline (Enade, ENEM/Encceja, Revalida/Residências, OAB e POSCOMP), baixe também o `acervo-aberto.db` na mesma página e selecione em **Ajustes > Versão e acervo**.
 3. O aplicativo procura versão nova uma vez por dia e só atualiza com o seu clique (pode desligar em Ajustes).
 
+## Acervo aberto e suas provas
+
+O `acervo-aberto.db` traz só questões de provas de divulgação aberta: Enade, ENEM e Encceja, Revalida e Residências, OAB e POSCOMP (27.741 questões). Não traz provas das demais bancas de concurso: essas você importa do PDF que a própria banca publica.
+
+Para importar prova e gabarito de uma vez:
+
+1. Em **Provas**, use **Adicionar provas** e selecione juntos os PDFs das provas e dos gabaritos (vale para vários).
+2. O aplicativo liga cada gabarito à sua prova pelo nome (`prova_X.pdf` + `gabarito_X.pdf`). Se os nomes não baterem, escolha o **Arquivo de gabarito** na prévia.
+3. Confira a contagem de questões e de gabaritos e confirme.
+
+PDF digitalizado (só imagem) não é lido, e um gabarito incompleto ou contraditório não é aplicado: nesse caso, cole as respostas.
+
 ## Contribuir
 Toda ajuda conta, inclusive sem programar: corrigir uma ficha, avisar que uma lei mudou, sugerir uma função ou escrever novas resoluções comentadas de questões. O caminho está em [CONTRIBUTING.md](CONTRIBUTING.md).
 

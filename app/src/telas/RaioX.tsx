@@ -8,8 +8,8 @@ const pct = (n: number) => `${n.toLocaleString("pt-BR", { maximumFractionDigits:
 const questoes = (n: number) => `${n.toLocaleString("pt-BR")} ${n === 1 ? "questão" : "questões"}`;
 
 /** O que mais cai, por banca, materia e periodo, contado sobre o acervo deste computador. */
-export function RaioX({ t, resolver }: { t: Tabela; resolver: (e: Escolha) => void }) {
-  const [banca, setBanca] = useState(""), [materia, setMateria] = useState(""), [anos, setAnos] = useState(0), [dados, setDados] = useState<Dados | null>(null), [erro, setErro] = useState(""), [vez, setVez] = useState(0);
+export function RaioX({ t, resolver, inicio }: { t: Tabela; resolver: (e: Escolha) => void; inicio?: string }) {
+  const [banca, setBanca] = useState(""), [materia, setMateria] = useState(inicio ?? ""), [anos, setAnos] = useState(0), [dados, setDados] = useState<Dados | null>(null), [erro, setErro] = useState(""), [vez, setVez] = useState(0);
   const [colecao, setColecao] = useState(""), [orgao, setOrgao] = useState("");
   const nomes = (l: readonly string[]) => [...l].filter(Boolean).sort((a, b) => a.localeCompare(b, "pt-BR"));
   useEffect(() => {

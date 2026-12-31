@@ -17999,6 +17999,160 @@
             "verso": "Não. O contribuinte não recebe diretamente um valor aproximadamente equivalente ao imposto pago."
           }
         ]
+      },
+      {
+        "id": "t41e64b9b42",
+        "nome": "Guia MCASP: classificação da receita e da despesa orçamentária",
+        "busca": "natureza da despesa",
+        "resumo": "A receita orçamentária é identificada por um código de natureza que desce da categoria econômica até o tipo. A despesa usa a estrutura c.g.mm.ee.dd: categoria econômica, grupo de natureza, modalidade de aplicação, elemento e desdobramento facultativo. Nos dois lados, a categoria econômica separa o que é corrente do que é de capital. Além da natureza, a despesa tem classificação institucional, funcional e programática.",
+        "pontos": [
+          "Receita: 1 corrente, 2 de capital; 7 e 8 identificam as intraorçamentárias correntes e de capital.",
+          "Despesa: 3 corrente, 4 de capital.",
+          "Grupos: 1 pessoal e encargos sociais, 2 juros e encargos da dívida, 3 outras despesas correntes, 4 investimentos, 5 inversões financeiras, 6 amortização da dívida.",
+          "Modalidade indica se o ente aplica diretamente (90) ou transfere recursos."
+        ],
+        "pegadinhas": [
+          "Juros da dívida são despesa corrente; a amortização do principal é despesa de capital.",
+          "Operação de crédito é receita de capital e não aumenta o patrimônio líquido.",
+          "Compra de imóvel já em uso é inversão financeira; construção de obra é investimento."
+        ],
+        "exemplo": {
+          "pergunta": "A amortização do principal de um empréstimo é despesa corrente?",
+          "resposta": "Não. É despesa de capital, grupo 6; só os juros e encargos (grupo 2) são correntes."
+        },
+        "lembrar": "Juros correntes, principal de capital.",
+        "base": [
+          "MCASP, 11ª edição (Secretaria do Tesouro Nacional), Parte I",
+          "Lei 4.320/1964, arts. 11 a 13",
+          "Portaria Interministerial STN/SOF nº 163/2001"
+        ],
+        "resolvido": {
+          "problema": "Classifique a natureza 3.3.90.30.",
+          "passos": [
+            "O primeiro dígito, 3, é despesa corrente.",
+            "O segundo, 3, é o grupo outras despesas correntes.",
+            "90 é aplicação direta e 30 é o elemento material de consumo."
+          ],
+          "resultado": "Despesa corrente, outras despesas correntes, aplicação direta, material de consumo."
+        },
+        "quadro": {
+          "titulo": "Origens da receita e grupos da despesa",
+          "colunas": [
+            "Categoria",
+            "Receita (origem)",
+            "Despesa (grupo)"
+          ],
+          "linhas": [
+            [
+              "Corrente",
+              "Impostos, taxas e contribuições de melhoria; contribuições; patrimonial; agropecuária; industrial; serviços; transferências correntes; outras",
+              "1 Pessoal; 2 Juros; 3 Outras correntes"
+            ],
+            [
+              "Capital",
+              "Operações de crédito; alienação de bens; amortização de empréstimos; transferências de capital; outras",
+              "4 Investimentos; 5 Inversões; 6 Amortização"
+            ]
+          ]
+        },
+        "cartoes": [
+          {
+            "id": "c6e0a413bb5",
+            "frente": "O que significa cada par de dígitos em c.g.mm.ee?",
+            "verso": "Categoria, grupo, modalidade de aplicação e elemento."
+          },
+          {
+            "id": "c15becaa96a",
+            "frente": "Qual o grupo da amortização da dívida?",
+            "verso": "Grupo 6, despesa de capital."
+          }
+        ]
+      },
+      {
+        "id": "tbc850058cc",
+        "nome": "Guia MCASP: naturezas de informação e lançamentos típicos",
+        "busca": "PCASP",
+        "resumo": "O PCASP separa três naturezas de informação. A patrimonial (classes 1 a 4) registra ativo, passivo, patrimônio líquido e variações. A orçamentária (classes 5 e 6) acompanha a aprovação e a execução do orçamento. A de controle (classes 7 e 8) registra atos potenciais, disponibilidade por destinação e outros controles. Cada lançamento debita e credita contas da mesma natureza.",
+        "pontos": [
+          "Classes: 1 ativo; 2 passivo e patrimônio líquido; 3 VPD; 4 VPA; 5 e 6 orçamento; 7 e 8 controles.",
+          "Um fato pode gerar lançamentos nas três naturezas, cada um fechado dentro da sua.",
+          "A variação patrimonial segue o fato gerador, não o estágio orçamentário.",
+          "Na execução da despesa o saldo passa de crédito disponível a empenhado, liquidado e pago."
+        ],
+        "pegadinhas": [
+          "Debitar conta patrimonial e creditar conta orçamentária no mesmo lançamento.",
+          "Reconhecer a VPD no empenho: empenhar não significa consumir."
+        ],
+        "exemplo": {
+          "pergunta": "O empenho de material gera variação patrimonial diminutiva?",
+          "resposta": "Em regra, não. Há registro orçamentário; a VPD surge no consumo."
+        },
+        "lembrar": "1 a 4 patrimônio, 5 e 6 orçamento, 7 e 8 controle.",
+        "base": [
+          "MCASP, 11ª edição (Secretaria do Tesouro Nacional), Parte IV (PCASP)",
+          "Lei 4.320/1964, arts. 35 e 58 a 64"
+        ],
+        "resolvido": {
+          "problema": "O ente arrecada uma taxa sem registro anterior do crédito. Quais os efeitos?",
+          "passos": [
+            "Patrimonial: debita caixa e credita variação patrimonial aumentativa.",
+            "Orçamentário: debita receita a realizar e credita receita realizada.",
+            "Controle: registra a disponibilidade por destinação de recursos nas classes 7 e 8."
+          ],
+          "resultado": "Três registros, um em cada natureza de informação."
+        },
+        "quadro": {
+          "titulo": "Lançamentos orçamentários típicos",
+          "colunas": [
+            "Momento",
+            "Débito",
+            "Crédito"
+          ],
+          "linhas": [
+            [
+              "Aprovação da receita",
+              "Previsão inicial da receita (5.2.1)",
+              "Receita a realizar (6.2.1)"
+            ],
+            [
+              "Aprovação da despesa",
+              "Dotação inicial (5.2.2)",
+              "Crédito disponível (6.2.2)"
+            ],
+            [
+              "Arrecadação",
+              "Receita a realizar",
+              "Receita realizada"
+            ],
+            [
+              "Empenho",
+              "Crédito disponível",
+              "Crédito empenhado a liquidar"
+            ],
+            [
+              "Liquidação",
+              "Crédito empenhado a liquidar",
+              "Crédito empenhado liquidado a pagar"
+            ],
+            [
+              "Pagamento",
+              "Crédito empenhado liquidado a pagar",
+              "Crédito empenhado liquidado pago"
+            ]
+          ]
+        },
+        "cartoes": [
+          {
+            "id": "c18d4ebe7b2",
+            "frente": "Quais classes do PCASP são orçamentárias?",
+            "verso": "Classes 5 e 6."
+          },
+          {
+            "id": "cb258c7595f",
+            "frente": "Quando se reconhece a VPD do material de consumo?",
+            "verso": "No consumo, pelo regime de competência."
+          }
+        ]
       }
     ]
   },
@@ -49527,6 +49681,153 @@
             "verso": "Numerador com k − 1 graus de liberdade e denominador com N − k."
           }
         ]
+      },
+      {
+        "id": "t81d5e1ccf7",
+        "nome": "Formulário: estatística descritiva",
+        "busca": "média variância desvio padrão",
+        "resumo": "Medidas de posição resumem o centro e medidas de dispersão mostram o espalhamento. Variância populacional divide por N; a amostral divide por n-1. O desvio padrão volta à unidade original dos dados.",
+        "pontos": [
+          "Média: soma dos valores dividida por n.",
+          "Variância amostral: soma de (x - média)² dividida por (n - 1), na unidade ao quadrado.",
+          "Coeficiente de variação: desvio padrão dividido pela média, sem unidade; exige média diferente de zero.",
+          "Somar constante desloca a média e não muda a variância; multiplicar por k multiplica a variância por k².",
+          "Escore z = (x - média)/desvio padrão."
+        ],
+        "pegadinhas": [
+          "Usar N no lugar de n-1 na variância amostral.",
+          "Comparar dispersões de escalas diferentes só pelo desvio padrão."
+        ],
+        "exemplo": {
+          "pergunta": "Se todos os salários sobem R$ 100, o que muda no desvio padrão?",
+          "resposta": "Nada; só as medidas de posição sobem."
+        },
+        "lembrar": "Constante somada não espalha.",
+        "base": [
+          "Fórmulas usuais de estatística descritiva"
+        ],
+        "resolvido": {
+          "problema": "Amostra 2, 4, 6. Calcule média e variância amostral.",
+          "passos": [
+            "Média = 12/3 = 4.",
+            "Desvios ao quadrado: 4, 0, 4; soma 8.",
+            "8 dividido por 2."
+          ],
+          "resultado": "Média 4 e variância 4; desvio padrão 2."
+        },
+        "quadro": {
+          "titulo": "Medidas",
+          "colunas": [
+            "Medida",
+            "Fórmula",
+            "Unidade"
+          ],
+          "linhas": [
+            [
+              "Média",
+              "soma x / n",
+              "a dos dados"
+            ],
+            [
+              "Variância amostral",
+              "soma (x-média)² / (n-1)",
+              "quadrado"
+            ],
+            [
+              "Desvio padrão",
+              "raiz da variância",
+              "a dos dados"
+            ],
+            [
+              "Amplitude interquartil",
+              "Q3 - Q1",
+              "a dos dados"
+            ],
+            [
+              "Coeficiente de variação",
+              "desvio / média",
+              "nenhuma"
+            ]
+          ]
+        },
+        "cartoes": [
+          {
+            "id": "c4aa353d757",
+            "frente": "Divisor da variância amostral?",
+            "verso": "n - 1."
+          },
+          {
+            "id": "c4d7412205a",
+            "frente": "Efeito de multiplicar os dados por k na variância?",
+            "verso": "Multiplica por k ao quadrado."
+          }
+        ]
+      },
+      {
+        "id": "t816facf6ce",
+        "nome": "Formulário: distribuições e inferência",
+        "busca": "intervalo de confiança teste de hipóteses",
+        "resumo": "Inferência usa a amostra para falar da população. O erro padrão mede a variação do estimador. O intervalo de confiança é estimativa mais ou menos valor crítico vezes erro padrão. No teste, rejeita-se a hipótese nula quando o valor-p não passa do nível de significância.",
+        "pontos": [
+          "Binomial: P(X=k) = C(n,k) p^k (1-p)^(n-k); média np; variância np(1-p). Exige ensaios independentes com p constante.",
+          "Poisson: P(X=k) = e^(-λ) λ^k / k!; média e variância λ.",
+          "Erro padrão da média: sigma/raiz(n). Use t com n-1 graus quando sigma é desconhecido e a população é aproximadamente normal.",
+          "Intervalo para proporção: p̂ ± z raiz(p̂(1-p̂)/n), para amostras grandes.",
+          "Tamanho amostral da média: n = (z sigma / E)², arredondado para cima.",
+          "95% bilateral: z = 1,96; 99%: z = 2,576; 90%: z = 1,645."
+        ],
+        "pegadinhas": [
+          "Dizer que o valor-p é a probabilidade de a hipótese nula ser verdadeira.",
+          "Achar que dobrar n reduz o erro pela metade: é preciso quadruplicar."
+        ],
+        "exemplo": {
+          "pergunta": "O que acontece com a largura do intervalo ao aumentar a confiança?",
+          "resposta": "Aumenta, mantidos amostra e dispersão."
+        },
+        "lembrar": "Quatro vezes a amostra, metade do erro.",
+        "base": [
+          "Fórmulas usuais de inferência estatística"
+        ],
+        "resolvido": {
+          "problema": "Média 50, sigma 10, n = 100. Intervalo de 95%.",
+          "passos": [
+            "Erro padrão = 10/10 = 1.",
+            "Margem = 1,96 x 1."
+          ],
+          "resultado": "De 48,04 a 51,96."
+        },
+        "quadro": {
+          "titulo": "Erros do teste",
+          "colunas": [
+            "Decisão",
+            "H0 verdadeira",
+            "H0 falsa"
+          ],
+          "linhas": [
+            [
+              "Rejeitar H0",
+              "Erro tipo I (alfa)",
+              "Acerto (poder 1-beta)"
+            ],
+            [
+              "Não rejeitar H0",
+              "Acerto",
+              "Erro tipo II (beta)"
+            ]
+          ]
+        },
+        "cartoes": [
+          {
+            "id": "ccf744a9544",
+            "frente": "z de 95% bilateral?",
+            "verso": "1,96."
+          },
+          {
+            "id": "c5f2383e8f6",
+            "frente": "O que é erro tipo I?",
+            "verso": "Rejeitar H0 verdadeira."
+          }
+        ]
       }
     ]
   },
@@ -74299,6 +74600,72 @@
             "verso": "r = (i − j) ÷ (1 + j), em que i é a taxa aparente e j é a inflação."
           }
         ]
+      },
+      {
+        "id": "tfb6cb4e137",
+        "nome": "Formulário: matemática financeira",
+        "busca": "juros compostos taxa equivalente",
+        "resumo": "Todas as fórmulas exigem taxa e prazo na mesma unidade de tempo, com a taxa em forma decimal. C é o capital, M o montante, J os juros, i a taxa por período, n o número de períodos e PMT a prestação.",
+        "pontos": [
+          "Juros simples: J = C i n; M = C (1 + i n).",
+          "Juros compostos: M = C (1+i)^n.",
+          "Taxa equivalente: (1+i_maior) = (1+i_menor)^k.",
+          "Série uniforme postecipada: PV = PMT [1 - (1+i)^(-n)] / i, com i diferente de zero.",
+          "Taxa real: (1+nominal) = (1+real)(1+inflação).",
+          "Price tem prestação constante; SAC tem amortização constante e prestação decrescente."
+        ],
+        "pegadinhas": [
+          "Dividir taxa efetiva anual por 12 para achar a mensal.",
+          "Subtrair a inflação da taxa nominal como se fosse a taxa real exata."
+        ],
+        "exemplo": {
+          "pergunta": "1% ao mês composto equivale a quanto ao ano?",
+          "resposta": "Cerca de 12,68%, porque 1,01^12 = 1,126825."
+        },
+        "lembrar": "Mesma unidade para taxa e prazo.",
+        "base": [
+          "Fórmulas usuais de matemática financeira"
+        ],
+        "resolvido": {
+          "problema": "R$ 1.000 a 10% ao mês composto por 2 meses.",
+          "passos": [
+            "Fator: 1,1² = 1,21.",
+            "Montante: 1.000 x 1,21."
+          ],
+          "resultado": "R$ 1.210,00, com R$ 210,00 de juros."
+        },
+        "quadro": {
+          "titulo": "Descontos",
+          "colunas": [
+            "Tipo",
+            "Base",
+            "Fórmula"
+          ],
+          "linhas": [
+            [
+              "Comercial simples",
+              "valor nominal N",
+              "D = N d n"
+            ],
+            [
+              "Racional simples",
+              "valor atual A",
+              "A = N/(1 + i n)"
+            ]
+          ]
+        },
+        "cartoes": [
+          {
+            "id": "c8b10ec2ec7",
+            "frente": "Montante composto?",
+            "verso": "M = C(1+i)^n."
+          },
+          {
+            "id": "c949d3d88fa",
+            "frente": "Relação de Fisher?",
+            "verso": "(1+nominal) = (1+real)(1+inflação)."
+          }
+        ]
       }
     ]
   },
@@ -87112,6 +87479,87 @@
             "verso": "0,85, obtido por 1 − 0,15."
           }
         ]
+      },
+      {
+        "id": "t1857929897",
+        "nome": "Formulário: contagem e probabilidade",
+        "busca": "permutação combinação",
+        "resumo": "Contagem parte de duas perguntas: a ordem importa e há repetição? Probabilidade em espaço equiprovável é casos favoráveis sobre casos possíveis. E pede produto; ou pede soma, descontando a interseção.",
+        "pontos": [
+          "Arranjo A(n,p) = n!/(n-p)!, ordem importa, sem repetição, com p menor ou igual a n.",
+          "Combinação C(n,p) = n!/(p!(n-p)!), ordem não importa.",
+          "Permutação com repetição: n!/(a! b! ...); circular de n objetos: (n-1)!.",
+          "Combinação com repetição: C(n+p-1, p).",
+          "P(A ou B) = P(A) + P(B) - P(A e B); P(A e B) = P(A) vezes P(B dado A).",
+          "Pelo menos um = 1 - P(nenhum)."
+        ],
+        "pegadinhas": [
+          "Somar probabilidades de eventos que se sobrepõem sem descontar a interseção.",
+          "Tratar sorteio sem reposição como independente."
+        ],
+        "exemplo": {
+          "pergunta": "Quantas comissões de 2 pessoas saem de 5?",
+          "resposta": "C(5,2) = 10."
+        },
+        "lembrar": "A ordem importa? Arranjo. Não importa? Combinação.",
+        "base": [
+          "Fórmulas usuais de análise combinatória e probabilidade"
+        ],
+        "resolvido": {
+          "problema": "Ao lançar uma moeda honesta 3 vezes, qual a chance de sair ao menos uma cara?",
+          "passos": [
+            "Nenhuma cara é 1/2 x 1/2 x 1/2 = 1/8.",
+            "Complementar: 1 - 1/8."
+          ],
+          "resultado": "7/8."
+        },
+        "quadro": {
+          "titulo": "Qual fórmula usar",
+          "colunas": [
+            "Situação",
+            "Ordem",
+            "Repetição",
+            "Fórmula"
+          ],
+          "linhas": [
+            [
+              "Senha sem repetir",
+              "importa",
+              "não",
+              "n!/(n-p)!"
+            ],
+            [
+              "Senha livre",
+              "importa",
+              "sim",
+              "n^p"
+            ],
+            [
+              "Comissão",
+              "não importa",
+              "não",
+              "C(n,p)"
+            ],
+            [
+              "Distribuir itens iguais",
+              "não importa",
+              "sim",
+              "C(n+p-1,p)"
+            ]
+          ]
+        },
+        "cartoes": [
+          {
+            "id": "ca63ebbfb0f",
+            "frente": "Fórmula da combinação?",
+            "verso": "n!/(p!(n-p)!)"
+          },
+          {
+            "id": "c48e7d21cd3",
+            "frente": "Como calcular pelo menos um?",
+            "verso": "1 menos a probabilidade de nenhum."
+          }
+        ]
       }
     ]
   },
@@ -92053,6 +92501,162 @@
           {
             "frente": "Quantos identificadores devem ser utilizados, no mínimo, para confirmar a identidade do paciente?",
             "verso": "Dois identificadores."
+          }
+        ]
+      },
+      {
+        "id": "t5b82bf2eab",
+        "nome": "Guia: Conitec, protocolos clínicos e incorporação de tecnologias",
+        "busca": "Conitec",
+        "resumo": "A Lei 8.080/1990, com as alterações da Lei 12.401/2011, define a assistência terapêutica integral por protocolos clínicos e diretrizes terapêuticas. A incorporação, exclusão ou alteração de medicamentos, produtos e procedimentos, e de protocolos, cabe ao Ministério da Saúde, assessorado pela Conitec. A análise considera evidências de eficácia, acurácia, efetividade e segurança e avaliação econômica comparada com o que já é oferecido.",
+        "pontos": [
+          "Prazo do processo: até 180 dias, prorrogáveis por 90 quando as circunstâncias exigirem.",
+          "Há consulta pública e, se a relevância justificar, audiência pública.",
+          "Sem protocolo, a dispensação segue as relações de medicamentos dos gestores federal, estadual e municipal.",
+          "A regra geral veda fornecer no SUS produto sem registro na Anvisa ou experimental, com as exceções previstas em lei."
+        ],
+        "pegadinhas": [
+          "A Conitec assessora; quem decide a incorporação é o Ministério da Saúde.",
+          "Registro na Anvisa não significa incorporação ao SUS."
+        ],
+        "exemplo": {
+          "pergunta": "A Anvisa decide o que entra no SUS?",
+          "resposta": "Não. A Anvisa registra; a incorporação é decisão do Ministério da Saúde com assessoramento da Conitec."
+        },
+        "lembrar": "Anvisa registra, Conitec recomenda, Ministério decide.",
+        "base": [
+          "Lei 8.080/1990, arts. 19-M a 19-U",
+          "Decreto 7.646/2011"
+        ],
+        "resolvido": {
+          "problema": "Um medicamento registrado na Anvisa não consta em protocolo nem nas relações. Como ele entra no SUS?",
+          "passos": [
+            "Protocola-se o pedido de incorporação.",
+            "A Conitec avalia evidências e custo e abre consulta pública.",
+            "O Ministério da Saúde decide e publica a decisão."
+          ],
+          "resultado": "Somente após a decisão de incorporação passa a ser ofertado de forma regular."
+        },
+        "quadro": {
+          "titulo": "Quem faz o quê",
+          "colunas": [
+            "Órgão ou instrumento",
+            "Papel"
+          ],
+          "linhas": [
+            [
+              "Anvisa",
+              "Registro sanitário"
+            ],
+            [
+              "Conitec",
+              "Análise de evidências e recomendação"
+            ],
+            [
+              "Ministério da Saúde",
+              "Decisão de incorporar, excluir ou alterar"
+            ],
+            [
+              "PCDT",
+              "Critérios de diagnóstico, tratamento e acompanhamento"
+            ]
+          ]
+        },
+        "cartoes": [
+          {
+            "id": "c9407c3e90b",
+            "frente": "Qual o prazo do processo de incorporação?",
+            "verso": "180 dias, prorrogáveis por 90."
+          },
+          {
+            "id": "c9f58a1a951",
+            "frente": "Quem assessora o Ministério da Saúde na incorporação?",
+            "verso": "A Conitec."
+          }
+        ]
+      },
+      {
+        "id": "tc52ff305e1",
+        "nome": "Guia: indicadores de saúde e suas fórmulas",
+        "busca": "indicadores de saúde mortalidade",
+        "resumo": "Indicadores resumem a situação de saúde de uma população. Incidência conta casos novos; prevalência conta todos os casos existentes. Coeficientes medem risco em uma população exposta; razões e proporções comparam partes. O multiplicador (100, 1.000, 100.000) só muda a escala.",
+        "pontos": [
+          "Prevalência cresce com a duração da doença; incidência mede o risco de adoecer.",
+          "Letalidade mede gravidade: óbitos entre os doentes.",
+          "Mortalidade infantil e materna usam nascidos vivos no denominador.",
+          "Redes de Atenção à Saúde têm a atenção primária como coordenadora do cuidado."
+        ],
+        "pegadinhas": [
+          "Confundir letalidade (entre doentes) com mortalidade (na população).",
+          "Usar a população total no coeficiente de mortalidade infantil."
+        ],
+        "exemplo": {
+          "pergunta": "Um tratamento prolonga a vida sem curar. O que acontece com a prevalência?",
+          "resposta": "Tende a aumentar, porque os casos permanecem mais tempo; a incidência não muda por isso."
+        },
+        "lembrar": "Novo é incidência; existente é prevalência.",
+        "base": [
+          "Ripsa, Indicadores básicos para a saúde no Brasil: conceitos e aplicações, 2ª ed., 2008",
+          "Portaria de Consolidação GM/MS nº 3/2017 (Redes de Atenção à Saúde)"
+        ],
+        "resolvido": {
+          "problema": "Em um município houve 12 óbitos de menores de 1 ano e 1.500 nascidos vivos. Qual o coeficiente?",
+          "passos": [
+            "Divida 12 por 1.500: 0,008.",
+            "Multiplique por 1.000."
+          ],
+          "resultado": "8 óbitos por mil nascidos vivos."
+        },
+        "quadro": {
+          "titulo": "Fórmulas",
+          "colunas": [
+            "Indicador",
+            "Numerador",
+            "Denominador (vezes a base)"
+          ],
+          "linhas": [
+            [
+              "Incidência",
+              "Casos novos no período",
+              "População exposta"
+            ],
+            [
+              "Prevalência",
+              "Casos existentes",
+              "População"
+            ],
+            [
+              "Letalidade (%)",
+              "Óbitos pela doença",
+              "Casos da doença (100)"
+            ],
+            [
+              "Mortalidade geral",
+              "Óbitos no ano",
+              "População (1.000)"
+            ],
+            [
+              "Mortalidade infantil",
+              "Óbitos de menores de 1 ano",
+              "Nascidos vivos (1.000)"
+            ],
+            [
+              "Mortalidade materna",
+              "Óbitos maternos",
+              "Nascidos vivos (100.000)"
+            ]
+          ]
+        },
+        "cartoes": [
+          {
+            "id": "cc24ceb8165",
+            "frente": "Numerador da incidência?",
+            "verso": "Casos novos no período."
+          },
+          {
+            "id": "c8f8afa782d",
+            "frente": "Denominador da mortalidade materna?",
+            "verso": "Nascidos vivos, com base 100.000."
           }
         ]
       }

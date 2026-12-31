@@ -5780,7 +5780,7 @@
     ]
    ],
    "total": "20",
-   "minima": "",
+   "minima": "nota igual ou superior a 10 de 20 pontos",
    "formula": "",
    "zera": [
     "em branco",
@@ -5794,7 +5794,6 @@
    "modelo": "",
    "fonte": "https://www.pmpr.pr.gov.br/sites/default/arquivos_restritos/files/documento/2026-08/Edital_n%C2%BA_01_Soldado%20PMPR_2025_final.pdf",
    "falta": [
-    "minima",
     "formula"
    ]
   },
@@ -5906,7 +5905,7 @@
    "max": 25,
    "criterios": [],
    "total": "",
-   "minima": "",
+   "minima": "nota 0 na redação elimina",
    "formula": "",
    "zera": [
     "predominantemente cópia de textos motivadores",
@@ -5917,7 +5916,6 @@
    "fonte": "https://sites.uel.br/vestibular/wp-content/uploads/2026/07/manual_2027_ret.pdf",
    "falta": [
     "total",
-    "minima",
     "formula",
     "criterios (pontos)"
    ]
@@ -6207,7 +6205,7 @@
    "max": null,
    "criterios": [],
    "total": "10",
-   "minima": "",
+   "minima": "nota 0 na redação desclassifica",
    "formula": "",
    "zera": [
     "não legível",
@@ -6220,7 +6218,6 @@
    "fonte": "https://vestibular.puc-campinas.edu.br/wp-content/uploads/2026/08/FINAL-Manual-Candidato-vestibular-13.08.pdf",
    "falta": [
     "linhas_max",
-    "minima",
     "formula",
     "criterios (pontos)"
    ]
@@ -6269,7 +6266,7 @@
     ]
    ],
    "total": "40",
-   "minima": "",
+   "minima": "60% da pontuação total da prova discursiva",
    "formula": "",
    "zera": [
     "não haver texto",
@@ -6284,7 +6281,6 @@
    "fonte": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-retificado-tjpb_11.11.pdf",
    "falta": [
     "linhas_min",
-    "minima",
     "formula"
    ]
   },
@@ -6655,13 +6651,12 @@
     ]
    ],
    "total": "10",
-   "minima": "",
+   "minima": "nota igual ou superior a 6 de 10 pontos",
    "formula": "",
    "zera": [],
    "modelo": "",
    "fonte": "https://arquivos.qconcursos.com/regulamento/arquivo/79364/correios-2024-analista-edital-n-271-edital.pdf",
    "falta": [
-    "minima",
     "formula",
     "zera"
    ],
@@ -7177,7 +7172,7 @@
     ]
    ],
    "total": "30",
-   "minima": "",
+   "minima": "15 de 30 pontos na prova escrita discursiva",
    "formula": "desconto de 0,5 ponto por linha completa não escrita abaixo do mínimo",
    "zera": [
     "fuga ao tema",
@@ -7187,9 +7182,7 @@
    ],
    "modelo": "dissertativo-argumentativo",
    "fonte": "https://conhecimento.fgv.br/sites/default/files/concursos/tjdft_-_edital_24-01-2022_0.pdf",
-   "falta": [
-    "minima"
-   ]
+   "falta": []
   },
   "n79": {
    "nome": "FGV: MPRJ - Edital nº 01/2025, todos os cargos",
@@ -7198,7 +7191,7 @@
    "max": 30,
    "criterios": [],
    "total": "20",
-   "minima": "",
+   "minima": "nota total de no mínimo 10 pontos na prova discursiva",
    "formula": "",
    "zera": [
     "a lápis",
@@ -7211,7 +7204,6 @@
    "fonte": "https://cdn.direcaoconcursos.com.br/uploads/2025/01/EDITAL-MPRJ.pdf",
    "falta": [
     "criterios",
-    "minima",
     "formula"
    ],
    "copia": true
@@ -7423,7 +7415,7 @@
     ]
    ],
    "total": "10",
-   "minima": "",
+   "minima": "nota superior a zero na redação",
    "formula": "média dos dois avaliadores",
    "zera": [],
    "modelo": "",
@@ -7431,7 +7423,6 @@
    "falta": [
     "linhas_min",
     "linhas_max",
-    "minima",
     "zera"
    ]
   },
@@ -7442,7 +7433,7 @@
    "max": 34,
    "criterios": [],
    "total": "80",
-   "minima": "",
+   "minima": "nota zero na redação elimina",
    "formula": "",
    "zera": [
     "não atendimento à proposta (lista completa no edital, p. 13-14)"
@@ -7452,7 +7443,6 @@
    "falta": [
     "linhas_min",
     "criterios",
-    "minima",
     "formula"
    ],
    "copia": true
@@ -7532,7 +7522,7 @@
     ]
    ],
    "total": "60",
-   "minima": "",
+   "minima": "no mínimo 12 pontos na redação",
    "formula": "perda de 2,5 pontos por linha não escrita abaixo de 20",
    "zera": [
     "em branco",
@@ -7543,9 +7533,7 @@
    ],
    "modelo": "",
    "fonte": "https://www.cev.uece.br/wp-content/uploads/2026/08/edital052026cev.pdf",
-   "falta": [
-    "minima"
-   ]
+   "falta": []
   },
   "n92": {
    "nome": "Vestibular UEMG 2027",
@@ -7571,7 +7559,7 @@
     ]
    ],
    "total": "60",
-   "minima": "",
+   "minima": "nota zero na redação desclassifica",
    "formula": "",
    "zera": [
     "identificação",
@@ -7585,7 +7573,6 @@
    "modelo": "",
    "fonte": "https://www.blogdovestibular.com/wp-content/uploads/2026/11/edital-vestibular-uemg-2027.pdf",
    "falta": [
-    "minima",
     "formula"
    ],
    "copia": true
@@ -7597,7 +7584,7 @@
    "max": null,
    "criterios": [],
    "total": "1000 (nota 0 a 10 x 100), peso 3",
-   "minima": "",
+   "minima": "pontuação zero na redação elimina",
    "formula": "",
    "zera": [
     "identificação",
@@ -7611,8 +7598,7 @@
    "falta": [
     "linhas_min",
     "linhas_max",
-    "criterios",
-    "minima"
+    "criterios"
    ]
   },
   "n94": {
@@ -7622,7 +7608,7 @@
    "max": null,
    "criterios": [],
    "total": "20",
-   "minima": "",
+   "minima": "nota diferente de zero na redação",
    "formula": "",
    "zera": [
     "7 linhas ou menos",
@@ -7633,7 +7619,6 @@
    "falta": [
     "linhas_max",
     "criterios",
-    "minima",
     "formula"
    ],
    "copia": true
@@ -7747,7 +7732,7 @@
     ]
    ],
    "total": "20 no quadro de provas; os critérios do edital somam 26 (20 + 6)",
-   "minima": "",
+   "minima": "nota igual ou superior a 10 de 20 pontos",
    "formula": "desconto de 0,5 ponto por linha completa não escrita abaixo do mínimo",
    "zera": [
     "fuga ao tema",
@@ -7760,9 +7745,7 @@
    ],
    "modelo": "dissertativo-argumentativo",
    "fonte": "https://conhecimento.fgv.br/sites/default/files/concursos/edital_1_2024-abertura-8o-concurso.pdf",
-   "falta": [
-    "minima"
-   ]
+   "falta": []
   },
   "n99": {
    "nome": "Inep: Prova Nacional Docente (PND) 2026 - Edital nº 67/2026",
@@ -7987,7 +7970,7 @@
     ]
    ],
    "total": "100",
-   "minima": "",
+   "minima": "no mínimo 50 pontos em 100 na redação",
    "formula": "média das notas de 2 avaliadores (3ª correção se diferença > 20)",
    "zera": [
     "fuga total ao tema",
@@ -8002,9 +7985,7 @@
    ],
    "modelo": "",
    "fonte": "https://arquivos.qconcursos.com/regulamento/arquivo/98232/colegio-naval-2027-militar-da-ativa-edital.pdf",
-   "falta": [
-    "minima"
-   ],
+   "falta": [],
    "copia": true
   }
  }

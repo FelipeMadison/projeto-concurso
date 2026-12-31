@@ -3,6 +3,8 @@ import { agenda as agendaCartoes } from "./cartoes.ts";
 import type { Agendamento } from "./preferencias.ts";
 import { conferidas, modoDe, respostas, resultados } from "./estado.ts";
 import { faixas, geral, igual, materiaDe, SEM } from "./materias.ts";
+import { lerEditais } from "./edital.ts";
+import { prioridades } from "./prioridade.ts";
 import { dia, insegurosDe, levantar, POR_VEZ, revistasNoDia } from "./revisao.ts";
 import type { Adiada, Ajustado, Feita, Geral, Lida, Rotina } from "./tipos.ts";
 
@@ -29,7 +31,12 @@ function sugerir(provas: Lida[], g: Geral[], hoje: string, total: number, cheio 
   if (cartoes && (sobra >= 5 || !vencidas)) { const m = Math.min(redondo(cartoes), redondo(total * 0.2)); por("cartoes", "cartoes", `Rever ${cartoes} ${cartoes === 1 ? "cartão" : "cartões"}`, "Chegou o dia de lembrar estes cartões.", m); sobra -= m; }
   if (total <= 10 && (vencidas || cartoes)) return l;
 
-  const materias = geral(provas.map((p) => ({ sha: p.caderno.sha, config: p.caderno.config, eventos: p.eventos, iguais: p.iguais }))), fraca = materias.find((m) => m.margem && m.nome !== SEM) ?? null; // so com questoes suficientes
+  const materias = geral(provas.map((p) => ({ sha: p.caderno.sha, config: p.caderno.config, eventos: p.eventos, iguais: p.iguais }))), menor = materias.find((m) => m.margem && m.nome !== SEM) ?? null; // so com questoes suficientes
+  // com edital, manda o peso da materia × erro × proximidade da prova, entre as materias que tem questoes aqui
+  const doEdital = prioridades(lerEditais(g).editais, materias, new Date(`${hoje}T12:00`)).find((x) => lista?.materias.has(igual(x.nome)) || provas.some((p) => faixas(p.eventos).some((f) => igual(f.nome) === igual(x.nome))));
+  const feitasDela = doEdital && materias.find((m) => igual(m.nome) === igual(doEdital.nome));
+  const fraca = doEdital ? { nome: doEdital.nome, certas: feitasDela?.certas ?? 0, total: feitasDela?.total ?? 0 } : menor;
+  const porque = doEdital ? `Pelo seu edital: peso ${doEdital.peso.toLocaleString("pt-BR")}, ${doEdital.acerto === null ? "ainda sem respostas" : `${Math.round(doEdital.acerto * 100)}% de acerto`}${doEdital.dias === null ? "" : `, ${doEdital.dias === 1 ? "falta 1 dia" : `faltam ${doEdital.dias} dias`} para a prova`}.` : "";
   const ultima = fechadas.map((p) => ({ p, em: p.eventos.find((e) => e.tipo === "conclusao")!.criadoEm })).sort((a, b) => (a.em < b.em ? 1 : -1))[0];
   if (ultima && total >= 25) {
     const r = resultados(ultima.p.caderno.config, ultima.p.eventos).at(-1)!, n = semRelato(ultima.p.eventos, r);
@@ -47,11 +54,11 @@ function sugerir(provas: Lida[], g: Geral[], hoje: string, total: number, cheio 
   // de preferencia, questoes abertas da materia com menor acerto; senao, a prova que ja esta andando
   // simulado que ainda nao comecou nunca entra como treino: ele tem a sugestao propria, acima
   const alvos = [...andando, ...virgens.filter((p) => modoDe(p.eventos).modo !== "simulado"), ...abertas.filter((p) => !(modoDe(p.eventos).modo === "simulado" && !p.eventos.some((e) => e.tipo === "resposta")) && !andando.includes(p) && !virgens.includes(p) && faltam(p).length)], daFraca = fraca && alvos.map((p) => { const f = faixas(p.eventos); return { p, q: faltam(p).find((q) => { const n = materiaDe(f, q); return n && igual(n) === igual(fraca.nome); }) }; }).find((x) => x.q !== undefined);
-  if (teoria) por(`teoria:${igual(fraca!.nome)}`, "teoria", `Estudar a teoria de ${fraca!.nome}`, `É a matéria com menor acerto até agora: ${fraca!.certas} de ${fraca!.total} na primeira vez. Use o seu material.`, teoria);
+  if (teoria) por(`teoria:${igual(fraca!.nome)}`, "teoria", `Estudar a teoria de ${fraca!.nome}`, porque ? `${porque} Use o seu material.` : `É a matéria com menor acerto até agora: ${fraca!.certas} de ${fraca!.total} na primeira vez. Use o seu material.`, teoria);
   const resto = redondo(sobra - teoria);
   const temFraca = !!fraca && !!lista?.materias.has(igual(fraca.nome));
   if (daFraca) por(`prova:${daFraca.p.caderno.id}`, "prova", `Treinar ${fraca!.nome} em ${daFraca.p.caderno.config.nome}`, "Esta prova tem questões dessa matéria que você ainda não respondeu.", resto, { caderno: daFraca.p.caderno.id, questao: daFraca.q });
-  else if (temFraca) por(`lista:${igual(fraca!.nome)}`, "lista", `Resolver questões de ${fraca!.nome}`, `Você acertou ${fraca!.certas} de ${fraca!.total} na primeira vez. É a matéria com menor acerto até agora.`, resto, { materia: fraca!.nome });
+  else if (temFraca) por(`lista:${igual(fraca!.nome)}`, "lista", `Resolver questões de ${fraca!.nome}`, porque || `Você acertou ${fraca!.certas} de ${fraca!.total} na primeira vez. É a matéria com menor acerto até agora.`, resto, { materia: fraca!.nome });
   else if (alvos[0]) { const p = alvos[0], q = faltam(p); por(`prova:${p.caderno.id}`, "prova", `${andando.includes(p) ? "Continuar" : "Começar"} ${p.caderno.config.nome}`, `${q.length === 1 ? "Falta 1 questão" : `Faltam ${q.length} questões`}.`, resto, { caderno: p.caderno.id, questao: q[0] }); }
   else if (lista?.questoes) por("lista", "lista", "Resolver questões", "Escolha uma matéria na lista. Depois de algumas respostas, o plano passa a sugerir onde você mais precisa.", resto);
   else por("adicionar", "adicionar", "Adicionar uma prova", provas.length ? "Nenhuma das suas provas tem questões para hoje." : "O plano usa as provas que você coloca aqui.", 5);

@@ -64,7 +64,46 @@ LC214|IBS, CBS e Imposto Seletivo (LC 214/2025)|lei.complementar:2025-01-16;214|
 11101|Recuperação e falência (Lei 11.101/2005)|lei:2005-02-09;11101|Direito Empresarial
 9504|Lei das Eleições (Lei 9.504/1997)|lei:1997-09-30;9504|Direito Eleitoral
 LC64|Inelegibilidade (LC 64/1990)|lei.complementar:1990-05-18;64|Direito Eleitoral
-8906|Estatuto da Advocacia (Lei 8.906/1994)|lei:1994-07-04;8906|Ética Profissional'''.split('\n')]
+8906|Estatuto da Advocacia (Lei 8.906/1994)|lei:1994-07-04;8906|Ética Profissional
+LC116|ISS (LC 116/2003)|lei.complementar:2003-07-31;116|Direito Tributário
+LC141|Recursos mínimos em saúde (LC 141/2012)|lei.complementar:2012-01-13;141|Saúde Pública e SUS
+LC105|Sigilo bancário (LC 105/2001)|lei.complementar:2001-01-10;105|Mercado Financeiro e Bancário
+LC75|Ministério Público da União (LC 75/1993)|lei.complementar:1993-05-20;75|Direito Constitucional
+LC80|Defensoria Pública (LC 80/1994)|lei.complementar:1994-01-12;80|Direito Constitucional
+8625|Lei Orgânica Nacional do Ministério Público (Lei 8.625/1993)|lei:1993-02-12;8625|Direito Constitucional
+LC35|Lei Orgânica da Magistratura, LOMAN (LC 35/1979)|lei.complementar:1979-03-14;35|Direito Constitucional
+CPM|Código Penal Militar (DL 1.001/1969)|decreto.lei:1969-10-21;1001|Direito Militar
+CPPM|Código de Processo Penal Militar (DL 1.002/1969)|decreto.lei:1969-10-21;1002|Direito Militar
+8137|Crimes contra a ordem tributária (Lei 8.137/1990)|lei:1990-12-27;8137|Legislação Penal Especial
+7960|Prisão temporária (Lei 7.960/1989)|lei:1989-12-21;7960|Legislação Penal Especial
+9807|Proteção a testemunhas (Lei 9.807/1999)|lei:1999-07-13;9807|Legislação Penal Especial
+13260|Lei Antiterrorismo (Lei 13.260/2016)|lei:2016-03-16;13260|Legislação Penal Especial
+13344|Tráfico de pessoas (Lei 13.344/2016)|lei:2016-10-06;13344|Legislação Penal Especial
+12037|Identificação criminal (Lei 12.037/2009)|lei:2009-10-01;12037|Legislação Penal Especial
+14344|Lei Henry Borel (Lei 14.344/2022)|lei:2022-05-24;14344|Direito da Criança e do Adolescente
+13431|Escuta de criança e adolescente (Lei 13.431/2017)|lei:2017-04-04;13431|Direito da Criança e do Adolescente
+12594|SINASE (Lei 12.594/2012)|lei:2012-01-18;12594|Direito da Criança e do Adolescente
+6830|Execução fiscal (Lei 6.830/1980)|lei:1980-09-22;6830|Direito Tributário
+9507|Habeas data (Lei 9.507/1997)|lei:1997-11-12;9507|Direito Constitucional
+13300|Mandado de injunção (Lei 13.300/2016)|lei:2016-06-23;13300|Direito Constitucional
+11417|Súmula vinculante (Lei 11.417/2006)|lei:2006-12-19;11417|Direito Constitucional
+10257|Estatuto da Cidade (Lei 10.257/2001)|lei:2001-07-10;10257|Direito Administrativo
+6766|Parcelamento do solo urbano (Lei 6.766/1979)|lei:1979-12-19;6766|Direito Administrativo
+8245|Lei do Inquilinato (Lei 8.245/1991)|lei:1991-10-18;8245|Direito Civil
+10216|Saúde mental (Lei 10.216/2001)|lei:2001-04-06;10216|Saúde Pública e SUS
+7498|Exercício da enfermagem (Lei 7.498/1986)|lei:1986-06-25;7498|Enfermagem
+9782|Vigilância sanitária, Anvisa (Lei 9.782/1999)|lei:1999-01-26;9782|Vigilância Sanitária
+13848|Agências reguladoras (Lei 13.848/2019)|lei:2019-06-25;13848|Direito Administrativo
+13874|Liberdade econômica (Lei 13.874/2019)|lei:2019-09-20;13874|Direito Empresarial
+11107|Consórcios públicos (Lei 11.107/2005)|lei:2005-04-06;11107|Direito Administrativo
+D7508|Organização do SUS (Decreto 7.508/2011)|decreto:2011-06-28;7508|Saúde Pública e SUS
+9433|Recursos hídricos (Lei 9.433/1997)|lei:1997-01-08;9433|Meio Ambiente e Saneamento
+9795|Educação ambiental (Lei 9.795/1999)|lei:1999-04-27;9795|Direito Ambiental
+8159|Arquivos públicos (Lei 8.159/1991)|lei:1991-01-08;8159|Arquivologia
+6385|Mercado de valores mobiliários (Lei 6.385/1976)|lei:1976-12-07;6385|Mercado Financeiro e Bancário
+7492|Crimes contra o sistema financeiro (Lei 7.492/1986)|lei:1986-06-16;7492|Legislação Penal Especial
+8036|FGTS (Lei 8.036/1990)|lei:1990-05-11;8036|Direito do Trabalho
+7783|Lei de Greve (Lei 7.783/1989)|lei:1989-06-28;7783|Direito do Trabalho'''.split('\n')]
 TIT = re.compile(r'^(PARTE|LIVRO|T[ÍI]TULO|CAP[ÍI]TULO|SE[ÇC][ÃA]O|SUBSE[ÇC][ÃA]O|Se[çc][ãa]o|Subse[çc][ãa]o|ATO DAS DISPOSI|DISPOSI[ÇC][ÕO]ES)\b')
 def g(u):
     for k in range(4):

@@ -1,3 +1,4 @@
+import { termoDoTopico } from "../nucleo/prioridade.ts";
 import { useEffect, useRef, useState } from "react";
 import { useMaterial, type Indice, type MateriaDe } from "../apoio/material.ts";
 import { ETAPAS, LIMITES, chaveMarca, cobertura, diasAte, lerEditais, lerPeso, lerRascunho, limparEdital, normal, problemaPeso, proximos, quebrar, reconciliar, validar, type Contagem, type EditalDados, type Etapa, type Marca, type RascunhoEdital, type RascunhoMateria } from "../nucleo/edital.ts";
@@ -6,7 +7,7 @@ import type { Geral } from "../nucleo/tipos.ts";
 import "../estilos/edital.css";
 
 type Gravar = (tipo: Geral["tipo"], corpo: unknown) => Promise<void>;
-type Props = { gerais: Geral[]; gravarGeral: Gravar; resolver: (materia: string, busca?: string) => void; estudar: (materia: string) => void };
+type Props = { gerais: Geral[]; gravarGeral: Gravar; resolver: (materia: string, busca?: string) => void; estudar: (materia: string) => void; raioX: (materia: string) => void };
 const ROTULO: Record<Etapa, string> = { teoria: "Teoria", questoes: "Questões", revisao: "Revisão" };
 const COM: Record<Etapa, string> = { teoria: "com teoria", questoes: "com questões", revisao: "com revisão" };
 const ATUAL = "edital-atual", RASCUNHO = "edital-rascunho";
@@ -14,7 +15,7 @@ const guardado = () => { try { return lerRascunho(localStorage.getItem(RASCUNHO)
 const apagarRascunho = () => { try { localStorage.removeItem(RASCUNHO); } catch { /* sem armazenamento, nao ha rascunho */ } };
 const lembrado = () => { try { return localStorage.getItem(ATUAL) ?? ""; } catch { return ""; } };
 
-export function Edital({ gerais, gravarGeral, resolver, estudar }: Props) {
+export function Edital({ gerais, gravarGeral, resolver, estudar, raioX }: Props) {
   const { editais, marcas } = lerEditais(gerais), indice = useMaterial<Indice>("indice");
   const [escolhido, setEscolhido] = useState(lembrado), [recuperado, setRecuperado] = useState(guardado), [form, setForm] = useState<EditalDados | "novo" | null>(() => (recuperado ? (editais.find((x) => x.id === recuperado.id) ?? "novo") : null)), [erro, setErro] = useState<{ onde: string; texto: string } | null>(null), [pendentes, setPendentes] = useState<Record<string, boolean>>({});
   const emCurso = useRef(new Set<string>());
@@ -80,7 +81,7 @@ export function Edital({ gerais, gravarGeral, resolver, estudar }: Props) {
             {app && <div className="ed-acoes"><button onClick={() => estudar(app)} aria-label={`Estudar ${m.nome}`}>Estudar</button><button onClick={() => resolver(app)} aria-label={`Resolver questões de ${m.nome}`}>Resolver questões</button></div>}
             {aviso(m.nome)}
             <ul className="ed-topicos">{m.topicos.map((t) => <li key={t.id}>
-              <span>{t.nome}</span>
+              <span>{t.nome}</span><span className="ed-acoes"><button type="button" className="discreto" aria-label={`Estudar questões de ${t.nome}`} onClick={() => resolver(app ?? "", termoDoTopico(t.nome))}>Estudar questões</button>{app && <button type="button" className="discreto" aria-label={`Raio-X de ${m.nome}, a partir de ${t.nome}`} onClick={() => raioX(app)}>Raio-X</button>}</span>
               <div role="group" aria-label={t.nome} className="ed-marcas">{ETAPAS.map((et) => { const k = chaveMarca(e.id, t.id, et); return (
                 <label key={et} className="ed-marca"><input type="checkbox" aria-label={`${ROTULO[et]}: ${t.nome}`} checked={pendentes[k] ?? marcas.has(k)} onChange={(ev) => void marcar(t.id, et, ev.target.checked, m.nome)} />{ROTULO[et]}</label>
               ); })}</div>

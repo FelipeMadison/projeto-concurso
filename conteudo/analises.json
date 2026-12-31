@@ -24328,5 +24328,355 @@
    "Levar essa linguagem de propaganda para gêneros formais, como a dissertação."
   ],
   "banca": "A banca apresentou esta peça como um texto muito bom, elogiando principalmente a forma como cumpriu o que a proposta pedia."
+ },
+ {
+  "id": "cebraspe-alprev26-pregao",
+  "guia": "cebraspe",
+  "exame": "Alagoas Previdência",
+  "ano": 2026,
+  "classe": "Padrão de resposta da banca",
+  "tema": "Pregão: objeto, critérios de julgamento, serviço comum de engenharia e divulgação do edital",
+  "genero": "Estudo de caso",
+  "fonte": {
+   "titulo": "Padrão de resposta publicado pelo Cebraspe",
+   "url": "https://cdn.cebraspe.org.br/concursos/ALPREV_26/arquivos/CB644D7A21546619F49E0E3BB9B854DB9CF71E0D7A8504B28C8EA11C8EC01428.pdf",
+   "pagina": null
+  },
+  "tese": "O pregão serve a bens e serviços comuns, julga por menor preço ou maior desconto e pode ser usado no serviço comum de engenharia do caso.",
+  "paragrafos": [
+   {
+    "funcao": "Aspecto 1: objeto e julgamento",
+    "faz": "Define bem e serviço comum e indica os dois critérios admitidos.",
+    "acerto": "Liga o conceito ao art. 6º, XLI, e aos arts. 29 e 34 da Lei 14.133/2021."
+   },
+   {
+    "funcao": "Aspecto 2: o caso concreto",
+    "faz": "Separa obras e serviços de engenharia do serviço comum de engenharia.",
+    "acerto": "Responde sim ou não antes de justificar e usa o art. 29, parágrafo único."
+   },
+   {
+    "funcao": "Aspecto 3: divulgação",
+    "faz": "Lista PNCP, diário oficial do ente e jornal de grande circulação.",
+    "acerto": "Cobre todas as formas obrigatórias do art. 54, caput e § 1º."
+   }
+  ],
+  "repertorio": [
+   {
+    "nome": "Lei 14.133/2021, arts. 6º, 29, 34 e 54",
+    "uso": "Base de cada resposta."
+   }
+  ],
+  "coesao": "Cada tópico do comando vira um bloco, na mesma ordem.",
+  "acertos": [
+   "Segue a numeração do comando.",
+   "Aplica a regra ao caso antes de concluir.",
+   "Cita artigo junto de cada afirmação."
+  ],
+  "poderia": [
+   "Explicar em uma frase por que o serviço comum admite padrões objetivos."
+  ],
+  "levar": [
+   "Um bloco por item pontuado.",
+   "Espaço proporcional aos pontos."
+  ],
+  "evitar": [
+   "Dizer que o pregão vale para qualquer serviço de engenharia.",
+   "Esquecer o extrato em diário oficial e jornal."
+  ],
+  "banca": "Os 26 pontos se dividem em quatro parcelas (6,5; 6,5; 7,5; 8,0); deixar um item em branco custa a parcela inteira."
+ },
+ {
+  "id": "cebraspe-cgmpvh26-idosos",
+  "guia": "cebraspe",
+  "exame": "CGM Porto Velho",
+  "ano": 2026,
+  "classe": "Padrão de resposta da banca",
+  "tema": "Tecnologias digitais e a autonomia da população idosa",
+  "genero": "Dissertação",
+  "fonte": {
+   "titulo": "Padrão de resposta publicado pelo Cebraspe",
+   "url": "https://cdn.cebraspe.org.br/concursos/CGM_PORTO_VELHO_RO_26/arquivos/A21E0F26D0DC69FFA8589906599864827EA0A2C455B52693C55FB96ACEB7778C.pdf",
+   "pagina": null
+  },
+  "tese": "A tecnologia amplia saúde, contato e autonomia da pessoa idosa, mas o desafio passou do acesso à capacidade de agir on-line com segurança.",
+  "paragrafos": [
+   {
+    "funcao": "Aspecto 1: benefícios",
+    "faz": "Reúne saúde, cognição, comunicação, serviços e participação.",
+    "acerto": "A banca aceita várias dimensões; o que conta é desenvolver o argumento."
+   },
+   {
+    "funcao": "Aspecto 2: dificuldades",
+    "faz": "Trata verificações em excesso, interfaces confusas, atendimento só digital, golpes e letramento.",
+    "acerto": "Conecta a dificuldade a políticas de inclusão digital."
+   }
+  ],
+  "repertorio": [],
+  "coesao": "Os benefícios abrem o texto e as barreiras mostram o que limita esses benefícios, o que dá progressão.",
+  "acertos": [
+   "Vai além do acesso e discute uso seguro.",
+   "Oferece dimensões variadas sem exigir dados decorados."
+  ],
+  "poderia": [
+   "Fechar com uma medida concreta, como manter atendimento presencial ao lado do digital."
+  ],
+  "levar": [
+   "Escolher poucas dimensões e desenvolvê-las.",
+   "Usar o texto motivador para definir o recorte, sem copiá-lo."
+  ],
+  "evitar": [
+   "Enumerar exemplos sem explicar o efeito."
+  ],
+  "banca": "O padrão também exige modalidade formal, coesão e progressão dos argumentos."
+ },
+ {
+  "id": "cebraspe-dpero22-consciencia",
+  "guia": "cebraspe",
+  "exame": "DPE/RO",
+  "ano": 2022,
+  "classe": "Padrão de resposta da banca",
+  "tema": "Cláusula de consciência no direito penal",
+  "genero": "Questão discursiva",
+  "fonte": {
+   "titulo": "Padrão de resposta publicado pelo Cebraspe",
+   "url": "https://cdn.cebraspe.org.br/concursos/DPE_RO_22_DEFENSOR/arquivos/786_DPE_RO_DISC_P3.PDF",
+   "pagina": null
+  },
+  "tese": "A cláusula de consciência é causa supralegal que exclui a culpabilidade por inexigibilidade de conduta diversa, sem alcançar violação de direitos fundamentais individuais.",
+  "paragrafos": [
+   {
+    "funcao": "Conceito",
+    "faz": "Define quem age por motivo de consciência ou crença.",
+    "acerto": "Começa direto pela definição pedida."
+   },
+   {
+    "funcao": "Enquadramento",
+    "faz": "Situa o instituto na culpabilidade.",
+    "acerto": "Indica o fundamento: inexigibilidade de conduta diversa."
+   },
+   {
+    "funcao": "Limite e exemplo",
+    "faz": "Fixa o limite nos direitos fundamentais e dá um caso.",
+    "acerto": "O exemplo da recusa de transfusão torna o conceito verificável."
+   }
+  ],
+  "repertorio": [],
+  "coesao": "Três perguntas, três respostas curtas na mesma ordem.",
+  "acertos": [
+   "Responde cada pergunta sem introdução longa.",
+   "Nomeia a categoria dogmática exata."
+  ],
+  "poderia": [
+   "No exemplo, distinguir a recusa da própria pessoa da decisão tomada em nome de terceiro, especialmente de criança."
+  ],
+  "levar": [
+   "Em questão de 10 linhas, abrir pela resposta.",
+   "Usar a palavra técnica que a banca procura: inexigibilidade."
+  ],
+  "evitar": [
+   "Colocar o instituto na tipicidade ou na ilicitude."
+  ],
+  "banca": "Os quesitos somam 7,6 pontos (3,0; 3,0; 1,6): conceito e enquadramento pesam quase tudo."
+ },
+ {
+  "id": "cebraspe-seplanrr22-receita-despesa",
+  "guia": "cebraspe",
+  "exame": "SEPLAN/RR",
+  "ano": 2022,
+  "classe": "Padrão de resposta da banca",
+  "tema": "Etapas da receita e estágios da despesa orçamentária",
+  "genero": "Dissertação",
+  "fonte": {
+   "titulo": "Padrão de resposta publicado pelo Cebraspe",
+   "url": "https://cdn.cebraspe.org.br/concursos/SEPLAN_RR_22/arquivos/781_SEPLAN_RR_001_DISC.PDF",
+   "pagina": null
+  },
+  "tese": "A receita segue previsão, lançamento, arrecadação e recolhimento; a despesa é executada por empenho, liquidação e pagamento.",
+  "paragrafos": [
+   {
+    "funcao": "Receita",
+    "faz": "Enumera as quatro etapas e descreve cada uma.",
+    "acerto": "Liga previsão à LOA e à LRF e lançamento ao art. 142 do CTN."
+   },
+   {
+    "funcao": "Despesa",
+    "faz": "Enumera os três estágios e descreve cada um.",
+    "acerto": "Usa a Lei 4.320/1964, inclusive o que a liquidação apura."
+   }
+  ],
+  "repertorio": [
+   {
+    "nome": "Lei 4.320/1964, arts. 58, 63 e 64",
+    "uso": "Estágios da despesa."
+   }
+  ],
+  "coesao": "Primeiro anuncia a sequência, depois detalha na mesma ordem.",
+  "acertos": [
+   "Ordem correta dos fenômenos.",
+   "Definição e base legal para cada passo."
+  ],
+  "poderia": [
+   "Lembrar que o lançamento não ocorre em todo tipo de receita."
+  ],
+  "levar": [
+   "Listar a sequência em uma frase antes de explicar."
+  ],
+  "evitar": [
+   "Trocar arrecadação por recolhimento.",
+   "Incluir a fixação como estágio de execução."
+  ],
+  "banca": "Receita vale 40 pontos e despesa 36: divida as linhas quase ao meio."
+ },
+ {
+  "id": "fgv-oab39-matriz-riscos",
+  "guia": "fgv",
+  "exame": "OAB 39º Exame (FGV), Direito Administrativo",
+  "ano": 2023,
+  "classe": "Padrão de resposta da banca",
+  "tema": "Matriz de riscos em contratação de grande vulto",
+  "genero": "Questão discursiva",
+  "fonte": {
+   "titulo": "Padrão de resposta FGV (Exame de Ordem), reproduzido no conjunto público oab-bench",
+   "url": "https://huggingface.co/datasets/maritaca-ai/oab-bench",
+   "pagina": null
+  },
+  "tese": "Em contrato de grande vulto, o edital deve trazer a matriz de alocação de riscos.",
+  "paragrafos": [
+   {
+    "funcao": "Resposta ao item",
+    "faz": "Responde sim, identifica o grande vulto e indica a obrigação.",
+    "acerto": "O conteúdo vale 0,55 e o dispositivo (art. 22, § 3º, da Lei 14.133/2021) vale 0,10."
+   }
+  ],
+  "repertorio": [],
+  "coesao": "Resposta, premissa do caso e artigo na mesma frase.",
+  "acertos": [
+   "Começa por Sim.",
+   "Usa o enquadramento do art. 6º, XXII."
+  ],
+  "poderia": [
+   "Explicar em uma linha a função da matriz: repartir riscos entre as partes."
+  ],
+  "levar": [
+   "Sim ou não, fundamento e artigo."
+  ],
+  "evitar": [
+   "Só citar o artigo sem responder."
+  ],
+  "banca": "Na distribuição de pontos da FGV, o artigo pontua pouco e só soma à resposta correta."
+ },
+ {
+  "id": "fgv-oab40-responsabilidade-objetiva",
+  "guia": "fgv",
+  "exame": "OAB 40º Exame (FGV), Direito Administrativo",
+  "ano": 2024,
+  "classe": "Padrão de resposta da banca",
+  "tema": "Lei Anticorrupção: necessidade de dolo ou culpa",
+  "genero": "Questão discursiva",
+  "fonte": {
+   "titulo": "Padrão de resposta FGV (Exame de Ordem), reproduzido no conjunto público oab-bench",
+   "url": "https://huggingface.co/datasets/maritaca-ai/oab-bench",
+   "pagina": null
+  },
+  "tese": "A responsabilização administrativa da pessoa jurídica é objetiva e dispensa dolo ou culpa.",
+  "paragrafos": [
+   {
+    "funcao": "Resposta ao item",
+    "faz": "Nega a tese e nomeia o regime de responsabilidade.",
+    "acerto": "Nomear a responsabilidade objetiva vale 0,55; o art. 2º da Lei 12.846/2013, 0,10."
+   }
+  ],
+  "repertorio": [],
+  "coesao": "Negação, regime e artigo.",
+  "acertos": [
+   "Responde de imediato.",
+   "Explica o que significa ser objetiva."
+  ],
+  "poderia": [
+   "Conferir o ano da lei: a 12.846 é de 2013, embora o texto reproduzido traga 2016."
+  ],
+  "levar": [
+   "Explicar o termo técnico logo depois de usá-lo."
+  ],
+  "evitar": [
+   "Confundir com a responsabilidade de dirigentes, que depende de culpabilidade."
+  ],
+  "banca": "A nota separa conteúdo (0,55) e base legal (0,10)."
+ },
+ {
+  "id": "fgv-oab41-aposentadoria-tcu",
+  "guia": "fgv",
+  "exame": "OAB 41º Exame (FGV), Direito Administrativo",
+  "ano": 2024,
+  "classe": "Padrão de resposta da banca",
+  "tema": "Registro de aposentadoria no TCU e natureza do ato",
+  "genero": "Questão discursiva",
+  "fonte": {
+   "titulo": "Padrão de resposta FGV (Exame de Ordem), reproduzido no conjunto público oab-bench",
+   "url": "https://huggingface.co/datasets/maritaca-ai/oab-bench",
+   "pagina": null
+  },
+  "tese": "A aposentadoria é ato complexo e só se aperfeiçoa com o pronunciamento do Tribunal de Contas.",
+  "paragrafos": [
+   {
+    "funcao": "Resposta ao item",
+    "faz": "Nega e qualifica o ato como complexo.",
+    "acerto": "Aceita o art. 71, III, da Constituição ou a Súmula Vinculante 3."
+   }
+  ],
+  "repertorio": [],
+  "coesao": "Negação, natureza do ato e fundamento.",
+  "acertos": [
+   "Usa a classificação exata do ato.",
+   "Aproveita súmula como fundamento."
+  ],
+  "poderia": [
+   "Mencionar o limite de tempo que o STF fixou para o exame do registro (cinco anos, Tema 445), se o quesito perguntar sobre prazo."
+  ],
+  "levar": [
+   "Ligar a consequência do caso à natureza do ato."
+  ],
+  "evitar": [
+   "Afirmar que o ato já estava perfeito quando concedido pelo órgão."
+  ],
+  "banca": "Item de 0,60: 0,50 para a tese e 0,10 para o fundamento."
+ },
+ {
+  "id": "fgv-oab42-erro-tipo-permissivo",
+  "guia": "fgv",
+  "exame": "OAB 42º Exame (FGV), Direito Penal",
+  "ano": 2024,
+  "classe": "Padrão de resposta da banca",
+  "tema": "Legítima defesa putativa e erro evitável",
+  "genero": "Questão discursiva",
+  "fonte": {
+   "titulo": "Padrão de resposta FGV (Exame de Ordem), reproduzido no conjunto público oab-bench",
+   "url": "https://huggingface.co/datasets/maritaca-ai/oab-bench",
+   "pagina": null
+  },
+  "tese": "Quem atira supondo defender terceiros, por descuido, incide em erro de tipo permissivo vencível e responde por homicídio culposo.",
+  "paragrafos": [
+   {
+    "funcao": "Item A",
+    "faz": "Afasta o dolo, nomeia o erro e desclassifica para culposo.",
+    "acerto": "Encadeia instituto (0,40), consequência (0,15) e artigo 20, § 1º, do CP (0,10)."
+   }
+  ],
+  "repertorio": [],
+  "coesao": "Conclusão, enquadramento, explicação pelos fatos e consequência.",
+  "acertos": [
+   "Amarra o instituto a um fato do enunciado.",
+   "Aceita nomes equivalentes do instituto."
+  ],
+  "poderia": [
+   "Dizer por que o erro era evitável: visão parcial da cena."
+  ],
+  "levar": [
+   "Fundamentar sempre: o enunciado avisa que só citar o artigo não pontua."
+  ],
+  "evitar": [
+   "Alegar legítima defesa real, que exigiria agressão existente."
+  ],
+  "banca": "Os pontos são parciais: cada elo do raciocínio soma."
  }
 ]

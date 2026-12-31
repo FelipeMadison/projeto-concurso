@@ -204,3 +204,7 @@ fieldset.linha-form { min-width: 0; max-width: 100%; }
 @media (max-width: 720px) { .secao > .cartao > .tabela { display: block; max-width: 100%; overflow-x: auto; } }
 /* o × de riscar fica junto do texto, não na outra ponta da tela */
 .q .alternativas { max-width: calc(74ch + 100px); }
+
+.lei-alterada { margin: .25rem 0; font-size: .85em; opacity: .85; border-left: 3px solid currentColor; padding-left: .5rem; }
+.entenda > section { margin: .5rem 0; }
+.entenda h3 { margin: .25rem 0; font-size: 1em; }

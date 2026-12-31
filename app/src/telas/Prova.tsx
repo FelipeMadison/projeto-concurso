@@ -1,3 +1,4 @@
+import { ComparaCorte } from "./Simulado.tsx";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { api, tudoGravado } from "../apoio/api.ts";
@@ -191,7 +192,8 @@ function Notas({ caderno, refazer, ver, versao: escolhida, setVersao, c, eventos
   const serve: Record<typeof quais, (i: Resultado["itens"][number]) => boolean> = { rever: (i) => i.situacao === "erro" || i.situacao === "branco", erro: (i) => i.situacao === "erro", branco: (i) => i.situacao === "branco", duvida, anulada: (i) => i.situacao === "anulada", todas: () => true };
   const itens = r.itens.filter(serve[quais]), novo0 = lista[lista.length - 1], refaz = novo0.itens.filter((i) => i.gabarito !== null && (quais === "duvida" ? duvida(i) : serve.rever(i)));
   return (
-    <div className="notas">
+    // .notas tambem estiliza os botoes de revisao (grade de 4 colunas); aqui o resultado e uma coluna so.
+    <div className="notas" style={{ gridTemplateColumns: "minmax(0, 1fr)", maxWidth: 760 }}>
       <h2>Resultado</h2>
       {lista.length > 1 && <label>Gabarito <select value={versao} onChange={(e) => setVersao(Number(e.target.value))}>{lista.map((x) => <option key={x.versao} value={x.versao}>{x.versao}º, de {new Date(x.criadoEm).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}</option>)}</select></label>}
       <p className="nota"><strong>{numero(r.nota)}</strong> de {numero(r.maximo)}{r.maximo > 0 && r.nota >= 0 && <span> · {Math.round((100 * r.nota) / r.maximo)}%</span>}</p>
@@ -199,6 +201,7 @@ function Notas({ caderno, refazer, ver, versao: escolhida, setVersao, c, eventos
       <dl><div className="certo"><dt>Acertos</dt><dd>{r.contagem.acerto}</dd></div><div className="ruim"><dt>Erros</dt><dd>{r.contagem.erro}</dd></div><div><dt>Em branco</dt><dd>{r.contagem.branco}</dd></div><div><dt>Anuladas</dt><dd>{r.contagem.anulada}</dd></div><div><dt>Tempo</dt><dd>{duracao(total)}</dd></div></dl>
       {rev.total > 0 && <p className="suave">Na revisão, pelo gabarito mais novo: {rev.certas} {rev.certas === 1 ? "acerto" : "acertos"} em {rev.total} {rev.total === 1 ? "tentativa" : "tentativas"}. Não entra na nota.</p>}
       {chutes > 0 && <p className="suave">{chutes === 1 ? "1 acerto foi" : `${chutes} acertos foram`} no chute. Vale conferir a teoria.</p>}
+      {r.maximo > 0 && <ComparaCorte percentual={(100 * r.nota) / r.maximo} />}
       <TabelaProva f={fx} r={r} />
       <div className="acoes esq">{refaz.length > 0 && <button className="principal" onClick={() => refazer(refaz.map((i) => ({ questao: i.questao, vence: "", pagina: i.pagina ?? 1, marcada: i.marcada, gabarito: i.gabarito!, caderno })))}>{quais === "duvida" ? "Refazer as que acertei em dúvida" : "Refazer erradas e em branco"} ({refaz.length})</button>}<button onClick={materias}>{fx.length ? "Mudar matérias" : "Dividir em matérias"}</button></div>
       <div className="estados" role="group" aria-label="Quais questões mostrar">{QUAIS.filter(([v]) => v === "rever" || v === "todas" || r.itens.some(serve[v])).map(([v, n]) => <button key={v} aria-pressed={quais === v} onClick={() => setQuais(v)}>{n}</button>)}</div>

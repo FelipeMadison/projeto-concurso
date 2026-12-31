@@ -1,7 +1,7 @@
 import type { Geral } from "./tipos.ts";
 
 /** Dados que moram no localStorage e tambem vao para o banco cifrado, para entrar na copia `.concurso`. */
-export const SINCRONIZADAS = ["revisoes", "fsrs-notas", "cartoes-progresso", "simulado-modelos", "cartoes-meus", "ciclo", "lei-notas", "simulado-regras", "tema", "letra"];
+export const SINCRONIZADAS = ["revisoes", "fsrs-notas", "cartoes-progresso", "simulado-modelos", "cartoes-meus", "ciclo", "lei-notas", "simulado-regras", "tema", "letra", "cadernos-fixos"];
 /** Guardadas como texto puro, sem JSON. */
 const CRUAS = ["tema", "letra"];
 export type Armazem = Pick<Storage, "getItem" | "setItem" | "removeItem">;

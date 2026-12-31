@@ -10,6 +10,8 @@ import argparse
 import collections
 import json
 import math
+import hashlib
+import functools
 import re
 import sqlite3
 import unicodedata
@@ -142,41 +144,74 @@ def consulta(enunciado, alternativas):
     return q
 
 
+def reservar(enunciado):
+    """Holdout fixo de 10% por enunciado normalizado, incluindo duplicatas."""
+    chave = re.sub('[^a-z0-9]', '', plano(enunciado))
+    return int(hashlib.sha256(chave.encode()).hexdigest()[:8], 16) % 10 == 0
+
+
+@functools.lru_cache(maxsize=1)
+def regras_portugues():
+    return dicas()['Língua Portuguesa']
+
+
+def portugues(comando, alternativas, ce):
+    """Só comandos explícitos. Menções concorrentes exigem abstenção."""
+    if re.search(r'�|\[[A-E]\]|\b[a-e]\)\s|(?:^|\s)III[. -]|Pág\.', comando):
+        return None
+    texto = plano(comando[-CAUDA:]).strip()
+    if re.search(r'julgue .{0,45}itens?.{0,90}\.$|(?:^|\s)(?:oficio|mrpr|manual de redacao)\b', texto):
+        return None
+    if re.search(r'manual de redacao|redacao oficial|cartao de respostas|\[a\]|\(a\).+\(b\)', texto, re.S):
+        return None
+    # Eliminar o contexto introdutório de julgamentos independentes.
+    texto = re.split(r'julgue (?:o|os) ite(?:m|ns)[^.]*\.\s*|\n\s*\n', texto)[-1] or texto
+    candidatos = [nome for nome, regra in regras_portugues().items() if regra.search(texto)]
+    if len(candidatos) != 1:
+        return None
+    return candidatos[0]
+
+
 def classificar(banco, fichas):
     dic = dicas()
     ms = {f['materia']: Materia(f, dic) for f in json.loads(Path(fichas).read_text(encoding='utf-8'))}
     db = sqlite3.connect(f'file:{Path(banco).as_posix()}?mode=ro', uri=True)
-    linhas = db.execute("""SELECT q.id, m.nome, q.enunciado, q.alternativas FROM questao q
+    linhas = db.execute("""SELECT q.id, m.nome, q.enunciado, q.alternativas, q.ce FROM questao q
                            JOIN materia m ON m.id=q.materia WHERE q.gabarito<>'X' ORDER BY q.id""").fetchall()
     saida, pendentes = {}, []
     centro = collections.defaultdict(collections.Counter)   # (materia, topico) -> termos das seguras
     total = collections.Counter()
-    for qid, mat, enun, alt in linhas:
+    for qid, mat, enun, alt, ce in linhas:
         m = ms.get(mat)
         if not m:
             continue
         alts = json.loads(alt or '[]')
+        if mat in EXIGE_DICA:
+            nome = portugues(enun, alts, ce)
+            if nome:
+                indice = next(j for j, t in enumerate(m.topicos) if t['nome'] == nome)
+                saida[qid] = (mat, indice)
+            continue
         q = consulta(enun, alts)
-        comando = plano(enun[-CAUDA:] if mat in EXIGE_DICA else enun)
+        comando = plano(enun)
         s, casados, marcado = m.pontuar(q, comando, plano(' \n '.join(alts)))
         mi, ma, mm = ordenar(marcado)
         i, a, margem = ordenar(s)
         topo = None
-        so_dica = mat in EXIGE_DICA
         if m.veto and m.veto.search(plano(enun)):
             continue
         if ma >= 1 and mm >= 0.5:                       # dica clara; o BM25 nao pode apontar longe
             if i == mi or s[mi] >= 0.45 * a or ma >= 2:
                 topo = mi
-        elif not so_dica and ma == 0 and a >= 1.0 and margem >= 0.4 and casados[i] >= 3:
+        elif ma == 0 and a >= 1.0 and margem >= 0.4 and casados[i] >= 3:
             topo = i
         if topo is None:
-            if so_dica:
-                continue
             comb = [x + 1.2 * y for x, y in zip(s, marcado)]
             pendentes.append((qid, mat, q, comb, casados))
         else:
             saida[qid] = (mat, topo)
+            if reservar(enun):
+                continue
             centro[mat, topo].update(q.keys())
             total[mat, topo] += 1
     # segunda passada: centroides das atribuicoes seguras precisam concordar com o BM25
@@ -204,10 +239,14 @@ def classificar(banco, fichas):
         sim = [sum(w * vet.get((mat, i), {}).get(x, 0) for x, w in q.items()) for i in range(n)]
         j, a, mj = ordenar(sim)
         i, b, mi = ordenar(comb)
-        if i == j and b >= 0.7 and a >= 0.25 and casados[i] >= 2 and (mi >= 0.3 and mj >= 0.25):
+        if (i == j and b >= 0.26 and a >= 0.07 and casados[i] >= 1
+                or b >= 0.42 and mi >= 0.26 and casados[i] >= 1
+                or a >= 0.25 and mj >= 0.40 and b > 0 and comb[j] >= 0.45 * b):
+            if a >= 0.25 and mj >= 0.40 and mi < 0.26:
+                i = j
             saida[qid] = (mat, i)
     ids = {k: ms[m].topicos[i]['id'] for k, (m, i) in saida.items()}
-    cont = collections.Counter(mat for _, mat, _, _ in linhas)
+    cont = collections.Counter(mat for _, mat, _, _, _ in linhas)
     atr = collections.Counter(mat for mat, _ in saida.values())
     return ids, {m: (atr[m], cont[m]) for m in cont}
 

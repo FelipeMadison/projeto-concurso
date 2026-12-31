@@ -332,7 +332,7 @@
     ]
   },
   {
-    "h": "cc7d0e3ded1733c3",
+    "h": "fb031d98fdf96412",
     "materia": "Língua Portuguesa",
     "gabarito": "B",
     "cobra": "As aspas podem indicar que o enunciador incorpora uma expressão atribuída a outra voz.",
@@ -15339,6 +15339,2022 @@
     "guarde": "Retorno maior é expectativa, não promessa.",
     "base": [
       "Harry Markowitz, Portfolio Selection (1952)"
+    ]
+  },
+  {
+    "h": "00ec7197b5877003",
+    "materia": "Matemática",
+    "gabarito": "C",
+    "cobra": "Binário com e sem sinal.",
+    "caminho": [
+      "10011001 = 128+16+8+1 = 153.",
+      "Em complemento de 2 de 8 bits: 153 − 256 = −103."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "−102 é erro de uma unidade."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Os dois valores não conferem."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "153 − 256 = −103."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "129 não corresponde à soma dos bits."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Os bits não representam 1 nem −1."
+      }
+    ],
+    "guarde": "Bit mais alto ligado: subtraia 2^n do valor sem sinal.",
+    "base": [
+      "Patterson e Hennessy, Computer Organization and Design"
+    ]
+  },
+  {
+    "h": "0041755d866bf14d",
+    "materia": "Informática",
+    "gabarito": "C",
+    "cobra": "Definição de recursão.",
+    "caminho": [
+      "Recursivo é o procedimento que se invoca.",
+      "Deve haver um caso base que encerre."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Indução é técnica de prova, não definição."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Chamar procedimentos externos não é recursão."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "Chama a si mesmo uma ou mais vezes."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Chamadas externas não caracterizam recursão."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Chamar outros internos não é chamar a si."
+      }
+    ],
+    "guarde": "Recursão: caso base mais chamada a si mesmo.",
+    "base": [
+      "Cormen, Leiserson, Rivest e Stein, Introduction to Algorithms"
+    ]
+  },
+  {
+    "h": "007e2c24be8d6251",
+    "materia": "Matemática",
+    "gabarito": "E",
+    "cobra": "Expressões regulares.",
+    "caminho": [
+      "A maior linguagem sobre {a,b} é o conjunto de todas as palavras.",
+      "Ela é descrita por (a|b)*, inclusive a palavra vazia."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Só gera um a seguido de vários b."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Não permite a depois de b."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Só gera repetições de ab."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Exclui a palavra vazia."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Gera todas as palavras sobre o alfabeto."
+      }
+    ],
+    "guarde": "(a|b)* é a linguagem de todas as palavras.",
+    "base": [
+      "Michael Sipser, Introdução à Teoria da Computação"
+    ]
+  },
+  {
+    "h": "0110ab1434e063ab",
+    "materia": "Matemática",
+    "gabarito": "C",
+    "cobra": "Unicidade de solução de Ax=b.",
+    "caminho": [
+      "É preciso existir solução: b no espaço gerado pelas colunas.",
+      "Para ser única, as colunas devem ser linearmente independentes."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Garante unicidade, mas não que exista solução."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Linhas independentes não garantem unicidade."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "Garante existência e unicidade."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "É suficiente, mas não necessária: A pode ser retangular."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Posto igual às linhas garante existência, não unicidade."
+      }
+    ],
+    "guarde": "Existência: b no espaço-coluna. Unicidade: colunas independentes.",
+    "base": [
+      "Howard Anton e Chris Rorres, Álgebra Linear com Aplicações"
+    ]
+  },
+  {
+    "h": "01e0c6b26dc7abfa",
+    "materia": "Matemática",
+    "gabarito": "D",
+    "cobra": "Ângulo entre vetores.",
+    "caminho": [
+      "u·v = 2·3 = 6.",
+      "|u| = √8 e |v| = √18",
+      " produto = 12.",
+      "cos θ = 6/12 = 1/2, logo θ = 60°."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "O cosseno seria 1."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "O cosseno seria √3/2."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O cosseno seria √2/2."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "cos 60° = 1/2."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "O produto escalar não é zero."
+      }
+    ],
+    "guarde": "cos θ = produto escalar dividido pelo produto das normas.",
+    "base": [
+      "Howard Anton e Chris Rorres, Álgebra Linear com Aplicações"
+    ]
+  },
+  {
+    "h": "01f344f04b8d2ab7",
+    "materia": "Matemática",
+    "gabarito": "D",
+    "cobra": "Gradiente de duas variáveis.",
+    "caminho": [
+      "Derive em x: 6x²y + 3y².",
+      "Derive em y: 2x³ + 6xy."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Sinais e termos errados nas duas derivadas."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Componentes trocados de ordem."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Não corresponde às derivadas parciais."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "Traz as duas parciais na ordem (x, y)."
+      }
+    ],
+    "guarde": "No gradiente, a primeira componente é a parcial em x.",
+    "base": [
+      "James Stewart, Cálculo"
+    ]
+  },
+  {
+    "h": "051cc75e7e91dd91",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Desconto percentual.",
+    "caminho": [
+      "O menor preço usa o maior desconto, 30%.",
+      "120 × 0,70 = 84."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Desconto de mais de 40%."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "70% de 120 é 84."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Desconto de 25%, não é o mínimo permitido."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Desconto menor que o máximo."
+      }
+    ],
+    "guarde": "Preço com desconto = preço × (1 − taxa).",
+    "base": [
+      "Gelson Iezzi e outros, Fundamentos de Matemática Elementar"
+    ]
+  },
+  {
+    "h": "067f5bdc29669709",
+    "materia": "Matemática",
+    "gabarito": "D",
+    "cobra": "Eventos independentes.",
+    "caminho": [
+      "Com reposição, as retiradas são independentes.",
+      "P = 4/10 × 6/10 = 24%."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Não resulta do produto."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Não resulta do produto."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Não resulta do produto."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "0,4 × 0,6 = 0,24."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Seria 0,6 × 0,6, duas brancas."
+      }
+    ],
+    "guarde": "Com reposição, multiplique as probabilidades originais.",
+    "base": [
+      "Sheldon Ross, Probabilidade: um curso moderno com aplicações"
+    ]
+  },
+  {
+    "h": "07b25fe3007f310e",
+    "materia": "Matemática",
+    "gabarito": "C",
+    "cobra": "Área por produto vetorial.",
+    "caminho": [
+      "AB = (−1,2,2) e AC = (2,−1,−1).",
+      "AB × AC = (0,3,−3), norma 3√2.",
+      "A área é metade da norma: 3√2/2."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Não corresponde à norma do produto."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Não corresponde à norma do produto."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "Metade de 3√2."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Valor muito maior que o calculado."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Não corresponde ao cálculo."
+      }
+    ],
+    "guarde": "Área do triângulo = metade da norma do produto vetorial.",
+    "base": [
+      "Howard Anton e Chris Rorres, Álgebra Linear com Aplicações"
+    ]
+  },
+  {
+    "h": "0a08c272c3dfbb40",
+    "materia": "Matemática",
+    "gabarito": "C",
+    "cobra": "Conversão de unidades.",
+    "caminho": [
+      "6 h = 21 600 s, ou 7 200 gotas.",
+      "7 200 × 0,2 mL = 1 440 mL, cerca de 1,4 L."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Ordem de grandeza menor."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Abaixo de 1,44 L."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "1,44 L arredonda para 1,4."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Erro de fator."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Erro de fator."
+      }
+    ],
+    "guarde": "Converta o tempo, conte as gotas e só então o volume.",
+    "base": [
+      "Gelson Iezzi e outros, Fundamentos de Matemática Elementar"
+    ]
+  },
+  {
+    "h": "0be1c9c7115466bf",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Probabilidade clássica.",
+    "caminho": [
+      "São 30 meninas entre 50 alunos.",
+      "30/50 = 3/5."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "É a probabilidade de menino."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "30/50 simplificado."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "É a razão entre meninos e meninas."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Probabilidade não passa de 1."
+      }
+    ],
+    "guarde": "Casos favoráveis sobre casos totais.",
+    "base": [
+      "Sheldon Ross, Probabilidade: um curso moderno com aplicações"
+    ]
+  },
+  {
+    "h": "0c244bf5b9030675",
+    "materia": "Matemática",
+    "gabarito": "A",
+    "cobra": "Coordenadas em uma base.",
+    "caminho": [
+      "Faça u = t − 1, ou seja, t = u + 1.",
+      "1 + (u+1) + (u+1)² = 3 + 3u + u².",
+      "Logo λ = 3, μ = 3, η = 1."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "Coeficientes 3, 3 e 1."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "η não é zero."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Os três valores não conferem."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "λ e μ não conferem."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "η não é 3."
+      }
+    ],
+    "guarde": "Troque a variável pela da base e expanda.",
+    "base": [
+      "Howard Anton e Chris Rorres, Álgebra Linear com Aplicações"
+    ]
+  },
+  {
+    "h": "0c4d6f0713782eac",
+    "materia": "Matemática",
+    "gabarito": "D",
+    "cobra": "Média, moda e mediana.",
+    "caminho": [
+      "Média = 72/12 = 6.",
+      "Moda = 8 e mediana = (5+5)/2 = 5.",
+      "Logo MO > MA > ME."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "As três são diferentes."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "A média é maior que a mediana."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "A moda não é igual à média."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "8 > 6 > 5."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "A média não é menor que a mediana."
+      }
+    ],
+    "guarde": "Ordene os dados antes de achar a mediana.",
+    "base": [
+      "Gelson Iezzi e outros, Fundamentos de Matemática Elementar"
+    ]
+  },
+  {
+    "h": "0e014179d5d368d7",
+    "materia": "Matemática",
+    "gabarito": "A",
+    "cobra": "Juros simples.",
+    "caminho": [
+      "Juros = 9 000 − 6 000 = 3 000.",
+      "Por ano rende 600",
+      " 3 000/600 = 5 anos."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "3 000 dividido por 600."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Daria montante de 12 000."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Daria montante de 15 000."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Daria montante de 21 000."
+      }
+    ],
+    "guarde": "Juros simples: J = C·i·t.",
+    "base": [
+      "Gelson Iezzi e outros, Fundamentos de Matemática Elementar"
+    ]
+  },
+  {
+    "h": "0fe178b36b9f0df9",
+    "materia": "Matemática",
+    "gabarito": "C",
+    "cobra": "Regra de três.",
+    "caminho": [
+      "40 000 L são 8 vezes 5 000 L.",
+      "8 × 40 g = 320 g."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "8 é o fator, não a massa."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Valor de proporção invertida."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "40 g vezes 8."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Fator errado."
+      }
+    ],
+    "guarde": "Ache quantas vezes a base cabe no total.",
+    "base": [
+      "Gelson Iezzi e outros, Fundamentos de Matemática Elementar"
+    ]
+  },
+  {
+    "h": "1068b61f9f47b07d",
+    "materia": "Matemática",
+    "gabarito": "E",
+    "cobra": "Posição relativa de retas.",
+    "caminho": [
+      "Direções (−4,1) e (8,−2) são múltiplas: paralelas.",
+      "O ponto (2,−2) de r não está em s",
+      " logo são distintas."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Retas paralelas distintas não têm interseção."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Não há ponto comum."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Não há ponto comum."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Não há ponto comum."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Paralelas e distintas."
+      }
+    ],
+    "guarde": "Antes de resolver o sistema, compare os vetores diretores.",
+    "base": [
+      "Howard Anton e Chris Rorres, Álgebra Linear com Aplicações"
+    ]
+  },
+  {
+    "h": "10798084e63479cc",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Escala.",
+    "caminho": [
+      "1:50 significa 1 cm na planta = 50 cm reais.",
+      "8 × 50 = 400 cm = 4 m."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Seria escala 1:20."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "400 cm."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Seria 50 dividido por 8."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Quatro vezes o valor correto."
+      }
+    ],
+    "guarde": "Multiplique pelo denominador da escala e converta a unidade.",
+    "base": [
+      "Gelson Iezzi e outros, Fundamentos de Matemática Elementar"
+    ]
+  },
+  {
+    "h": "10be9dd5ebccac18",
+    "materia": "Matemática",
+    "gabarito": "A",
+    "cobra": "Interseção de reta e plano.",
+    "caminho": [
+      "No plano xz, y = 0.",
+      "3 − 3t = 0 dá t = 1.",
+      "x = −2 e z = 4."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "Ponto obtido com t = 1."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "y deveria ser zero."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "O ponto não está no plano xz."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "x e z não conferem."
+      }
+    ],
+    "guarde": "Cada plano coordenado zera a coordenada ausente no nome.",
+    "base": [
+      "Howard Anton e Chris Rorres, Álgebra Linear com Aplicações"
+    ]
+  },
+  {
+    "h": "11599f434ba65cd7",
+    "materia": "Matemática",
+    "gabarito": "B",
+    "cobra": "Igualdade na desigualdade triangular.",
+    "caminho": [
+      "A igualdade exige Cauchy-Schwarz com <x,y> = ||x||·||y||.",
+      "Isso ocorre com um vetor nulo ou um múltiplo não negativo do outro."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "λ negativo quebra a igualdade."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "Um vetor nulo ou ambos no mesmo sentido."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Também vale para vetores de mesmo sentido."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Dependência com sentido oposto não serve."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Vetores independentes dão desigualdade estrita."
+      }
+    ],
+    "guarde": "Normas só se somam quando os vetores têm o mesmo sentido.",
+    "base": [
+      "Howard Anton e Chris Rorres, Álgebra Linear com Aplicações"
+    ]
+  },
+  {
+    "h": "142ffbfc92418fc6",
+    "materia": "Matemática",
+    "gabarito": "E",
+    "cobra": "Escala de áreas.",
+    "caminho": [
+      "A área é reduzida pelo quadrado da escala: 200² = 40 000.",
+      "1 672 m² = 16 720 000 cm².",
+      "Dividindo por 40 000: 418 cm²."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Fator errado em 100."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Fator errado."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Fator errado em 10."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Fator errado."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Resultado correto."
+      }
+    ],
+    "guarde": "Em área, a escala entra ao quadrado.",
+    "base": [
+      "Gelson Iezzi e outros, Fundamentos de Matemática Elementar"
+    ]
+  },
+  {
+    "h": "163f1e42ac565933",
+    "materia": "Matemática",
+    "gabarito": "C",
+    "cobra": "Distância de ponto a reta.",
+    "caminho": [
+      "Aplique d = |6·3 − 2·1 + 11| / √40.",
+      "d = 27/6,32 ≈ 4,3."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Abaixo do valor calculado."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Abaixo do valor calculado."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "27 dividido por √40."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Não bate com a fórmula."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Não bate com a fórmula."
+      }
+    ],
+    "guarde": "d = |ax0+by0+c| / √(a²+b²).",
+    "base": [
+      "Howard Anton e Chris Rorres, Álgebra Linear com Aplicações"
+    ]
+  },
+  {
+    "h": "178f5d83ce1f6495",
+    "materia": "Matemática",
+    "gabarito": "A",
+    "cobra": "Parcelamento.",
+    "caminho": [
+      "Total = 1 200 + 40 = 1 240.",
+      "Menos a entrada: 1 040, em 5 parcelas de 208."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "1 040 dividido por 5."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Esquece o frete."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Esquece a entrada."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Divide só o preço do notebook."
+      }
+    ],
+    "guarde": "Some o frete antes de abater a entrada.",
+    "base": [
+      "Gelson Iezzi e outros, Fundamentos de Matemática Elementar"
+    ]
+  },
+  {
+    "h": "19870cd16970a92a",
+    "materia": "Matemática",
+    "gabarito": "C",
+    "cobra": "Contagem por inclusão-exclusão.",
+    "caminho": [
+      "Total: 3^9 = 19 683.",
+      "Retire as que omitem um símbolo: 3 × 2^9 = 1 536.",
+      "Devolva as 3 com um só símbolo: 18 150."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "É 3^6."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Não resulta da contagem."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "19 683 − 1 536 + 3."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Não resulta da contagem."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Supera o total de senhas possíveis."
+      }
+    ],
+    "guarde": "Para \"pelo menos um de cada\", use inclusão-exclusão.",
+    "base": [
+      "Gelson Iezzi e outros, Fundamentos de Matemática Elementar"
+    ]
+  },
+  {
+    "h": "1fe0b1d627f71c4c",
+    "materia": "Estatística",
+    "gabarito": "A",
+    "cobra": "Probabilidade condicional.",
+    "caminho": [
+      "Por simetria, dada a 2ª preta, a 1ª sorteia entre n+9 bolas.",
+      "10/(n+9) = 1/3, logo n = 21."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "10/30 = 1/3."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Daria 10/34."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Daria 10/40."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Daria 10/41."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Daria 10/43."
+      }
+    ],
+    "guarde": "Condicionar na 2ª retirada equivale a tirar uma bola do total.",
+    "base": [
+      "Sheldon Ross, Probabilidade: um curso moderno com aplicações"
+    ]
+  },
+  {
+    "h": "2a08b0ba3c1d093c",
+    "materia": "Informática",
+    "gabarito": "C",
+    "cobra": "Tipos de luz.",
+    "caminho": [
+      "Fonte no infinito tem raios paralelos.",
+      "Isso define a luz direcional."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Pontual emite de um ponto próximo em todas as direções."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Ambiente não tem direção."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "Raios paralelos, como o Sol."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Spot emite em cone."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Difusa é componente de reflexão, não a fonte."
+      }
+    ],
+    "guarde": "Sol em computação gráfica: luz direcional.",
+    "base": [
+      "Foley, van Dam e outros, Computer Graphics: Principles and Practice"
+    ]
+  },
+  {
+    "h": "2a580ecdea5145d0",
+    "materia": "Raciocínio Lógico",
+    "gabarito": "E",
+    "cobra": "Negação de quantificadores.",
+    "caminho": [
+      "Negar \"existe cidade\" vira \"em toda cidade\".",
+      "Negar \"todos os hospitais têm ao menos 30\" vira \"existe um com no máximo 29\"."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Falta negar o \"existe cidade\"."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Não é a negação."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Troca hospitais por escolas."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Não inverte o quantificador interno."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Inverte os dois quantificadores e o predicado."
+      }
+    ],
+    "guarde": "Negação troca \"todo\" por \"existe\" e vice-versa.",
+    "base": [
+      "Irving M. Copi, Introdução à Lógica"
+    ]
+  },
+  {
+    "h": "30856e87716855d9",
+    "materia": "Raciocínio Lógico",
+    "gabarito": "D",
+    "cobra": "Negação do universal.",
+    "caminho": [
+      "\"Todas foram positivas\" é negada por \"alguma não foi positiva\".",
+      "Não positiva significa negativa ou zero."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Esquece o zero."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "É contrária, não negação."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "É forte demais."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "Negação exata."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Exige que todas falhem."
+      }
+    ],
+    "guarde": "Não positivo é diferente de negativo: inclui o zero.",
+    "base": [
+      "Irving M. Copi, Introdução à Lógica"
+    ]
+  },
+  {
+    "h": "3270de046c7b4464",
+    "materia": "Raciocínio Lógico",
+    "gabarito": "C",
+    "cobra": "Tautologia.",
+    "caminho": [
+      "Se p↔q é verdadeiro, p→q também é.",
+      "Se p↔q é falso, o condicional é verdadeiro."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Nunca é falsa."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Não coincide com a tabela-verdade."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "É tautologia."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "p→q pode ser falsa, a expressão não."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Essa é a bicondicional."
+      }
+    ],
+    "guarde": "Bicondicional implica cada um dos condicionais.",
+    "base": [
+      "Irving M. Copi, Introdução à Lógica"
+    ]
+  },
+  {
+    "h": "3aaf8261514c654a",
+    "materia": "Raciocínio Lógico",
+    "gabarito": "A",
+    "cobra": "Encadeamento de condicionais.",
+    "caminho": [
+      "p falsa e n→p verdadeira: n é falsa.",
+      "m→n verdadeira: m é falsa.",
+      "n→r é verdadeira porque n é falsa."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "Antecedente falso torna o condicional verdadeiro."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "m é falsa."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "r pode ser verdadeira, tornando q→n falsa."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "m é falsa e r é indeterminada."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "q falsa com r verdadeira torna r→q falsa."
+      }
+    ],
+    "guarde": "Antecedente falso: condicional verdadeiro.",
+    "base": [
+      "Irving M. Copi, Introdução à Lógica"
+    ]
+  },
+  {
+    "h": "4abb877741987757",
+    "materia": "Raciocínio Lógico",
+    "gabarito": "A",
+    "cobra": "Negação de condicional.",
+    "caminho": [
+      "¬(p→(q→r)) = p ∧ ¬(q→r).",
+      "¬(q→r) = q ∧ ¬r."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "Resultado: p, q e não r."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Usa \"ou\" no lugar de \"e\"."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "p não é negado."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "p não é negado."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Não é a negação."
+      }
+    ],
+    "guarde": "Negar \"se A, então B\" é \"A e não B\".",
+    "base": [
+      "Irving M. Copi, Introdução à Lógica"
+    ]
+  },
+  {
+    "h": "583fd34f4bf22b20",
+    "materia": "Raciocínio Lógico",
+    "gabarito": "B",
+    "cobra": "Negação de quantificadores.",
+    "caminho": [
+      "Nega-se \"em todos\" com \"há pelo menos um\".",
+      "Nega-se \"existe disciplina\" com \"não há\"."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "É contrária, forte demais."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "Negação exata."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "É contrária, forte demais."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Equivale a dizer que nenhum curso tem."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "\"No máximo uma\" não nega \"pelo menos uma\"."
+      }
+    ],
+    "guarde": "A negação de um universal só precisa de um contraexemplo.",
+    "base": [
+      "Irving M. Copi, Introdução à Lógica"
+    ]
+  },
+  {
+    "h": "64e1f787ec790831",
+    "materia": "Raciocínio Lógico",
+    "gabarito": "D",
+    "cobra": "Negação da disjunção exclusiva.",
+    "caminho": [
+      "\"Exatamente um\" é o ou exclusivo.",
+      "Sua negação é a bicondicional: os dois ou nenhum."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Só um dos casos da negação."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Só um dos casos da negação."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Inclui o caso original."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "Cobre os dois casos."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Inclui o caso original."
+      }
+    ],
+    "guarde": "Não (ou exclusivo) = se e somente se.",
+    "base": [
+      "Irving M. Copi, Introdução à Lógica"
+    ]
+  },
+  {
+    "h": "6b8c471cec3ae6de",
+    "materia": "Raciocínio Lógico",
+    "gabarito": "B",
+    "cobra": "Negação de quantificadores.",
+    "caminho": [
+      "Toda turma vira \"há uma turma\".",
+      "Existe canhoto vira \"não há canhoto\"."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "\"No máximo um\" ainda permite canhoto."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "Negação exata."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Fala de todos serem canhotos."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Afirma demais sobre todas as turmas."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Afirma demais sobre todas as turmas."
+      }
+    ],
+    "guarde": "Troque os dois quantificadores ao negar.",
+    "base": [
+      "Irving M. Copi, Introdução à Lógica"
+    ]
+  },
+  {
+    "h": "93b0b406d10e5e5d",
+    "materia": "Estatística",
+    "gabarito": "E",
+    "cobra": "Distribuição exponencial.",
+    "caminho": [
+      "F(t) = 1 − e^(−0,25t).",
+      "F(10) = 1 − e^(−2,5) ≈ 91,8%."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Não vem da acumulada."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Não vem da acumulada."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "É o parâmetro, não a probabilidade."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Não vem da acumulada."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "1 − 0,082."
+      }
+    ],
+    "guarde": "Exponencial: P(T<t) = 1 − e^(−λt).",
+    "base": [
+      "Sheldon Ross, Probabilidade: um curso moderno com aplicações"
+    ]
+  },
+  {
+    "h": "a68edf1904d27612",
+    "materia": "Estatística",
+    "gabarito": "E",
+    "cobra": "Independência.",
+    "caminho": [
+      "Falha simultânea é a interseção.",
+      "0,20 × 0,15 = 0,03."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "É a soma."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Não é o produto."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Não é o produto."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Não é o produto."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Produto das probabilidades."
+      }
+    ],
+    "guarde": "Independentes: P(A e B) = P(A)·P(B).",
+    "base": [
+      "Sheldon Ross, Probabilidade: um curso moderno com aplicações"
+    ]
+  },
+  {
+    "h": "b1d230086da049a1",
+    "materia": "Estatística",
+    "gabarito": "C",
+    "cobra": "Função densidade.",
+    "caminho": [
+      "A área total 1 dá k = 4.",
+      "P = 0,75^4 − 0,25^4 = 0,3125."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Não é a integral pedida."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Não é a integral pedida."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "Cerca de 0,31."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Não é a integral pedida."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Não é a integral pedida."
+      }
+    ],
+    "guarde": "Primeiro normalize a densidade, depois integre no intervalo.",
+    "base": [
+      "Sheldon Ross, Probabilidade: um curso moderno com aplicações"
+    ]
+  },
+  {
+    "h": "bf64e4fbbe8e5a81",
+    "materia": "Estatística",
+    "gabarito": "E",
+    "cobra": "Valor esperado.",
+    "caminho": [
+      "E[T] = Σ t·P(t).",
+      "0,1+0,3+0,4+1,0+1,5+2,1 = 5,4 s."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Seria a média simples dos tempos."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Não é a média ponderada."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Menor que todos os tempos."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Menor que todos os tempos."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Média ponderada pelas probabilidades."
+      }
+    ],
+    "guarde": "O valor esperado fica entre o menor e o maior valor.",
+    "base": [
+      "Sheldon Ross, Probabilidade: um curso moderno com aplicações"
+    ]
+  },
+  {
+    "h": "c18b25937d007e16",
+    "materia": "Estatística",
+    "gabarito": "B",
+    "cobra": "Evento complementar.",
+    "caminho": [
+      "P(nenhum defeito) = 0,95^10 ≈ 0,599.",
+      "1 − 0,599 ≈ 40%."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Não é o complementar."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "Cerca de 40,1%."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Somar 0,05 dez vezes está errado."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Muito acima."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Não há certeza."
+      }
+    ],
+    "guarde": "\"Pelo menos um\" = 1 menos \"nenhum\".",
+    "base": [
+      "Sheldon Ross, Probabilidade: um curso moderno com aplicações"
+    ]
+  },
+  {
+    "h": "cbebfb5f26b35da6",
+    "materia": "Raciocínio Lógico",
+    "gabarito": "C",
+    "cobra": "Falsidade do condicional.",
+    "caminho": [
+      "~p→q só é falsa com ~p verdadeiro e q falso.",
+      "Ou seja, p e q falsos: ~(p ou q)."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Seria verdadeira quando há p ou q."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Não exige q falso."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "Vale exatamente nesse caso."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Também é verdadeira se só um for falso."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Não exige p falso."
+      }
+    ],
+    "guarde": "~p→q equivale a p ou q.",
+    "base": [
+      "Irving M. Copi, Introdução à Lógica"
+    ]
+  },
+  {
+    "h": "de1cfc83978c51a7",
+    "materia": "Raciocínio Lógico",
+    "gabarito": "D",
+    "cobra": "Contrapositiva.",
+    "caminho": [
+      "Todo condicional equivale à sua contrapositiva.",
+      "p→q ≡ ~q→~p."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Só vale se p e q são falsos."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Equivale a p ou q."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Muda o consequente."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "É a contrapositiva."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "É a recíproca, não equivalente."
+      }
+    ],
+    "guarde": "Contrapositiva: inverte e nega.",
+    "base": [
+      "Irving M. Copi, Introdução à Lógica"
+    ]
+  },
+  {
+    "h": "e246bcbd501c692d",
+    "materia": "Raciocínio Lógico",
+    "gabarito": "C",
+    "cobra": "Equivalências.",
+    "caminho": [
+      "~(p ou q) é verdadeira se p ou q é falsa.",
+      "p ou q equivale a ~p→q."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Basta p e q falsa não garante ambos falsos."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Não considera q."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "É falsa exatamente quando ambos são falsos."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Não equivale a p ou q."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Não considera p."
+      }
+    ],
+    "guarde": "p ou q ≡ ~p→q.",
+    "base": [
+      "Irving M. Copi, Introdução à Lógica"
+    ]
+  },
+  {
+    "h": "83b47ebcd66ad86f",
+    "materia": "Raciocínio Lógico",
+    "gabarito": "A",
+    "cobra": "Expressões lógicas.",
+    "caminho": [
+      "O resultado é verdadeiro ou falso.",
+      "Esse tipo se chama booleano."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "Booleana resulta em verdadeiro ou falso."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Aritmética resulta em número."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Atribuição guarda um valor."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Concatenação junta cadeias."
+      }
+    ],
+    "guarde": "Operadores relacionais e lógicos produzem booleanos.",
+    "base": [
+      "Cormen, Leiserson, Rivest e Stein, Introduction to Algorithms"
+    ]
+  },
+  {
+    "h": "bdca157982202796",
+    "materia": "Estatística",
+    "gabarito": "A",
+    "cobra": "Técnicas de projeto de algoritmos.",
+    "caminho": [
+      "O enunciado descreve testes sucessivos de possibilidades.",
+      "Isso é tentativa e erro (retrocesso)."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "Explora por testes até achar solução viável."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Divide em subproblemas independentes e combina."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "É técnica de auto-chamada."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Reaproveita subproblemas sobrepostos."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Escolhe o melhor local sem voltar atrás."
+      }
+    ],
+    "guarde": "Testar e voltar atrás: tentativa e erro.",
+    "base": [
+      "Cormen, Leiserson, Rivest e Stein, Introduction to Algorithms"
+    ]
+  },
+  {
+    "h": "c4d9978c7f1b4f2b",
+    "materia": "Raciocínio Lógico",
+    "gabarito": "B",
+    "cobra": "Transparências em arquivos distribuídos.",
+    "caminho": [
+      "O foco é manter o serviço satisfatório com carga variável.",
+      "É a transparência de desempenho."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Acesso: mesmas operações para local e remoto."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "Desempenho sob variação de carga."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Mobilidade: arquivos podem mudar de lugar."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Escala: o serviço pode crescer."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Localização: nomes independem do lugar."
+      }
+    ],
+    "guarde": "Carga variável dentro de um intervalo: desempenho.",
+    "base": [
+      "Coulouris, Dollimore, Kindberg e Blair, Sistemas Distribuídos"
+    ]
+  },
+  {
+    "h": "4bb468d283200d6f",
+    "materia": "Língua Portuguesa",
+    "gabarito": "D",
+    "cobra": "Problema global no discurso.",
+    "caminho": [
+      "A fala cita aquecimento, extinção e rios morrendo.",
+      "São efeitos de exploração predatória."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Manejo tradicional não é o problema apontado."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Reciclagem não é mencionada."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Consumo consciente seria solução."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "Explica os danos descritos."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Não há referência a energia."
+      }
+    ],
+    "guarde": "Separe o problema denunciado das possíveis soluções.",
+    "base": [
+      "Ingedore Koch e Vanda Elias, Ler e compreender: os sentidos do texto"
+    ]
+  },
+  {
+    "h": "d977bda420ea3225",
+    "materia": "Língua Portuguesa",
+    "gabarito": "B",
+    "cobra": "Leitura de metáfora.",
+    "caminho": [
+      "O sujeito se desloca para um lugar onde não esteja consigo.",
+      "É fuga de si."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Os encontros não são o objetivo final."
+      },
+      {
+        "letra": "B",
+        "certa": true,
+        "porque": "Quer chegar onde ela mesma não esteja."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Não se trata de explorar lugares."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Não se trata de aventura."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Não fala em abandonar a sociedade."
+      }
+    ],
+    "guarde": "A chave está no último verso.",
+    "base": [
+      "Ingedore Koch e Vanda Elias, Ler e compreender: os sentidos do texto"
+    ]
+  },
+  {
+    "h": "48d18cf76a22a29a",
+    "materia": "Língua Portuguesa",
+    "gabarito": "E",
+    "cobra": "Variação e identidade.",
+    "caminho": [
+      "O poeta defende a grafia ligada ao lugar onde vive.",
+      "A escolha reafirma o vínculo com ele."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Não trata de norma nacional informal."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "A grafia com g não é a padrão."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Não é sobre mudança histórica geral."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Não aborda diversidade étnica."
+      },
+      {
+        "letra": "E",
+        "certa": true,
+        "porque": "Afirma pertencimento."
+      }
+    ],
+    "guarde": "Grafia incomum em poesia pode ser marca de identidade.",
+    "base": [
+      "Ingedore Koch e Vanda Elias, Ler e compreender: os sentidos do texto"
+    ]
+  },
+  {
+    "h": "dde0e29561f4f25b",
+    "materia": "Língua Portuguesa",
+    "gabarito": "C",
+    "cobra": "Arte contemporânea.",
+    "caminho": [
+      "A obra junta placa em outra língua, banana e mercado de arte.",
+      "Articula identidade, território e linguagens."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Não retoma o modernismo mineiro."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Não usa suportes tradicionais."
+      },
+      {
+        "letra": "C",
+        "certa": true,
+        "porque": "Reúne os três eixos da obra."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Ironiza, não imita celebridades."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Não camufla a composição."
+      }
+    ],
+    "guarde": "Em performance, leia o conjunto: corpo, texto e lugar.",
+    "base": [
+      "Ingedore Koch e Vanda Elias, Ler e compreender: os sentidos do texto"
+    ]
+  },
+  {
+    "h": "ec3a145c8fc7c56e",
+    "materia": "Língua Portuguesa",
+    "gabarito": "D",
+    "cobra": "Poesia concreta.",
+    "caminho": [
+      "As palavras aparecem partidas e rarefeitas.",
+      "A forma representa a memória que se estreita."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": false,
+        "porque": "Não testa a lógica racional."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Descreve o recurso, mas não seu efeito."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "As unidades não questionam o sentido das lembranças."
+      },
+      {
+        "letra": "D",
+        "certa": true,
+        "porque": "Forma e sentido coincidem."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Não propõe nova vanguarda."
+      }
+    ],
+    "guarde": "No Concretismo, a forma visual significa.",
+    "base": [
+      "Ingedore Koch e Vanda Elias, Ler e compreender: os sentidos do texto"
+    ]
+  },
+  {
+    "h": "c7d6f937a193e35a",
+    "materia": "Língua Portuguesa",
+    "gabarito": "A",
+    "cobra": "Anotações como leitura crítica.",
+    "caminho": [
+      "As anotações cercam os versos com dados de contexto.",
+      "Elas orientam uma leitura histórico-cultural."
+    ],
+    "alternativas": [
+      {
+        "letra": "A",
+        "certa": true,
+        "porque": "Abrem caminhos de leitura crítica."
+      },
+      {
+        "letra": "B",
+        "certa": false,
+        "porque": "Anotações não são a forma clássica do poema."
+      },
+      {
+        "letra": "C",
+        "certa": false,
+        "porque": "Não rejeitam a relação com o futebol."
+      },
+      {
+        "letra": "D",
+        "certa": false,
+        "porque": "Nada indica leitor estrangeiro."
+      },
+      {
+        "letra": "E",
+        "certa": false,
+        "porque": "Não substituem palavras."
+      }
+    ],
+    "guarde": "Paratexto também constrói sentido.",
+    "base": [
+      "Ingedore Koch e Vanda Elias, Ler e compreender: os sentidos do texto"
     ]
   }
 ]

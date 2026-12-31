@@ -39,9 +39,29 @@ Versão 0.18.1, de 30/12/2026. Funciona sem internet e guarda tudo neste computa
 - Faz cópia de segurança em um arquivo `.concurso`, protegido por senha, com respostas e PDFs.
 - Restaura a cópia sem apagar nada. Se uma prova mudou aqui e na cópia, fica a daqui e o aplicativo avisa.
 
+## Estudo com prova, edital e cadernos
+
+- **Prova e gabarito juntos:** selecione vários PDFs; o pareamento é pelo nome e pode ser trocado na prévia.
+- **Entenda o gabarito:** depois de responder, as camadas disponíveis aparecem identificadas: resolução comentada, justificativa da banca, artigos de lei citados (abrem na Lei Seca) e ficha da matéria.
+- **Aviso de lei alterada:** quando a prova é anterior a uma reforma da norma citada. É uma detecção por texto: pode deixar passar casos e não substitui a leitura da redação atual.
+- **Edital:** cada assunto tem atalhos para questões e Raio-X. O plano de hoje considera peso da matéria, sua taxa de acerto e a proximidade da prova; sem edital, nada muda.
+- **Cadernos fixos:** congelam a lista atual (até 5.000 questões), permitem reordenar, remover, exportar e importar, e entram na cópia de segurança. Um caderno exportado guarda só referências: em outro computador, abre as questões que também existirem lá.
+- **Tempo por questão:** em Desempenho, média geral e por matéria, contando só o tempo com o aplicativo em uso.
+
+## Nota de corte de referência e celular
+
+**Nota de corte.** No resultado de uma prova ou simulado, "Comparar com a área" mostra onde seu aproveitamento líquido fica diante de uma faixa de Tribunais, Fiscal, Policial, Controle, Administrativo ou TI. São referências estimadas pelo aplicativo, não o corte oficial de um edital.
+
+**Celular (`app/mobile/`).** Página instalável que funciona sem internet depois da primeira visita. Importa o arquivo de um caderno fixo, guarda as respostas no aparelho e exporta um arquivo com elas.
+
+- Precisa ser publicada em um endereço https (ou aberta em `localhost`) para instalar e funcionar offline. Abrir o `index.html` direto do arquivo não funciona.
+- Em **Questões**, "Cadernos fixos", **Exportar para o celular** gera o arquivo com enunciado, alternativas, texto de apoio, matéria, assunto e o tipo (Certo/Errado ou alternativas). Figuras e imagens não vão: o celular avisa para ver no computador.
+- O gabarito só vai nas questões já conferidas no computador, para o arquivo não revelar o que o aplicativo ainda esconde. Nas outras, o celular deixa marcar "Acertei" ou "Errei"; na importação, vale a correção do computador, não essa marcação.
+- **Importar respostas do celular** registra o arquivo no histórico. Importar o mesmo arquivo de novo não duplica. Questão nova é respondida e conferida (quando a prova confere na hora); questão já conferida conta como nova tentativa; uma resposta guardada e ainda não conferida no computador não é trocada; simulado em andamento não recebe nada.
+
 ## O que ainda não faz
 
-Cópia automática fora deste computador e envio pelo celular. As decisões de visual estão em `../DESIGN.md`.
+Cópia automática fora deste computador e envio automático entre computador e celular (o arquivo é levado por você). As decisões de visual estão em `../DESIGN.md`.
 
 ## Como as questões são lidas
 

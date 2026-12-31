@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <title>Órbita C · Cadernos</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icone.png">
+  <link rel="apple-touch-icon" href="icone.png">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header>
+    <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <rect width="64" height="64" rx="15" fill="#101827"/>
+      <path d="M 46.142136 17.857864 A 20 20 0 1 0 46.142136 46.142136 L 40.485281 40.485281 A 12 12 0 1 1 40.485281 23.514719 Z" fill="#F1F5F9"/>
+      <path d="M 34 25 L 41 32 L 34 39 L 27 32 Z" fill="#45E5AC"/>
+    </svg>
+    <span>Órbita C</span>
+    <button id="tema" type="button">Tema</button>
+  </header>
+  <p id="aviso" role="alert" hidden></p>
+  <p id="status" role="status" class="suave"></p>
+  <main id="tela" tabindex="-1"><p class="suave">Carregando…</p></main>
+  <noscript><p>Este aplicativo precisa de JavaScript.</p></noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

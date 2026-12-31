@@ -10,8 +10,8 @@ import type { Geral } from "../nucleo/tipos.ts";
 import "../estilos/estudar.css";
 
 export const nq = (n: number) => `${n.toLocaleString("pt-BR")} ${n === 1 ? "questão" : "questões"}`;
-export type Lugar = { t: "inicio" } | { t: "ficha"; materia: string; topico?: string } | { t: "lei"; sigla: string; artigo?: number } | { t: "cartoes"; materia?: string; topico?: string };
-type Props = { gerais: Geral[]; gravarGeral: (tipo: Geral["tipo"], corpo: unknown) => Promise<void>; resolver: (materia: string, busca?: string) => void; inicio?: string };
+export type Lugar = { t: "inicio" } | { t: "ficha"; materia: string; topico?: string } | { t: "lei"; sigla: string; artigo?: number; busca?: string } | { t: "cartoes"; materia?: string; topico?: string };
+type Props = { gerais: Geral[]; gravarGeral: (tipo: Geral["tipo"], corpo: unknown) => Promise<void>; resolver: (materia: string, busca?: string) => void; inicio?: string | { lei: string; artigo: string } };
 
 /** Escolha de uma entre poucas vistas da mesma area. */
 export function Vistas<T extends string>({ nome, itens, valor, mudar }: { nome: string; itens: [T, string][]; valor: T; mudar: (v: T) => void }) {
@@ -33,12 +33,12 @@ export function Volta({ titulo, voltar, para, children }: { titulo: string; volt
 }
 
 export function Estudar({ gerais, gravarGeral, resolver, inicio }: Props) {
-  const { dado: ind, erro, tentar } = useMaterial<Indice>("indice"), [onde, setOnde] = useState<Lugar[]>(inicio ? [{ t: "inicio" }, { t: "ficha", materia: inicio }] : [{ t: "inicio" }]), [vista, setVista] = useState<"materias" | "cartoes" | "leis" | "livros">("materias"), [busca, setBusca] = useState(""), ja = useMemo(() => estudados(gerais), [gerais]);
+  const { dado: ind, erro, tentar } = useMaterial<Indice>("indice"), [onde, setOnde] = useState<Lugar[]>(inicio ? [{ t: "inicio" }, typeof inicio === "string" ? { t: "ficha", materia: inicio } : { t: "lei", sigla: inicio.lei, busca: inicio.artigo }] : [{ t: "inicio" }]), [vista, setVista] = useState<"materias" | "cartoes" | "leis" | "livros">("materias"), [busca, setBusca] = useState(""), ja = useMemo(() => estudados(gerais), [gerais]);
   if (erro) return <Falhou texto={erro} tentar={tentar} />; if (ind === undefined) return <p>Abrindo…</p>; if (!ind) return <><h1>Materiais</h1><Falhou texto="O material de estudo vem com as questões do aplicativo, e elas não abriram." tentar={tentar} /></>;
   const aqui = onde.at(-1)!, ir = (l: Lugar) => setOnde([...onde, l]), voltar = () => setOnde(onde.slice(0, -1)), antes = onde.at(-2), para = !antes || antes.t === "inicio" ? "Materiais" : antes.t === "ficha" ? antes.materia : antes.t === "cartoes" ? "Cartões" : "Lei";
   if (aqui.t === "ficha" && ind.materias.some((x) => x.nome === aqui.materia)) return <VerFicha key={aqui.materia} m={ind.materias.find((x) => x.nome === aqui.materia)!} abrir={aqui.topico} leis={ind.leis} feitos={ja.get(aqui.materia) ?? new Set()} marcar={(topico, sim) => gravarGeral("topico", { materia: aqui.materia, topico, sim })} resolver={resolver} voltar={voltar} para={para} lei={(sigla) => ir({ t: "lei", sigla })} cartoes={(topico) => ir({ t: "cartoes", materia: aqui.materia, topico })} />;
   if (aqui.t === "cartoes") return <SessaoCartoes key={`${aqui.materia}|${aqui.topico}`} materia={aqui.materia} topico={aqui.topico} gerais={gerais} gravarGeral={gravarGeral} voltar={voltar} para={para} />;
-  if (aqui.t === "lei") return <VerLei resolver={resolver} key={aqui.sigla} sigla={aqui.sigla} artigo={aqui.artigo} voltar={voltar} para={para} />;
+  if (aqui.t === "lei") return <VerLei resolver={resolver} key={aqui.sigla} sigla={aqui.sigla} artigo={aqui.artigo} inicial={aqui.busca} voltar={voltar} para={para} />;
   return (
     <>
       <div className="titulo"><div><h1>Materiais</h1><p>Resumo, dicas e pegadinhas de cada matéria, as leis mais cobradas com o texto completo e livros gratuitos para ir além.</p></div></div>
@@ -158,8 +158,8 @@ function Quadro({ q }: { q: NonNullable<Topico["quadro"]> }) {
   return <div className="quadro" role="region" aria-label={q.titulo} tabIndex={0}><table><caption>{q.titulo}</caption><thead><tr>{q.colunas.map((c, i) => <th key={i} scope="col">{c}</th>)}</tr></thead><tbody>{q.linhas.map((l, i) => <tr key={i}>{l.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody></table></div>;
 }
 const POR_VEZ = 40;
-function VerLei({ sigla, artigo, voltar, para, resolver }: { sigla: string; artigo?: number; voltar: () => void; para: string; resolver: Props["resolver"] }) {
-  const { dado: l, erro, tentar } = useMaterial<Lei>(`lei:${sigla}`), [busca, setBusca] = useState(""), [de, setDe] = useState(artigo ?? 0), [marcados, setMarcados] = useState(false), [notas] = useGuardado("lei-notas", lerNotas), todos = useMemo(() => (l ? acharArtigos(l.artigos, busca) : []), [l, busca]), chaves = useMemo(() => (l ? chavesArtigos(l.sigla, l.artigos.map((a) => a[1])) : []), [l]);
+function VerLei({ sigla, artigo, inicial, voltar, para, resolver }: { sigla: string; artigo?: number; inicial?: string; voltar: () => void; para: string; resolver: Props["resolver"] }) {
+  const { dado: l, erro, tentar } = useMaterial<Lei>(`lei:${sigla}`), [busca, setBusca] = useState(inicial ?? ""), [de, setDe] = useState(artigo ?? 0), [marcados, setMarcados] = useState(false), [notas] = useGuardado("lei-notas", lerNotas), todos = useMemo(() => (l ? acharArtigos(l.artigos, busca) : []), [l, busca]), chaves = useMemo(() => (l ? chavesArtigos(l.sigla, l.artigos.map((a) => a[1])) : []), [l]);
   const achados = marcados && l ? todos.filter((i) => notaDe(notas, chaves[i], chaveArtigo(l.sigla, l.artigos[i][1]))) : todos;
   // sem busca, comeca no artigo pedido; ha como voltar aos anteriores
   const inicio = busca.trim() || marcados ? 0 : de, [ate, setAte] = useState(POR_VEZ), vista = achados.slice(inicio, inicio + ate); let grupo = "";
